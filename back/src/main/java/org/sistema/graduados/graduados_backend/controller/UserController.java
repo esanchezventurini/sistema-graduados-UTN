@@ -1,6 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
-
+import jakarta.validation.Valid;
 import org.sistema.graduados.graduados_backend.dto.UserCreateDTO;
 import org.sistema.graduados.graduados_backend.dto.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
@@ -40,7 +40,7 @@ public class UserController {
             consumes = APPLICATION_JSON_VALUE,
             produces = APPLICATION_JSON_VALUE
     )
-    ResponseEntity<UserResponseDTO> addUser(@RequestBody UserCreateDTO user) {
+    ResponseEntity<UserResponseDTO> addUser(@RequestBody @Valid UserCreateDTO user) {
         return ResponseEntity.ok(userService.createUser(user));
     }
 }
