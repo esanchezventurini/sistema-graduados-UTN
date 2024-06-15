@@ -1,7 +1,13 @@
 package org.sistema.graduados.graduados_backend.model;
 
+import org.bson.types.ObjectId;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "users")
 public class User {
-    private int id;
+    @Id
+    private ObjectId id;
 
     private String name;
 
@@ -9,11 +15,11 @@ public class User {
 
     private String password;
 
-    public int getId() {
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(ObjectId id) {
         this.id = id;
     }
 

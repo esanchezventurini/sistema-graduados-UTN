@@ -25,7 +25,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserResponseDTO> getUsers() {
-        var users = userRepository.getUsers();
+        var users = userRepository.findAll();
         return users.stream()
                 .map(user -> mapper.map(user, UserResponseDTO.class))
                 .collect(Collectors.toList());
@@ -34,7 +34,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDTO createUser(UserCreateDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
-        var userCreated = userRepository.createUser(user);
+        var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);
     }
 }
