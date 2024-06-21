@@ -5,7 +5,7 @@ type Props = {
     label: string
     type: string
     placeholder: string
-    onChange?: ChangeEventHandler<HTMLTextAreaElement | HTMLInputElement>
+    onChange?: ChangeEventHandler<HTMLTextAreaElement | HTMLInputElement> | (() => void)
     value: string
     errorText?: string
     className?: string
