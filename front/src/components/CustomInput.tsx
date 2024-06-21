@@ -1,6 +1,25 @@
 import { TextField } from '@mui/material'
+import { ChangeEventHandler } from 'react'
 
-const CustomInput = ({ label, placeholder, name, className, value, onChange, errorText }) => {
+type Props = {
+    label: string
+    type: string
+    placeholder: string
+    onChange?: ChangeEventHandler<HTMLTextAreaElement | HTMLInputElement>
+    value: string
+    errorText?: string
+    className?: string
+    name?: string
+}
+const CustomInput = ({
+    label,
+    placeholder,
+    name,
+    className,
+    value,
+    onChange,
+    errorText,
+}: Props) => {
     return (
         <TextField
             label={label}

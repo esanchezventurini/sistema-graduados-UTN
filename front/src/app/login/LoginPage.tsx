@@ -3,9 +3,12 @@ import CustomPaper from '../../components/CustomPaper'
 import CustomInput from '../../components/CustomInput'
 import CustomButton from '../../components/CustomButton'
 import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 
 const LoginPage = () => {
     const navigate = useNavigate()
+    const [email, setEmail] = useState<string>('')
+    const [password, setPassword] = useState<string>('')
 
     const handleLogin = () => {
         navigate('/home')
@@ -27,14 +30,20 @@ const LoginPage = () => {
             <Divider />
             <div className="flex flex-col gap-6 mt-8">
                 <CustomInput
+                    type="text"
                     label="Email"
                     placeholder="Ingrese su email"
                     name="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                 />
                 <CustomInput
+                    type="text"
                     label="Contraseña"
                     placeholder="Ingrese su contraseña"
                     name="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                 />
             </div>
             <CustomButton

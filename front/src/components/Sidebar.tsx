@@ -55,7 +55,7 @@ const Sidebar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))
     }
 
-    const tabStyle = (route) =>
+    const tabStyle = (route: string) =>
         pathname.split('/')[1] !== route.split('/')[1]
             ? 'bg-white text-primary'
             : 'bg-secondary text-white'

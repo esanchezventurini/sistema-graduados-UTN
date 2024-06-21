@@ -1,6 +1,14 @@
 import { Button } from '@mui/material'
+import { ReactNode } from 'react'
 
-const CustomButton = ({ text, onClick, className, startIcon, enabled = true }) => {
+type Props = {
+    text: string
+    enabled?: boolean
+    onClick?: () => void
+    className?: string
+    startIcon?: ReactNode
+}
+const CustomButton = ({ text, onClick, className, startIcon, enabled = true }: Props) => {
     return (
         <Button
             variant="contained"

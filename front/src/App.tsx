@@ -11,7 +11,7 @@ function App() {
 
     const theme = createTheme({
         typography: {
-            fontFamily: ['Inter'],
+            fontFamily: 'Inter',
         },
     })
 
