@@ -13,6 +13,7 @@ const CustomInput = ({ className, errorText, ...restOfProps }: Props) => {
                 sx: {
                     '&.Mui-focused': {
                         color: '#434a73',
+                        fontWeight: 500,
                     },
                 },
             }}

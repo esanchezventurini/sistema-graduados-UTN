@@ -3,8 +3,8 @@ import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom'
 import { StyledEngineProvider, ThemeProvider, createTheme } from '@mui/material'
 import LoginPage from './login/LoginPage'
 import HomePage from './home/HomePage'
-import Navbar from '../components/Navbar'
-import Sidebar from '../components/Sidebar'
+import Navbar from '../containers/Navbar'
+import Sidebar from '../containers/Sidebar'
 
 function App() {
     const navbarHeight = '64px'

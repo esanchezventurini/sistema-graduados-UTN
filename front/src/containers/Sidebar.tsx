@@ -1,5 +1,4 @@
 import { useLocation, useNavigate } from 'react-router-dom'
-import CustomButton from './CustomButton'
 import HomeIcon from '@mui/icons-material/Home'
 import RedeemIcon from '@mui/icons-material/Redeem'
 import BadgeIcon from '@mui/icons-material/Badge'
@@ -7,6 +6,7 @@ import NewspaperIcon from '@mui/icons-material/Newspaper'
 import WorkIcon from '@mui/icons-material/Work'
 import EmailIcon from '@mui/icons-material/Email'
 import PeopleIcon from '@mui/icons-material/People'
+import CustomButton from '../components/Button'
 
 const tabs = [
     {

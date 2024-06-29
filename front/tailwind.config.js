@@ -28,5 +28,5 @@ module.exports = {
         },
     },
     plugins: [require('tailwindcss-unimportant')({ important: '#root' })],
-    important: '#root',
+    important: true,
 }

@@ -1,4 +1,6 @@
-import CustomPaper from '../../components/CustomPaper'
+import CustomPaper from '../../containers/Paper'
+import ExampleSelectObject from '../examples/ExampleSelects'
+import ExampleTable from '../examples/ExampleTable'
 
 const HomePage = () => {
     return (
@@ -8,6 +10,8 @@ const HomePage = () => {
                     <span>Sistema de seguimiento de graduados</span>
                     <span className="text-primary">Home</span>
                 </div>
+                <ExampleTable />
+                <ExampleSelectObject />
             </CustomPaper>
         </div>
     )
