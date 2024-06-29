@@ -1,36 +1,15 @@
-import { TextField } from '@mui/material'
-import { ChangeEventHandler } from 'react'
+import { StandardTextFieldProps, TextField } from '@mui/material'
 
-type Props = {
-    label: string
-    type: string
-    placeholder: string
-    onChange?: ChangeEventHandler<HTMLTextAreaElement | HTMLInputElement> | (() => void)
-    value: string
+interface Props extends StandardTextFieldProps {
     errorText?: string
     className?: string
-    name?: string
 }
-const CustomInput = ({
-    label,
-    placeholder,
-    name,
-    className,
-    value,
-    onChange,
-    errorText,
-}: Props) => {
+const CustomInput = ({ className, errorText, ...restOfProps }: Props) => {
     return (
         <TextField
-            label={label}
-            value={value}
-            placeholder={placeholder}
-            name={name}
             className={`${className}`}
-            onChange={onChange}
             helperText={errorText}
             InputLabelProps={{
-                shrink: true,
                 sx: {
                     '&.Mui-focused': {
                         color: '#434a73',
@@ -51,6 +30,7 @@ const CustomInput = ({
                     color: '#434a73',
                 },
             }}
+            {...restOfProps}
         />
     )
 }

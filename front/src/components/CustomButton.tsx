@@ -1,21 +1,15 @@
-import { Button } from '@mui/material'
-import { ReactNode } from 'react'
+import { Button, ButtonProps } from '@mui/material'
 
-type Props = {
-    text: string
-    enabled?: boolean
-    onClick?: () => void
+interface Props extends ButtonProps {
+    text?: string
     className?: string
-    startIcon?: ReactNode
 }
-const CustomButton = ({ text, onClick, className, startIcon, enabled = true }: Props) => {
+const CustomButton = ({ text, className, ...restOfProps }: Props) => {
     return (
         <Button
             variant="contained"
             className={`-:bg-secondary normal-case shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] hover:bg-primary hover:text-white disabled:bg-disabled -:px-4 ${className}`}
-            disabled={!enabled}
-            onClick={onClick}
-            startIcon={startIcon}
+            {...restOfProps}
         >
             {text}
         </Button>
