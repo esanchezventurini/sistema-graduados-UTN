@@ -5,6 +5,7 @@ import CustomButton from '../../components/CustomButton'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import React from 'react'
+import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
 
 const LoginPage = () => {
     const navigate = useNavigate()
@@ -61,6 +62,7 @@ const LoginPage = () => {
                     ¿Sos nuevo?
                     <span className="text-primary cursor-pointer underline">Registrate acá</span>
                 </div>
+                <LinkedInOAuth />
             </div>
         </CustomPaper>
     )

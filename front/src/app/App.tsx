@@ -6,7 +6,6 @@ import HomePage from './home/HomePage'
 import Navbar from '../components/Navbar'
 import Sidebar from '../components/Sidebar'
 import React from 'react'
-import LinkedInOAuth from './login/LinkedIn/LinkedInOAuth'
 
 function App() {
     const navbarHeight = '64px'
@@ -37,8 +36,6 @@ function App() {
             <ThemeProvider theme={theme}>
                 <BrowserRouter>
                     <Navbar />
-                    <h1>LinkedIn OAuth Example</h1>
-                    <LinkedInOAuth />
                     <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
                         <Sidebar />
                         <div

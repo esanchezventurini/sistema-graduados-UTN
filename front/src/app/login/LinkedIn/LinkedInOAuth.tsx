@@ -1,15 +1,18 @@
 import React from 'react';
+import linkedinLogo from '../../../res/LinkedInLogo/default.png';
 
 const LINKEDIN_CLIENT_SECRET = '';
 const LINKEDIN_CLIENT_ID = '';
-const LINKEDIN_CALLBACK_URL = 'http://localhost:3000/benefits';
+const LINKEDIN_CALLBACK_URL = 'http://localhost:3000/login';
 const linkedinOAuthURL = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${LINKEDIN_CLIENT_ID}&redirect_uri=${encodeURIComponent(
   LINKEDIN_CALLBACK_URL
-)}&scope=profile`;
+)}&scope=openid profile`;
 
 const LinkedInOAuth = () => {
   const handleLogin = async (code: any) => {
-    // Exchange the code for an access token
+
+
+    // Llamar al backend, pasarle el code y que el backend haga el fetch a LinkedIn
     const data = await fetch('https://www.linkedin.com/oauth/v2/accessToken', {
       method: 'POST',
       body: new URLSearchParams({
@@ -20,7 +23,6 @@ const LinkedInOAuth = () => {
         client_secret: LINKEDIN_CLIENT_SECRET
       })
     }).then((response) => response.json());
-
     const accessToken = data.access_token;
 
     // Fetch the user's LinkedIn profile
@@ -31,11 +33,6 @@ const LinkedInOAuth = () => {
           Authorization: `Bearer ${accessToken}`
         }
       }
-    );
-
-    // Handle the user profile data (e.g., store it in your database and log the user in)
-    console.log(
-      `Welcome, ${userProfile} !`
     );
   };
 
@@ -52,7 +49,9 @@ const LinkedInOAuth = () => {
 
   return (
     <div>
-      <a href={linkedinOAuthURL}>Sign in with LinkedIn</a>
+      <a href={linkedinOAuthURL}>
+        <img src={linkedinLogo} alt="Sign in with LinkedIn" />
+      </a>
     </div>
   );
 };
