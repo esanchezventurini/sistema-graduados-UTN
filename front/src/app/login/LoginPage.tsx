@@ -4,6 +4,7 @@ import CustomInput from '../../components/CustomInput'
 import CustomButton from '../../components/CustomButton'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import React from 'react'
 
 const LoginPage = () => {
     const navigate = useNavigate()
