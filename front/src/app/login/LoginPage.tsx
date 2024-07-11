@@ -4,7 +4,6 @@ import CustomInput from '../../components/CustomInput'
 import CustomButton from '../../components/CustomButton'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
-import React from 'react'
 import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
 
 const LoginPage = () => {
@@ -17,7 +16,7 @@ const LoginPage = () => {
     }
 
     return (
-        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[420px] py-6">
+        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[470px] py-6">
             <div className="flex items-center justify-center gap-6 px-2 mb-8 w-[85%]">
                 <img
                     src="/logo.png"
@@ -48,11 +47,14 @@ const LoginPage = () => {
                     onChange={(e) => setPassword(e.target.value)}
                 />
             </div>
-            <CustomButton
-                text="Ingresar"
-                className="w-full mt-6"
-                onClick={handleLogin}
-            />
+            <div className="flex flex-col">
+                <CustomButton
+                    text="Ingresar"
+                    className="w-full mt-6"
+                    onClick={handleLogin}
+                />
+                <LinkedInOAuth />
+            </div>
             <div className="flex flex-col gap-2 mt-6">
                 <div className="flex gap-2">
                     ¿Olvidaste la contraseña?
@@ -62,7 +64,6 @@ const LoginPage = () => {
                     ¿Sos nuevo?
                     <span className="text-primary cursor-pointer underline">Registrate acá</span>
                 </div>
-                <LinkedInOAuth />
             </div>
         </CustomPaper>
     )
