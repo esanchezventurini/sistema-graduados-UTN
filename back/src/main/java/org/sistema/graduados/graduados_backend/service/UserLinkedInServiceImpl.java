@@ -1,6 +1,5 @@
 package org.sistema.graduados.graduados_backend.service;
 
-import java.io.IOException;
 import java.net.*;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -9,13 +8,26 @@ import java.nio.charset.StandardCharsets;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import org.sistema.graduados.graduados_backend.model.User;
 import org.sistema.graduados.graduados_backend.model.UserLinkedInProfile;
+import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-public class UserLinkedInServiceImpl {
-    private static final String LINKEDIN_ACCESS_TOKEN_URL = "https://www.linkedin.com/oauth/v2/accessToken";
-    private static final String LINKEDIN_USER_PROFILE_URL = "https://api.linkedin.com/v2/me?projection=(id,firstName,lastName)";
+@Service
+public class UserLinkedInServiceImpl implements UserLinkedInService {
+    private final UserRepository userRepository;
 
-    public static UserLinkedInProfile getLinkedinUser(String code) {
+    @Autowired
+    public UserLinkedInServiceImpl(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    //private static final String LINKEDIN_ACCESS_TOKEN_URL = "https://www.linkedin.com/oauth/v2/accessToken";
+    //private static final String LINKEDIN_USER_PROFILE_URL = "https://api.linkedin.com/v2/me?projection=(id,firstName,lastName)";
+
+    public UserLinkedInProfile getLinkedInUser(String code) {
         String redirectUri = "http://localhost:3000/login";
         String clientId = "77nxeh9gubp2mc";
         String clientSecret = "KYMggJEj30qwis23";
@@ -23,12 +35,21 @@ public class UserLinkedInServiceImpl {
         var accessToken = getAccessToken(code, redirectUri, clientId, clientSecret);
         var userProfile = getUserProfile(accessToken);
 
-        //TODO: guardar el profile
+        if(userProfile == null) {
+            return null;
+        }
+
+        var user = userRepository.findByLinkedInUserId(userProfile.getUserId());
+
+        if(user == null) {
+            var newUser = new User();
+            newUser.setLinkedInProfile(userProfile);
+        }
 
         return userProfile;
     }
 
-    public static String getAccessToken(String code, String redirectUri, String clientId, String clientSecret) {
+    private String getAccessToken(String code, String redirectUri, String clientId, String clientSecret) {
         String grantType = "authorization_code";
 
         try {
@@ -63,7 +84,7 @@ public class UserLinkedInServiceImpl {
         }
     }
 
-    public static UserLinkedInProfile getUserProfile(String accessToken) {
+    private UserLinkedInProfile getUserProfile(String accessToken) {
         try {
             String url = "https://api.linkedin.com/v2/userinfo";
 
@@ -85,7 +106,9 @@ public class UserLinkedInServiceImpl {
                 user.setGivenName(jsonObject.get("given_name").getAsString());
                 user.setFamilyName(jsonObject.get("family_name").getAsString());
                 user.setPicture(jsonObject.get("picture").getAsString());
-                user.setLocale(jsonObject.get("locale").getAsString());
+                JsonObject locale = jsonObject.getAsJsonObject("locale");
+                user.setLanguage(locale.get("language").getAsString());
+                user.setCountry(locale.get("country").getAsString());
                 user.setEmail(jsonObject.get("email").getAsString());
                 user.setEmailVerified(jsonObject.get("email_verified").getAsBoolean());
 

@@ -17,6 +17,16 @@ public class User {
 
     private String password;
 
+    private UserLinkedInProfile linkedInProfile;
+
+    public UserLinkedInProfile getLinkedInProfile() {
+        return linkedInProfile;
+    }
+
+    public void setLinkedInProfile(UserLinkedInProfile linkedInProfile) {
+        this.linkedInProfile = linkedInProfile;
+    }
+
     public ObjectId getId() {
         return id;
     }

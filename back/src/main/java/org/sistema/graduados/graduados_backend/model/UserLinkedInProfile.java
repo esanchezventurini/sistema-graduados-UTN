@@ -6,7 +6,8 @@ public class UserLinkedInProfile {
     private String GivenName;
     private String FamilyName;
     private String Picture;
-    private String Locale;
+    private String Language;
+    private String Country;
     private String Email;
     private boolean EmailVerified;
 
@@ -50,12 +51,20 @@ public class UserLinkedInProfile {
         Picture = picture;
     }
 
-    public String getLocale() {
-        return Locale;
+    public String getLanguage() {
+        return Language;
     }
 
-    public void setLocale(String locale) {
-        Locale = locale;
+    public void setLanguage(String language) {
+        Language = language;
+    }
+
+    public String getCountry() {
+        return Country;
+    }
+
+    public void setCountry(String country) {
+        Country = country;
     }
 
     public String getEmail() {

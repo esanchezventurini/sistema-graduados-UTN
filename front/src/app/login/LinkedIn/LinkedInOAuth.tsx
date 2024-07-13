@@ -7,7 +7,6 @@ import React from 'react'
 
 const userService = new UserService()
 
-const LINKEDIN_CLIENT_SECRET = '';
 const LINKEDIN_CLIENT_ID = '';
 const LINKEDIN_CALLBACK_URL = 'http://localhost:3000/login';
 const linkedinOAuthURL = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${LINKEDIN_CLIENT_ID}&redirect_uri=${encodeURIComponent(
@@ -20,7 +19,6 @@ const LinkedInOAuth = () => {
     const handleLogin = useCallback(
         async (code: any) => {
             const response = await userService.linkedInUsers(code)
-            console.log(response)
             navigate('/home')
         },
         [navigate],
