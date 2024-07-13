@@ -6,23 +6,26 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import org.sistema.graduados.graduados_backend.model.UserLinkedInProfile;
 
 public class UserLinkedInServiceImpl {
     private static final String LINKEDIN_ACCESS_TOKEN_URL = "https://www.linkedin.com/oauth/v2/accessToken";
     private static final String LINKEDIN_USER_PROFILE_URL = "https://api.linkedin.com/v2/me?projection=(id,firstName,lastName)";
 
-    public static void hacerCosas(String code) throws IOException {
+    public static UserLinkedInProfile getLinkedinUser(String code) {
         String redirectUri = "http://localhost:3000/login";
-        String clientId = "";
-        String clientSecret = "";
+        String clientId = "77nxeh9gubp2mc";
+        String clientSecret = "KYMggJEj30qwis23";
 
-        String accessToken = getAccessToken(code, redirectUri, clientId, clientSecret);
-        String userProfile = getUserProfile(accessToken);
+        var accessToken = getAccessToken(code, redirectUri, clientId, clientSecret);
+        var userProfile = getUserProfile(accessToken);
 
-        System.out.println("Access Token: " + accessToken);
-        System.out.println("User Profile: " + userProfile);
+        //TODO: guardar el profile
+
+        return userProfile;
     }
 
     public static String getAccessToken(String code, String redirectUri, String clientId, String clientSecret) {
@@ -38,7 +41,7 @@ public class UserLinkedInServiceImpl {
                     URLEncoder.encode(clientSecret, StandardCharsets.UTF_8)
             );
 
-            HttpClient client = HttpClient.newHttpClient();
+            var client = HttpClient.newHttpClient();
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(url))
@@ -55,15 +58,14 @@ public class UserLinkedInServiceImpl {
                 return null;
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            return null;
+            //TODO: log error
         }
-
-        return null;
     }
 
-    public static String getUserProfile(String accessToken) {
+    public static UserLinkedInProfile getUserProfile(String accessToken) {
         try {
-            String url = "https://api.linkedin.com/v2/me?projection=(id,firstName,lastName)";
+            String url = "https://api.linkedin.com/v2/userinfo";
 
             HttpClient client = HttpClient.newHttpClient();
             HttpRequest request = HttpRequest.newBuilder()
@@ -76,22 +78,24 @@ public class UserLinkedInServiceImpl {
 
             if (response.statusCode() == 200) {
                 JsonObject jsonObject = JsonParser.parseString(response.body()).getAsJsonObject();
-                String userId = jsonObject.get("id").getAsString();
-                String firstName = jsonObject.getAsJsonObject("firstName").get("localized").getAsJsonObject().get("en_US").getAsString();
-                String lastName = jsonObject.getAsJsonObject("lastName").get("localized").getAsJsonObject().get("en_US").getAsString();
-                System.out.println("User ID: " + userId);
-                System.out.println("First Name: " + firstName);
-                System.out.println("Last Name: " + lastName);
-            } else {
-                System.out.println("Error: " + response.statusCode() + " " + response.body());
-            }
 
-            return response.body();
+                var user = new UserLinkedInProfile();
+                user.setUserId(jsonObject.get("sub").getAsString());
+                user.setName(jsonObject.get("name").getAsString());
+                user.setGivenName(jsonObject.get("given_name").getAsString());
+                user.setFamilyName(jsonObject.get("family_name").getAsString());
+                user.setPicture(jsonObject.get("picture").getAsString());
+                user.setLocale(jsonObject.get("locale").getAsString());
+                user.setEmail(jsonObject.get("email").getAsString());
+                user.setEmailVerified(jsonObject.get("email_verified").getAsBoolean());
+
+                return user;
+            } else {
+                return null;
+            }
         } catch (Exception e) {
-            e.printStackTrace();
+            //TODO: log error
             return null;
         }
     }
-
-
 }

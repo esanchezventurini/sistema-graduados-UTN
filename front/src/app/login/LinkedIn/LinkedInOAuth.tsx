@@ -3,15 +3,16 @@ import CustomButton from '../../../components/CustomButton'
 import { useNavigate } from 'react-router-dom'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import { useCallback, useEffect } from 'react'
+import React from 'react'
 
 const userService = new UserService()
 
-const LINKEDIN_CLIENT_SECRET = ''
-const LINKEDIN_CLIENT_ID = ''
-const LINKEDIN_CALLBACK_URL = 'http://localhost:3000/login'
+const LINKEDIN_CLIENT_SECRET = '';
+const LINKEDIN_CLIENT_ID = '';
+const LINKEDIN_CALLBACK_URL = 'http://localhost:3000/login';
 const linkedinOAuthURL = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${LINKEDIN_CLIENT_ID}&redirect_uri=${encodeURIComponent(
     LINKEDIN_CALLBACK_URL,
-)}&scope=openid profile`
+)}&scope=openid profile email`
 
 const LinkedInOAuth = () => {
     const navigate = useNavigate()

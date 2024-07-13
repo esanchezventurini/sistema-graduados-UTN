@@ -1,13 +1,12 @@
 package org.sistema.graduados.graduados_backend.controller;
 
 import jakarta.validation.Valid;
+import org.sistema.graduados.graduados_backend.model.UserLinkedInProfile;
 import org.sistema.graduados.graduados_backend.service.UserLinkedInServiceImpl;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.io.IOException;
 
 import static org.springframework.util.MimeTypeUtils.APPLICATION_JSON_VALUE;
 
@@ -29,8 +28,12 @@ public class UserLinkedInController {
             consumes = APPLICATION_JSON_VALUE,
             produces = APPLICATION_JSON_VALUE
     )
-    ResponseEntity<Integer> addLinkedInUser(@RequestBody @Valid String code) throws IOException {
-        UserLinkedInServiceImpl.hacerCosas(code);
-        return ResponseEntity.ok(1);
+    ResponseEntity<UserLinkedInProfile> addLinkedInUser(@RequestBody @Valid String code) {
+        var userProfile = UserLinkedInServiceImpl.getLinkedinUser(code);
+        if(userProfile == null) {
+            return ResponseEntity.internalServerError().build();
+        }
+
+        return ResponseEntity.ok(userProfile);
     }
 }

@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.model;
 
+import jakarta.validation.constraints.Email;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -11,6 +12,7 @@ public class User {
 
     private String name;
 
+    @Email
     private String email;
 
     private String password;
