@@ -7,6 +7,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRepository extends MongoRepository<User,String> {
-    @Query("{ 'linkedInProfile.userId': ?0 }")
-    User findByLinkedInUserId(String linkedInUserId);
+    User findByUserLinkedinId(String userLinkedinId);
 }

@@ -10,21 +10,43 @@ public class User {
     @Id
     private ObjectId id;
 
-    private String name;
+    private String firstName;
+
+    private String lastName;
+
+    private String picture;
 
     @Email
     private String email;
 
     private String password;
 
-    private UserLinkedInProfile linkedInProfile;
+    private String userLinkedinId;
 
-    public UserLinkedInProfile getLinkedInProfile() {
-        return linkedInProfile;
+    public User() {}
+
+    public User(String firstName, String lastName, String picture, String email, String userLinkedinId) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.picture = picture;
+        this.email = email;
+        this.userLinkedinId = userLinkedinId;
     }
 
-    public void setLinkedInProfile(UserLinkedInProfile linkedInProfile) {
-        this.linkedInProfile = linkedInProfile;
+    public @Email String getEmail() {
+        return email;
+    }
+
+    public void setEmail(@Email String email) {
+        this.email = email;
+    }
+
+    public String getUserLinkedinId() {
+        return userLinkedinId;
+    }
+
+    public void setUserLinkedinId(String userLinkedinId) {
+        this.userLinkedinId = userLinkedinId;
     }
 
     public ObjectId getId() {
@@ -33,22 +55,6 @@ public class User {
 
     public void setId(ObjectId id) {
         this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getPassword() {

@@ -8,6 +8,9 @@ import java.nio.charset.StandardCharsets;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import org.modelmapper.ModelMapper;
+import org.sistema.graduados.graduados_backend.dto.UserLinkedInResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.model.User;
 import org.sistema.graduados.graduados_backend.model.UserLinkedInProfile;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
@@ -18,16 +21,18 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserLinkedInServiceImpl implements UserLinkedInService {
     private final UserRepository userRepository;
+    private final ModelMapper mapper;
 
     @Autowired
     public UserLinkedInServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
+        this.mapper = new ModelMapper();
     }
 
     //private static final String LINKEDIN_ACCESS_TOKEN_URL = "https://www.linkedin.com/oauth/v2/accessToken";
     //private static final String LINKEDIN_USER_PROFILE_URL = "https://api.linkedin.com/v2/me?projection=(id,firstName,lastName)";
 
-    public UserLinkedInProfile getLinkedInUser(String code) {
+    public UserLinkedInResponseDTO getLinkedInUser(String code) {
         String redirectUri = "http://localhost:3000/login";
         String clientId = "77nxeh9gubp2mc";
         String clientSecret = "KYMggJEj30qwis23";
@@ -39,14 +44,25 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
             return null;
         }
 
-        var user = userRepository.findByLinkedInUserId(userProfile.getUserId());
+        var user = userRepository.findByUserLinkedinId(userProfile.getUserId());
+
+        var response = new UserLinkedInResponseDTO();
 
         if(user == null) {
-            var newUser = new User();
-            newUser.setLinkedInProfile(userProfile);
+            user = new User(userProfile.getGivenName(),
+                    userProfile.getFamilyName(),
+                    userProfile.getPicture(),
+                    userProfile.getEmail(),
+                    userProfile.getUserId());
+            user = userRepository.insert(user);
+            response.setIsNewUser(true);
         }
 
-        return userProfile;
+        var userResponseDto = mapper.map(user, UserResponseDTO.class);
+
+        response.setUserResponseDTO(userResponseDto);
+
+        return response;
     }
 
     private String getAccessToken(String code, String redirectUri, String clientId, String clientSecret) {
