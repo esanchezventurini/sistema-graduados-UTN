@@ -5,6 +5,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.logging.Logger;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -22,20 +23,19 @@ import org.springframework.stereotype.Service;
 public class UserLinkedInServiceImpl implements UserLinkedInService {
     private final UserRepository userRepository;
     private final ModelMapper mapper;
+    private final Logger logger;
 
     @Autowired
     public UserLinkedInServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
         this.mapper = new ModelMapper();
+        this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
     }
-
-    //private static final String LINKEDIN_ACCESS_TOKEN_URL = "https://www.linkedin.com/oauth/v2/accessToken";
-    //private static final String LINKEDIN_USER_PROFILE_URL = "https://api.linkedin.com/v2/me?projection=(id,firstName,lastName)";
 
     public UserLinkedInResponseDTO getLinkedInUser(String code) {
         String redirectUri = "http://localhost:3000/login";
-        String clientId = "";
-        String clientSecret = "";
+        String clientId = System.getenv("LINKEDIN_CLIENT_ID");
+        String clientSecret = System.getenv("LINKEDIN_CLIENT_SECRET");
 
         var accessToken = getAccessToken(code, redirectUri, clientId, clientSecret);
         var userProfile = getUserProfile(accessToken);
@@ -92,11 +92,12 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                 JsonObject jsonObject = JsonParser.parseString(response.body()).getAsJsonObject();
                 return jsonObject.get("access_token").getAsString();
             } else {
+                logger.log(java.util.logging.Level.SEVERE, "Error getting access token from LinkedIn, status code: " + response.statusCode());
                 return null;
             }
         } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, "Error getting access token from LinkedIn: " + e.getMessage());
             return null;
-            //TODO: log error
         }
     }
 
@@ -130,10 +131,11 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
 
                 return user;
             } else {
+                logger.log(java.util.logging.Level.SEVERE, "Error getting user profile from LinkedIn, status code: " + response.statusCode());
                 return null;
             }
         } catch (Exception e) {
-            //TODO: log error
+            logger.log(java.util.logging.Level.SEVERE, "Error getting user profile from LinkedIn: " + e.getMessage());
             return null;
         }
     }
