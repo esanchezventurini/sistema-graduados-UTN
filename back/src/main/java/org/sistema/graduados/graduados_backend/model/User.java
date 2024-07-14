@@ -15,13 +15,12 @@ public class User {
     private String lastName;
 
     private String picture;
-
     @Email
     private String email;
 
     private String password;
 
-    private String userLinkedinId;
+    private String userLinkedInId;
 
     public User() {}
 
@@ -30,7 +29,32 @@ public class User {
         this.lastName = lastName;
         this.picture = picture;
         this.email = email;
-        this.userLinkedinId = userLinkedinId;
+        this.userLinkedInId = userLinkedinId;
+    }
+
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getPicture() {
+        return picture;
+    }
+
+    public void setPicture(String picture) {
+        this.picture = picture;
     }
 
     public @Email String getEmail() {
@@ -41,12 +65,12 @@ public class User {
         this.email = email;
     }
 
-    public String getUserLinkedinId() {
-        return userLinkedinId;
+    public String getUserLinkedInId() {
+        return userLinkedInId;
     }
 
-    public void setUserLinkedinId(String userLinkedinId) {
-        this.userLinkedinId = userLinkedinId;
+    public void setUserLinkedInId(String userLinkedInId) {
+        this.userLinkedInId = userLinkedInId;
     }
 
     public ObjectId getId() {

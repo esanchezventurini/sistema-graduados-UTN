@@ -34,8 +34,8 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
 
     public UserLinkedInResponseDTO getLinkedInUser(String code) {
         String redirectUri = "http://localhost:3000/login";
-        String clientId = "77nxeh9gubp2mc";
-        String clientSecret = "KYMggJEj30qwis23";
+        String clientId = "";
+        String clientSecret = "";
 
         var accessToken = getAccessToken(code, redirectUri, clientId, clientSecret);
         var userProfile = getUserProfile(accessToken);
@@ -44,7 +44,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
             return null;
         }
 
-        var user = userRepository.findByUserLinkedinId(userProfile.getUserId());
+        var user = userRepository.findByUserLinkedInId(userProfile.getUserId());
 
         var response = new UserLinkedInResponseDTO();
 
