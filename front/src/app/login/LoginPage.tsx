@@ -4,6 +4,7 @@ import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
 
 const LoginPage = () => {
     const navigate = useNavigate()
@@ -15,7 +16,7 @@ const LoginPage = () => {
     }
 
     return (
-        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[420px] py-6">
+        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[510px] py-6">
             <div className="flex items-center justify-center gap-6 px-2 mb-8 w-[85%]">
                 <img
                     src="/logo.png"
@@ -51,14 +52,23 @@ const LoginPage = () => {
                 className="w-full mt-6"
                 onClick={handleLogin}
             />
-            <div className="flex flex-col gap-2 mt-6">
+
+            <div className="flex flex-col gap-2 mt-4">
                 <div className="flex gap-2">
                     ¿Olvidaste la contraseña?
                     <span className="text-primary cursor-pointer underline">Recuperala acá</span>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center justify-center gap-6 px-2 mt-4">
+                    <Divider className="flex w-[44%]" />
+                    <span className="text-primary">o</span>
+                    <Divider className="flex w-[44%]" />
+                </div>
+                <LinkedInOAuth />
+                <div className="flex items-center justify-center gap-2 mt-2">
                     ¿Sos nuevo?
-                    <span className="text-primary cursor-pointer underline">Registrate acá</span>
+                    <span className="text-center text-primary cursor-pointer underline">
+                        Registrate acá
+                    </span>
                 </div>
             </div>
         </CustomPaper>

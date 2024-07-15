@@ -24,6 +24,8 @@ module.exports = {
                 gray: '#757D8A',
                 caution: '#F57C00',
                 disabled: '#e0e0e0',
+                linkedIn: '#0A66C2',
+                hoverLinkedIn: '#085a9c',
             },
         },
     },
