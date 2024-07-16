@@ -40,7 +40,7 @@ const LinkedInOAuth = () => {
             <CustomButton
                 text="Ingresar con LinkedIn"
                 onClick={handleNavigate}
-                className="w-full mt-2 bg-linkedIn hover:bg-hoverLinkedIn"
+                className="w-full mt-2 bg-linkedin hover:bg-hoverLinkedin"
                 startIcon={<LinkedInIcon sx={{ width: '1.5rem', height: '1.5rem' }} />}
             />
         </div>
