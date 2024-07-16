@@ -5,8 +5,10 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.Optional;
 import java.util.logging.Logger;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.modelmapper.ModelMapper;
@@ -18,6 +20,8 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.UserReposit
 import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import javax.swing.*;
 
 @Service
 public class UserLinkedInServiceImpl implements UserLinkedInService {
@@ -118,16 +122,35 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                 JsonObject jsonObject = JsonParser.parseString(response.body()).getAsJsonObject();
 
                 var user = new UserLinkedInProfile();
-                user.setUserId(jsonObject.get("sub").getAsString());
-                user.setName(jsonObject.get("name").getAsString());
-                user.setGivenName(jsonObject.get("given_name").getAsString());
-                user.setFamilyName(jsonObject.get("family_name").getAsString());
-                user.setPicture(jsonObject.get("picture").getAsString());
+
+                Optional<JsonElement> optionalSub = Optional.ofNullable(jsonObject.get("sub"));
+                optionalSub.ifPresent(sub -> user.setUserId(sub.getAsString()));
+
+                Optional<JsonElement> optionalName = Optional.ofNullable(jsonObject.get("name"));
+                optionalName.ifPresent(name -> user.setName(name.getAsString()));
+
+                Optional<JsonElement> optionalGivenName = Optional.ofNullable(jsonObject.get("given_name"));
+                optionalGivenName.ifPresent(givenName -> user.setGivenName(givenName.getAsString()));
+
+                Optional<JsonElement> optionalFamilyName = Optional.ofNullable(jsonObject.get("family_name"));
+                optionalFamilyName.ifPresent(familyName -> user.setFamilyName(familyName.getAsString()));
+
+                Optional<JsonElement> optionalPicture = Optional.ofNullable(jsonObject.get("picture"));
+                optionalPicture.ifPresent(picture -> user.setPicture(picture.getAsString()));
+
                 JsonObject locale = jsonObject.getAsJsonObject("locale");
-                user.setLanguage(locale.get("language").getAsString());
-                user.setCountry(locale.get("country").getAsString());
-                user.setEmail(jsonObject.get("email").getAsString());
-                user.setEmailVerified(jsonObject.get("email_verified").getAsBoolean());
+
+                Optional<JsonElement> optionalLanguage = Optional.ofNullable(locale.get("language"));
+                optionalLanguage.ifPresent(language -> user.setLanguage(language.getAsString()));
+
+                Optional<JsonElement> optionalCountry = Optional.ofNullable(locale.get("country"));
+                optionalCountry.ifPresent(country -> user.setCountry(country.getAsString()));
+
+                Optional<JsonElement> optionalEmail = Optional.ofNullable(jsonObject.get("email"));
+                optionalEmail.ifPresent(email -> user.setEmail(email.getAsString()));
+
+                Optional<JsonElement> optionalEmailVerified = Optional.of(jsonObject.get("email_verified"));
+                optionalEmailVerified.ifPresent(emailVerified -> user.setEmailVerified(emailVerified.getAsBoolean()));
 
                 return user;
             } else {
