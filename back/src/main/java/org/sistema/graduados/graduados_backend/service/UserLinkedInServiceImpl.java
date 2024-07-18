@@ -5,6 +5,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Optional;
 import java.util.logging.Logger;
 
@@ -51,12 +52,18 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
         var response = new UserLinkedInResponseDTO();
 
         if(user == null) {
-            user = new User(userProfile.getGivenName(),
+            user = new User(
+                    userProfile.getGivenName(),
                     userProfile.getFamilyName(),
                     userProfile.getPicture(),
                     userProfile.getEmail(),
-                    userProfile.getUserId());
-            user = userRepository.insert(user);
+                    userProfile.getUserId(),
+                    null,
+                    null,
+                    null,
+                    new ArrayList<>(),
+                    new ArrayList<>());
+                    user = userRepository.insert(user);
             response.setIsNewUser(true);
         }
 

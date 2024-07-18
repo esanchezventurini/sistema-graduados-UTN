@@ -1,12 +1,15 @@
 package org.sistema.graduados.graduados_backend.model;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 
@@ -27,16 +30,32 @@ public class User implements UserDetails {
 
     private String userLinkedInId;
 
+    private LocalDate dateOfBirth;
+
+    private Integer phone;
+
+    private String region;
+
+    private List<EducationalHistory> educationalHistories;
+
+    private List<WorkHistory> workHistories;
+
     public User() {}
 
-    public User(String firstName, String lastName, String picture, String email, String userLinkedinId) {
+    public User(String firstName, String lastName, String picture, String email,
+                String userLinkedInId,LocalDate dateOfBirth, Integer phone, String region,
+                List<EducationalHistory> educationalHistories, List<WorkHistory> workHistories) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
         this.email = email;
-        this.userLinkedInId = userLinkedinId;
+        this.userLinkedInId = userLinkedInId;
+        this.dateOfBirth = dateOfBirth;
+        this.phone = phone;
+        this.region = region;
+        this.educationalHistories = educationalHistories;
+        this.workHistories = workHistories;
     }
-
 
     public String getFirstName() {
         return firstName;
@@ -122,5 +141,45 @@ public class User implements UserDetails {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public Integer getPhone() {
+        return phone;
+    }
+
+    public void setPhone(Integer phone) {
+        this.phone = phone;
+    }
+
+    public String getRegion() {
+        return region;
+    }
+
+    public void setRegion(String region) {
+        this.region = region;
+    }
+
+    public List<EducationalHistory> getEducationalHistories() {
+        return educationalHistories;
+    }
+
+    public void setEducationalHistories(List<EducationalHistory> educationalHistories) {
+        this.educationalHistories = educationalHistories;
+    }
+
+    public List<WorkHistory> getWorkHistories() {
+        return workHistories;
+    }
+
+    public void setWorkHistories(List<WorkHistory> workHistories) {
+        this.workHistories = workHistories;
     }
 }

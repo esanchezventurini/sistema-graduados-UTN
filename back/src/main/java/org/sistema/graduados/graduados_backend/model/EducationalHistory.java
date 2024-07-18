@@ -1,0 +1,75 @@
+package org.sistema.graduados.graduados_backend.model;
+
+import org.bson.types.ObjectId;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.LocalDate;
+
+@Document(collection = "educationalHistory")
+
+public class EducationalHistory {
+    @Id
+    private ObjectId id;
+
+    private String degree;
+
+    private String school;
+
+    private LocalDate endDate;
+
+    private String country;
+
+    private String areaOfStudy;
+
+    public EducationalHistory() {
+    }
+
+    public EducationalHistory(String degree, String school, LocalDate endDate, String country, String areaOfStudy) {
+        this.degree = degree;
+        this.school = school;
+        this.endDate = endDate;
+        this.country = country;
+        this.areaOfStudy = areaOfStudy;
+    }
+
+    public String getDegree() {
+        return degree;
+    }
+
+    public void setDegree(String degree) {
+        this.degree = degree;
+    }
+
+    public String getSchool() {
+        return school;
+    }
+
+    public void setSchool(String school) {
+        this.school = school;
+    }
+
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getAreaOfStudy() {
+        return areaOfStudy;
+    }
+
+    public void setAreaOfStudy(String areaOfStudy) {
+        this.areaOfStudy = areaOfStudy;
+    }
+}
