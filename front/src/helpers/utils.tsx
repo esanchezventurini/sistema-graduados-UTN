@@ -1,9 +1,7 @@
-export const GetEnumKeyByValue: (object: object, id: string | number) => string | undefined = (
-    object,
-    value,
-) => Object.keys(object).find((key) => object[key as keyof typeof object] === value)
+export const getEnumKeyByValue = (object: object, value: string | number) =>
+    Object.keys(object).find((key) => object[key as keyof typeof object] === value)
 
-export const dateFormatter: (input: Date) => string = (input) => {
+export const dateFormatter = (input: Date) => {
     const inputDate = input.getUTCDate()
     const inputMonth = input.getUTCMonth() + 1
 
@@ -13,3 +11,10 @@ export const dateFormatter: (input: Date) => string = (input) => {
 
     return `${date}/${month}/${year}`
 }
+
+export const validateEmail = (email: string) =>
+    email
+        .toLowerCase()
+        .match(
+            /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
+        )

@@ -16,7 +16,7 @@ const LoginPage = () => {
     }
 
     return (
-        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[510px] py-6">
+        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
             <div className="flex items-center justify-center gap-6 px-2 mb-8 w-[85%]">
                 <img
                     src="/logo.png"
@@ -39,7 +39,7 @@ const LoginPage = () => {
                     onChange={(e) => setEmail(e.target.value)}
                 />
                 <CustomInput
-                    type="text"
+                    type="password"
                     label="Contraseña"
                     placeholder="Ingrese su contraseña"
                     name="password"
@@ -66,7 +66,10 @@ const LoginPage = () => {
                 <LinkedInOAuth />
                 <div className="flex items-center justify-center gap-2 mt-2">
                     <span>¿Sos nuevo?</span>
-                    <span className="text-center text-primary cursor-pointer underline">
+                    <span
+                        className="text-center text-primary cursor-pointer underline"
+                        onClick={() => navigate('/register')}
+                    >
                         Registrate acá
                     </span>
                 </div>

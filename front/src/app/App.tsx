@@ -3,9 +3,11 @@ import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom'
 import { StyledEngineProvider, ThemeProvider, createTheme } from '@mui/material'
 import LoginPage from './login/LoginPage'
 import HomePage from './home/HomePage'
-import Navbar from '../containers/Navbar'
-import Sidebar from '../containers/Sidebar'
-import React from 'react'
+import Navbar from '../components/Navbar'
+import Sidebar from '../components/Sidebar'
+import RegisterForm from './register/RegisterForm'
+import RegisterPage from './register/RegisterPage'
+import { AppRoutes } from '../helpers/routes'
 
 function App() {
     const navbarHeight = '64px'
@@ -18,16 +20,24 @@ function App() {
 
     const routes = [
         {
-            path: '/',
-            element: <Navigate to="/login" />,
+            path: AppRoutes.root,
+            element: <Navigate to={AppRoutes.login} />,
         },
         {
-            path: '/login',
+            path: AppRoutes.home,
+            element: <HomePage />,
+        },
+        {
+            path: AppRoutes.login,
             element: <LoginPage />,
         },
         {
-            path: '/home',
-            element: <HomePage />,
+            path: AppRoutes.register.page,
+            element: <RegisterPage />,
+        },
+        {
+            path: AppRoutes.register.form,
+            element: <RegisterForm />,
         },
     ]
 

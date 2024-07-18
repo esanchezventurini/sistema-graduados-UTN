@@ -1,10 +1,12 @@
 import { Button, ButtonProps } from '@mui/material'
+import { ReactNode } from 'react'
 
 interface Props extends ButtonProps {
     text?: string
     className?: string
+    children?: ReactNode
 }
-const CustomButton = ({ text, className, ...restOfProps }: Props) => {
+const CustomButton = ({ text, className, children, ...restOfProps }: Props) => {
     return (
         <Button
             variant="contained"
@@ -12,6 +14,7 @@ const CustomButton = ({ text, className, ...restOfProps }: Props) => {
             {...restOfProps}
         >
             {text}
+            {children}
         </Button>
     )
 }

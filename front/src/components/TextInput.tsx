@@ -9,6 +9,7 @@ const CustomInput = ({ className, errorText, ...restOfProps }: Props) => {
         <TextField
             className={`${className}`}
             helperText={errorText}
+            error={!!errorText}
             InputLabelProps={{
                 sx: {
                     '&.Mui-focused': {

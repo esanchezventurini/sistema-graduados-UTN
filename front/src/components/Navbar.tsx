@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 const Navbar = () => {
     const { pathname } = useLocation()
     const navigate = useNavigate()
-    const hiddenAt = ['login']
+    const hiddenAt = ['login', 'register']
 
     const showNavbar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))
