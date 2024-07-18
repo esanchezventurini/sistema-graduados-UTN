@@ -1,13 +1,17 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
-import org.sistema.graduados.graduados_backend.dto.UserCreateDTO;
+import org.sistema.graduados.graduados_backend.dto.LoginUserDTO;
+import org.sistema.graduados.graduados_backend.dto.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.model.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,11 +20,17 @@ import java.util.stream.Collectors;
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final ModelMapper mapper;
+    private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
 
     @Autowired
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository,
+                           AuthenticationManager authenticationManager,
+                           PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.mapper = new ModelMapper();
+        this.authenticationManager = authenticationManager;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -32,9 +42,21 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponseDTO createUser(UserCreateDTO userCreateDTO) {
+    public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
         var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);
+    }
+
+    public User authenticate(LoginUserDTO loginUserDTO) {
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        loginUserDTO.getEmail(),
+                        loginUserDTO.getPassword()
+                )
+        );
+
+        return userRepository.findByEmail(loginUserDTO.getEmail())
+                .orElseThrow();
     }
 }
