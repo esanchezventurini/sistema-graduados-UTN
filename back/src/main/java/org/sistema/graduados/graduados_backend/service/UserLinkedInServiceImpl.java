@@ -21,8 +21,6 @@ import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInSe
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.swing.*;
-
 @Service
 public class UserLinkedInServiceImpl implements UserLinkedInService {
     private final UserRepository userRepository;
