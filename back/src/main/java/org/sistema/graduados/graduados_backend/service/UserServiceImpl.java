@@ -44,6 +44,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
+        user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);
     }

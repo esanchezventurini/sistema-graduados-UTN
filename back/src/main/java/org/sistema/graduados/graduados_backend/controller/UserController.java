@@ -42,12 +42,8 @@ public class UserController {
         return ResponseEntity.ok(userService.getUsers());
     }
 
-    @RequestMapping(
-            method = RequestMethod.POST,
-            consumes = APPLICATION_JSON_VALUE,
-            produces = APPLICATION_JSON_VALUE
-    )
-    ResponseEntity<UserResponseDTO> addUser(@RequestBody @Valid RegisterUserDTO user) {
+    @PostMapping()
+    public ResponseEntity<UserResponseDTO> addUser(@RequestBody @Valid RegisterUserDTO user) {
         return ResponseEntity.ok(userService.createUser(user));
     }
 
