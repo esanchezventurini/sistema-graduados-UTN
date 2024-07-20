@@ -13,6 +13,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.modelmapper.ModelMapper;
+import org.sistema.graduados.graduados_backend.configuration.JwtService;
+import org.sistema.graduados.graduados_backend.dto.LoginResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.UserLinkedInResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.model.User;
@@ -27,10 +29,12 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
     private final UserRepository userRepository;
     private final ModelMapper mapper;
     private final Logger logger;
+    private final JwtService jwtService;
 
     @Autowired
-    public UserLinkedInServiceImpl(UserRepository userRepository) {
+    public UserLinkedInServiceImpl(UserRepository userRepository, JwtService jwtService) {
         this.userRepository = userRepository;
+        this.jwtService = jwtService;
         this.mapper = new ModelMapper();
         this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
     }
@@ -67,9 +71,16 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
             response.setIsNewUser(true);
         }
 
+
+        String jwtToken = jwtService.generateToken(user);
+
+        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime());
+
         var userResponseDto = mapper.map(user, UserResponseDTO.class);
 
         response.setUserResponseDTO(userResponseDto);
+
+        response.setLoginResponseDTO(loginResponse);
 
         return response;
     }
