@@ -1,56 +1,32 @@
-import { CircularProgress } from '@mui/material'
+import { CircularProgress, IconButton } from '@mui/material'
 import CustomInput from '../../components/TextInput'
 import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
-import { ChangeEvent, useState } from 'react'
+import { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
-
-const DEFAULT_PERSONAL_INFO = {
-    firstName: '',
-    lastName: '',
-    dni: '',
-    birthdate: '',
-    phone: '',
-    residence: '',
-}
-type TPersonalInfo = typeof DEFAULT_PERSONAL_INFO
-
-const DEFAULT_PROFESSIONAL_INFO = {
-    firstName: '',
-    lastName: '',
-    dni: '',
-    birthdate: '',
-    phone: '',
-    residence: '',
-}
-type TProfessionalInfo = typeof DEFAULT_PROFESSIONAL_INFO
+import { RegisterContext } from '../../context/RegisterContext'
+import CustomOutput from '../../components/TextOutput'
+import ClearIcon from '@mui/icons-material/Clear'
 
 const RegisterForm = () => {
     const navigate = useNavigate()
     const [pending, setPending] = useState<boolean>(false)
-    const [personalInfo, setPersonalInfo] = useState<TPersonalInfo>(DEFAULT_PERSONAL_INFO)
-    const [professionalInfo, setProfessionalInfo] =
-        useState<TProfessionalInfo>(DEFAULT_PROFESSIONAL_INFO)
-
-    const handlePersonalInfoChange = (event: ChangeEvent<HTMLInputElement>) => {
-        setPersonalInfo((prev) => ({
-            ...prev,
-            [event.target.name]: event.target.value,
-        }))
-    }
-
-    const handleProfessionallInfoChange = (event: ChangeEvent<HTMLInputElement>) => {
-        setProfessionalInfo((prev) => ({
-            ...prev,
-            [event.target.name]: event.target.value,
-        }))
-    }
+    const {
+        personalInfo,
+        professionalInfo,
+        educationalInfo,
+        updatePersonalInfo,
+        savePersonalInfo,
+        deleteProfessionalInfo,
+        deleteEducationalInfo,
+    } = useContext(RegisterContext)
 
     const validInfo = () => {
         return (
             Object.values(personalInfo).every((x) => x !== '') &&
-            Object.values(professionalInfo).every((x) => x !== '')
+            professionalInfo.length > 0 &&
+            educationalInfo.length > 0
         )
     }
 
@@ -59,15 +35,16 @@ const RegisterForm = () => {
 
         setPending(true)
         setTimeout(() => {
+            savePersonalInfo(personalInfo)
             navigate(AppRoutes.register.page)
             setPending(false)
         }, 2000)
     }
 
     return (
-        <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] py-6 text-primary">
+        <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] py-6 text-primary max-h-[90vh] overflow-auto">
             <span className="text-2xl">Registro de usuario</span>
-            <span className="my-4 text-xl">Información personal</span>
+            <span className="my-3 text-xl">Información personal</span>
             <div className="flex gap-5 items-center">
                 <div className="ml-2 aspect-square w-40">
                     <img
@@ -84,14 +61,14 @@ const RegisterForm = () => {
                         label="Nombres"
                         name="firstName"
                         value={personalInfo.firstName}
-                        onChange={handlePersonalInfoChange}
+                        onChange={updatePersonalInfo}
                     />
                     <CustomInput
                         type="text"
                         label="Apellidos"
                         name="lastName"
                         value={personalInfo.lastName}
-                        onChange={handlePersonalInfoChange}
+                        onChange={updatePersonalInfo}
                     />
                 </div>
             </div>
@@ -101,75 +78,82 @@ const RegisterForm = () => {
                     label="DNI"
                     name="dni"
                     value={personalInfo.dni}
-                    onChange={handlePersonalInfoChange}
+                    onChange={updatePersonalInfo}
                 />
                 <CustomInput
                     type="text"
                     label="Fecha de nacimiento"
                     name="birthdate"
                     value={personalInfo.birthdate}
-                    onChange={handlePersonalInfoChange}
+                    onChange={updatePersonalInfo}
                 />
                 <CustomInput
                     type="text"
                     label="Teléfono"
                     name="phone"
                     value={personalInfo.phone}
-                    onChange={handlePersonalInfoChange}
+                    onChange={updatePersonalInfo}
                 />
                 <CustomInput
                     type="text"
                     label="Lugar de residencia"
                     name="residence"
                     value={personalInfo.residence}
-                    onChange={handlePersonalInfoChange}
+                    onChange={updatePersonalInfo}
                 />
             </div>
-            <span className="mt-6 text-xl">Información profesional</span>
-            <div className="grid grid-cols-2 gap-4 mt-4">
-                <CustomInput
-                    type="text"
-                    label="Nombres"
-                    name="firstName"
-                    value={professionalInfo.firstName}
-                    onChange={handleProfessionallInfoChange}
-                />
-                <CustomInput
-                    type="text"
-                    label="Apellidos"
-                    name="lastName"
-                    value={professionalInfo.lastName}
-                    onChange={handleProfessionallInfoChange}
-                />
-                <CustomInput
-                    type="text"
-                    label="DNI"
-                    name="dni"
-                    value={professionalInfo.dni}
-                    onChange={handleProfessionallInfoChange}
-                />
-                <CustomInput
-                    type="text"
-                    label="Fecha de nacimiento"
-                    name="birthdate"
-                    value={professionalInfo.birthdate}
-                    onChange={handleProfessionallInfoChange}
-                />
-                <CustomInput
-                    type="text"
-                    label="Teléfono"
-                    name="phone"
-                    value={professionalInfo.phone}
-                    onChange={handleProfessionallInfoChange}
-                />
-                <CustomInput
-                    type="text"
-                    label="Lugar de residencia"
-                    name="residence"
-                    value={professionalInfo.residence}
-                    onChange={handleProfessionallInfoChange}
-                />
-            </div>
+            <span className="mt-4 text-xl">Información Profesional</span>
+            {professionalInfo.length > 0 && (
+                <div className="grid grid-cols-[43vw_auto] gap-4 mt-3 items-center">
+                    {professionalInfo.map((info) => (
+                        <>
+                            <CustomOutput
+                                key={info.id}
+                                primaryText={info.companyName as string}
+                                secondaryText={`${info.startDate} - ${info.endingDate}`}
+                                route={AppRoutes.register.workForm(info.id)}
+                            />
+                            <IconButton
+                                className="h-[5vh]"
+                                onClick={() => deleteProfessionalInfo(info.id)}
+                            >
+                                <ClearIcon />
+                            </IconButton>
+                        </>
+                    ))}
+                </div>
+            )}
+            <CustomButton
+                text="Agregar Información Profesional"
+                className="w-full mt-3 h-[36px]"
+                onClick={() => navigate(AppRoutes.register.workFormEmpty)}
+            />
+            <span className="mt-4 text-xl">Información Educativa</span>
+            {educationalInfo.length > 0 && (
+                <div className="grid grid-cols-[43vw_auto] gap-4 mt-3 items-center">
+                    {educationalInfo.map((info) => (
+                        <>
+                            <CustomOutput
+                                key={info.id}
+                                primaryText={info.school as string}
+                                secondaryText={`${info.startDate} - ${info.endingDate}`}
+                                route={AppRoutes.register.educationForm(info.id)}
+                            />
+                            <IconButton
+                                className="h-[5vh]"
+                                onClick={() => deleteEducationalInfo(info.id)}
+                            >
+                                <ClearIcon />
+                            </IconButton>
+                        </>
+                    ))}
+                </div>
+            )}
+            <CustomButton
+                text="Agregar Información Educativa"
+                className="w-full mt-3 h-[36px]"
+                onClick={() => navigate(AppRoutes.register.educationFormEmpty)}
+            />
             {!pending ? (
                 <CustomButton
                     text="Enviar"
