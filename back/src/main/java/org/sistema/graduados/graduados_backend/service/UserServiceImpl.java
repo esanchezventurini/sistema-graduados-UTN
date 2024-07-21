@@ -8,8 +8,11 @@ import org.sistema.graduados.graduados_backend.model.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -39,6 +42,15 @@ public class UserServiceImpl implements UserService {
         return users.stream()
                 .map(user -> mapper.map(user, UserResponseDTO.class))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public UserResponseDTO getCurrentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        User currentUser = (User) authentication.getPrincipal();
+
+        return mapper.map(currentUser, UserResponseDTO.class);
     }
 
     @Override

@@ -11,6 +11,7 @@ import java.util.List;
 @Service
 public interface UserService {
     List<UserResponseDTO> getUsers();
+    UserResponseDTO getCurrentUser();
     UserResponseDTO createUser(RegisterUserDTO userCreateDTO);
     User authenticate(LoginUserDTO loginUserDTO);
 }
