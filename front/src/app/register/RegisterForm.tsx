@@ -9,6 +9,8 @@ import { RegisterContext } from '../../context/RegisterContext'
 import FormList from './FormList'
 import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
 import CustomDatePicker from '../../components/DatePicker'
+import ImageUploader from './imageUploader/ImageUploader'
+import CustomModal from '../../containers/Modal'
 
 const RegisterForm = () => {
     const navigate = useNavigate()
@@ -21,6 +23,8 @@ const RegisterForm = () => {
         savePersonalInfo,
         deleteInfo,
     } = useContext(RegisterContext)
+    const [isImageModalOpen, setIsImageModalOpen] = useState<boolean>(false)
+    const [image, setImage] = useState<string>()
 
     const validInfo = () => {
         return (
@@ -41,6 +45,7 @@ const RegisterForm = () => {
         setPending(true)
         setTimeout(() => {
             savePersonalInfo(personalInfo)
+            console.log(image)
             navigate(AppRoutes.login)
             setPending(false)
         }, 2000)
@@ -57,8 +62,9 @@ const RegisterForm = () => {
                             width="100%"
                             height="100%"
                             alt="userImage"
-                            src="/user.jpg"
+                            src={image ? image : '/user.jpg'}
                             className="rounded-full border-solid border-2 border-primary"
+                            onClick={() => setIsImageModalOpen(true)}
                         />
                     </div>
                     <div className="flex flex-col gap-4 w-full">
@@ -133,6 +139,15 @@ const RegisterForm = () => {
                         />
                     )}
                 </CustomButton>
+                <CustomModal
+                    isOpen={isImageModalOpen}
+                    handleClose={() => setIsImageModalOpen(false)}
+                >
+                    <ImageUploader
+                        setIsOpen={setIsImageModalOpen}
+                        setAvatarImage={setImage}
+                    />
+                </CustomModal>
             </CustomPaper>
         </div>
     )
