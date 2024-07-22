@@ -1,7 +1,7 @@
 import { RequestResponse } from "../model/RequestResponse"
 import { UserLogin } from "../model/UserLogin"
 
-class UserService {
+class AuthService {
     private baseUrl: string = 'http://localhost:8080'
     private path: string = '/api/auth'
 
@@ -18,7 +18,9 @@ class UserService {
             throw new Error('Network response was not ok')
         }
 
-        return response.json()
+        var data = await response.json()
+
+        return new RequestResponse(response.status, data)
     }
 
     async login(userLogin: UserLogin): Promise<any> {
@@ -42,4 +44,4 @@ class UserService {
     }
 }
 
-export default UserService
+export default AuthService

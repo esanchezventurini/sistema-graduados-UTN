@@ -2,15 +2,19 @@ import { RequestResponse } from "../model/RequestResponse"
 
 class UserService {
     private baseUrl: string = 'http://localhost:8080'
-    private path: string = '/api/linkedInUsers'
+    private path: string = '/api/users'
 
-    async linkedInUsers(code: string): Promise<any> {
-        const response = await fetch(`${this.baseUrl}${this.path}`, {
-            method: 'POST',
+    async getCurrentUser(): Promise<any> {
+        var specificPath: string = '/me'
+
+        const token = localStorage.getItem('token');
+
+        const response = await fetch(`${this.baseUrl}${this.path}${specificPath}`, {
+            method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-            },
-            body: code,
+                Authorization: `Bearer ${token}`
+            }
         })
 
         if (!response.ok) {
