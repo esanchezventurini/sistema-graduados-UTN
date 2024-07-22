@@ -7,14 +7,16 @@ import CustomButton from '../../components/Button'
 import { AppRoutes } from '../../helpers/routes'
 import { DEFAULT_EDUCATIONAL_INFO, TEducationalInfo } from '../../hooks/useFormRegister'
 import { CircularProgress } from '@mui/material'
+import { validateFormInfo } from '../../helpers/utils'
 
 const EducationForm = () => {
     const { id } = useParams()
-    const { educationalInfo, saveEducationalInfo } = useContext(RegisterContext)
+    const { educationalInfo, saveInfo } = useContext(RegisterContext)
     const navigate = useNavigate()
-    const index = parseInt(id as string)
-
-    const [info, setInfo] = useState<TEducationalInfo>(DEFAULT_EDUCATIONAL_INFO)
+    const index = parseInt(id as string) - 1
+    const [info, setInfo] = useState<TEducationalInfo>(
+        id ? educationalInfo[index] : DEFAULT_EDUCATIONAL_INFO,
+    )
     const [pending, setPending] = useState<boolean>(false)
 
     const updateEducationalInfo = (event: ChangeEvent<HTMLInputElement>) => {
@@ -22,11 +24,11 @@ const EducationForm = () => {
     }
 
     const handleSubmit = (info: TEducationalInfo, id: string | undefined) => {
-        if (Object.values(info).every((x) => x !== '' && x !== 'id')) return
+        if (!validateFormInfo(info)) return
 
         setPending(true)
         setTimeout(() => {
-            saveEducationalInfo(info, id)
+            saveInfo(info, 'education', id)
             navigate(AppRoutes.register.form)
             setPending(false)
         }, 2000)
@@ -40,21 +42,21 @@ const EducationForm = () => {
                     type="text"
                     label="Nivel"
                     name="degree"
-                    value={id ? educationalInfo[index].degree : info.degree}
+                    value={info.degree}
                     onChange={updateEducationalInfo}
                 />
                 <CustomInput
                     type="text"
                     label="Institución"
                     name="school"
-                    value={id ? educationalInfo[index].school : info.school}
+                    value={info.school}
                     onChange={updateEducationalInfo}
                 />
                 <CustomInput
                     type="text"
                     label="Carrera"
                     name="carrer"
-                    value={id ? educationalInfo[index].carrer : info.carrer}
+                    value={info.carrer}
                     onChange={updateEducationalInfo}
                 />
                 <div className="grid grid-cols-2 gap-4">
@@ -62,14 +64,14 @@ const EducationForm = () => {
                         type="text"
                         label="Fecha de Inicio"
                         name="startDate"
-                        value={id ? educationalInfo[index].startDate : info.startDate}
+                        value={info.startDate}
                         onChange={updateEducationalInfo}
                     />
                     <CustomInput
                         type="text"
                         label="Fecha de Fin"
                         name="endingDate"
-                        value={id ? educationalInfo[index].endingDate : info.endingDate}
+                        value={info.endingDate}
                         onChange={updateEducationalInfo}
                     />
                 </div>
@@ -77,14 +79,14 @@ const EducationForm = () => {
                     type="text"
                     label="Pais"
                     name="country"
-                    value={id ? educationalInfo[index].country : info.country}
+                    value={info.country}
                     onChange={updateEducationalInfo}
                 />
             </div>
             <div className="grid grid-cols-2 gap-4">
                 {!pending ? (
                     <CustomButton
-                        text="Agregar"
+                        text={id ? 'Actualizar' : 'Agregar'}
                         className="w-full mt-6 h-[36px]"
                         onClick={() => handleSubmit(info, id)}
                     />

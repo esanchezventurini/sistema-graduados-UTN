@@ -1,4 +1,4 @@
-import { CircularProgress, IconButton } from '@mui/material'
+import { CircularProgress } from '@mui/material'
 import CustomInput from '../../components/TextInput'
 import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
@@ -6,8 +6,8 @@ import { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { RegisterContext } from '../../context/RegisterContext'
-import CustomOutput from '../../components/TextOutput'
-import ClearIcon from '@mui/icons-material/Clear'
+import FormList from './FormList'
+import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
 
 const RegisterForm = () => {
     const navigate = useNavigate()
@@ -18,8 +18,7 @@ const RegisterForm = () => {
         educationalInfo,
         updatePersonalInfo,
         savePersonalInfo,
-        deleteProfessionalInfo,
-        deleteEducationalInfo,
+        deleteInfo,
     } = useContext(RegisterContext)
 
     const validInfo = () => {
@@ -102,57 +101,17 @@ const RegisterForm = () => {
                     onChange={updatePersonalInfo}
                 />
             </div>
-            <span className="mt-4 text-xl">Información Profesional</span>
-            {professionalInfo.length > 0 && (
-                <div className="grid grid-cols-[43vw_auto] gap-4 mt-3 items-center">
-                    {professionalInfo.map((info) => (
-                        <>
-                            <CustomOutput
-                                key={info.id}
-                                primaryText={info.companyName as string}
-                                secondaryText={`${info.startDate} - ${info.endingDate}`}
-                                route={AppRoutes.register.workForm(info.id)}
-                            />
-                            <IconButton
-                                className="h-[5vh]"
-                                onClick={() => deleteProfessionalInfo(info.id)}
-                            >
-                                <ClearIcon />
-                            </IconButton>
-                        </>
-                    ))}
-                </div>
-            )}
-            <CustomButton
-                text="Agregar Información Profesional"
-                className="w-full mt-3 h-[36px]"
-                onClick={() => navigate(AppRoutes.register.workFormEmpty)}
+            <FormList<TProfessionalInfo>
+                title="Información Profesional"
+                infoArray={professionalInfo}
+                handleDeleteItem={deleteInfo}
+                type="work"
             />
-            <span className="mt-4 text-xl">Información Educativa</span>
-            {educationalInfo.length > 0 && (
-                <div className="grid grid-cols-[43vw_auto] gap-4 mt-3 items-center">
-                    {educationalInfo.map((info) => (
-                        <>
-                            <CustomOutput
-                                key={info.id}
-                                primaryText={info.school as string}
-                                secondaryText={`${info.startDate} - ${info.endingDate}`}
-                                route={AppRoutes.register.educationForm(info.id)}
-                            />
-                            <IconButton
-                                className="h-[5vh]"
-                                onClick={() => deleteEducationalInfo(info.id)}
-                            >
-                                <ClearIcon />
-                            </IconButton>
-                        </>
-                    ))}
-                </div>
-            )}
-            <CustomButton
-                text="Agregar Información Educativa"
-                className="w-full mt-3 h-[36px]"
-                onClick={() => navigate(AppRoutes.register.educationFormEmpty)}
+            <FormList<TEducationalInfo>
+                title="Información Educacional"
+                infoArray={educationalInfo}
+                handleDeleteItem={deleteInfo}
+                type="education"
             />
             {!pending ? (
                 <CustomButton

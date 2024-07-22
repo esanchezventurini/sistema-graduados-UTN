@@ -16,20 +16,16 @@ export const RegisterContext = createContext({
     educationalInfo: [],
     updatePersonalInfo: () => {},
     savePersonalInfo: () => {},
-    saveProfessionalInfo: () => {},
-    saveEducationalInfo: () => {},
-    deleteProfessionalInfo: () => {},
-    deleteEducationalInfo: () => {},
+    saveInfo: () => {},
+    deleteInfo: () => {},
 } as {
     personalInfo: TPersonalInfo
     professionalInfo: TProfessionalInfo[]
     educationalInfo: TEducationalInfo[]
     updatePersonalInfo: (event: ChangeEvent<HTMLInputElement>) => void
     savePersonalInfo: (info: TPersonalInfo) => void
-    saveProfessionalInfo: (info: TProfessionalInfo, index?: string) => void
-    saveEducationalInfo: (info: TEducationalInfo, index?: string) => void
-    deleteProfessionalInfo: (id: string) => void
-    deleteEducationalInfo: (id: string) => void
+    saveInfo: (info: TProfessionalInfo | TEducationalInfo, type: string, index?: string) => void
+    deleteInfo: (id: string, type: string) => void
 })
 
 const RegisterProvider = ({ children }: Props) => {
@@ -39,10 +35,8 @@ const RegisterProvider = ({ children }: Props) => {
         educationalInfo,
         updatePersonalInfo,
         savePersonalInfo,
-        saveProfessionalInfo,
-        saveEducationalInfo,
-        deleteProfessionalInfo,
-        deleteEducationalInfo,
+        saveInfo,
+        deleteInfo,
     } = useFormRegister()
 
     const providerValues = useMemo(
@@ -52,10 +46,8 @@ const RegisterProvider = ({ children }: Props) => {
             educationalInfo,
             updatePersonalInfo,
             savePersonalInfo,
-            saveProfessionalInfo,
-            saveEducationalInfo,
-            deleteProfessionalInfo,
-            deleteEducationalInfo,
+            saveInfo,
+            deleteInfo,
         }),
         [
             personalInfo,
@@ -63,10 +55,8 @@ const RegisterProvider = ({ children }: Props) => {
             educationalInfo,
             updatePersonalInfo,
             savePersonalInfo,
-            saveProfessionalInfo,
-            saveEducationalInfo,
-            deleteProfessionalInfo,
-            deleteEducationalInfo,
+            saveInfo,
+            deleteInfo,
         ],
     )
 

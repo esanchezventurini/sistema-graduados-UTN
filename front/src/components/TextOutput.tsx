@@ -1,4 +1,4 @@
-import { InputAdornment, StandardTextFieldProps, styled, TextField } from '@mui/material'
+import { InputAdornment, StandardTextFieldProps, TextField } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 
 interface Props extends StandardTextFieldProps {
@@ -8,15 +8,6 @@ interface Props extends StandardTextFieldProps {
     className?: string
     route?: string
 }
-
-const BlueText = styled('p')(({ theme }) => ({
-    color: theme.palette.primary.main,
-}))
-
-const GrayText = styled('p')(({ theme }) => ({
-    color: theme.palette.text.secondary,
-    fontSize: '0.8rem',
-}))
 
 const CustomOutput = ({
     className,
@@ -48,12 +39,12 @@ const CustomOutput = ({
             InputProps={{
                 readOnly: true,
                 startAdornment: (
-                    <div>
-                        <BlueText>{primaryText}</BlueText>
-                        <InputAdornment position="start">
-                            <GrayText>{secondaryText}</GrayText>
-                        </InputAdornment>
-                    </div>
+                    <InputAdornment position="start">
+                        <div className="flex flex-col">
+                            <span className="text-linkedin">{primaryText}</span>
+                            <span className="text-xs">{secondaryText}</span>
+                        </div>
+                    </InputAdornment>
                 ),
             }}
             sx={{

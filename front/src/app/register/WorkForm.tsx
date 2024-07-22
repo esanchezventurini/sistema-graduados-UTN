@@ -7,10 +7,11 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { DEFAULT_PROFESSIONAL_INFO, TProfessionalInfo } from '../../hooks/useFormRegister'
 import { CircularProgress } from '@mui/material'
+import { validateFormInfo } from '../../helpers/utils'
 
 const WorkForm = () => {
     const { id } = useParams()
-    const { professionalInfo, saveProfessionalInfo } = useContext(RegisterContext)
+    const { professionalInfo, saveInfo } = useContext(RegisterContext)
     const navigate = useNavigate()
     const index = parseInt(id as string) - 1
     const [info, setInfo] = useState<TProfessionalInfo>(
@@ -22,21 +23,12 @@ const WorkForm = () => {
         setInfo((prev) => ({ ...prev, [event.target.name]: event.target.value }))
     }
 
-    const validateInfo = (info: TProfessionalInfo) => {
-        const fieldsNonEmpty = Object.entries(info).every(([key, value]) => {
-            if (key === 'id') return true
-            return value !== ''
-        })
-
-        return fieldsNonEmpty
-    }
-
     const handleSubmit = (info: TProfessionalInfo, id: string | undefined) => {
-        if (!validateInfo(info)) return
+        if (!validateFormInfo(info)) return
 
         setPending(true)
         setTimeout(() => {
-            saveProfessionalInfo(info, id)
+            saveInfo(info, 'work', id)
             navigate(AppRoutes.register.form)
             setPending(false)
         }, 2000)

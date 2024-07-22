@@ -67,38 +67,16 @@ const useFormRegister = () => {
         setPersonalInfo(info)
     }
 
-    const saveProfessionalInfo = (newInfo: TProfessionalInfo, id?: string) => {
+    const saveInfo = (newInfo: TEducationalInfo | TProfessionalInfo, type: string, id?: string) => {
+        const setInfo = type === 'work' ? setProfessionalInfo : setEducationalInfo
+
         if (id) {
-            setProfessionalInfo((prev) => prev.map((info) => (info.id === id ? newInfo : info)))
-        } else {
-            const newId = (professionalInfo.length + 1).toString()
-            setProfessionalInfo((prev) => [
-                ...prev,
-                {
-                    ...newInfo,
-                    id: newId,
-                },
-            ])
-        }
-    }
-
-    const deleteProfessionalInfo = (id: string) => {
-        const updatedInfo = professionalInfo
-            .filter((info) => info.id !== id)
-            .map((info, index) => ({
-                ...info,
-                id: (index + 1).toString(),
-            }))
-
-        setProfessionalInfo(updatedInfo)
-    }
-
-    const saveEducationalInfo = (newInfo: TEducationalInfo, id?: string) => {
-        if (id) {
-            setEducationalInfo((prev) => prev.map((info) => (info.id === id ? newInfo : info)))
+            setInfo((prev: TEducationalInfo[] | TProfessionalInfo[]) =>
+                prev.map((info) => (info.id === id ? newInfo : info)),
+            )
         } else {
             const newId = (educationalInfo.length + 1).toString()
-            setEducationalInfo((prev) => [
+            setInfo((prev: TEducationalInfo[] | TProfessionalInfo[]) => [
                 ...prev,
                 {
                     ...newInfo,
@@ -108,7 +86,9 @@ const useFormRegister = () => {
         }
     }
 
-    const deleteEducationalInfo = (id: string) => {
+    const deleteInfo = (id: string, type: string) => {
+        const setInfo = type === 'work' ? setProfessionalInfo : setEducationalInfo
+
         const updatedInfo = educationalInfo
             .filter((info) => info.id !== id)
             .map((info, index) => ({
@@ -116,7 +96,7 @@ const useFormRegister = () => {
                 id: (index + 1).toString(),
             }))
 
-        setEducationalInfo(updatedInfo)
+        setInfo(updatedInfo)
     }
 
     return {
@@ -125,10 +105,8 @@ const useFormRegister = () => {
         educationalInfo,
         updatePersonalInfo,
         savePersonalInfo,
-        saveProfessionalInfo,
-        saveEducationalInfo,
-        deleteProfessionalInfo,
-        deleteEducationalInfo,
+        saveInfo,
+        deleteInfo,
     }
 }
 
