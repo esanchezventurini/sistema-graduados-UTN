@@ -9,15 +9,13 @@ import org.sistema.graduados.graduados_backend.dto.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(
         path = "/api/auth"
 )
+@CrossOrigin(origins = "http://localhost:3000")
 public class AuthController {
     private final UserService userService;
     private final JwtService jwtService;
@@ -30,7 +28,7 @@ public class AuthController {
     }
 
     @PostMapping()
-    public ResponseEntity<UserResponseDTO> addUser(@RequestBody @Valid RegisterUserDTO user) {
+    public ResponseEntity<UserResponseDTO> registerUser(@RequestBody @Valid RegisterUserDTO user) {
         return ResponseEntity.ok(userService.createUser(user));
     }
 
