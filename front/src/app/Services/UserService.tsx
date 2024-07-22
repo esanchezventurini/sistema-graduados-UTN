@@ -1,3 +1,5 @@
+import { RequestResponse } from "../model/RequestResponse"
+
 class UserService {
     private baseUrl: string = 'http://localhost:8080'
     private path: string = '/api/linkedInUsers'
@@ -15,7 +17,9 @@ class UserService {
             throw new Error('Network response was not ok')
         }
 
-        return response.json()
+        var data = await response.json()
+
+        return new RequestResponse(response.status, data)
     }
 }
 

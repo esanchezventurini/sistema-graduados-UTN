@@ -5,15 +5,37 @@ import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
+import AuthService from '../Services/AuthService'
+import { UserLogin } from '../model/UserLogin'
+
+const authService = new AuthService()
 
 const LoginPage = () => {
     const navigate = useNavigate()
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
 
-    const handleLogin = () => {
+    const handleLogin = async () => {
+        var loginObject = new UserLogin(email, password)
+
+        const response = await authService.login(loginObject) 
+
+        if(response.status === 200) {
+            localStorage.setItem('token', response.body.token);
+        }
+        else if(response.status === 401) {
+            console.log('Usuario o contraseña incorrectos')
+        }
+        else if(response.status === 403) {
+            console.log('Problema de sesión: ' + response.message)
+        }
+        else {
+            console.log('Error inesperado')
+        }
+        
         navigate('/home')
     }
+
 
     return (
         <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[510px] py-6">

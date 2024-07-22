@@ -14,7 +14,14 @@ const LinkedInOAuth = () => {
     const handleLogin = useCallback(
         async (code: any) => {
             const response = await userService.linkedInUsers(code)
-            console.log(response)
+
+            if(response.status === 200) {
+                localStorage.setItem('token', response.body.loginResponseDTO.token);
+            }
+            else {
+                console.log('Error inesperado')
+            }
+
             navigate('/home')
         },
         [navigate],
