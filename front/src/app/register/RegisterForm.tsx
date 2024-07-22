@@ -9,7 +9,7 @@ import { RegisterContext } from '../../context/RegisterContext'
 import FormList from './FormList'
 import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
 import CustomDatePicker from '../../components/DatePicker'
-import ImageUploader from './imageUploader/ImageUploader'
+import AvatarUploader, { AvatarPlaceholder } from './imageUploader/AvatarUploader'
 import CustomModal from '../../containers/Modal'
 
 const RegisterForm = () => {
@@ -23,8 +23,7 @@ const RegisterForm = () => {
         savePersonalInfo,
         deleteInfo,
     } = useContext(RegisterContext)
-    const [isImageModalOpen, setIsImageModalOpen] = useState<boolean>(false)
-    const [image, setImage] = useState<string>()
+    const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
 
     const validInfo = () => {
         return (
@@ -34,7 +33,7 @@ const RegisterForm = () => {
         )
     }
 
-    const handleBirthdateChange = (name: string, value: string) => {
+    const updateInfo = (name: string, value: string) => {
         const newInfo = { ...personalInfo, [name]: value }
         savePersonalInfo(newInfo)
     }
@@ -45,7 +44,7 @@ const RegisterForm = () => {
         setPending(true)
         setTimeout(() => {
             savePersonalInfo(personalInfo)
-            console.log(image)
+            console.log(personalInfo)
             navigate(AppRoutes.login)
             setPending(false)
         }, 2000)
@@ -56,32 +55,40 @@ const RegisterForm = () => {
             <CustomPaper className="flex flex-col w-[50vw] py-6 text-primary overflow-auto">
                 <span className="text-2xl">Registro de usuario</span>
                 <span className="my-3 text-xl">Información personal</span>
-                <div className="flex gap-5 items-center">
-                    <div className="ml-2 aspect-square w-40">
-                        <img
-                            width="100%"
-                            height="100%"
-                            alt="userImage"
-                            src={image ? image : '/user.jpg'}
-                            className="rounded-full border-solid border-2 border-primary"
-                            onClick={() => setIsImageModalOpen(true)}
-                        />
-                    </div>
-                    <div className="flex flex-col gap-4 w-full">
-                        <CustomInput
-                            type="text"
-                            label="Nombres"
-                            name="firstName"
-                            value={personalInfo.firstName}
-                            onChange={updatePersonalInfo}
-                        />
-                        <CustomInput
-                            type="text"
-                            label="Apellidos"
-                            name="lastName"
-                            value={personalInfo.lastName}
-                            onChange={updatePersonalInfo}
-                        />
+                <div className="h-[140px]">
+                    <div className="flex items-center gap-4 h-full">
+                        <div
+                            className="ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px]"
+                            onClick={() => setIsAvatarUploadOpen(true)}
+                        >
+                            {personalInfo.image !== '' ? (
+                                <img
+                                    width="100%"
+                                    height="100%"
+                                    alt="userImage"
+                                    src={personalInfo.image}
+                                    className="rounded-full"
+                                />
+                            ) : (
+                                <AvatarPlaceholder />
+                            )}
+                        </div>
+                        <div className="flex flex-col gap-4 w-full">
+                            <CustomInput
+                                type="text"
+                                label="Nombres"
+                                name="firstName"
+                                value={personalInfo.firstName}
+                                onChange={updatePersonalInfo}
+                            />
+                            <CustomInput
+                                type="text"
+                                label="Apellidos"
+                                name="lastName"
+                                value={personalInfo.lastName}
+                                onChange={updatePersonalInfo}
+                            />
+                        </div>
                     </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 mt-3">
@@ -96,7 +103,7 @@ const RegisterForm = () => {
                         label="Fecha de nacimiento"
                         name="birthdate"
                         value={personalInfo.birthdate}
-                        onChange={handleBirthdateChange}
+                        onChange={updateInfo}
                     />
                     <CustomInput
                         type="text"
@@ -139,16 +146,16 @@ const RegisterForm = () => {
                         />
                     )}
                 </CustomButton>
-                <CustomModal
-                    isOpen={isImageModalOpen}
-                    handleClose={() => setIsImageModalOpen(false)}
-                >
-                    <ImageUploader
-                        setIsOpen={setIsImageModalOpen}
-                        setAvatarImage={setImage}
-                    />
-                </CustomModal>
             </CustomPaper>
+            <CustomModal
+                isOpen={isAvatarUploadOpen}
+                handleClose={() => setIsAvatarUploadOpen(false)}
+            >
+                <AvatarUploader
+                    handleClose={() => setIsAvatarUploadOpen(false)}
+                    setAvatarImage={(image?: string) => updateInfo('image', image!)}
+                />
+            </CustomModal>
         </div>
     )
 }

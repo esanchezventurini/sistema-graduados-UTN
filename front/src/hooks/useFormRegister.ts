@@ -7,6 +7,7 @@ export const DEFAULT_PERSONAL_INFO = {
     birthdate: '',
     phone: '',
     residence: '',
+    image: '',
 }
 
 export type TPersonalInfo = typeof DEFAULT_PERSONAL_INFO
