@@ -75,24 +75,26 @@ const useFormRegister = () => {
                 prev.map((info) => (info.id === id ? newInfo : info)),
             )
         } else {
-            const newId = (educationalInfo.length + 1).toString()
             setInfo((prev: TEducationalInfo[] | TProfessionalInfo[]) => [
                 ...prev,
                 {
                     ...newInfo,
-                    id: newId,
+                    id: (prev.length + 1).toString(),
                 },
             ])
         }
     }
 
     const deleteInfo = (id: string, type: string) => {
-        const setInfo = type === 'work' ? setProfessionalInfo : setEducationalInfo
+        const [info, setInfo] =
+            type === 'work'
+                ? [professionalInfo, setProfessionalInfo]
+                : [educationalInfo, setEducationalInfo]
 
-        const updatedInfo = educationalInfo
-            .filter((info) => info.id !== id)
-            .map((info, index) => ({
-                ...info,
+        const updatedInfo = (info as Array<TEducationalInfo | TProfessionalInfo>)
+            .filter((item) => item.id !== id)
+            .map((item, index) => ({
+                ...item,
                 id: (index + 1).toString(),
             }))
 

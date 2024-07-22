@@ -6,8 +6,8 @@ import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { AppRoutes } from '../../helpers/routes'
 import { DEFAULT_EDUCATIONAL_INFO, TEducationalInfo } from '../../hooks/useFormRegister'
-import { CircularProgress } from '@mui/material'
 import { validateFormInfo } from '../../helpers/utils'
+import CustomDatePicker from '../../components/DatePicker'
 
 const EducationForm = () => {
     const { id } = useParams()
@@ -17,21 +17,20 @@ const EducationForm = () => {
     const [info, setInfo] = useState<TEducationalInfo>(
         id ? educationalInfo[index] : DEFAULT_EDUCATIONAL_INFO,
     )
-    const [pending, setPending] = useState<boolean>(false)
 
     const updateEducationalInfo = (event: ChangeEvent<HTMLInputElement>) => {
         setInfo((prev) => ({ ...prev, [event.target.name]: event.target.value }))
     }
 
+    const handleDateChange = (name: string, value: string) => {
+        setInfo((prev) => ({ ...prev, [name]: value }))
+    }
+
     const handleSubmit = (info: TEducationalInfo, id: string | undefined) => {
         if (!validateFormInfo(info)) return
 
-        setPending(true)
-        setTimeout(() => {
-            saveInfo(info, 'education', id)
-            navigate(AppRoutes.register.form)
-            setPending(false)
-        }, 2000)
+        saveInfo(info, 'education', id)
+        navigate(AppRoutes.register.form)
     }
 
     return (
@@ -60,19 +59,17 @@ const EducationForm = () => {
                     onChange={updateEducationalInfo}
                 />
                 <div className="grid grid-cols-2 gap-4">
-                    <CustomInput
-                        type="text"
+                    <CustomDatePicker
                         label="Fecha de Inicio"
                         name="startDate"
                         value={info.startDate}
-                        onChange={updateEducationalInfo}
+                        onChange={handleDateChange}
                     />
-                    <CustomInput
-                        type="text"
+                    <CustomDatePicker
                         label="Fecha de Fin"
                         name="endingDate"
                         value={info.endingDate}
-                        onChange={updateEducationalInfo}
+                        onChange={handleDateChange}
                     />
                 </div>
                 <CustomInput
@@ -84,27 +81,17 @@ const EducationForm = () => {
                 />
             </div>
             <div className="grid grid-cols-2 gap-4">
-                {!pending ? (
-                    <CustomButton
-                        text={id ? 'Actualizar' : 'Agregar'}
-                        className="w-full mt-6 h-[36px]"
-                        onClick={() => handleSubmit(info, id)}
-                    />
-                ) : (
-                    <CustomButton
-                        className="w-full mt-6 h-[36px]"
-                        disabled
-                    >
-                        <CircularProgress
-                            className="text-primary"
-                            size={24}
-                        />
-                    </CustomButton>
-                )}
                 <CustomButton
                     text="Volver"
                     className="w-full mt-6 h-[36px]"
                     onClick={() => navigate(AppRoutes.register.form)}
+                    secondary
+                />
+                <CustomButton
+                    text={id ? 'Actualizar' : 'Agregar'}
+                    className="w-full mt-6 h-[36px]"
+                    onClick={() => handleSubmit(info, id)}
+                    disabled={!validateFormInfo(info)}
                 />
             </div>
         </CustomPaper>

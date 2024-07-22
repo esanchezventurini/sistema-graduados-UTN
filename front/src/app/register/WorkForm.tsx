@@ -6,8 +6,8 @@ import CustomButton from '../../components/Button'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { DEFAULT_PROFESSIONAL_INFO, TProfessionalInfo } from '../../hooks/useFormRegister'
-import { CircularProgress } from '@mui/material'
 import { validateFormInfo } from '../../helpers/utils'
+import CustomDatePicker from '../../components/DatePicker'
 
 const WorkForm = () => {
     const { id } = useParams()
@@ -17,21 +17,20 @@ const WorkForm = () => {
     const [info, setInfo] = useState<TProfessionalInfo>(
         id ? professionalInfo[index] : DEFAULT_PROFESSIONAL_INFO,
     )
-    const [pending, setPending] = useState<boolean>(false)
 
     const updateProfessionalInfo = (event: ChangeEvent<HTMLInputElement>) => {
         setInfo((prev) => ({ ...prev, [event.target.name]: event.target.value }))
     }
 
+    const handleDateChange = (name: string, value: string) => {
+        setInfo((prev) => ({ ...prev, [name]: value }))
+    }
+
     const handleSubmit = (info: TProfessionalInfo, id: string | undefined) => {
         if (!validateFormInfo(info)) return
 
-        setPending(true)
-        setTimeout(() => {
-            saveInfo(info, 'work', id)
-            navigate(AppRoutes.register.form)
-            setPending(false)
-        }, 2000)
+        saveInfo(info, 'work', id)
+        navigate(AppRoutes.register.form)
     }
 
     return (
@@ -53,24 +52,22 @@ const WorkForm = () => {
                     onChange={updateProfessionalInfo}
                 />
                 <div className="grid grid-cols-2 gap-4">
-                    <CustomInput
-                        type="text"
+                    <CustomDatePicker
                         label="Fecha de Inicio"
                         name="startDate"
                         value={info.startDate}
-                        onChange={updateProfessionalInfo}
+                        onChange={handleDateChange}
                     />
-                    <CustomInput
-                        type="text"
+                    <CustomDatePicker
                         label="Fecha de Fin"
                         name="endingDate"
                         value={info.endingDate}
-                        onChange={updateProfessionalInfo}
+                        onChange={handleDateChange}
                     />
                 </div>
                 <CustomInput
                     type="text"
-                    label="Responabilidades"
+                    label="Responsabilidades"
                     name="responsabilities"
                     value={info.responsabilities}
                     onChange={updateProfessionalInfo}
@@ -84,27 +81,17 @@ const WorkForm = () => {
                 />
             </div>
             <div className="grid grid-cols-2 gap-4">
-                {!pending ? (
-                    <CustomButton
-                        text={id ? 'Actualizar' : 'Agregar'}
-                        className="w-full mt-6 h-[36px]"
-                        onClick={() => handleSubmit(info, id)}
-                    />
-                ) : (
-                    <CustomButton
-                        className="w-full mt-6 h-[36px]"
-                        disabled
-                    >
-                        <CircularProgress
-                            className="text-primary"
-                            size={24}
-                        />
-                    </CustomButton>
-                )}
                 <CustomButton
                     text="Volver"
                     className="w-full mt-6 h-[36px]"
                     onClick={() => navigate(AppRoutes.register.form)}
+                    secondary
+                />
+                <CustomButton
+                    text={id ? 'Actualizar' : 'Agregar'}
+                    className="w-full mt-6 h-[36px]"
+                    onClick={() => handleSubmit(info, id)}
+                    disabled={!validateFormInfo(info)}
                 />
             </div>
         </CustomPaper>

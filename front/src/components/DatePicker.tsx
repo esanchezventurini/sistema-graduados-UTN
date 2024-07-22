@@ -1,0 +1,82 @@
+import FormControl from '@mui/material/FormControl'
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
+import { DatePicker } from '@mui/x-date-pickers/DatePicker'
+import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
+import dayjs, { Dayjs } from 'dayjs'
+import 'dayjs/locale/en-gb'
+import { useState } from 'react'
+
+type DatePickerProps = {
+    name: string
+    label: string
+    value?: string
+    onChange: (name: string, value: string) => void
+    errorText?: string
+    size?: 'small' | 'medium'
+    maxValue?: dayjs.Dayjs
+}
+
+function CustomDatePicker({
+    name,
+    label,
+    value,
+    onChange,
+    errorText,
+    size = 'medium',
+    maxValue = dayjs(Date.now()),
+}: DatePickerProps) {
+    const [date, setDate] = useState<Dayjs | null>(value ? dayjs(value, 'DD-MM-YYYY') : null)
+
+    return (
+        <FormControl fullWidth>
+            <LocalizationProvider
+                adapterLocale="en-gb"
+                dateAdapter={AdapterDayjs}
+            >
+                <DatePicker
+                    maxDate={maxValue}
+                    slotProps={{
+                        textField: {
+                            variant: 'outlined',
+                            error: !!errorText,
+                            helperText: errorText,
+                            size,
+                            InputLabelProps: {
+                                sx: {
+                                    '&.Mui-focused': {
+                                        color: '#434a73',
+                                        fontWeight: 500,
+                                    },
+                                },
+                            },
+                        },
+                        inputAdornment: { sx: { marginRight: '1.5%' } },
+                    }}
+                    sx={{
+                        '& .MuiOutlinedInput-root': {
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                borderColor: '#434a73',
+                            },
+                        },
+                        '.MuiPickersDay-today': {
+                            color: '#1565c0',
+                            borderRadius: '20px',
+                            borderWidth: '0px',
+                            borderColor: '#2196f3',
+                            border: '0px solid',
+                            backgroundColor: '#90caf9',
+                        },
+                    }}
+                    label={label}
+                    value={date}
+                    onChange={(newValue) => {
+                        setDate(newValue)
+                        newValue && onChange(name, newValue?.format('DD/MM/YYYY'))
+                    }}
+                />
+            </LocalizationProvider>
+        </FormControl>
+    )
+}
+
+export default CustomDatePicker
