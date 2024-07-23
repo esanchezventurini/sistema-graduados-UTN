@@ -1,9 +1,13 @@
-import { ChangeEvent, createContext, ReactNode, useMemo } from 'react'
+import { createContext, ReactNode, useMemo } from 'react'
 import useFormRegister, {
     DEFAULT_PERSONAL_INFO,
+    DEFAULT_REGISTER_INFO,
+    RegisterFormInfoTypes,
     TEducationalInfo,
     TPersonalInfo,
     TProfessionalInfo,
+    TRegisterFormInfo,
+    TRegisterInfo,
 } from '../hooks/useFormRegister'
 
 interface Props {
@@ -11,53 +15,38 @@ interface Props {
 }
 
 export const RegisterContext = createContext({
+    registerInfo: DEFAULT_REGISTER_INFO,
     personalInfo: DEFAULT_PERSONAL_INFO,
     professionalInfo: [],
     educationalInfo: [],
-    updatePersonalInfo: () => {},
-    savePersonalInfo: () => {},
     saveInfo: () => {},
     deleteInfo: () => {},
 } as {
+    registerInfo: TRegisterInfo
     personalInfo: TPersonalInfo
     professionalInfo: TProfessionalInfo[]
     educationalInfo: TEducationalInfo[]
-    updatePersonalInfo: (event: ChangeEvent<HTMLInputElement>) => void
-    savePersonalInfo: (info: TPersonalInfo) => void
-    saveInfo: (info: TProfessionalInfo | TEducationalInfo, type: string, index?: string) => void
-    deleteInfo: (id: string, type: string) => void
+    saveInfo: (type: RegisterFormInfoTypes, info: TRegisterFormInfo, id?: string) => void
+    deleteInfo: (
+        type: RegisterFormInfoTypes.Professional | RegisterFormInfoTypes.Educational,
+        id: string,
+    ) => void
 })
 
 const RegisterProvider = ({ children }: Props) => {
-    const {
-        personalInfo,
-        professionalInfo,
-        educationalInfo,
-        updatePersonalInfo,
-        savePersonalInfo,
-        saveInfo,
-        deleteInfo,
-    } = useFormRegister()
+    const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo, deleteInfo } =
+        useFormRegister()
 
     const providerValues = useMemo(
         () => ({
+            registerInfo,
             personalInfo,
             professionalInfo,
             educationalInfo,
-            updatePersonalInfo,
-            savePersonalInfo,
             saveInfo,
             deleteInfo,
         }),
-        [
-            personalInfo,
-            professionalInfo,
-            educationalInfo,
-            updatePersonalInfo,
-            savePersonalInfo,
-            saveInfo,
-            deleteInfo,
-        ],
+        [registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo, deleteInfo],
     )
 
     return <RegisterContext.Provider value={providerValues}>{children}</RegisterContext.Provider>

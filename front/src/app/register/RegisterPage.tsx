@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from 'react'
+import { ChangeEvent, useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CircularProgress, Divider } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
@@ -6,14 +6,10 @@ import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { AppRoutes } from '../../helpers/routes'
 import { validateEmail } from '../../helpers/utils'
+import { RegisterContext } from '../../context/RegisterContext'
+import { RegisterFormInfoTypes, TRegisterInfo } from '../../hooks/useFormRegister'
 
-interface TRegisterInfo {
-    email: string
-    password: string
-    repeatPassword: string
-}
-
-const DEFAULT_INFO: TRegisterInfo = {
+const DEFAULT_ERRORS: TRegisterInfo = {
     email: '',
     password: '',
     repeatPassword: '',
@@ -22,22 +18,22 @@ const DEFAULT_INFO: TRegisterInfo = {
 const RegisterPage = () => {
     const navigate = useNavigate()
     const [pending, setPending] = useState<boolean>(false)
-    const [errors, setErrors] = useState<TRegisterInfo>(DEFAULT_INFO)
-    const [info, setInfo] = useState<TRegisterInfo>(DEFAULT_INFO)
+    const [errors, setErrors] = useState<TRegisterInfo>(DEFAULT_ERRORS)
+    const { registerInfo, saveInfo } = useContext(RegisterContext)
 
-    const handleInput = (event: ChangeEvent<HTMLInputElement>) => {
-        setInfo((prev) => ({
-            ...prev,
-            [event.target.name]: event.target.value,
-        }))
+    const handleOnChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const newInfo = { ...registerInfo, [event.target.name]: event.target.value }
+        saveInfo(RegisterFormInfoTypes.Register, newInfo)
     }
 
     const validateInfo = () => {
         const newErrors = {
-            email: validateEmail(info.email) ? '' : 'El email ingresado no es válido.',
+            email: validateEmail(registerInfo.email) ? '' : 'El email ingresado no es válido.',
             password: '',
             repeatPassword:
-                info.password === info.repeatPassword ? '' : 'Las contraseñas no coinciden.',
+                registerInfo.password === registerInfo.repeatPassword
+                    ? ''
+                    : 'Las contraseñas no coinciden.',
         }
 
         setErrors(newErrors)
@@ -74,8 +70,8 @@ const RegisterPage = () => {
                     label="Email"
                     placeholder="Ingrese su email"
                     name="email"
-                    value={info.email}
-                    onChange={handleInput}
+                    value={registerInfo.email}
+                    onChange={handleOnChange}
                     errorText={errors.email}
                     error={errors.email !== ''}
                 />
@@ -84,8 +80,8 @@ const RegisterPage = () => {
                     label="Contraseña"
                     placeholder="Ingrese su contraseña"
                     name="password"
-                    value={info.password}
-                    onChange={handleInput}
+                    value={registerInfo.password}
+                    onChange={handleOnChange}
                     errorText={errors.password}
                 />
                 <CustomInput
@@ -93,17 +89,17 @@ const RegisterPage = () => {
                     label="Repetir contraseña"
                     placeholder="Repita su contraseña"
                     name="repeatPassword"
-                    value={info.repeatPassword}
-                    onChange={handleInput}
+                    value={registerInfo.repeatPassword}
+                    onChange={handleOnChange}
                     errorText={errors.repeatPassword}
                 />
             </div>
             {!pending ? (
                 <CustomButton
-                    text="Enviar"
+                    text="Continuar"
                     className="w-full mt-6 h-[36px]"
                     onClick={handleSubmit}
-                    disabled={Object.values(info).some((x) => x === '')}
+                    disabled={Object.values(registerInfo).some((x) => x === '')}
                 />
             ) : (
                 <CustomButton

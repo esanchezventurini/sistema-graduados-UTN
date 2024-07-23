@@ -2,17 +2,21 @@ import CustomOutput from '../../components/TextOutput'
 import { IconButton } from '@mui/material'
 import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
-import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
 import DeleteIcon from '@mui/icons-material/Delete'
 import EditIcon from '@mui/icons-material/Edit'
 import { AppRoutes } from '../../helpers/routes'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import {
+    RegisterFormInfoTypes,
+    TEducationalInfo,
+    TProfessionalInfo,
+} from '../../hooks/useFormRegister'
 
 interface Props<T> {
     title: string
     infoArray: T[]
-    handleDeleteItem: (id: string, type: string) => void
-    type: string
+    handleDeleteItem: (id: string) => void
+    type: RegisterFormInfoTypes.Educational | RegisterFormInfoTypes.Professional
 }
 
 function FormList<T extends TProfessionalInfo | TEducationalInfo>({
@@ -22,12 +26,15 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
     type,
 }: Props<T>) {
     const navigate = useNavigate()
+
     const addInfoRoute =
-        type === 'work' ? AppRoutes.register.workFormEmpty : AppRoutes.register.educationFormEmpty
+        type === RegisterFormInfoTypes.Professional
+            ? AppRoutes.register.workFormEmpty
+            : AppRoutes.register.educationFormEmpty
 
     const handleEditItem = (id: string) =>
         navigate(
-            type === 'work'
+            RegisterFormInfoTypes.Professional
                 ? AppRoutes.register.workForm(id)
                 : AppRoutes.register.educationForm(id),
         )
@@ -60,7 +67,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                                 </IconButton>
                                 <IconButton
                                     className="p-2"
-                                    onClick={() => handleDeleteItem(info.id, type)}
+                                    onClick={() => handleDeleteItem(info.id)}
                                 >
                                     <DeleteIcon />
                                 </IconButton>

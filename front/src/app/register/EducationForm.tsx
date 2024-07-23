@@ -1,13 +1,17 @@
-import { ChangeEvent, useContext, useState } from 'react'
+import { useContext, useState } from 'react'
 import { RegisterContext } from '../../context/RegisterContext'
 import { useNavigate, useParams } from 'react-router-dom'
 import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { AppRoutes } from '../../helpers/routes'
-import { DEFAULT_EDUCATIONAL_INFO, TEducationalInfo } from '../../hooks/useFormRegister'
 import { validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
+import {
+    DEFAULT_EDUCATIONAL_INFO,
+    RegisterFormInfoTypes,
+    TEducationalInfo,
+} from '../../hooks/useFormRegister'
 
 const EducationForm = () => {
     const { id } = useParams()
@@ -18,18 +22,14 @@ const EducationForm = () => {
         id ? educationalInfo[index] : DEFAULT_EDUCATIONAL_INFO,
     )
 
-    const updateEducationalInfo = (event: ChangeEvent<HTMLInputElement>) => {
-        setInfo((prev) => ({ ...prev, [event.target.name]: event.target.value }))
-    }
-
-    const handleDateChange = (name: string, value: string) => {
+    const handleOnChange = (name: string, value: string) => {
         setInfo((prev) => ({ ...prev, [name]: value }))
     }
 
     const handleSubmit = (info: TEducationalInfo, id: string | undefined) => {
         if (!validateFormInfo(info)) return
 
-        saveInfo(info, 'education', id)
+        saveInfo(RegisterFormInfoTypes.Educational, info, id)
         navigate(AppRoutes.register.form)
     }
 
@@ -42,34 +42,34 @@ const EducationForm = () => {
                     label="Nivel"
                     name="degree"
                     value={info.degree}
-                    onChange={updateEducationalInfo}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
                 <CustomInput
                     type="text"
                     label="Institución"
                     name="school"
                     value={info.school}
-                    onChange={updateEducationalInfo}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
                 <CustomInput
                     type="text"
                     label="Carrera"
                     name="carrer"
                     value={info.carrer}
-                    onChange={updateEducationalInfo}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
                 <div className="grid grid-cols-2 gap-4">
                     <CustomDatePicker
                         label="Fecha de Inicio"
                         name="startDate"
                         value={info.startDate}
-                        onChange={handleDateChange}
+                        onChange={handleOnChange}
                     />
                     <CustomDatePicker
                         label="Fecha de Fin"
                         name="endingDate"
                         value={info.endingDate}
-                        onChange={handleDateChange}
+                        onChange={handleOnChange}
                     />
                 </div>
                 <CustomInput
@@ -77,7 +77,7 @@ const EducationForm = () => {
                     label="Pais"
                     name="country"
                     value={info.country}
-                    onChange={updateEducationalInfo}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
             </div>
             <div className="grid grid-cols-2 gap-4">

@@ -6,23 +6,21 @@ import { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { RegisterContext } from '../../context/RegisterContext'
-import FormList from './FormList'
-import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
 import CustomDatePicker from '../../components/DatePicker'
 import AvatarUploader, { AvatarPlaceholder } from './imageUploader/AvatarUploader'
 import CustomModal from '../../containers/Modal'
+import FormList from './FormList'
+import {
+    RegisterFormInfoTypes,
+    TEducationalInfo,
+    TProfessionalInfo,
+} from '../../hooks/useFormRegister'
 
 const RegisterForm = () => {
     const navigate = useNavigate()
     const [pending, setPending] = useState<boolean>(false)
-    const {
-        personalInfo,
-        professionalInfo,
-        educationalInfo,
-        updatePersonalInfo,
-        savePersonalInfo,
-        deleteInfo,
-    } = useContext(RegisterContext)
+    const { personalInfo, professionalInfo, educationalInfo, saveInfo, deleteInfo } =
+        useContext(RegisterContext)
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
 
     const validInfo = () => {
@@ -33,9 +31,9 @@ const RegisterForm = () => {
         )
     }
 
-    const updateInfo = (name: string, value: string) => {
+    const handleOnChange = (name: string, value: string) => {
         const newInfo = { ...personalInfo, [name]: value }
-        savePersonalInfo(newInfo)
+        saveInfo(RegisterFormInfoTypes.Personal, newInfo)
     }
 
     const handleSubmit = () => {
@@ -43,7 +41,6 @@ const RegisterForm = () => {
 
         setPending(true)
         setTimeout(() => {
-            savePersonalInfo(personalInfo)
             console.log(personalInfo)
             navigate(AppRoutes.login)
             setPending(false)
@@ -58,7 +55,8 @@ const RegisterForm = () => {
                 <div className="h-[140px]">
                     <div className="flex items-center gap-4 h-full">
                         <div
-                            className="ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px]"
+                            className="ml-2 h-full aspect-square rounded-full outline
+                             outline-primary -outline-offset-1 outline-[2px] cursor-pointer"
                             onClick={() => setIsAvatarUploadOpen(true)}
                         >
                             {personalInfo.image !== '' ? (
@@ -79,14 +77,14 @@ const RegisterForm = () => {
                                 label="Nombres"
                                 name="firstName"
                                 value={personalInfo.firstName}
-                                onChange={updatePersonalInfo}
+                                onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                             />
                             <CustomInput
                                 type="text"
                                 label="Apellidos"
                                 name="lastName"
                                 value={personalInfo.lastName}
-                                onChange={updatePersonalInfo}
+                                onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                             />
                         </div>
                     </div>
@@ -97,40 +95,44 @@ const RegisterForm = () => {
                         label="DNI"
                         name="dni"
                         value={personalInfo.dni}
-                        onChange={updatePersonalInfo}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                     />
                     <CustomDatePicker
                         label="Fecha de nacimiento"
                         name="birthdate"
                         value={personalInfo.birthdate}
-                        onChange={updateInfo}
+                        onChange={handleOnChange}
                     />
                     <CustomInput
                         type="text"
                         label="Teléfono"
                         name="phone"
                         value={personalInfo.phone}
-                        onChange={updatePersonalInfo}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                     />
                     <CustomInput
                         type="text"
                         label="Lugar de residencia"
                         name="residence"
                         value={personalInfo.residence}
-                        onChange={updatePersonalInfo}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                     />
                 </div>
                 <FormList<TProfessionalInfo>
                     title="Información Profesional"
                     infoArray={professionalInfo}
-                    handleDeleteItem={deleteInfo}
-                    type="work"
+                    handleDeleteItem={(id: string) =>
+                        deleteInfo(RegisterFormInfoTypes.Professional, id)
+                    }
+                    type={RegisterFormInfoTypes.Professional}
                 />
                 <FormList<TEducationalInfo>
                     title="Información Educacional"
                     infoArray={educationalInfo}
-                    handleDeleteItem={deleteInfo}
-                    type="education"
+                    handleDeleteItem={(id: string) =>
+                        deleteInfo(RegisterFormInfoTypes.Educational, id)
+                    }
+                    type={RegisterFormInfoTypes.Educational}
                 />
                 <CustomButton
                     className="w-full mt-6 h-[36px]"
@@ -153,7 +155,7 @@ const RegisterForm = () => {
             >
                 <AvatarUploader
                     handleClose={() => setIsAvatarUploadOpen(false)}
-                    setAvatarImage={(image?: string) => updateInfo('image', image!)}
+                    setAvatarImage={(image?: string) => handleOnChange('image', image!)}
                 />
             </CustomModal>
         </div>

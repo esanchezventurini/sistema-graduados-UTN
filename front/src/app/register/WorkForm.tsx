@@ -1,13 +1,17 @@
-import { ChangeEvent, useContext, useState } from 'react'
+import { useContext, useState } from 'react'
 import CustomInput from '../../components/TextInput'
 import CustomPaper from '../../containers/Paper'
 import { RegisterContext } from '../../context/RegisterContext'
 import CustomButton from '../../components/Button'
 import { useNavigate, useParams } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
-import { DEFAULT_PROFESSIONAL_INFO, TProfessionalInfo } from '../../hooks/useFormRegister'
 import { validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
+import {
+    DEFAULT_PROFESSIONAL_INFO,
+    RegisterFormInfoTypes,
+    TProfessionalInfo,
+} from '../../hooks/useFormRegister'
 
 const WorkForm = () => {
     const { id } = useParams()
@@ -18,18 +22,14 @@ const WorkForm = () => {
         id ? professionalInfo[index] : DEFAULT_PROFESSIONAL_INFO,
     )
 
-    const updateProfessionalInfo = (event: ChangeEvent<HTMLInputElement>) => {
-        setInfo((prev) => ({ ...prev, [event.target.name]: event.target.value }))
-    }
-
-    const handleDateChange = (name: string, value: string) => {
+    const handleOnChange = (name: string, value: string) => {
         setInfo((prev) => ({ ...prev, [name]: value }))
     }
 
     const handleSubmit = (info: TProfessionalInfo, id: string | undefined) => {
         if (!validateFormInfo(info)) return
 
-        saveInfo(info, 'work', id)
+        saveInfo(RegisterFormInfoTypes.Professional, info, id)
         navigate(AppRoutes.register.form)
     }
 
@@ -42,27 +42,27 @@ const WorkForm = () => {
                     label="Empresa"
                     name="companyName"
                     value={info.companyName}
-                    onChange={updateProfessionalInfo}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
                 <CustomInput
                     type="text"
                     label="Rol"
                     name="job"
                     value={info.job}
-                    onChange={updateProfessionalInfo}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
                 <div className="grid grid-cols-2 gap-4">
                     <CustomDatePicker
                         label="Fecha de Inicio"
                         name="startDate"
                         value={info.startDate}
-                        onChange={handleDateChange}
+                        onChange={handleOnChange}
                     />
                     <CustomDatePicker
                         label="Fecha de Fin"
                         name="endingDate"
                         value={info.endingDate}
-                        onChange={handleDateChange}
+                        onChange={handleOnChange}
                     />
                 </div>
                 <CustomInput
@@ -70,14 +70,14 @@ const WorkForm = () => {
                     label="Responsabilidades"
                     name="responsabilities"
                     value={info.responsabilities}
-                    onChange={updateProfessionalInfo}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
                 <CustomInput
                     type="text"
                     label="Logros"
                     name="achievements"
                     value={info.achievements}
-                    onChange={updateProfessionalInfo}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
             </div>
             <div className="grid grid-cols-2 gap-4">
