@@ -56,6 +56,12 @@ function CustomDatePicker({
                             '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
                                 borderColor: '#434a73',
                             },
+                            '&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': {
+                                borderColor: '#434a73',
+                            },
+                        },
+                        '&:hover label': {
+                            color: '#434a73',
                         },
                         '.MuiPickersDay-today': {
                             color: '#1565c0',
@@ -72,6 +78,7 @@ function CustomDatePicker({
                         newValue && onChange(name, newValue?.format('DD/MM/YYYY'))
                     }}
                     disabled={disabled}
+                    className={disabled ? 'pointer-events-none' : ''}
                 />
             </LocalizationProvider>
         </FormControl>
