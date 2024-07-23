@@ -21,7 +21,7 @@ export const validateEmail = (email: string) =>
 
 export function validateFormInfo<T extends Object>(info: T) {
     const fieldsNonEmpty = Object.entries(info).every(([key, value]) => {
-        if (key === 'id') return true
+        if (key === 'id' || key === 'endingDate') return true
         return value !== ''
     })
 

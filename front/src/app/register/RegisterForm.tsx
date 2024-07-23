@@ -1,164 +1,118 @@
-import { CircularProgress } from '@mui/material'
-import CustomInput from '../../components/TextInput'
+import { ChangeEvent, useContext, useState } from 'react'
+import { CircularProgress, Divider } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
+import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
-import { useContext, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { AppRoutes } from '../../helpers/routes'
+import { validateEmail } from '../../helpers/utils'
 import { RegisterContext } from '../../context/RegisterContext'
-import CustomDatePicker from '../../components/DatePicker'
-import AvatarUploader, { AvatarPlaceholder } from './imageUploader/AvatarUploader'
-import CustomModal from '../../containers/Modal'
-import FormList from './FormList'
-import {
-    RegisterFormInfoTypes,
-    TEducationalInfo,
-    TProfessionalInfo,
-} from '../../hooks/useFormRegister'
+import { RegisterFormInfoTypes, TRegisterInfo } from '../../hooks/useFormRegister'
 
-const RegisterForm = () => {
-    const navigate = useNavigate()
+const DEFAULT_ERRORS: TRegisterInfo = {
+    email: '',
+    password: '',
+    repeatPassword: '',
+}
+
+interface Props {
+    handleContinue: () => void
+}
+const RegisterForm = ({ handleContinue }: Props) => {
     const [pending, setPending] = useState<boolean>(false)
-    const { personalInfo, professionalInfo, educationalInfo, saveInfo, deleteInfo } =
-        useContext(RegisterContext)
-    const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
+    const [errors, setErrors] = useState<TRegisterInfo>(DEFAULT_ERRORS)
+    const { registerInfo, saveInfo } = useContext(RegisterContext)
 
-    const validInfo = () => {
-        return (
-            Object.values(personalInfo).every((x) => x !== '') &&
-            professionalInfo.length > 0 &&
-            educationalInfo.length > 0
-        )
+    const handleOnChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const newInfo = { ...registerInfo, [event.target.name]: event.target.value }
+        saveInfo(RegisterFormInfoTypes.Register, newInfo)
     }
 
-    const handleOnChange = (name: string, value: string) => {
-        const newInfo = { ...personalInfo, [name]: value }
-        saveInfo(RegisterFormInfoTypes.Personal, newInfo)
+    const validateInfo = () => {
+        const newErrors = {
+            email: validateEmail(registerInfo.email) ? '' : 'El email ingresado no es válido.',
+            password: '',
+            repeatPassword:
+                registerInfo.password === registerInfo.repeatPassword
+                    ? ''
+                    : 'Las contraseñas no coinciden.',
+        }
+
+        setErrors(newErrors)
+        return Object.values(newErrors).every((x) => x === '')
     }
 
     const handleSubmit = () => {
-        if (!validInfo()) return
+        if (!validateInfo()) return
 
         setPending(true)
         setTimeout(() => {
-            console.log(personalInfo)
-            navigate(AppRoutes.login)
+            handleContinue()
             setPending(false)
         }, 2000)
     }
 
     return (
-        <div className="w-full min-h-full flex justify-center items-center">
-            <CustomPaper className="flex flex-col w-[50vw] py-6 text-primary overflow-auto">
-                <span className="text-2xl">Registro de usuario</span>
-                <span className="my-3 text-xl">Información personal</span>
-                <div className="h-[140px]">
-                    <div className="flex items-center gap-4 h-full">
-                        <div
-                            className="ml-2 h-full aspect-square rounded-full outline
-                             outline-primary -outline-offset-1 outline-[2px] cursor-pointer"
-                            onClick={() => setIsAvatarUploadOpen(true)}
-                        >
-                            {personalInfo.image !== '' ? (
-                                <img
-                                    width="100%"
-                                    height="100%"
-                                    alt="userImage"
-                                    src={personalInfo.image}
-                                    className="rounded-full"
-                                />
-                            ) : (
-                                <AvatarPlaceholder />
-                            )}
-                        </div>
-                        <div className="flex flex-col gap-4 w-full">
-                            <CustomInput
-                                type="text"
-                                label="Nombres"
-                                name="firstName"
-                                value={personalInfo.firstName}
-                                onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                            />
-                            <CustomInput
-                                type="text"
-                                label="Apellidos"
-                                name="lastName"
-                                value={personalInfo.lastName}
-                                onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                            />
-                        </div>
-                    </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4 mt-3">
-                    <CustomInput
-                        type="text"
-                        label="DNI"
-                        name="dni"
-                        value={personalInfo.dni}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                    />
-                    <CustomDatePicker
-                        label="Fecha de nacimiento"
-                        name="birthdate"
-                        value={personalInfo.birthdate}
-                        onChange={handleOnChange}
-                    />
-                    <CustomInput
-                        type="text"
-                        label="Teléfono"
-                        name="phone"
-                        value={personalInfo.phone}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                    />
-                    <CustomInput
-                        type="text"
-                        label="Lugar de residencia"
-                        name="residence"
-                        value={personalInfo.residence}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                    />
-                </div>
-                <FormList<TProfessionalInfo>
-                    title="Información Profesional"
-                    infoArray={professionalInfo}
-                    handleDeleteItem={(id: string) =>
-                        deleteInfo(RegisterFormInfoTypes.Professional, id)
-                    }
-                    type={RegisterFormInfoTypes.Professional}
+        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
+            <div className="flex items-center justify-center gap-6 px-2 mb-8 w-[85%]">
+                <img
+                    src="/logo.png"
+                    alt="logo"
+                    className="h-[60px]"
                 />
-                <FormList<TEducationalInfo>
-                    title="Información Educacional"
-                    infoArray={educationalInfo}
-                    handleDeleteItem={(id: string) =>
-                        deleteInfo(RegisterFormInfoTypes.Educational, id)
-                    }
-                    type={RegisterFormInfoTypes.Educational}
+                <span className="text-primary font-semibold text-xl">
+                    Sistema de seguimiento de graduados
+                </span>
+            </div>
+            <span className="text-secondary text-xl">Registro de usuario</span>
+            <Divider />
+            <div className="flex flex-col gap-6 mt-8">
+                <CustomInput
+                    type="text"
+                    label="Email"
+                    placeholder="Ingrese su email"
+                    name="email"
+                    value={registerInfo.email}
+                    onChange={handleOnChange}
+                    errorText={errors.email}
+                    error={errors.email !== ''}
                 />
+                <CustomInput
+                    type="password"
+                    label="Contraseña"
+                    placeholder="Ingrese su contraseña"
+                    name="password"
+                    value={registerInfo.password}
+                    onChange={handleOnChange}
+                    errorText={errors.password}
+                />
+                <CustomInput
+                    type="password"
+                    label="Repetir contraseña"
+                    placeholder="Repita su contraseña"
+                    name="repeatPassword"
+                    value={registerInfo.repeatPassword}
+                    onChange={handleOnChange}
+                    errorText={errors.repeatPassword}
+                />
+            </div>
+            {!pending ? (
                 <CustomButton
+                    text="Continuar"
                     className="w-full mt-6 h-[36px]"
                     onClick={handleSubmit}
-                    disabled={!validInfo() || pending}
-                >
-                    {!pending ? (
-                        'Enviar'
-                    ) : (
-                        <CircularProgress
-                            className="text-primary"
-                            size={24}
-                        />
-                    )}
-                </CustomButton>
-            </CustomPaper>
-            <CustomModal
-                isOpen={isAvatarUploadOpen}
-                handleClose={() => setIsAvatarUploadOpen(false)}
-            >
-                <AvatarUploader
-                    handleClose={() => setIsAvatarUploadOpen(false)}
-                    setAvatarImage={(image?: string) => handleOnChange('image', image!)}
+                    disabled={Object.values(registerInfo).some((x) => x === '')}
                 />
-            </CustomModal>
-        </div>
+            ) : (
+                <CustomButton
+                    className="w-full mt-6 h-[36px]"
+                    disabled
+                >
+                    <CircularProgress
+                        className="text-primary"
+                        size={24}
+                    />
+                </CustomButton>
+            )}
+        </CustomPaper>
     )
 }
 

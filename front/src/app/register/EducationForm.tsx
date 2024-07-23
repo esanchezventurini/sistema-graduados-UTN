@@ -1,10 +1,8 @@
 import { useContext, useState } from 'react'
 import { RegisterContext } from '../../context/RegisterContext'
-import { useNavigate, useParams } from 'react-router-dom'
 import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
-import { AppRoutes } from '../../helpers/routes'
 import { validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
 import {
@@ -12,12 +10,18 @@ import {
     RegisterFormInfoTypes,
     TEducationalInfo,
 } from '../../hooks/useFormRegister'
+import CustomCheckbox from '../../components/Checkbox'
 
-const EducationForm = () => {
-    const { id } = useParams()
-    const { educationalInfo, saveInfo } = useContext(RegisterContext)
-    const navigate = useNavigate()
+interface Props {
+    handleClose: () => void
+    id?: string
+}
+const EducationForm = ({ handleClose, id }: Props) => {
     const index = parseInt(id as string) - 1
+    const { educationalInfo, saveInfo } = useContext(RegisterContext)
+    const [present, setPresent] = useState<boolean>(
+        id ? educationalInfo[index].endingDate === '' : false,
+    )
     const [info, setInfo] = useState<TEducationalInfo>(
         id ? educationalInfo[index] : DEFAULT_EDUCATIONAL_INFO,
     )
@@ -26,16 +30,25 @@ const EducationForm = () => {
         setInfo((prev) => ({ ...prev, [name]: value }))
     }
 
+    const validateForm = () => {
+        return validateFormInfo(info) && (info.endingDate !== '' || present)
+    }
+
     const handleSubmit = (info: TEducationalInfo, id: string | undefined) => {
         if (!validateFormInfo(info)) return
 
         saveInfo(RegisterFormInfoTypes.Educational, info, id)
-        navigate(AppRoutes.register.form)
+        handleClose()
+    }
+
+    const handlePresentCheckbox = (checked: boolean) => {
+        setPresent(checked)
+        if (checked) handleOnChange('endingDate', '')
     }
 
     return (
-        <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] py-6 text-primary">
-            <span className="text-xl">Información Educativa</span>
+        <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] py-6 text-primary">
+            <span className="text-xl">Información Educacional</span>
             <div className="grid gap-4 mt-4">
                 <CustomInput
                     type="text"
@@ -58,19 +71,30 @@ const EducationForm = () => {
                     value={info.carrer}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
-                <div className="grid grid-cols-2 gap-4">
-                    <CustomDatePicker
-                        label="Fecha de Inicio"
-                        name="startDate"
-                        value={info.startDate}
-                        onChange={handleOnChange}
-                    />
-                    <CustomDatePicker
-                        label="Fecha de Fin"
-                        name="endingDate"
-                        value={info.endingDate}
-                        onChange={handleOnChange}
-                    />
+                <div className="grid grid-cols-[auto_120px] gap-4">
+                    <div className="grid grid-cols-2 gap-4">
+                        <CustomDatePicker
+                            label="Fecha de Inicio"
+                            name="startDate"
+                            value={info.startDate}
+                            onChange={handleOnChange}
+                        />
+                        <CustomDatePicker
+                            label="Fecha de Fin"
+                            name="endingDate"
+                            value={info.endingDate}
+                            onChange={handleOnChange}
+                            disabled={present}
+                        />
+                    </div>
+                    <div className="flex justify-between items-center text-[#777777]">
+                        Actualidad
+                        <CustomCheckbox
+                            checked={present}
+                            className="text-[#666666]"
+                            onChange={(e) => handlePresentCheckbox(e.target.checked)}
+                        />
+                    </div>
                 </div>
                 <CustomInput
                     type="text"
@@ -84,14 +108,14 @@ const EducationForm = () => {
                 <CustomButton
                     text="Volver"
                     className="w-full mt-6 h-[36px]"
-                    onClick={() => navigate(AppRoutes.register.form)}
+                    onClick={handleClose}
                     secondary
                 />
                 <CustomButton
                     text={id ? 'Actualizar' : 'Agregar'}
                     className="w-full mt-6 h-[36px]"
                     onClick={() => handleSubmit(info, id)}
-                    disabled={!validateFormInfo(info)}
+                    disabled={!validateForm()}
                 />
             </div>
         </CustomPaper>
