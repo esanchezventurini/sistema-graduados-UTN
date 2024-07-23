@@ -1,0 +1,16 @@
+.canvas::before {
+    position: absolute;
+    height: 150px;
+    width: 150px;
+    content: '';
+    left: 50%;
+    transform: translate(-50%, -50%);
+    top: 44%;
+    pointer-events: none;
+}
+
+.canvas:hover img,
+.canvas:focus img,
+.canvas:active img {
+    display: none;
+}
