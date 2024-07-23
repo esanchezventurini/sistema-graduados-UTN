@@ -10,6 +10,8 @@ const userService = new UserService()
 const HomePage = () => {
     useEffect(() => {
          userService.getCurrentUser()
+
+         userService.pruebacsrf()
      }, [])
 
     return (

@@ -25,6 +25,28 @@ class UserService {
 
         return new RequestResponse(response.status, data)
     }
+
+    async pruebacsrf(): Promise<any> {
+        var specificPath: string = '/prueba'
+
+        const token = localStorage.getItem('token');
+
+        const response = await fetch(`${this.baseUrl}${this.path}${specificPath}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token}`
+            }
+        })
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok')
+        }
+
+        var data = await response.json()
+
+        return new RequestResponse(response.status, data)
+    }
 }
 
 export default UserService
