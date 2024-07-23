@@ -56,7 +56,12 @@ const LoginPage = () => {
             <div className="flex flex-col gap-2 mt-4">
                 <div className="flex gap-2">
                     <span>¿Olvidaste la contraseña?</span>
-                    <span className="text-primary cursor-pointer underline">Recuperala acá</span>
+                    <span
+                        className="text-primary cursor-pointer underline"
+                        onClick={() => navigate('/recover-password')}
+                    >
+                        Recuperala acá
+                    </span>
                 </div>
                 <div className="flex items-center justify-center gap-6 px-2 mt-4">
                     <Divider className="flex w-[44%]" />

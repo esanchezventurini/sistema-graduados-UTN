@@ -49,7 +49,7 @@ const tabs = [
 const Sidebar = () => {
     const navigate = useNavigate()
     const { pathname } = useLocation()
-    const hiddenAt = ['login', 'register']
+    const hiddenAt = ['login', 'register', 'recover-password', 'recovery-code', 'new-password']
 
     const showSidebar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))

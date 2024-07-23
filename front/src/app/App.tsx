@@ -1,16 +1,23 @@
 import './App.css'
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom'
 import { StyledEngineProvider, ThemeProvider, createTheme } from '@mui/material'
-import LoginPage from './login/LoginPage'
-import HomePage from './home/HomePage'
+
 import Navbar from '../components/Navbar'
 import Sidebar from '../components/Sidebar'
-import RegisterForm from './register/RegisterForm'
-import RegisterPage from './register/RegisterPage'
+
 import { AppRoutes } from '../helpers/routes'
 import RegisterProvider from '../context/RegisterContext'
-import WorkForm from './register/WorkForm'
-import EducationForm from './register/EducationForm'
+import {
+    HomePage,
+    LoginPage,
+    RegisterPage,
+    RegisterForm,
+    WorkForm,
+    EducationForm,
+    RecoverPasswordPage,
+    RecoveryCodePage,
+    NewPasswordPage,
+} from '.'
 
 function App() {
     const navbarHeight = '64px'
@@ -57,6 +64,18 @@ function App() {
         {
             path: AppRoutes.register.educationFormEmpty,
             element: <EducationForm />,
+        },
+        {
+            path: AppRoutes.recovery.password,
+            element: <RecoverPasswordPage />,
+        },
+        {
+            path: AppRoutes.recovery.code,
+            element: <RecoveryCodePage />,
+        },
+        {
+            path: AppRoutes.recovery.newPassword,
+            element: <NewPasswordPage />,
         },
     ]
 

@@ -10,6 +10,11 @@ export const AppRoutes = {
         educationForm: (id: string) => `/register/education/${id}`,
         educationFormEmpty: '/register/education',
     },
+    recovery: {
+        password: '/recover-password',
+        code: '/recovery-code',
+        newPassword: '/new-password',
+    },
 }
 
 export const ApiRoutes = {
