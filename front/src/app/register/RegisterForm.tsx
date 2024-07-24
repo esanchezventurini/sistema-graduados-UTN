@@ -5,7 +5,8 @@ import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { validateEmail } from '../../helpers/utils'
 import { RegisterContext } from '../../context/RegisterContext'
-import { RegisterFormInfoTypes, TRegisterInfo } from '../../hooks/useFormRegister'
+import { TRegisterInfo } from '../../hooks/useFormRegister'
+import { RegisterFormInfoTypes } from '../../helpers/enums'
 
 const DEFAULT_ERRORS: TRegisterInfo = {
     email: '',
@@ -73,7 +74,6 @@ const RegisterForm = ({ handleContinue }: Props) => {
                     value={registerInfo.email}
                     onChange={handleOnChange}
                     errorText={errors.email}
-                    error={errors.email !== ''}
                 />
                 <CustomInput
                     type="password"
@@ -94,24 +94,20 @@ const RegisterForm = ({ handleContinue }: Props) => {
                     errorText={errors.repeatPassword}
                 />
             </div>
-            {!pending ? (
-                <CustomButton
-                    text="Continuar"
-                    className="w-full mt-6 h-[36px]"
-                    onClick={handleSubmit}
-                    disabled={Object.values(registerInfo).some((x) => x === '')}
-                />
-            ) : (
-                <CustomButton
-                    className="w-full mt-6 h-[36px]"
-                    disabled
-                >
+            <CustomButton
+                className="w-full mt-6 h-[36px]"
+                onClick={handleSubmit}
+                disabled={Object.values(registerInfo).some((x) => x === '') || pending}
+            >
+                {!pending ? (
+                    'Continuar'
+                ) : (
                     <CircularProgress
                         className="text-primary"
                         size={24}
                     />
-                </CustomButton>
-            )}
+                )}
+            </CustomButton>
         </CustomPaper>
     )
 }

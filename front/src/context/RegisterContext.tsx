@@ -2,13 +2,13 @@ import { createContext, ReactNode, useMemo } from 'react'
 import useFormRegister, {
     DEFAULT_PERSONAL_INFO,
     DEFAULT_REGISTER_INFO,
-    RegisterFormInfoTypes,
     TEducationalInfo,
     TPersonalInfo,
     TProfessionalInfo,
     TRegisterFormInfo,
     TRegisterInfo,
 } from '../hooks/useFormRegister'
+import { RegisterFormInfoTypes } from '../helpers/enums'
 
 interface Props {
     children: ReactNode

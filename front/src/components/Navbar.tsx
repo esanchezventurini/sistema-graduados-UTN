@@ -1,9 +1,13 @@
-import { AppBar, Toolbar } from '@mui/material'
+import { AppBar, ListItemIcon, Menu, MenuItem, Toolbar } from '@mui/material'
 import { useLocation, useNavigate } from 'react-router-dom'
+import useSignOut from 'react-auth-kit/hooks/useSignOut'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import LogoutIcon from '@mui/icons-material/Logout'
+import CustomIconButton from './IconButton'
+import { MouseEvent, useState } from 'react'
 
 const Navbar = () => {
     const { pathname } = useLocation()
-    const navigate = useNavigate()
     const hiddenAt = ['login', 'register']
 
     const showNavbar = () => {
@@ -27,20 +31,71 @@ const Navbar = () => {
                             />
                             <span className="text-xl">Sistema de seguimiento de graduados</span>
                         </div>
-                        <div
-                            className="flex gap-3 items-center cursor-pointer"
-                            onClick={() => navigate('/login')}
-                        >
+                        <div className="flex gap-1 items-center">
                             <img
                                 src="/user.jpg"
                                 alt="user"
-                                className="h-10 w-10 py-3 rounded-[100%]"
+                                className="h-10 w-10 py-3 rounded-[100%] mr-2"
                             />
                             <span className="text-xl">Usuario</span>
+                            <AccountMenu />
                         </div>
                     </Toolbar>
                 </AppBar>
             )}
+        </div>
+    )
+}
+
+const AccountMenu = () => {
+    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+    const openMenu = Boolean(anchorEl)
+    const navigate = useNavigate()
+    const signOut = useSignOut()
+
+    const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
+        setAnchorEl(event.currentTarget)
+    }
+
+    const handleLogOut = () => {
+        signOut()
+        navigate('/login')
+    }
+
+    return (
+        <div>
+            <CustomIconButton
+                icon={<ExpandMoreIcon className="text-white" />}
+                onClick={handleOpen}
+            />
+            <Menu
+                MenuListProps={{
+                    'aria-labelledby': 'basic-button',
+                    className: 'bg-secondary text-white',
+                    sx: {
+                        width: anchorEl?.offsetWidth ?? 'auto',
+                        minWidth: '180px',
+                    },
+                }}
+                anchorEl={anchorEl}
+                id="basic-menu"
+                open={openMenu}
+                onClose={() => setAnchorEl(null)}
+                slotProps={{ paper: { sx: { backgroundColor: '#333752' } } }}
+            >
+                <MenuItem
+                    onClick={handleLogOut}
+                    className="bg-secondary"
+                >
+                    <ListItemIcon>
+                        <LogoutIcon
+                            className="text-white"
+                            fontSize="small"
+                        />
+                    </ListItemIcon>
+                    <span>Cerrar Sesión</span>
+                </MenuItem>
+            </Menu>
         </div>
     )
 }

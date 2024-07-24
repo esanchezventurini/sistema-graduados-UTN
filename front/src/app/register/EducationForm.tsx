@@ -5,12 +5,9 @@ import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
-import {
-    DEFAULT_EDUCATIONAL_INFO,
-    RegisterFormInfoTypes,
-    TEducationalInfo,
-} from '../../hooks/useFormRegister'
+import { DEFAULT_EDUCATIONAL_INFO, TEducationalInfo } from '../../hooks/useFormRegister'
 import CustomCheckbox from '../../components/Checkbox'
+import { RegisterFormInfoTypes } from '../../helpers/enums'
 
 interface Props {
     handleClose: () => void

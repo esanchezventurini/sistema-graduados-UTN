@@ -6,11 +6,8 @@ import CustomButton from '../../components/Button'
 import { validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
 import CustomCheckbox from '../../components/Checkbox'
-import {
-    DEFAULT_PROFESSIONAL_INFO,
-    RegisterFormInfoTypes,
-    TProfessionalInfo,
-} from '../../hooks/useFormRegister'
+import { DEFAULT_PROFESSIONAL_INFO, TProfessionalInfo } from '../../hooks/useFormRegister'
+import { RegisterFormInfoTypes } from '../../helpers/enums'
 
 interface Props {
     handleClose: () => void

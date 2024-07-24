@@ -8,12 +8,9 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import CustomModal from '../../containers/Modal'
 import EducationForm from './EducationForm'
 import WorkForm from './WorkForm'
-import {
-    RegisterFormInfoTypes,
-    TEducationalInfo,
-    TProfessionalInfo,
-} from '../../hooks/useFormRegister'
+import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
 import { RegisterContext } from '../../context/RegisterContext'
+import { RegisterFormInfoTypes } from '../../helpers/enums'
 
 interface Props<T> {
     title: string

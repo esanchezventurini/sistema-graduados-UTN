@@ -10,11 +10,8 @@ import CustomDatePicker from '../../components/DatePicker'
 import AvatarUploader, { AvatarPlaceholder } from './avatarUploader/AvatarUploader'
 import CustomModal from '../../containers/Modal'
 import FormList from './FormList'
-import {
-    RegisterFormInfoTypes,
-    TEducationalInfo,
-    TProfessionalInfo,
-} from '../../hooks/useFormRegister'
+import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
+import { RegisterFormInfoTypes } from '../../helpers/enums'
 
 const UserForm = () => {
     const navigate = useNavigate()

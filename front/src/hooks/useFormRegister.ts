@@ -1,4 +1,12 @@
 import { useState } from 'react'
+import { RegisterFormInfoTypes } from '../helpers/enums'
+
+export interface TRegisterFullInfo {
+    registerInfo: TRegisterInfo
+    personalInfo: TPersonalInfo
+    professionalInfo: Array<TProfessionalInfo>
+    educationalInfo: Array<TEducationalInfo>
+}
 
 export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
     email: '',
@@ -73,13 +81,6 @@ export interface TEducationalInfo extends TRegisterFormInfo {
 }
 
 export interface TRegisterFormInfo {}
-
-export enum RegisterFormInfoTypes {
-    Register,
-    Personal,
-    Professional,
-    Educational,
-}
 
 const useFormRegister = () => {
     const [registerInfo, setRegisterInfo] = useState<TRegisterInfo>(DEFAULT_REGISTER_INFO)

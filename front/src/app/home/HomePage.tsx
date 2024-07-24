@@ -1,19 +1,24 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import CustomPaper from '../../containers/Paper'
 import ExampleSelectObject from '../examples/ExampleSelects'
 import ExampleTable from '../examples/ExampleTable'
-import UserService from '../../Services/UserService'
-import React from 'react'
-
-const userService = new UserService()
+import { getCurrentUser } from '../../Services/userService'
 
 const HomePage = () => {
+    const [users, setUsers] = useState<{ email: string }>()
+
     useEffect(() => {
-         userService.getCurrentUser()
-     }, [])
+        getCurrentUser().then((response) => {
+            setUsers(response.data)
+        })
+    }, [])
 
     return (
         <div className="flex flex-col gap-4 w-full">
+            <CustomPaper className="flex flex-col mt-2 gap-1 font-semibold text-2xl text-error">
+                <span>Usuario logeado: (usando el /me, si aparece algo es que funciona bien)</span>
+                <span>{users?.email}</span>
+            </CustomPaper>
             <CustomPaper>
                 <div className="text-secondary font-bold text-3xl flex flex-col gap-4 text-center">
                     <span>Sistema de seguimiento de graduados</span>

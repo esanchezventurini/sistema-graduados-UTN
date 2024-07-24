@@ -6,7 +6,11 @@ export const AppRoutes = {
 }
 
 export const ApiRoutes = {
-    exampleController: {
-        exampleEndpoint: '/exampleController/exampleEndpoint',
+    auth: {
+        register: '',
+        login: '/login',
+    },
+    users: {
+        me: '/me',
     },
 }

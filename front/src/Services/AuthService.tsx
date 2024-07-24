@@ -1,51 +1,26 @@
-import { RequestResponse } from '../app/model/RequestResponse'
-import { UserLogin } from '../app/model/UserLogin'
+import { ApiRoutes } from '../helpers/routes'
+import { TRegisterFullInfo } from '../hooks/useFormRegister'
+import { RegisterInfoDTO } from '../models/auth'
+import fetchApi from './fetchApi'
 
-class AuthService {
-    private baseUrl: string = 'http://localhost:8080'
-    private path: string = '/api/auth'
+const baseUrl = `${process.env.REACT_APP_API_URL}/api/auth`
 
-    async registerUser(code: any): Promise<any> {
-        const response = await fetch(`${this.baseUrl}${this.path}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: code,
-        })
-
-        if (!response.ok) {
-            throw new Error('Network response was not ok')
-        }
-
-        var data = await response.json()
-
-        return new RequestResponse(response.status, data)
-    }
-
-    async login(userLogin: UserLogin): Promise<any> {
-        const specificPath: string = '/login'
-
-        try {
-            const response = await fetch(`${this.baseUrl}${this.path}${specificPath}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(userLogin),
-            })
-
-            if (!response.ok) {
-                throw new Error('Network response was not ok')
-            }
-
-            const data = await response.json()
-            return new RequestResponse(response.status, data)
-        } catch (error) {
-            console.error('Error in login:', error)
-            throw error
-        }
-    }
+export const login = async (email: string, password: string) => {
+    return fetchApi(`${baseUrl}${ApiRoutes.auth.login}`, {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+    })
 }
 
-export default AuthService
+export const registerUser = async (info: TRegisterFullInfo) => {
+    const body: RegisterInfoDTO = {
+        firstName: info.personalInfo.firstName,
+        lastName: info.personalInfo.lastName,
+        email: info.registerInfo.email,
+        // ...
+    }
+    return fetchApi(`${baseUrl}${ApiRoutes.auth.register}`, {
+        method: 'POST',
+        body: JSON.stringify(body),
+    })
+}

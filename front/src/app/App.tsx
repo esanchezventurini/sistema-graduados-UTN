@@ -8,6 +8,8 @@ import Sidebar from '../components/Sidebar'
 import { AppRoutes } from '../helpers/routes'
 import RegisterPage from './register/RegisterPage'
 import { SnackbarProvider } from 'notistack'
+import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
+import { AuthContext as AuthProvider } from '../context/AuthContext'
 
 function App() {
     const navbarHeight = '64px'
@@ -18,14 +20,10 @@ function App() {
         },
     })
 
-    const routes = [
+    const publicRoutes = [
         {
             path: AppRoutes.root,
             element: <Navigate to={AppRoutes.login} />,
-        },
-        {
-            path: AppRoutes.home,
-            element: <HomePage />,
         },
         {
             path: AppRoutes.login,
@@ -37,29 +35,47 @@ function App() {
         },
     ]
 
+    const privateRoutes = [
+        {
+            path: AppRoutes.home,
+            element: <HomePage />,
+        },
+    ]
+
     return (
         <StyledEngineProvider injectFirst>
             <ThemeProvider theme={theme}>
                 <SnackbarProvider maxSnack={10}>
-                    <BrowserRouter>
-                        <Navbar />
-                        <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
-                            <Sidebar />
-                            <div
-                                className={`w-full flex justify-start items-start p-10 overflow-auto mb-[${navbarHeight}]`}
-                            >
-                                <Routes>
-                                    {routes.map((route) => (
-                                        <Route
-                                            key={route.path}
-                                            path={route.path}
-                                            element={route.element}
-                                        />
-                                    ))}
-                                </Routes>
+                    <AuthProvider>
+                        <BrowserRouter>
+                            <Navbar />
+                            <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
+                                <Sidebar />
+                                <div
+                                    className={`w-full flex justify-start items-start p-10 overflow-auto mb-[${navbarHeight}]`}
+                                >
+                                    <Routes>
+                                        {publicRoutes.map((route) => (
+                                            <Route
+                                                key={route.path}
+                                                path={route.path}
+                                                element={route.element}
+                                            />
+                                        ))}
+                                        <Route element={<AuthOutlet fallbackPath="/login" />}>
+                                            {privateRoutes.map((route) => (
+                                                <Route
+                                                    key={route.path}
+                                                    path={route.path}
+                                                    element={route.element}
+                                                />
+                                            ))}
+                                        </Route>
+                                    </Routes>
+                                </div>
                             </div>
-                        </div>
-                    </BrowserRouter>
+                        </BrowserRouter>
+                    </AuthProvider>
                 </SnackbarProvider>
             </ThemeProvider>
         </StyledEngineProvider>

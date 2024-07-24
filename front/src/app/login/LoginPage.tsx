@@ -3,48 +3,73 @@ import CustomInput from '../../components/TextInput'
 import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
-import AuthService from '../../Services/AuthService'
-import { UserLogin } from '../model/UserLogin'
 import { useSnackbar } from 'notistack'
+import { login } from '../../Services/authService'
+import useSignIn from 'react-auth-kit/hooks/useSignIn'
+import useIsAuthenticated from 'react-auth-kit/hooks/useIsAuthenticated'
+import { AppRoutes } from '../../helpers/routes'
+import { validateEmail } from '../../helpers/utils'
 
-const authService = new AuthService()
+const DEFAULT_ERRORS = {
+    email: '',
+    password: '',
+}
 
 const LoginPage = () => {
     const navigate = useNavigate()
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
+    const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
+    const signIn = useSignIn()
+    const isAuthenticated = useIsAuthenticated()
+
+    useEffect(() => {
+        if (isAuthenticated) navigate(AppRoutes.home)
+    }, [isAuthenticated, navigate])
+
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') handleLogin()
+    })
+
+    const validateInfo = () => {
+        const newErrors = {
+            email: !email
+                ? 'Complete este campo.'
+                : !validateEmail(email)
+                  ? 'El email ingresado no es válido.'
+                  : '',
+            password: !password ? 'Complete este campo.' : '',
+        }
+
+        setErrors(newErrors)
+        return Object.values(newErrors).every((x) => x === '')
+    }
 
     const handleLogin = async () => {
-        const loginObject = new UserLogin(email, password)
+        if (!validateInfo()) return
+        const response = await login(email, password)
 
-        try {
-            const response = await authService.login(loginObject)
-
-            if (response.status === 200) {
-                localStorage.setItem('token', response.body.token)
-                navigate('/home')
-            } else if (response.status === 401) {
-                enqueueSnackbar('Usuario o contraseña incorrectos', {
-                    variant: 'warning',
-                    autoHideDuration: 6000,
-                })
-            } else if (response.status === 403) {
-                enqueueSnackbar(`Problema de sesión: ${response.message}`, {
-                    variant: 'error',
-                    autoHideDuration: 6000,
-                })
-            } else {
-                enqueueSnackbar('Error inesperado', {
-                    variant: 'error',
-                    autoHideDuration: 6000,
-                })
-            }
-        } catch (error) {
-            console.error('Error during login:', error)
-            enqueueSnackbar('Error de red o inesperado', {
+        if (response.status === 200) {
+            signIn({
+                auth: { token: response.data.token, type: 'Bearer' },
+                userState: { name: 'example' },
+            })
+            navigate(AppRoutes.home)
+        } else if (response.status === 401) {
+            enqueueSnackbar('Usuario o contraseña incorrectos', {
+                variant: 'warning',
+                autoHideDuration: 6000,
+            })
+        } else if (response.status === 403) {
+            enqueueSnackbar(`Problema de sesión: ${response.statusText}`, {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        } else {
+            enqueueSnackbar(response.statusText, {
                 variant: 'error',
                 autoHideDuration: 6000,
             })
@@ -73,6 +98,7 @@ const LoginPage = () => {
                     name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    errorText={errors.email}
                 />
                 <CustomInput
                     type="password"
@@ -81,14 +107,14 @@ const LoginPage = () => {
                     name="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    errorText={errors.password}
                 />
             </div>
             <CustomButton
                 text="Ingresar"
-                className="w-full mt-6"
+                className="w-full mt-6 h-[36px]"
                 onClick={handleLogin}
             />
-
             <div className="flex flex-col gap-2 mt-4">
                 <div className="flex gap-2">
                     <span>¿Olvidaste la contraseña?</span>
