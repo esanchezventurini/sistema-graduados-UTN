@@ -1,4 +1,7 @@
 import { RequestResponse } from "../model/RequestResponse"
+import CSRFService from "./CSRFService"
+
+const csrfService = new CSRFService()
 
 class UserService {
     private baseUrl: string = 'http://localhost:8080'
@@ -30,14 +33,17 @@ class UserService {
         var specificPath: string = '/prueba'
 
         const token = localStorage.getItem('token');
+        
+        const csrfToken: string = await csrfService.getCSRFToken()
 
         const response = await fetch(`${this.baseUrl}${this.path}${specificPath}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                Authorization: `Bearer ${token}`
-            }
-        })
+                'X-XSRF-TOKEN': csrfToken,
+                'Authorization': `Bearer ${token}`
+            },
+        });
 
         if (!response.ok) {
             throw new Error('Network response was not ok')

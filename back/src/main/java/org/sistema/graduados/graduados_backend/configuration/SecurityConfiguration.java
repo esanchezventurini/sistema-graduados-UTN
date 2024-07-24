@@ -40,6 +40,10 @@ public class SecurityConfiguration {
                         .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
                         .ignoringRequestMatchers("/api/auth/**", "/api/linkedInUsers/**")
                 )
+                .csrf(csrf -> csrf
+                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
+                )
                 .addFilterAfter(new CsrfTokenResponseCookieBindingFilter(CookieCsrfTokenRepository.withHttpOnlyFalse()),
                         CsrfFilter.class)
                 .authorizeHttpRequests((requests) -> requests
