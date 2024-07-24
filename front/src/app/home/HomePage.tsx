@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import CustomPaper from '../../containers/Paper'
 import ExampleSelectObject from '../examples/ExampleSelects'
 import ExampleTable from '../examples/ExampleTable'
-import UserService from '../../servicesOLD/UserService'
+import UserService from '../../services/UserService'
 
 const HomePage = () => {
     const [users, setUsers] = useState<{ email: string }>()

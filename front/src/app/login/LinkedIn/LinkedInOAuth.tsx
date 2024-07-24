@@ -5,7 +5,7 @@ import { useCallback, useEffect } from 'react'
 import { AppRoutes } from '../../../helpers/routes'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import { useSnackbar } from 'notistack'
-import LinkedInService from '../../../servicesOLD/linkedInService'
+import LinkedInService from '../../../services/LinkedInService'
 
 const linkedinOAuthURL = `${process.env.REACT_APP_LINKEDIN_OAUTH_URL}?response_type=code&client_id=${process.env.REACT_APP_LINKEDIN_CLIENT_ID}&redirect_uri=${encodeURIComponent(process.env.REACT_APP_LOGIN_URL as string)}&scope=openid profile email`
 
