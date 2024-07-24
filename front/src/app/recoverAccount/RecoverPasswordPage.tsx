@@ -5,10 +5,18 @@ import { useState } from 'react'
 import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
+import { validateEmail } from '../../helpers/utils'
 
 const RecoverPasswordPage = () => {
     const [email, setEmail] = useState<string>('')
     const navigate = useNavigate()
+
+    const handleRecoverPassword = () => {
+        if (!validateEmail(email)) return //add snackbar
+
+        //send email to backend
+        navigate(AppRoutes.recovery.code)
+    }
 
     return (
         <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
@@ -40,7 +48,7 @@ const RecoverPasswordPage = () => {
             <CustomButton
                 text="Ingresar"
                 className="w-full mt-6"
-                onClick={() => navigate(AppRoutes.recovery.code)}
+                onClick={handleRecoverPassword}
             />
         </CustomPaper>
     )

@@ -27,3 +27,10 @@ export function validateFormInfo<T extends Object>(info: T) {
 
     return fieldsNonEmpty
 }
+
+export const validatePassword = (password: string) => {
+    const regex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+    const noSpaces = /^\S*$/
+
+    return regex.test(password) && noSpaces.test(password)
+}

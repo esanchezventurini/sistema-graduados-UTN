@@ -10,6 +10,15 @@ const RecoveryCodePage = () => {
     const [code, setCode] = useState<string>('')
     const navigate = useNavigate()
 
+    const handleSendCode = () => {
+        const regex: RegExp = /^\d{8}$/
+
+        if (!regex.test(code)) return
+
+        //send code to backend
+        navigate(AppRoutes.recovery.newPassword)
+    }
+
     return (
         <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
             <div className="flex items-center justify-center gap-6 px-2 mb-8 w-[85%]">
@@ -41,7 +50,7 @@ const RecoveryCodePage = () => {
             <CustomButton
                 text="Ingresar"
                 className="w-full mt-6"
-                onClick={() => navigate(AppRoutes.recovery.newPassword)}
+                onClick={handleSendCode}
             />
         </CustomPaper>
     )
