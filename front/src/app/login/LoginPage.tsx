@@ -5,7 +5,7 @@ import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
-import AuthService from '../Services/AuthService'
+import AuthService from '../../Services/AuthService'
 import { UserLogin } from '../model/UserLogin'
 import { useSnackbar } from 'notistack'
 

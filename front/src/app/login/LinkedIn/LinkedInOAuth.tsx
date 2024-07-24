@@ -1,4 +1,4 @@
-import UserLinkedInService from '../../Services/UserLinkedInService'
+import UserLinkedInService from '../../../Services/UserLinkedInService'
 import CustomButton from '../../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'

@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import CustomPaper from '../../containers/Paper'
 import ExampleSelectObject from '../examples/ExampleSelects'
 import ExampleTable from '../examples/ExampleTable'
-import UserService from '../Services/UserService'
+import UserService from '../../Services/UserService'
 import React from 'react'
 
 const userService = new UserService()

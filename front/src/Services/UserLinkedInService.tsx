@@ -1,4 +1,4 @@
-import { RequestResponse } from "../model/RequestResponse"
+import { RequestResponse } from "../app/model/RequestResponse"
 
 class UserLinkedInService {
     private baseUrl: string = 'http://localhost:8080'

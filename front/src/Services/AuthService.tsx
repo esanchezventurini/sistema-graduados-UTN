@@ -1,5 +1,5 @@
-import { RequestResponse } from '../model/RequestResponse'
-import { UserLogin } from '../model/UserLogin'
+import { RequestResponse } from '../app/model/RequestResponse'
+import { UserLogin } from '../app/model/UserLogin'
 
 class AuthService {
     private baseUrl: string = 'http://localhost:8080'
