@@ -1,10 +1,10 @@
-import UserService from '../../../Services/UserService'
+import UserLinkedInService from '../../../Services/UserLinkedInService'
 import CustomButton from '../../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import { useCallback, useEffect } from 'react'
 
-const userService = new UserService()
+const userLinkedInService = new UserLinkedInService()
 
 const linkedinOAuthURL = `${process.env.REACT_APP_LINKEDIN_OAUTH_URL}?response_type=code&client_id=${process.env.REACT_APP_LINKEDIN_CLIENT_ID}&redirect_uri=${encodeURIComponent(process.env.REACT_APP_LOGIN_URL as string)}&scope=openid profile email`
 
@@ -13,8 +13,15 @@ const LinkedInOAuth = () => {
 
     const handleLogin = useCallback(
         async (code: any) => {
-            const response = await userService.linkedInUsers(code)
-            console.log(response)
+            const response = await userLinkedInService.linkedInUsers(code)
+
+            if(response.status === 200) {
+                localStorage.setItem('token', response.body.loginResponseDTO.token);
+            }
+            else {
+                console.log('Error inesperado')
+            }
+
             navigate('/home')
         },
         [navigate],

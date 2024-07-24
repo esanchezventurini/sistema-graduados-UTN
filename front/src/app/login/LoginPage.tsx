@@ -5,14 +5,50 @@ import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
+import AuthService from '../../Services/AuthService'
+import { UserLogin } from '../model/UserLogin'
+import { useSnackbar } from 'notistack'
+
+const authService = new AuthService()
 
 const LoginPage = () => {
     const navigate = useNavigate()
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
+    const { enqueueSnackbar } = useSnackbar()
 
-    const handleLogin = () => {
-        navigate('/home')
+    const handleLogin = async () => {
+        const loginObject = new UserLogin(email, password)
+
+        try {
+            const response = await authService.login(loginObject)
+
+            if (response.status === 200) {
+                localStorage.setItem('token', response.body.token)
+                navigate('/home')
+            } else if (response.status === 401) {
+                enqueueSnackbar('Usuario o contraseña incorrectos', {
+                    variant: 'warning',
+                    autoHideDuration: 6000,
+                })
+            } else if (response.status === 403) {
+                enqueueSnackbar(`Problema de sesión: ${response.message}`, {
+                    variant: 'error',
+                    autoHideDuration: 6000,
+                })
+            } else {
+                enqueueSnackbar('Error inesperado', {
+                    variant: 'error',
+                    autoHideDuration: 6000,
+                })
+            }
+        } catch (error) {
+            console.error('Error during login:', error)
+            enqueueSnackbar('Error de red o inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
     }
 
     return (

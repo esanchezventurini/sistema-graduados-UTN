@@ -1,21 +1,51 @@
+import { RequestResponse } from "../app/model/RequestResponse"
+
 class UserService {
     private baseUrl: string = 'http://localhost:8080'
-    private path: string = '/api/linkedInUsers'
+    private path: string = '/api/users'
 
-    async linkedInUsers(code: string): Promise<any> {
-        const response = await fetch(`${this.baseUrl}${this.path}`, {
-            method: 'POST',
+    async getCurrentUser(): Promise<any> {
+        var specificPath: string = '/me'
+
+        const token = localStorage.getItem('token');
+
+        const response = await fetch(`${this.baseUrl}${this.path}${specificPath}`, {
+            method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-            },
-            body: code,
+                Authorization: `Bearer ${token}`
+            }
         })
 
         if (!response.ok) {
             throw new Error('Network response was not ok')
         }
 
-        return response.json()
+        var data = await response.json()
+
+        return new RequestResponse(response.status, data)
+    }
+
+    async pruebacsrf(): Promise<any> {
+        var specificPath: string = '/prueba'
+
+        const token = localStorage.getItem('token');
+
+        const response = await fetch(`${this.baseUrl}${this.path}${specificPath}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token}`
+            }
+        })
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok')
+        }
+
+        var data = await response.json()
+
+        return new RequestResponse(response.status, data)
     }
 }
 

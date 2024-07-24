@@ -3,6 +3,15 @@ package org.sistema.graduados.graduados_backend.dto;
 public class UserLinkedInResponseDTO {
     UserResponseDTO userResponseDTO;
     Boolean isNewUser;
+    LoginResponseDTO loginResponseDTO;
+
+    public LoginResponseDTO getLoginResponseDTO() {
+        return loginResponseDTO;
+    }
+
+    public void setLoginResponseDTO(LoginResponseDTO loginResponseDTO) {
+        this.loginResponseDTO = loginResponseDTO;
+    }
 
     public UserResponseDTO getUserResponseDTO() {
         return userResponseDTO;
