@@ -10,7 +10,7 @@ import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import useIsAuthenticated from 'react-auth-kit/hooks/useIsAuthenticated'
 import { AppRoutes } from '../../helpers/routes'
 import { validateEmail } from '../../helpers/utils'
-import AuthService from '../../services/authService'
+import AuthService from '../../servicesOLD/AuthService'
 
 const DEFAULT_ERRORS = {
     email: '',
