@@ -6,7 +6,7 @@ interface Props extends CheckboxProps {
 const CustomCheckbox = ({ className, ...restOfProps }: Props) => {
     return (
         <Checkbox
-            className={`text-primary ${className}`}
+            className={`-:text-primary ${className}`}
             {...restOfProps}
         />
     )

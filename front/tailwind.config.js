@@ -20,7 +20,7 @@ module.exports = {
                 success: '#2D9A29',
                 error: '#D32F2F',
                 alert: '#E06C00',
-                border: '#D9E1EC',
+                optional: '#CEDBED',
                 gray: '#757D8A',
                 caution: '#F57C00',
                 disabled: '#e0e0e0',
