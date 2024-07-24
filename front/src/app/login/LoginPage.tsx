@@ -7,6 +7,7 @@ import { useState } from 'react'
 import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
 import AuthService from '../Services/AuthService'
 import { UserLogin } from '../model/UserLogin'
+import { useSnackbar } from 'notistack'
 
 const authService = new AuthService()
 
@@ -14,28 +15,41 @@ const LoginPage = () => {
     const navigate = useNavigate()
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
+    const { enqueueSnackbar } = useSnackbar()
 
     const handleLogin = async () => {
-        var loginObject = new UserLogin(email, password)
+        const loginObject = new UserLogin(email, password)
 
-        const response = await authService.login(loginObject) 
+        try {
+            const response = await authService.login(loginObject)
 
-        if(response.status === 200) {
-            localStorage.setItem('token', response.body.token);
+            if (response.status === 200) {
+                localStorage.setItem('token', response.body.token)
+                navigate('/home')
+            } else if (response.status === 401) {
+                enqueueSnackbar('Usuario o contraseña incorrectos', {
+                    variant: 'warning',
+                    autoHideDuration: 6000,
+                })
+            } else if (response.status === 403) {
+                enqueueSnackbar(`Problema de sesión: ${response.message}`, {
+                    variant: 'error',
+                    autoHideDuration: 6000,
+                })
+            } else {
+                enqueueSnackbar('Error inesperado', {
+                    variant: 'error',
+                    autoHideDuration: 6000,
+                })
+            }
+        } catch (error) {
+            console.error('Error during login:', error)
+            enqueueSnackbar('Error de red o inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
         }
-        else if(response.status === 401) {
-            console.log('Usuario o contraseña incorrectos')
-        }
-        else if(response.status === 403) {
-            console.log('Problema de sesión: ' + response.message)
-        }
-        else {
-            console.log('Error inesperado')
-        }
-        
-        navigate('/home')
     }
-
 
     return (
         <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[510px] py-6">
