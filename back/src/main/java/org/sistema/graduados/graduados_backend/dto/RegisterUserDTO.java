@@ -11,10 +11,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class RegisterUserDTO {
-    @NotNull
+    @NotBlank
     private String firstName;
 
-    @NotNull
+    @NotBlank
     private String lastName;
 
     @Email
@@ -25,13 +25,12 @@ public class RegisterUserDTO {
     @Size(min = 8, max = 40)
     private String password;
 
-    @NotBlank
-    @Size(min = 8, max = 8)
+    @NotNull
     private LocalDate dateOfBirth;
 
     @NotBlank
     @Size(min = 8, max = 10)
-    private Integer phone;
+    private String phone;
 
     @NotBlank
     private String region;
@@ -40,19 +39,19 @@ public class RegisterUserDTO {
 
     private List<WorkHistory> workHistories;
 
-    public @NotNull String getFirstName() {
+    public @NotBlank String getFirstName() {
         return firstName;
     }
 
-    public void setFirstName(@NotNull String firstName) {
+    public void setFirstName(@NotBlank String firstName) {
         this.firstName = firstName;
     }
 
-    public @NotNull String getLastName() {
+    public @NotBlank String getLastName() {
         return lastName;
     }
 
-    public void setLastName(@NotNull String lastName) {
+    public void setLastName(@NotBlank String lastName) {
         this.lastName = lastName;
     }
 
@@ -72,19 +71,19 @@ public class RegisterUserDTO {
         this.password = password;
     }
 
-    public @NotBlank @Size(min = 8, max = 8) LocalDate getDateOfBirth() {
+    public @NotNull LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
 
-    public void setDateOfBirth(@NotBlank @Size(min = 8, max = 8) LocalDate dateOfBirth) {
+    public void setDateOfBirth(@NotNull LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public @NotBlank @Size(min = 8, max = 10) Integer getPhone() {
+    public @NotBlank @Size(min = 8, max = 10) String getPhone() {
         return phone;
     }
 
-    public void setPhone(@NotBlank @Size(min = 8, max = 10) Integer phone) {
+    public void setPhone(@NotBlank @Size(min = 8, max = 10) String phone) {
         this.phone = phone;
     }
 

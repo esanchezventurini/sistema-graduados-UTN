@@ -15,9 +15,11 @@ const HomePage = () => {
 
     return (
         <div className="flex flex-col gap-4 w-full">
-            <CustomPaper className="flex flex-col mt-2 gap-1 font-semibold text-2xl text-error">
-                <span>Usuario logeado: (usando el /me, si aparece algo es que funciona bien)</span>
-                <span>{users?.email}</span>
+            <CustomPaper className="flex flex-col mt-2 gap-1 text-error">
+                <span className="text-2xl">
+                    Usuario logeado: (usando el /me, si aparece algo es que funciona bien)
+                </span>
+                <span className="font-semibold text-3xl">{users?.email}</span>
             </CustomPaper>
             <CustomPaper>
                 <div className="text-secondary font-bold text-3xl flex flex-col gap-4 text-center">

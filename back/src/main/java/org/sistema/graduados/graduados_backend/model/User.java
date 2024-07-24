@@ -32,7 +32,7 @@ public class User implements UserDetails {
 
     private LocalDate dateOfBirth;
 
-    private Integer phone;
+    private String phone;
 
     private String region;
 
@@ -43,7 +43,7 @@ public class User implements UserDetails {
     public User() {}
 
     public User(String firstName, String lastName, String picture, String email,
-                String userLinkedInId,LocalDate dateOfBirth, Integer phone, String region,
+                String userLinkedInId,LocalDate dateOfBirth, String phone, String region,
                 List<EducationalHistory> educationalHistories, List<WorkHistory> workHistories) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -151,11 +151,11 @@ public class User implements UserDetails {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public Integer getPhone() {
+    public String getPhone() {
         return phone;
     }
 
-    public void setPhone(Integer phone) {
+    public void setPhone(String phone) {
         this.phone = phone;
     }
 

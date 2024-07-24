@@ -22,7 +22,7 @@ public class UserResponseDTO {
 
     private LocalDate dateOfBirth;
 
-    private Integer phone;
+    private String phone;
 
     private String region;
 
@@ -86,11 +86,11 @@ public class UserResponseDTO {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public Integer getPhone() {
+    public String getPhone() {
         return phone;
     }
 
-    public void setPhone(Integer phone) {
+    public void setPhone(String phone) {
         this.phone = phone;
     }
 
