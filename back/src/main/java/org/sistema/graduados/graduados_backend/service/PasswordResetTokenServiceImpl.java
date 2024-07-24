@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.sistema.graduados.graduados_backend.model.PasswordResetToken;
 import org.sistema.graduados.graduados_backend.repository.interfaces.PasswordResetTokenRepository;
+import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.PasswordResetTokenService;
 import org.springframework.stereotype.Service;
@@ -13,10 +14,14 @@ import java.util.Optional;
 @Service
 public class PasswordResetTokenServiceImpl implements PasswordResetTokenService {
     private final PasswordResetTokenRepository tokenRepository;
+    private final UserRepository userRepository;
     private final EmailService emailService;
 
-    public PasswordResetTokenServiceImpl(PasswordResetTokenRepository tokenRepository, EmailService emailService) {
+    public PasswordResetTokenServiceImpl(PasswordResetTokenRepository tokenRepository,
+                                         UserRepository userRepository,
+                                         EmailService emailService) {
         this.tokenRepository = tokenRepository;
+        this.userRepository = userRepository;
         this.emailService = emailService;
     }
 
@@ -24,6 +29,12 @@ public class PasswordResetTokenServiceImpl implements PasswordResetTokenService 
     private static final SecureRandom random = new SecureRandom();
 
     public void createPasswordResetToken(String email) {
+        var user = userRepository.findByEmail(email);
+
+        if (user.isEmpty()) {
+            return;
+        }
+
         String token = generateRandomCode();
         PasswordResetToken resetToken = new PasswordResetToken();
         resetToken.setEmail(email);
