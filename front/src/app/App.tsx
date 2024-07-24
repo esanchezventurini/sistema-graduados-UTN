@@ -10,6 +10,7 @@ import RegisterPage from './register/RegisterPage'
 import { SnackbarProvider } from 'notistack'
 import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
 import { AuthContext as AuthProvider } from '../context/AuthContext'
+import { CloseSnackbarButton } from '../helpers/utils'
 
 function App() {
     const navbarHeight = '64px'
@@ -45,7 +46,10 @@ function App() {
     return (
         <StyledEngineProvider injectFirst>
             <ThemeProvider theme={theme}>
-                <SnackbarProvider maxSnack={10}>
+                <SnackbarProvider
+                    maxSnack={10}
+                    action={(key) => <CloseSnackbarButton key={key} />}
+                >
                     <AuthProvider>
                         <BrowserRouter>
                             <Navbar />

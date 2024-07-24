@@ -3,14 +3,18 @@ import fetchApi from './fetchApi'
 
 const baseUrl = `${process.env.REACT_APP_API_URL}/api/users`
 
-export const getCurrentUser = async () => {
-    return fetchApi(`${baseUrl}${ApiRoutes.users.me}`, {
-        method: 'GET',
-    })
+class UserService {
+    getCurrentUser = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.me}`, {
+            method: 'GET',
+        })
+    }
+
+    pruebaCSRF = async () => {
+        return fetchApi(`${baseUrl}/prueba`, {
+            method: 'POST',
+        })
+    }
 }
 
-export const pruebaCSRF = async () => {
-    return fetchApi(`${baseUrl}/prueba`, {
-        method: 'POST',
-    })
-}
+export default UserService

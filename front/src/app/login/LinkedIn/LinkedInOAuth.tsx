@@ -2,10 +2,10 @@ import CustomButton from '../../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import { useCallback, useEffect } from 'react'
-import { loginWithLinkedIn } from '../../../Services/linkedInService'
 import { AppRoutes } from '../../../helpers/routes'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import { useSnackbar } from 'notistack'
+import LinkedInService from '../../../services/linkedInService'
 
 const linkedinOAuthURL = `${process.env.REACT_APP_LINKEDIN_OAUTH_URL}?response_type=code&client_id=${process.env.REACT_APP_LINKEDIN_CLIENT_ID}&redirect_uri=${encodeURIComponent(process.env.REACT_APP_LOGIN_URL as string)}&scope=openid profile email`
 
@@ -16,7 +16,7 @@ const LinkedInOAuth = () => {
 
     const handleLogin = useCallback(
         async (code: any) => {
-            const response = await loginWithLinkedIn(code)
+            const response = await new LinkedInService().loginWithLinkedIn(code)
             if (response.status === 200) {
                 signIn({
                     auth: { token: response.data.token, type: 'Bearer' },

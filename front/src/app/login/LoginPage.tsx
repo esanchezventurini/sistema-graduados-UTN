@@ -6,11 +6,11 @@ import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
 import { useSnackbar } from 'notistack'
-import { login } from '../../Services/authService'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import useIsAuthenticated from 'react-auth-kit/hooks/useIsAuthenticated'
 import { AppRoutes } from '../../helpers/routes'
 import { validateEmail } from '../../helpers/utils'
+import AuthService from '../../services/authService'
 
 const DEFAULT_ERRORS = {
     email: '',
@@ -18,13 +18,13 @@ const DEFAULT_ERRORS = {
 }
 
 const LoginPage = () => {
+    const signIn = useSignIn()
     const navigate = useNavigate()
+    const { enqueueSnackbar } = useSnackbar()
+    const isAuthenticated = useIsAuthenticated()
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
-    const { enqueueSnackbar } = useSnackbar()
-    const signIn = useSignIn()
-    const isAuthenticated = useIsAuthenticated()
 
     useEffect(() => {
         if (isAuthenticated) navigate(AppRoutes.home)
@@ -50,7 +50,7 @@ const LoginPage = () => {
 
     const handleLogin = async () => {
         if (!validateInfo()) return
-        const response = await login(email, password)
+        const response = await new AuthService().login(email, password)
 
         if (response.status === 200) {
             signIn({

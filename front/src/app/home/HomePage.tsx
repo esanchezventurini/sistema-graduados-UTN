@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react'
 import CustomPaper from '../../containers/Paper'
 import ExampleSelectObject from '../examples/ExampleSelects'
 import ExampleTable from '../examples/ExampleTable'
-import { getCurrentUser } from '../../Services/userService'
+import UserService from '../../services/userService'
 
 const HomePage = () => {
     const [users, setUsers] = useState<{ email: string }>()
 
     useEffect(() => {
-        getCurrentUser().then((response) => {
+        new UserService().getCurrentUser().then((response) => {
             setUsers(response.data)
         })
     }, [])

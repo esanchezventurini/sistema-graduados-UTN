@@ -1,3 +1,6 @@
+import { Button } from '@mui/material'
+import { SnackbarKey, useSnackbar } from 'notistack'
+
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
 
@@ -26,4 +29,14 @@ export function validateFormInfo<T extends Object>(info: T) {
     })
 
     return fieldsNonEmpty
+}
+
+export const CloseSnackbarButton = ({ key }: { key: SnackbarKey }) => {
+    const { closeSnackbar } = useSnackbar()
+    return (
+        <Button
+            onClick={() => closeSnackbar(key)}
+            className="absolute left-0 top-0 w-full h-full"
+        />
+    )
 }
