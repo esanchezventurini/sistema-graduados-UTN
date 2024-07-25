@@ -10,6 +10,7 @@ import org.sistema.graduados.graduados_backend.dto.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.PasswordResetTokenService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -57,5 +58,16 @@ public class AuthController {
     public ResponseEntity<Boolean> checkResetPassword(@RequestParam String email, @RequestParam String token) {
         boolean isValid = tokenService.validateToken(email, token);
         return ResponseEntity.ok(isValid);
+    }
+
+    @PatchMapping()
+    public ResponseEntity<String> updatePassword(@RequestParam String email, @RequestParam String token, @RequestParam String newPassword) {
+        boolean isValid = tokenService.validateToken(email, token);
+        if (isValid) {
+            userService.updatePassword(email, newPassword);
+            return ResponseEntity.ok("Password updated successfully.");
+        } else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid or expired token.");
+        }
     }
 }
