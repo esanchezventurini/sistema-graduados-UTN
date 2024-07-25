@@ -42,7 +42,7 @@ public class PasswordResetTokenServiceImpl implements PasswordResetTokenService 
         resetToken.setExpiryDate(LocalDateTime.now().plusMinutes(10));
         resetToken.setAlreadyUsed(false);
         tokenRepository.save(resetToken);
-        emailService.sendPasswordResetEmail(email, token);
+        emailService.sendPasswordResetEmail(email, user.get().getFullName(), token);
     }
 
     public boolean validateToken(String email, String token) {

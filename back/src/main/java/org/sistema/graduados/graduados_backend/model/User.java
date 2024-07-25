@@ -182,4 +182,8 @@ public class User implements UserDetails {
     public void setWorkHistories(List<WorkHistory> workHistories) {
         this.workHistories = workHistories;
     }
+
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
 }
