@@ -30,7 +30,10 @@ const RegisterForm = ({ handleContinue }: Props) => {
     const validateInfo = () => {
         const newErrors = {
             email: validateEmail(registerInfo.email) ? '' : 'El email ingresado no es válido.',
-            password: '',
+            password:
+                registerInfo.password.length < 8 || registerInfo.password.length > 40
+                    ? 'La contraseña debe tener entre 8 y 40 caracteres'
+                    : '',
             repeatPassword:
                 registerInfo.password === registerInfo.repeatPassword
                     ? ''

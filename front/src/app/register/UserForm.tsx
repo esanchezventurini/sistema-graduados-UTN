@@ -10,26 +10,52 @@ import CustomDatePicker from '../../components/DatePicker'
 import AvatarUploader, { AvatarPlaceholder } from './avatarUploader/AvatarUploader'
 import CustomModal from '../../containers/Modal'
 import FormList from './FormList'
-import { TEducationalInfo, TProfessionalInfo, TRegisterFullInfo } from '../../hooks/useFormRegister'
+import {
+    TEducationalInfo,
+    TPersonalInfo,
+    TProfessionalInfo,
+    TRegisterFullInfo,
+} from '../../hooks/useFormRegister'
 import { RegisterFormInfoTypes } from '../../helpers/enums'
 import AuthService from '../../services/AuthService'
 import { useSnackbar } from 'notistack'
+
+const DEFAULT_ERRORS: TPersonalInfo = {
+    firstName: '',
+    lastName: '',
+    dni: '',
+    birthdate: '',
+    phone: '',
+    residence: '',
+    image: '',
+}
 
 const UserForm = () => {
     const navigate = useNavigate()
     const { enqueueSnackbar } = useSnackbar()
     const [pending, setPending] = useState<boolean>(false)
+    const [errors, setErrors] = useState<TPersonalInfo>(DEFAULT_ERRORS)
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
     const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
         useContext(RegisterContext)
 
-    const validInfo = () => {
-        return (
-            Object.values(personalInfo).every((x) => x !== '') &&
-            professionalInfo.length > 0 &&
-            educationalInfo.length > 0
-        )
+    const validateInfo = () => {
+        const newErrors = {
+            ...errors,
+            phone:
+                personalInfo.phone.length < 6 || personalInfo.phone.length > 20
+                    ? 'El teléfono debe tener entre 6 y 20 caracteres'
+                    : '',
+        }
+
+        setErrors(newErrors)
+        return Object.values(newErrors).every((x) => x === '')
     }
+
+    const disableSubmit = () =>
+        Object.values(personalInfo).some((x) => x === '') ||
+        professionalInfo.length === 0 ||
+        educationalInfo.length === 0
 
     const handleOnChange = (name: string, value: string) => {
         const newInfo = { ...personalInfo, [name]: value }
@@ -37,7 +63,7 @@ const UserForm = () => {
     }
 
     const handleSubmit = async () => {
-        if (!validInfo()) return
+        if (!validateInfo()) return
 
         setPending(true)
         const response = await new AuthService().registerUser({
@@ -122,6 +148,7 @@ const UserForm = () => {
                         type="text"
                         label="Teléfono"
                         name="phone"
+                        errorText={errors.phone}
                         value={personalInfo.phone}
                         onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                     />
@@ -146,7 +173,7 @@ const UserForm = () => {
                 <CustomButton
                     className="w-full mt-6 h-[36px]"
                     onClick={handleSubmit}
-                    disabled={!validInfo() || pending}
+                    disabled={disableSubmit() || pending}
                 >
                     {!pending ? (
                         'Enviar'

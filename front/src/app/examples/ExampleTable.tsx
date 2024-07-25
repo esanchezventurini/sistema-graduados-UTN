@@ -9,7 +9,7 @@ import { useState } from 'react'
 import CustomModal from '../../containers/Modal'
 import CustomTabs from '../../containers/Tabs'
 
-type TableType = {
+interface TableType {
     id: number
     fecha: Date
     nombre: string
