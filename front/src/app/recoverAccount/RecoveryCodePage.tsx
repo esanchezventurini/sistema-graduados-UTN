@@ -8,12 +8,21 @@ import { AppRoutes } from '../../helpers/routes'
 
 const RecoveryCodePage = () => {
     const [code, setCode] = useState<string>('')
+    const [error, setError] = useState<string>('')
     const navigate = useNavigate()
 
-    const handleSendCode = () => {
-        const regex: RegExp = /^\d{8}$/
+    const validateInfo = () => {
+        const regex: RegExp = /^\d{6}$/
 
-        if (!regex.test(code)) return
+        const newError = !regex.test(code) ? 'El código no es válido' : ''
+
+        setError(newError)
+
+        return newError === ''
+    }
+
+    const handleSendCode = () => {
+        if (!validateInfo()) return
 
         //send code to backend
         navigate(AppRoutes.recovery.newPassword)
@@ -43,11 +52,14 @@ const RecoveryCodePage = () => {
                     label="Código de verificación"
                     placeholder="Ingrese el código"
                     name="code"
+                    inputProps={{ maxLength: 6 }}
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
+                    errorText={error}
                 />
             </div>
             <CustomButton
+                disabled={code.length < 6}
                 text="Ingresar"
                 className="w-full mt-6"
                 onClick={handleSendCode}

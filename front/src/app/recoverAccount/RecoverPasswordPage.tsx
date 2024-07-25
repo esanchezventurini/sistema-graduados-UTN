@@ -9,10 +9,24 @@ import { validateEmail } from '../../helpers/utils'
 
 const RecoverPasswordPage = () => {
     const [email, setEmail] = useState<string>('')
+    const [error, setError] = useState<string>('')
     const navigate = useNavigate()
 
+    const validateInfo = () => {
+        const newError =
+            email === ''
+                ? 'Complete este campo.'
+                : !validateEmail(email)
+                  ? 'El email ingresado no es válido.'
+                  : ''
+
+        setError(newError)
+
+        return newError === ''
+    }
+
     const handleRecoverPassword = () => {
-        if (!validateEmail(email)) return //add snackbar
+        if (!validateInfo()) return
 
         //send email to backend
         navigate(AppRoutes.recovery.code)
@@ -43,6 +57,7 @@ const RecoverPasswordPage = () => {
                     name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    errorText={error}
                 />
             </div>
             <CustomButton

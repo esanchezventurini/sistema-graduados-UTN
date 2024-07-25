@@ -34,7 +34,9 @@ const ToolTip = ({ open, position, children }: ToolTipProps) => {
                             filter: 'brightness(0) saturate(100%) invert(19%) sepia(25%) saturate(799%) hue-rotate(193deg) brightness(98%) contrast(91%)',
                         }}
                     />
-                    <div className="shadow-custom bg-secondary rounded-md">{children}</div>
+                    <div className="shadow-custom bg-secondary text-white rounded-md">
+                        {children}
+                    </div>
                 </div>
             )}
         </>

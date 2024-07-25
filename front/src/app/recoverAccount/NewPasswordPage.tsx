@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { validatePassword } from '../../helpers/utils'
 import ToolTip, { Position } from '../../components/Tooltip'
+import { useSnackbar } from 'notistack'
 
 interface FormInterface {
     newPassword: string
@@ -28,20 +29,19 @@ const PASSWORD_RULES: PasswordRuleInterface[] = [
     { id: 1, rule: 'Al menos una letra mayúscula' },
     { id: 2, rule: 'Al menos un número' },
     { id: 3, rule: 'Al menos 8 caracteres' },
-    { id: 4, rule: 'Al menos un caracter especial (@, #, $, etc.)' },
-    { id: 5, rule: 'No debe contener espacios' },
-    { id: 6, rule: 'Las contraseñas deben coincidir' },
+    { id: 4, rule: 'No debe contener espacios' },
+    { id: 5, rule: 'Las contraseñas deben coincidir' },
 ]
 
 const Content = () => (
     <div className="flex flex-col px-4">
-        <span className="flex w-[350px] text-white text-base mt-2">
-            La nueva contraseña debe cumplir con los siguientes requerimientos:
+        <span className="flex w-[350px] text-base mt-2">
+            La contraseña debe cumplir con los siguientes requerimientos:
         </span>
         <ul>
             {PASSWORD_RULES.map((ruleItem) => (
                 <li
-                    className="text-white text-sm"
+                    className="text-sm"
                     key={ruleItem.id}
                 >
                     {ruleItem.rule}
@@ -57,26 +57,40 @@ const NewPasswordPage = () => {
     const [open, setOpen] = useState<boolean>(false)
     const [tooltipPosition, setTooltipoPosition] = useState<Position>({})
     const navigate = useNavigate()
+    const { enqueueSnackbar } = useSnackbar()
 
     const validateInfo = () => {
         const newErrors = {
-            newPassword: validatePassword(info.newPassword)
-                ? ''
-                : 'La nueva contraseña es inválida',
-            confirmedPassword: validatePassword(info.confirmedPassword)
-                ? ''
-                : 'La contraseña a confirmar es inválida',
+            newPassword:
+                info.newPassword === ''
+                    ? 'Complete este campo.'
+                    : validatePassword(info.newPassword)
+                      ? ''
+                      : 'La nueva contraseña no es válida.',
+            confirmedPassword:
+                info.confirmedPassword === ''
+                    ? 'Complete este campo.'
+                    : !validatePassword(info.confirmedPassword)
+                      ? 'La contraseña a confirmar no es válida.'
+                      : '',
+        }
+
+        const samePasswords = info.newPassword === info.confirmedPassword
+
+        if (!samePasswords) {
+            enqueueSnackbar('Las contraseñas deben coincidir', {
+                variant: 'warning',
+                autoHideDuration: 6000,
+            })
         }
 
         setErrors(newErrors)
-        return (
-            Object.values(newErrors).every((x) => x === '') &&
-            info.newPassword === info.confirmedPassword
-        )
+
+        return Object.values(newErrors).every((x) => x === '') && samePasswords
     }
 
     const handleConfirmPassword = () => {
-        if (!validateInfo()) return //add snackbar
+        if (!validateInfo()) return
 
         //send new password to backend
         navigate(AppRoutes.login)
@@ -108,9 +122,6 @@ const NewPasswordPage = () => {
                 </div>
                 <span className="text-secondary text-xl">Recuperar Contraseña</span>
                 <Divider />
-                <span className="flex text-primary text-base mt-2">
-                    Ingresa una nueva contraseña
-                </span>
                 <div className="flex flex-col gap-6 mt-4">
                     <CustomInput
                         type="password"
@@ -122,7 +133,7 @@ const NewPasswordPage = () => {
                         errorText={errors.newPassword}
                         error={errors.newPassword !== ''}
                         onMouseEnter={() => {
-                            setTooltipoPosition({ bottom: '13.5rem', right: '8rem' })
+                            setTooltipoPosition({ bottom: '15.5rem', right: '8rem' })
                             handleChangeOpen()
                         }}
                         onMouseLeave={handleChangeOpen}
@@ -137,7 +148,7 @@ const NewPasswordPage = () => {
                         errorText={errors.confirmedPassword}
                         error={errors.confirmedPassword !== ''}
                         onMouseEnter={() => {
-                            setTooltipoPosition({ bottom: '8.5rem', right: '8rem' })
+                            setTooltipoPosition({ bottom: '10.5rem', right: '8rem' })
                             handleChangeOpen()
                         }}
                         onMouseLeave={handleChangeOpen}
