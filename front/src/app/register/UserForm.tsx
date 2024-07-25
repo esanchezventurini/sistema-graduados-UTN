@@ -10,14 +10,17 @@ import CustomDatePicker from '../../components/DatePicker'
 import AvatarUploader, { AvatarPlaceholder } from './avatarUploader/AvatarUploader'
 import CustomModal from '../../containers/Modal'
 import FormList from './FormList'
-import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
+import { TEducationalInfo, TProfessionalInfo, TRegisterFullInfo } from '../../hooks/useFormRegister'
 import { RegisterFormInfoTypes } from '../../helpers/enums'
+import AuthService from '../../services/AuthService'
+import { useSnackbar } from 'notistack'
 
 const UserForm = () => {
     const navigate = useNavigate()
+    const { enqueueSnackbar } = useSnackbar()
     const [pending, setPending] = useState<boolean>(false)
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
-    const { personalInfo, professionalInfo, educationalInfo, saveInfo } =
+    const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
         useContext(RegisterContext)
 
     const validInfo = () => {
@@ -33,15 +36,30 @@ const UserForm = () => {
         saveInfo(RegisterFormInfoTypes.Personal, newInfo)
     }
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         if (!validInfo()) return
 
         setPending(true)
-        setTimeout(() => {
-            console.log(personalInfo)
+        const response = await new AuthService().registerUser({
+            registerInfo,
+            personalInfo,
+            professionalInfo,
+            educationalInfo,
+        } as TRegisterFullInfo)
+        setPending(false)
+
+        if (response.status !== 200) {
+            enqueueSnackbar('Error en la solicitud.', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        } else {
+            enqueueSnackbar('Usuario registrado correctamente.', {
+                variant: 'success',
+                autoHideDuration: 6000,
+            })
             navigate(AppRoutes.login)
-            setPending(false)
-        }, 2000)
+        }
     }
 
     return (

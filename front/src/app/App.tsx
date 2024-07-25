@@ -48,7 +48,7 @@ function App() {
             <ThemeProvider theme={theme}>
                 <SnackbarProvider
                     maxSnack={10}
-                    action={(key) => <CloseSnackbarButton key={key} />}
+                    action={(bar) => <CloseSnackbarButton bar={bar} />}
                 >
                     <AuthProvider>
                         <BrowserRouter>
