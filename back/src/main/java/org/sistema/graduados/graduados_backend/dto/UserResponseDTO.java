@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class UserResponseDTO {
-    private ObjectId id;
+    private String id;
 
     private String firstName;
 
@@ -30,13 +30,9 @@ public class UserResponseDTO {
 
     private List<WorkHistory> workHistories;
 
-    public ObjectId getId() {
-        return id;
-    }
+    public String getId() { return this.id; }
 
-    public void setId(ObjectId id) {
-        this.id = id;
-    }
+    public void setId(ObjectId id) { this.id = id.toString(); }
 
     public String getFirstName() {
         return firstName;

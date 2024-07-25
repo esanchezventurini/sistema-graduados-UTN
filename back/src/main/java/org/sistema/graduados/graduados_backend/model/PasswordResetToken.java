@@ -10,6 +10,19 @@ import java.time.LocalDateTime;
 public class PasswordResetToken {
     @Id
     private ObjectId id;
+    private String email;
+    private String token;
+    private LocalDateTime expiryDate;
+
+    public boolean wasAlreadyUsed() {
+        return alreadyUsed;
+    }
+
+    public void setAlreadyUsed(boolean alreadyUsed) {
+        this.alreadyUsed = alreadyUsed;
+    }
+
+    private boolean alreadyUsed;
 
     public ObjectId getId() {
         return id;
@@ -42,8 +55,4 @@ public class PasswordResetToken {
     public void setExpiryDate(LocalDateTime expiryDate) {
         this.expiryDate = expiryDate;
     }
-
-    private String email;
-    private String token;
-    private LocalDateTime expiryDate;
 }

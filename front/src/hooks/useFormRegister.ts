@@ -48,6 +48,7 @@ export const DEFAULT_PROFESSIONAL_INFO: TProfessionalInfo = {
     endingDate: '',
     responsabilities: '',
     achievements: '',
+    country: '',
 }
 
 export interface TProfessionalInfo extends TRegisterFormInfo {
@@ -58,6 +59,7 @@ export interface TProfessionalInfo extends TRegisterFormInfo {
     endingDate?: string
     responsabilities?: string
     achievements?: string
+    country?: string
 }
 
 export const DEFAULT_EDUCATIONAL_INFO: TEducationalInfo = {

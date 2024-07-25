@@ -29,7 +29,7 @@ public class RegisterUserDTO {
     private LocalDate dateOfBirth;
 
     @NotBlank
-    @Size(min = 8, max = 10)
+    @Size(min = 6, max = 20)
     private String phone;
 
     @NotBlank
@@ -79,11 +79,11 @@ public class RegisterUserDTO {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public @NotBlank @Size(min = 8, max = 10) String getPhone() {
+    public @NotBlank @Size(min = 6, max = 20) String getPhone() {
         return phone;
     }
 
-    public void setPhone(@NotBlank @Size(min = 8, max = 10) String phone) {
+    public void setPhone(@NotBlank @Size(min = 6, max = 20) String phone) {
         this.phone = phone;
     }
 

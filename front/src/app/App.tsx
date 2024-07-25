@@ -13,13 +13,10 @@ import {
     NewPasswordPage,
 } from '.'
 import { SnackbarKey, SnackbarProvider } from 'notistack'
-import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
 import { AuthContext as AuthProvider } from '../context/AuthContext'
 import { CloseSnackbarButton } from '../helpers/utils'
 
 function App() {
-    const navbarHeight = '64px'
-
     const theme = createTheme({
         typography: {
             fontFamily: 'Inter',
@@ -60,7 +57,7 @@ function App() {
         },
     ]
 
-    const sanckbarAction = (key: SnackbarKey) => <CloseSnackbarButton key={key} />
+    const sanckbarAction = (bar: SnackbarKey) => <CloseSnackbarButton bar={bar} />
 
     return (
         <StyledEngineProvider injectFirst>
@@ -75,7 +72,7 @@ function App() {
                             <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
                                 <Sidebar />
                                 <div
-                                    className={`w-full flex justify-start items-start p-10 overflow-auto mb-[${navbarHeight}]`}
+                                    className={`w-full flex justify-start items-start p-10 pt-[28px] overflow-auto`}
                                 >
                                     <Routes>
                                         {publicRoutes.map((route) => (
@@ -97,7 +94,13 @@ function App() {
                                                 <Route
                                                     key={route.path}
                                                     path={route.path}
-                                                    element={route.element}
+                                                    element={
+                                                        <div
+                                                            className={`w-full flex justify-start items-start ${navbarHeight}`}
+                                                        >
+                                                            {route.element}
+                                                        </div>
+                                                    }
                                                 />
                                             ))}
                                         </Route> */}

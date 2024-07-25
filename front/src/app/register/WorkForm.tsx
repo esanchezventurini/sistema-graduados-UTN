@@ -100,6 +100,13 @@ const WorkForm = ({ handleClose, id }: Props) => {
                     value={info.achievements}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
+                <CustomInput
+                    type="text"
+                    label="País"
+                    name="country"
+                    value={info.country}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                />
             </div>
             <div className="grid grid-cols-2 gap-4">
                 <CustomButton
