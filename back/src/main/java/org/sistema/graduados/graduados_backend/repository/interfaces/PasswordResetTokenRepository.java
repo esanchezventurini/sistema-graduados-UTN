@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface PasswordResetTokenRepository extends MongoRepository<PasswordResetToken,String> {
     Optional<PasswordResetToken> findFirstByOrderByExpiryDateDesc(String email);
+    Optional<PasswordResetToken> findFirstByEmailAndTokenOrderByExpiryDateDesc(String email, String token);
 }

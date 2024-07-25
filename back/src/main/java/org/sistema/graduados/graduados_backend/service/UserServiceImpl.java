@@ -56,11 +56,18 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
+
+        var userExists = userRepository.findByEmail(user.getEmail());
+        if (userExists.isPresent()) {
+            throw new RuntimeException("User already exists");
+        }
+
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);
     }
 
+    @Override
     public User authenticate(LoginUserDTO loginUserDTO) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -71,5 +78,12 @@ public class UserServiceImpl implements UserService {
 
         return userRepository.findByEmail(loginUserDTO.getEmail())
                 .orElseThrow();
+    }
+
+    @Override
+    public void updatePassword(String email, String newPassword) {
+        var user = userRepository.findByEmail(email).orElseThrow();
+        user.setPassword(passwordEncoder.encode(newPassword));
+        userRepository.save(user);
     }
 }
