@@ -130,7 +130,7 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
                 }}
             />
             <div className="font-medium text-secondary">
-                Podés arrastrar la imagen y acercarla para lograr un buen encuadre
+                Podés arrastrar la imagen y acercarla para lograr un buen encuadre.
             </div>
             <div className="flex justify-end">
                 <div className="w-[50%] grid grid-cols-2 gap-4 mt-6 mr-1">

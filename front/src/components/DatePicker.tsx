@@ -2,9 +2,8 @@ import FormControl from '@mui/material/FormControl'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers/DatePicker'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
-import dayjs, { Dayjs } from 'dayjs'
+import dayjs from 'dayjs'
 import 'dayjs/locale/en-gb'
-import { useState } from 'react'
 
 type DatePickerProps = {
     name: string
@@ -14,6 +13,7 @@ type DatePickerProps = {
     errorText?: string
     size?: 'small' | 'medium'
     maxValue?: dayjs.Dayjs
+    disabled?: boolean
 }
 
 function CustomDatePicker({
@@ -23,10 +23,9 @@ function CustomDatePicker({
     onChange,
     errorText,
     size = 'medium',
+    disabled = false,
     maxValue = dayjs(Date.now()),
 }: DatePickerProps) {
-    const [date, setDate] = useState<Dayjs | null>(value ? dayjs(value, 'DD-MM-YYYY') : null)
-
     return (
         <FormControl fullWidth>
             <LocalizationProvider
@@ -57,6 +56,12 @@ function CustomDatePicker({
                             '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
                                 borderColor: '#434a73',
                             },
+                            '&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': {
+                                borderColor: '#434a73',
+                            },
+                        },
+                        '&:hover label': {
+                            color: '#434a73',
                         },
                         '.MuiPickersDay-today': {
                             color: '#1565c0',
@@ -68,11 +73,12 @@ function CustomDatePicker({
                         },
                     }}
                     label={label}
-                    value={date}
+                    value={value ? dayjs(value, 'DD-MM-YYYY') : null}
                     onChange={(newValue) => {
-                        setDate(newValue)
                         newValue && onChange(name, newValue?.format('DD/MM/YYYY'))
                     }}
+                    disabled={disabled}
+                    className={disabled ? 'pointer-events-none' : ''}
                 />
             </LocalizationProvider>
         </FormControl>

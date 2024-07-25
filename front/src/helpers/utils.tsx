@@ -1,3 +1,6 @@
+import { Button } from '@mui/material'
+import { SnackbarKey, useSnackbar } from 'notistack'
+
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
 
@@ -21,7 +24,7 @@ export const validateEmail = (email: string) =>
 
 export function validateFormInfo<T extends Object>(info: T) {
     const fieldsNonEmpty = Object.entries(info).every(([key, value]) => {
-        if (key === 'id') return true
+        if (key === 'id' || key === 'endingDate') return true
         return value !== ''
     })
 
@@ -29,8 +32,18 @@ export function validateFormInfo<T extends Object>(info: T) {
 }
 
 export const validatePassword = (password: string) => {
-    const regex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+    const regex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/
     const noSpaces = /^\S*$/
 
     return regex.test(password) && noSpaces.test(password)
+}
+
+export const CloseSnackbarButton = ({ key }: { key: SnackbarKey }) => {
+    const { closeSnackbar } = useSnackbar()
+    return (
+        <Button
+            onClick={() => closeSnackbar(key)}
+            className="absolute left-0 top-0 w-full h-full"
+        />
+    )
 }

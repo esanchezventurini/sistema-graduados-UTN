@@ -1,36 +1,41 @@
-import CustomOutput from '../../components/TextOutput'
+import { useContext, useState } from 'react'
 import { IconButton } from '@mui/material'
+import CustomOutput from '../../components/TextOutput'
 import CustomButton from '../../components/Button'
-import { useNavigate } from 'react-router-dom'
-import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
 import DeleteIcon from '@mui/icons-material/Delete'
 import EditIcon from '@mui/icons-material/Edit'
-import { AppRoutes } from '../../helpers/routes'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import CustomModal from '../../containers/Modal'
+import EducationForm from './EducationForm'
+import WorkForm from './WorkForm'
+import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
+import { RegisterContext } from '../../context/RegisterContext'
+import { RegisterFormInfoTypes } from '../../helpers/enums'
 
 interface Props<T> {
     title: string
     infoArray: T[]
-    handleDeleteItem: (id: string, type: string) => void
-    type: string
+    type: RegisterFormInfoTypes.Educational | RegisterFormInfoTypes.Professional
 }
 
 function FormList<T extends TProfessionalInfo | TEducationalInfo>({
+    type,
     title,
     infoArray,
-    handleDeleteItem,
-    type,
 }: Props<T>) {
-    const navigate = useNavigate()
-    const addInfoRoute =
-        type === 'work' ? AppRoutes.register.workFormEmpty : AppRoutes.register.educationFormEmpty
+    const [isFormOpen, setIsFormOpen] = useState<boolean>(false)
+    const [selectedId, setSelectedId] = useState<string>()
+    const { deleteInfo } = useContext(RegisterContext)
 
-    const handleEditItem = (id: string) =>
-        navigate(
-            type === 'work'
-                ? AppRoutes.register.workForm(id)
-                : AppRoutes.register.educationForm(id),
-        )
+    const handleAddItem = () => {
+        setSelectedId(undefined)
+        setIsFormOpen(true)
+    }
+
+    const handleEditItem = (id: string) => {
+        setSelectedId(id)
+        setIsFormOpen(true)
+    }
 
     return (
         <>
@@ -48,7 +53,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                                     ((info as TProfessionalInfo).companyName as string) ??
                                     ((info as TEducationalInfo).school as string)
                                 }
-                                secondaryText={`${info.startDate} - ${info.endingDate}`}
+                                secondaryText={`${info.startDate} - ${info.endingDate !== '' ? info.endingDate : 'Actualidad'}`}
                                 className="pointer-events-none"
                             />
                             <div className="w-fit flex gap-4">
@@ -60,7 +65,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                                 </IconButton>
                                 <IconButton
                                     className="p-2"
-                                    onClick={() => handleDeleteItem(info.id, type)}
+                                    onClick={() => deleteInfo(type, info.id)}
                                 >
                                     <DeleteIcon />
                                 </IconButton>
@@ -72,10 +77,26 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
             <CustomButton
                 text={`Agregar ${title}`}
                 className="w-full mt-3 h-[36px]"
-                onClick={() => navigate(addInfoRoute)}
+                onClick={handleAddItem}
                 startIcon={<AddCircleOutlineIcon />}
                 secondary
             />
+            <CustomModal
+                isOpen={isFormOpen}
+                handleClose={() => setIsFormOpen(false)}
+            >
+                {type === RegisterFormInfoTypes.Educational ? (
+                    <EducationForm
+                        handleClose={() => setIsFormOpen(false)}
+                        id={selectedId}
+                    />
+                ) : (
+                    <WorkForm
+                        handleClose={() => setIsFormOpen(false)}
+                        id={selectedId}
+                    />
+                )}
+            </CustomModal>
         </>
     )
 }

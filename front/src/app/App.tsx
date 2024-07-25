@@ -1,23 +1,21 @@
 import './App.css'
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom'
 import { StyledEngineProvider, ThemeProvider, createTheme } from '@mui/material'
-
 import Navbar from '../components/Navbar'
 import Sidebar from '../components/Sidebar'
-
 import { AppRoutes } from '../helpers/routes'
-import RegisterProvider from '../context/RegisterContext'
 import {
     HomePage,
     LoginPage,
     RegisterPage,
-    RegisterForm,
-    WorkForm,
-    EducationForm,
     RecoverPasswordPage,
     RecoveryCodePage,
     NewPasswordPage,
 } from '.'
+import { SnackbarKey, SnackbarProvider } from 'notistack'
+import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
+import { AuthContext as AuthProvider } from '../context/AuthContext'
+import { CloseSnackbarButton } from '../helpers/utils'
 
 function App() {
     const navbarHeight = '64px'
@@ -28,42 +26,25 @@ function App() {
         },
     })
 
-    const routes = [
+    const publicRoutes = [
         {
             path: AppRoutes.root,
             element: <Navigate to={AppRoutes.login} />,
-        },
-        {
-            path: AppRoutes.home,
-            element: <HomePage />,
         },
         {
             path: AppRoutes.login,
             element: <LoginPage />,
         },
         {
-            path: AppRoutes.register.page,
+            path: AppRoutes.register,
             element: <RegisterPage />,
         },
+    ]
+
+    const privateRoutes = [
         {
-            path: AppRoutes.register.form,
-            element: <RegisterForm />,
-        },
-        {
-            path: AppRoutes.register.workForm(':id'),
-            element: <WorkForm />,
-        },
-        {
-            path: AppRoutes.register.workFormEmpty,
-            element: <WorkForm />,
-        },
-        {
-            path: AppRoutes.register.educationForm(':id'),
-            element: <EducationForm />,
-        },
-        {
-            path: AppRoutes.register.educationFormEmpty,
-            element: <EducationForm />,
+            path: AppRoutes.home,
+            element: <HomePage />,
         },
         {
             path: AppRoutes.recovery.password,
@@ -79,30 +60,53 @@ function App() {
         },
     ]
 
+    const sanckbarAction = (key: SnackbarKey) => <CloseSnackbarButton key={key} />
+
     return (
         <StyledEngineProvider injectFirst>
             <ThemeProvider theme={theme}>
-                <RegisterProvider>
-                    <BrowserRouter>
-                        <Navbar />
-                        <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
-                            <Sidebar />
-                            <div
-                                className={`w-full flex justify-start items-start p-10 overflow-auto mb-[${navbarHeight}]`}
-                            >
-                                <Routes>
-                                    {routes.map((route) => (
-                                        <Route
-                                            key={route.path}
-                                            path={route.path}
-                                            element={route.element}
-                                        />
-                                    ))}
-                                </Routes>
+                <SnackbarProvider
+                    maxSnack={10}
+                    action={sanckbarAction}
+                >
+                    <AuthProvider>
+                        <BrowserRouter>
+                            <Navbar />
+                            <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
+                                <Sidebar />
+                                <div
+                                    className={`w-full flex justify-start items-start p-10 overflow-auto mb-[${navbarHeight}]`}
+                                >
+                                    <Routes>
+                                        {publicRoutes.map((route) => (
+                                            <Route
+                                                key={route.path}
+                                                path={route.path}
+                                                element={route.element}
+                                            />
+                                        ))}
+                                        {privateRoutes.map((route) => (
+                                            <Route
+                                                key={route.path}
+                                                path={route.path}
+                                                element={route.element}
+                                            />
+                                        ))}
+                                        {/* <Route element={<AuthOutlet fallbackPath="/login" />}>
+                                            {privateRoutes.map((route) => (
+                                                <Route
+                                                    key={route.path}
+                                                    path={route.path}
+                                                    element={route.element}
+                                                />
+                                            ))}
+                                        </Route> */}
+                                    </Routes>
+                                </div>
                             </div>
-                        </div>
-                    </BrowserRouter>
-                </RegisterProvider>
+                        </BrowserRouter>
+                    </AuthProvider>
+                </SnackbarProvider>
             </ThemeProvider>
         </StyledEngineProvider>
     )

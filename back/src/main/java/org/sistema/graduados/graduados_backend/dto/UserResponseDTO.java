@@ -1,6 +1,11 @@
 package org.sistema.graduados.graduados_backend.dto;
 
 import org.bson.types.ObjectId;
+import org.sistema.graduados.graduados_backend.model.EducationalHistory;
+import org.sistema.graduados.graduados_backend.model.WorkHistory;
+
+import java.time.LocalDate;
+import java.util.List;
 
 public class UserResponseDTO {
     private ObjectId id;
@@ -14,6 +19,16 @@ public class UserResponseDTO {
     private String email;
 
     private String userLinkedinId;
+
+    private LocalDate dateOfBirth;
+
+    private String phone;
+
+    private String region;
+
+    private List<EducationalHistory> educationalHistories;
+
+    private List<WorkHistory> workHistories;
 
     public ObjectId getId() {
         return id;
@@ -61,5 +76,45 @@ public class UserResponseDTO {
 
     public void setUserLinkedinId(String userLinkedinId) {
         this.userLinkedinId = userLinkedinId;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getRegion() {
+        return region;
+    }
+
+    public void setRegion(String region) {
+        this.region = region;
+    }
+
+    public List<EducationalHistory> getEducationalHistories() {
+        return educationalHistories;
+    }
+
+    public void setEducationalHistories(List<EducationalHistory> educationalHistories) {
+        this.educationalHistories = educationalHistories;
+    }
+
+    public List<WorkHistory> getWorkHistories() {
+        return workHistories;
+    }
+
+    public void setWorkHistories(List<WorkHistory> workHistories) {
+        this.workHistories = workHistories;
     }
 }
