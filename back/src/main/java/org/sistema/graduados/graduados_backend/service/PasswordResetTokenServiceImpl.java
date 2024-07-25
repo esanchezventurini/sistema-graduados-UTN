@@ -40,14 +40,26 @@ public class PasswordResetTokenServiceImpl implements PasswordResetTokenService 
         resetToken.setEmail(email);
         resetToken.setToken(token);
         resetToken.setExpiryDate(LocalDateTime.now().plusMinutes(10));
+        resetToken.setAlreadyUsed(false);
         tokenRepository.save(resetToken);
         emailService.sendPasswordResetEmail(email, token);
     }
 
     public boolean validateToken(String email, String token) {
         Optional<PasswordResetToken> resetToken = tokenRepository.findFirstByOrderByExpiryDateDesc(email);
-        return resetToken.isPresent() && resetToken.get().getToken().equals(token) &&
-                resetToken.get().getExpiryDate().isAfter(LocalDateTime.now());
+        return resetToken.isPresent()
+                && resetToken.get().getToken().equals(token)
+                && !resetToken.get().wasAlreadyUsed()
+                && resetToken.get().getExpiryDate().isAfter(LocalDateTime.now());
+    }
+
+    public void invalidateToken(String email, String token) {
+        var resetToken = tokenRepository.findFirstByEmailAndTokenOrderByExpiryDateDesc(email, token);
+        if (resetToken.isPresent()) {
+            var obtainedToken = resetToken.get();
+            obtainedToken.setAlreadyUsed(true);
+            tokenRepository.save(obtainedToken);
+        }
     }
 
     private String generateRandomCode() {
