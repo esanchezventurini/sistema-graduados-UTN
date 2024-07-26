@@ -30,6 +30,8 @@ public class User implements UserDetails {
 
     private String dni;
 
+    private Boolean admin;
+
     private String userLinkedInId;
 
     private LocalDate dateOfBirth;
@@ -58,6 +60,7 @@ public class User implements UserDetails {
         this.region = region;
         this.educationalHistories = educationalHistories;
         this.workHistories = workHistories;
+        this.admin= false;
     }
 
     public String getFirstName() {
@@ -196,5 +199,13 @@ public class User implements UserDetails {
 
     public void setDni(String dni) {
         this.dni = dni;
+    }
+
+    public Boolean getAdmin() {
+        return admin;
+    }
+
+    public void setAdmin(Boolean admin) {
+        this.admin = admin;
     }
 }

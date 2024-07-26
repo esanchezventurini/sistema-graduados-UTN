@@ -15,6 +15,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -55,15 +56,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
-
-        var userMailExists = userRepository.findByEmail(user.getEmail());
-        if (userMailExists.isPresent()) {
-            throw new RuntimeException("User already exists");
-        }
-        var userDniExists = userRepository.findByDni(user.getDni());
-        if (userDniExists.isPresent()) {
-            throw new RuntimeException("An account with this DNI already exists");
-        }
+        verifiedIfExists(user);
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);
@@ -87,5 +80,25 @@ public class UserServiceImpl implements UserService {
         var user = userRepository.findByEmail(email).orElseThrow();
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
+    }
+
+    public void createAdminUser(String email, String password){
+        User user = new User("admin","admin",null,email,
+                null,null,null,null,
+                null,new ArrayList<>(),new ArrayList<>());
+        user.setPassword(passwordEncoder.encode(password));
+        user.setAdmin(true);
+        userRepository.save(user);
+    }
+
+    public void verifiedIfExists(User user){
+        var userMailExists = userRepository.findByEmail(user.getEmail());
+        if (userMailExists.isPresent()) {
+            throw new RuntimeException("User already exists");
+        }
+        var userDniExists = userRepository.findByDni(user.getDni());
+        if (userDniExists.isPresent()) {
+            throw new RuntimeException("An account with this DNI already exists");
+        }
     }
 }
