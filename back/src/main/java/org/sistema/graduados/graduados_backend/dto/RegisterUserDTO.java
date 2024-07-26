@@ -25,6 +25,10 @@ public class RegisterUserDTO {
     @Size(min = 8, max = 40)
     private String password;
 
+    @NotBlank
+    @Size(min = 8, max = 8)
+    private String dni;
+
     @NotNull
     private LocalDate dateOfBirth;
 
@@ -109,5 +113,13 @@ public class RegisterUserDTO {
 
     public void setWorkHistories(List<WorkHistory> workHistories) {
         this.workHistories = workHistories;
+    }
+
+    public @NotBlank @Size(min = 8, max = 8) String getDni() {
+        return dni;
+    }
+
+    public void setDni(@NotBlank @Size(min = 8, max = 8) String dni) {
+        this.dni = dni;
     }
 }

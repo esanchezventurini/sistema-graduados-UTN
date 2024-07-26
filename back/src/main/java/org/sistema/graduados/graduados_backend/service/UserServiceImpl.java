@@ -8,7 +8,6 @@ import org.sistema.graduados.graduados_backend.model.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -57,11 +56,14 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
 
-        var userExists = userRepository.findByEmail(user.getEmail());
-        if (userExists.isPresent()) {
+        var userMailExists = userRepository.findByEmail(user.getEmail());
+        if (userMailExists.isPresent()) {
             throw new RuntimeException("User already exists");
         }
-
+        var userDniExists = userRepository.findByDni(user.getDni());
+        if (userDniExists.isPresent()) {
+            throw new RuntimeException("An account with this DNI already exists");
+        }
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);

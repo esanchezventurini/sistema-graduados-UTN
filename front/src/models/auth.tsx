@@ -44,6 +44,7 @@ export class RegisterInfoDTO {
     lastName: string
     email: string
     password: string
+    dni: string
     dateOfBirth: string
     phone: string
     region: string
@@ -55,6 +56,7 @@ export class RegisterInfoDTO {
         this.lastName = info.personalInfo.lastName
         this.email = info.registerInfo.email
         this.password = info.registerInfo.password
+        this.dni = info.personalInfo.dni
         this.dateOfBirth = formatDateStringToLocalDate(info.personalInfo.birthdate)
         this.phone = info.personalInfo.phone
         this.region = info.personalInfo.residence
