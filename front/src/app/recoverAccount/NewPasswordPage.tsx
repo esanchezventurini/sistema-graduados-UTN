@@ -8,6 +8,8 @@ import { AppRoutes } from '../../helpers/routes'
 import { validatePassword } from '../../helpers/utils'
 import ToolTip, { Position } from '../../components/Tooltip'
 import { useSnackbar } from 'notistack'
+import RecoverPasswordService from '../../services/RecoverPasswordService'
+import useRecoverPassword from '../../hooks/useRecoverPassword'
 
 interface FormInterface {
     newPassword: string
@@ -55,9 +57,10 @@ const NewPasswordPage = () => {
     const [info, setInfo] = useState<FormInterface>(DEFAULT_INFO)
     const [errors, setErrors] = useState<FormInterface>(DEFAULT_INFO)
     const [open, setOpen] = useState<boolean>(false)
-    const [tooltipPosition, setTooltipoPosition] = useState<Position>({})
+    const [tooltipPosition, setTooltipPosition] = useState<Position>({})
     const navigate = useNavigate()
     const { enqueueSnackbar } = useSnackbar()
+    const { email, code } = useRecoverPassword()
 
     const validateInfo = () => {
         const newErrors = {
@@ -89,11 +92,22 @@ const NewPasswordPage = () => {
         return Object.values(newErrors).every((x) => x === '') && samePasswords
     }
 
-    const handleConfirmPassword = () => {
+    const handleConfirmPassword = async () => {
         if (!validateInfo()) return
 
-        //send new password to backend
-        navigate(AppRoutes.login)
+        const response = await new RecoverPasswordService().updatePassword(
+            email,
+            code,
+            info.newPassword,
+        )
+        if (response.status === 200) {
+            navigate(AppRoutes.login)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
     }
 
     const handleInput = (event: ChangeEvent<HTMLInputElement>) => {
@@ -133,7 +147,7 @@ const NewPasswordPage = () => {
                         errorText={errors.newPassword}
                         error={errors.newPassword !== ''}
                         onMouseEnter={() => {
-                            setTooltipoPosition({ bottom: '15.5rem', right: '8rem' })
+                            setTooltipPosition({ bottom: '15.5rem', right: '8rem' })
                             handleChangeOpen()
                         }}
                         onMouseLeave={handleChangeOpen}
@@ -148,7 +162,7 @@ const NewPasswordPage = () => {
                         errorText={errors.confirmedPassword}
                         error={errors.confirmedPassword !== ''}
                         onMouseEnter={() => {
-                            setTooltipoPosition({ bottom: '10.5rem', right: '8rem' })
+                            setTooltipPosition({ bottom: '10.5rem', right: '8rem' })
                             handleChangeOpen()
                         }}
                         onMouseLeave={handleChangeOpen}

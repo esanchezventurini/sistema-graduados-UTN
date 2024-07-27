@@ -15,6 +15,7 @@ import {
 import { SnackbarKey, SnackbarProvider } from 'notistack'
 import { AuthContext as AuthProvider } from '../context/AuthContext'
 import { CloseSnackbarButton } from '../helpers/utils'
+import RecoverPasswordProvider from '../context/RecoverPasswordContext'
 
 function App() {
     const theme = createTheme({
@@ -67,29 +68,30 @@ function App() {
                     action={sanckbarAction}
                 >
                     <AuthProvider>
-                        <BrowserRouter>
-                            <Navbar />
-                            <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
-                                <Sidebar />
-                                <div
-                                    className={`w-full flex justify-start items-start p-10 pt-[28px] overflow-auto`}
-                                >
-                                    <Routes>
-                                        {publicRoutes.map((route) => (
-                                            <Route
-                                                key={route.path}
-                                                path={route.path}
-                                                element={route.element}
-                                            />
-                                        ))}
-                                        {privateRoutes.map((route) => (
-                                            <Route
-                                                key={route.path}
-                                                path={route.path}
-                                                element={route.element}
-                                            />
-                                        ))}
-                                        {/* <Route element={<AuthOutlet fallbackPath="/login" />}>
+                        <RecoverPasswordProvider>
+                            <BrowserRouter>
+                                <Navbar />
+                                <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
+                                    <Sidebar />
+                                    <div
+                                        className={`w-full flex justify-start items-start p-10 pt-[28px] overflow-auto`}
+                                    >
+                                        <Routes>
+                                            {publicRoutes.map((route) => (
+                                                <Route
+                                                    key={route.path}
+                                                    path={route.path}
+                                                    element={route.element}
+                                                />
+                                            ))}
+                                            {privateRoutes.map((route) => (
+                                                <Route
+                                                    key={route.path}
+                                                    path={route.path}
+                                                    element={route.element}
+                                                />
+                                            ))}
+                                            {/* <Route element={<AuthOutlet fallbackPath="/login" />}>
                                             {privateRoutes.map((route) => (
                                                 <Route
                                                     key={route.path}
@@ -104,10 +106,11 @@ function App() {
                                                 />
                                             ))}
                                         </Route> */}
-                                    </Routes>
+                                        </Routes>
+                                    </div>
                                 </div>
-                            </div>
-                        </BrowserRouter>
+                            </BrowserRouter>
+                        </RecoverPasswordProvider>
                     </AuthProvider>
                 </SnackbarProvider>
             </ThemeProvider>

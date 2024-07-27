@@ -6,17 +6,22 @@ import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { validateEmail } from '../../helpers/utils'
+import RecoverPasswordService from '../../services/RecoverPasswordService'
+import { useSnackbar } from 'notistack'
+import useRecoverPassword from '../../hooks/useRecoverPassword'
 
 const RecoverPasswordPage = () => {
-    const [email, setEmail] = useState<string>('')
+    const [userEmail, setUserEmail] = useState<string>('')
     const [error, setError] = useState<string>('')
     const navigate = useNavigate()
+    const { enqueueSnackbar } = useSnackbar()
+    const { setEmail } = useRecoverPassword()
 
     const validateInfo = () => {
         const newError =
-            email === ''
+            userEmail === ''
                 ? 'Complete este campo.'
-                : !validateEmail(email)
+                : !validateEmail(userEmail)
                   ? 'El email ingresado no es válido.'
                   : ''
 
@@ -25,11 +30,19 @@ const RecoverPasswordPage = () => {
         return newError === ''
     }
 
-    const handleRecoverPassword = () => {
+    const handleRecoverPassword = async () => {
         if (!validateInfo()) return
 
-        //send email to backend
-        navigate(AppRoutes.recovery.code)
+        const response = await new RecoverPasswordService().forgotPassword(userEmail)
+        if (response.status === 200) {
+            setEmail(userEmail)
+            navigate(AppRoutes.recovery.code)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
     }
 
     return (
@@ -55,8 +68,8 @@ const RecoverPasswordPage = () => {
                     label="Email"
                     placeholder="Ingrese su email"
                     name="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    value={userEmail}
+                    onChange={(e) => setUserEmail(e.target.value)}
                     errorText={error}
                 />
             </div>
