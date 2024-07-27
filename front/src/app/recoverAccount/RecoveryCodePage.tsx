@@ -5,27 +5,40 @@ import CustomButton from '../../components/Button'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
+import RecoverPasswordService from '../../services/RecoverPasswordService'
+import { useSnackbar } from 'notistack'
+import useRecoverPassword from '../../hooks/useRecoverPassword'
 
 const RecoveryCodePage = () => {
-    const [code, setCode] = useState<string>('')
+    const [userCode, setUserCode] = useState<string>('')
     const [error, setError] = useState<string>('')
     const navigate = useNavigate()
+    const { enqueueSnackbar } = useSnackbar()
+    const { email, setCode } = useRecoverPassword()
 
     const validateInfo = () => {
         const regex: RegExp = /^\d{6}$/
 
-        const newError = !regex.test(code) ? 'El código no es válido' : ''
+        const newError = !regex.test(userCode) ? 'El código no es válido' : ''
 
         setError(newError)
 
         return newError === ''
     }
 
-    const handleSendCode = () => {
+    const handleSendCode = async () => {
         if (!validateInfo()) return
 
-        //send code to backend
-        navigate(AppRoutes.recovery.newPassword)
+        const response = await new RecoverPasswordService().resetPassword(email, userCode)
+        if (response.status === 200) {
+            setCode(userCode)
+            navigate(AppRoutes.recovery.newPassword)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
     }
 
     return (
@@ -53,13 +66,13 @@ const RecoveryCodePage = () => {
                     placeholder="Ingrese el código"
                     name="code"
                     inputProps={{ maxLength: 6 }}
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
+                    value={userCode}
+                    onChange={(e) => setUserCode(e.target.value)}
                     errorText={error}
                 />
             </div>
             <CustomButton
-                disabled={code.length < 6}
+                disabled={userCode.length < 6}
                 text="Ingresar"
                 className="w-full mt-6"
                 onClick={handleSendCode}
