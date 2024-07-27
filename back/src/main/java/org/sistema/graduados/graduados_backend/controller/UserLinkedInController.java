@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.controller;
 
 import jakarta.validation.Valid;
+import org.sistema.graduados.graduados_backend.dto.LinkedInLoginDTO;
 import org.sistema.graduados.graduados_backend.dto.UserLinkedInResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,8 +28,8 @@ public class UserLinkedInController {
             consumes = APPLICATION_JSON_VALUE,
             produces = APPLICATION_JSON_VALUE
     )
-    ResponseEntity<UserLinkedInResponseDTO> addLinkedInUser(@RequestBody @Valid String code) {
-        var userProfile = userLinkedInService.getLinkedInUser(code);
+    ResponseEntity<UserLinkedInResponseDTO> addLinkedInUser(@RequestBody @Valid LinkedInLoginDTO linkedInLoginDTO) {
+        var userProfile = userLinkedInService.getLinkedInUser(linkedInLoginDTO.getCode());
         if(userProfile == null) {
             return ResponseEntity.internalServerError().build();
         }
