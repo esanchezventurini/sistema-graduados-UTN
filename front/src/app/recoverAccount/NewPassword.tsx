@@ -53,7 +53,7 @@ const Content = () => (
     </div>
 )
 
-const NewPasswordPage = () => {
+const NewPassword = () => {
     const [info, setInfo] = useState<FormInterface>(DEFAULT_INFO)
     const [errors, setErrors] = useState<FormInterface>(DEFAULT_INFO)
     const [open, setOpen] = useState<boolean>(false)
@@ -169,7 +169,7 @@ const NewPasswordPage = () => {
                     />
                 </div>
                 <CustomButton
-                    text="Ingresar"
+                    text="Confirmar"
                     className="w-full mt-4"
                     onClick={handleConfirmPassword}
                 />
@@ -184,4 +184,4 @@ const NewPasswordPage = () => {
     )
 }
 
-export default NewPasswordPage
+export default NewPassword

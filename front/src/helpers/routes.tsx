@@ -3,11 +3,7 @@ export const AppRoutes = {
     home: '/home',
     login: '/login',
     register: '/register',
-    recovery: {
-        password: '/recover-password',
-        code: '/recovery-code',
-        newPassword: '/new-password',
-    },
+    recoverPassword: '/recover-password',
 }
 
 export const ApiRoutes = {

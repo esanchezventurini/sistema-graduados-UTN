@@ -1,38 +1,44 @@
 import { Divider } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
-import CustomButton from '../../components/Button'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { AppRoutes } from '../../helpers/routes'
+import CustomButton from '../../components/Button'
+import { validateEmail } from '../../helpers/utils'
 import RecoverPasswordService from '../../services/RecoverPasswordService'
 import { useSnackbar } from 'notistack'
 import useRecoverPassword from '../../hooks/useRecoverPassword'
+import { RecoverAccountPage } from './RecoverPasswordPage'
 
-const RecoveryCodePage = () => {
-    const [userCode, setUserCode] = useState<string>('')
+interface Props {
+    handleContinue: (page: RecoverAccountPage) => void
+}
+
+const ForgotPassword = ({ handleContinue }: Props) => {
+    const [userEmail, setUserEmail] = useState<string>('')
     const [error, setError] = useState<string>('')
-    const navigate = useNavigate()
     const { enqueueSnackbar } = useSnackbar()
-    const { email, setCode } = useRecoverPassword()
+    const { setEmail } = useRecoverPassword()
 
     const validateInfo = () => {
-        const regex: RegExp = /^\d{6}$/
-
-        const newError = !regex.test(userCode) ? 'El código no es válido' : ''
+        const newError =
+            userEmail === ''
+                ? 'Complete este campo.'
+                : !validateEmail(userEmail)
+                  ? 'El email ingresado no es válido.'
+                  : ''
 
         setError(newError)
 
         return newError === ''
     }
 
-    const handleSendCode = async () => {
+    const handleRecoverPassword = async () => {
         if (!validateInfo()) return
 
-        const response = await new RecoverPasswordService().resetPassword(email, userCode)
+        const response = await new RecoverPasswordService().forgotPassword(userEmail)
         if (response.status === 200) {
-            setCode(userCode)
-            navigate(AppRoutes.recovery.newPassword)
+            setEmail(userEmail)
+            handleContinue(RecoverAccountPage.RECOVERY_CODE)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
@@ -57,28 +63,26 @@ const RecoveryCodePage = () => {
             <Divider />
             <div className="flex flex-col gap-6 mt-8">
                 <span className="text-primary text-base">
-                    Ingresa el código de verificación que enviamos a tu dirección de correo
-                    electrónico
+                    Ingresa tu dirección de correo electrónico para que podamos enviarte un código
                 </span>
                 <CustomInput
                     type="text"
-                    label="Código de verificación"
-                    placeholder="Ingrese el código"
-                    name="code"
-                    inputProps={{ maxLength: 6 }}
-                    value={userCode}
-                    onChange={(e) => setUserCode(e.target.value)}
+                    label="Email"
+                    placeholder="Ingrese su email"
+                    name="email"
+                    value={userEmail}
+                    onChange={(e) => setUserEmail(e.target.value)}
                     errorText={error}
                 />
             </div>
             <CustomButton
-                disabled={userCode.length < 6}
-                text="Ingresar"
+                text="Enviar"
                 className="w-full mt-6"
-                onClick={handleSendCode}
+                onClick={handleRecoverPassword}
+                disabled={userEmail.length === 0}
             />
         </CustomPaper>
     )
 }
 
-export default RecoveryCodePage
+export default ForgotPassword
