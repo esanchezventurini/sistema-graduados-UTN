@@ -10,16 +10,16 @@ class RecoverPasswordService {
     }
 
     resetPassword = async (email: string, code: string) => {
-        return fetchApi(`${baseUrl}`, {
+        return fetchApi(`${baseUrl}/checkResetPassword`, {
             method: 'POST',
-            body: JSON.stringify({ email, code }),
+            body: JSON.stringify({ email, token: code }),
         })
     }
 
     updatePassword = async (email: string, code: string, newPassword: string) => {
-        return fetchApi(`${baseUrl}/checkResetPassword`, {
+        return fetchApi(`${baseUrl}`, {
             method: 'PATCH',
-            body: JSON.stringify({ email, code, newPassword }),
+            body: JSON.stringify({ email, token: code, newPassword }),
         })
     }
 }
