@@ -1,16 +1,15 @@
 import './App.css'
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom'
 import { StyledEngineProvider, ThemeProvider, createTheme } from '@mui/material'
-import HomePage from './home/HomePage'
-import LoginPage from './login/LoginPage'
 import Navbar from '../components/Navbar'
 import Sidebar from '../components/Sidebar'
 import { AppRoutes } from '../helpers/routes'
-import RegisterPage from './register/RegisterPage'
-import { SnackbarProvider } from 'notistack'
-import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
+import { HomePage, LoginPage, RegisterPage } from '.'
+import { SnackbarKey, SnackbarProvider } from 'notistack'
 import { AuthContext as AuthProvider } from '../context/AuthContext'
 import { CloseSnackbarButton } from '../helpers/utils'
+import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
+import RecoverPasswordPage from './recoverAccount/RecoverPasswordPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -34,6 +33,10 @@ function App() {
             path: AppRoutes.register,
             element: <RegisterPage />,
         },
+        {
+            path: AppRoutes.recoverPassword,
+            element: <RecoverPasswordPage />,
+        },
     ]
 
     const privateRoutes = [
@@ -43,12 +46,14 @@ function App() {
         },
     ]
 
+    const sanckbarAction = (bar: SnackbarKey) => <CloseSnackbarButton bar={bar} />
+
     return (
         <StyledEngineProvider injectFirst>
             <ThemeProvider theme={theme}>
                 <SnackbarProvider
                     maxSnack={10}
-                    action={(bar) => <CloseSnackbarButton bar={bar} />}
+                    action={sanckbarAction}
                 >
                     <AuthProvider>
                         <BrowserRouter>

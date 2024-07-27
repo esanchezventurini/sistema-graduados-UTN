@@ -14,7 +14,7 @@ class AuthService {
     }
 
     registerUser = async (info: TRegisterFullInfo) => {
-        return fetchApi(`${baseUrl}${ApiRoutes.auth.register}`, {
+        return fetchApi(`${baseUrl}`, {
             method: 'POST',
             body: JSON.stringify(new RegisterInfoDTO(info)),
         })

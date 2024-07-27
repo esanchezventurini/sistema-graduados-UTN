@@ -8,7 +8,7 @@ import { MouseEvent, useState } from 'react'
 
 const Navbar = () => {
     const { pathname } = useLocation()
-    const hiddenAt = ['login', 'register']
+    const hiddenAt = ['login', 'register', 'recover-password', 'recovery-code', 'new-password']
 
     const showNavbar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))
