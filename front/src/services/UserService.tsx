@@ -10,6 +10,12 @@ class UserService {
         })
     }
 
+    getAllUsers = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.getAll}`, {
+            method: 'GET',
+        })
+    }
+
     pruebaCSRF = async () => {
         return fetchApi(`${baseUrl}/prueba`, {
             method: 'POST',

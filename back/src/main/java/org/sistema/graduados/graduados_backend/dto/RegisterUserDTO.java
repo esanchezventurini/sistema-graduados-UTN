@@ -25,11 +25,15 @@ public class RegisterUserDTO {
     @Size(min = 8, max = 40)
     private String password;
 
+    @NotBlank
+    @Size(min = 8, max = 8)
+    private String dni;
+
     @NotNull
     private LocalDate dateOfBirth;
 
     @NotBlank
-    @Size(min = 8, max = 10)
+    @Size(min = 6, max = 20)
     private String phone;
 
     @NotBlank
@@ -79,11 +83,11 @@ public class RegisterUserDTO {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public @NotBlank @Size(min = 8, max = 10) String getPhone() {
+    public @NotBlank @Size(min = 6, max = 20) String getPhone() {
         return phone;
     }
 
-    public void setPhone(@NotBlank @Size(min = 8, max = 10) String phone) {
+    public void setPhone(@NotBlank @Size(min = 6, max = 20) String phone) {
         this.phone = phone;
     }
 
@@ -109,5 +113,13 @@ public class RegisterUserDTO {
 
     public void setWorkHistories(List<WorkHistory> workHistories) {
         this.workHistories = workHistories;
+    }
+
+    public @NotBlank @Size(min = 8, max = 8) String getDni() {
+        return dni;
+    }
+
+    public void setDni(@NotBlank @Size(min = 8, max = 8) String dni) {
+        this.dni = dni;
     }
 }

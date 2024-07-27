@@ -18,7 +18,7 @@ import { AuthContext as AuthProvider } from '../context/AuthContext'
 import { CloseSnackbarButton } from '../helpers/utils'
 
 function App() {
-    const navbarHeight = '64px'
+    const navbarHeight = 'pb-[64px]'
 
     const theme = createTheme({
         typography: {
@@ -75,7 +75,7 @@ function App() {
                             <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
                                 <Sidebar />
                                 <div
-                                    className={`w-full flex justify-start items-start p-10 overflow-auto mb-[${navbarHeight}]`}
+                                    className={`w-full flex justify-start items-start p-10 pt-[28px] overflow-auto`}
                                 >
                                     <Routes>
                                         {publicRoutes.map((route) => (
@@ -85,22 +85,21 @@ function App() {
                                                 element={route.element}
                                             />
                                         ))}
-                                        {privateRoutes.map((route) => (
-                                            <Route
-                                                key={route.path}
-                                                path={route.path}
-                                                element={route.element}
-                                            />
-                                        ))}
-                                        {/* <Route element={<AuthOutlet fallbackPath="/login" />}>
+                                        <Route element={<AuthOutlet fallbackPath="/login" />}>
                                             {privateRoutes.map((route) => (
                                                 <Route
                                                     key={route.path}
                                                     path={route.path}
-                                                    element={route.element}
+                                                    element={
+                                                        <div
+                                                            className={`w-full flex justify-start items-start ${navbarHeight}`}
+                                                        >
+                                                            {route.element}
+                                                        </div>
+                                                    }
                                                 />
                                             ))}
-                                        </Route> */}
+                                        </Route>
                                     </Routes>
                                 </div>
                             </div>

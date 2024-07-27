@@ -28,6 +28,10 @@ public class User implements UserDetails {
 
     private String password;
 
+    private String dni;
+
+    private Boolean admin;
+
     private String userLinkedInId;
 
     private LocalDate dateOfBirth;
@@ -42,19 +46,21 @@ public class User implements UserDetails {
 
     public User() {}
 
-    public User(String firstName, String lastName, String picture, String email,
+    public User(String firstName, String lastName, String picture, String email, String dni,
                 String userLinkedInId,LocalDate dateOfBirth, String phone, String region,
                 List<EducationalHistory> educationalHistories, List<WorkHistory> workHistories) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
         this.email = email;
+        this.dni = dni;
         this.userLinkedInId = userLinkedInId;
         this.dateOfBirth = dateOfBirth;
         this.phone = phone;
         this.region = region;
         this.educationalHistories = educationalHistories;
         this.workHistories = workHistories;
+        this.admin= false;
     }
 
     public String getFirstName() {
@@ -181,5 +187,25 @@ public class User implements UserDetails {
 
     public void setWorkHistories(List<WorkHistory> workHistories) {
         this.workHistories = workHistories;
+    }
+
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
+
+    public String getDni() {
+        return dni;
+    }
+
+    public void setDni(String dni) {
+        this.dni = dni;
+    }
+
+    public Boolean getAdmin() {
+        return admin;
+    }
+
+    public void setAdmin(Boolean admin) {
+        this.admin = admin;
     }
 }

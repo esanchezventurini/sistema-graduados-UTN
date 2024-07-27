@@ -14,4 +14,5 @@ public interface UserService {
     UserResponseDTO getCurrentUser();
     UserResponseDTO createUser(RegisterUserDTO userCreateDTO);
     User authenticate(LoginUserDTO loginUserDTO);
+    void updatePassword(String email, String newPassword);
 }

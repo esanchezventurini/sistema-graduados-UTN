@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CustomSelect, CustomSelectMultiple } from '../../components/Select'
 import CustomDropdown from '../../components/Dropdown'
 
-type ExampleType = {
+interface ExampleType {
     id: number
     name: string
     date: Date

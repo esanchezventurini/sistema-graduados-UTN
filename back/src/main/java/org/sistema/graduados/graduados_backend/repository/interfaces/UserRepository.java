@@ -12,4 +12,5 @@ public interface UserRepository extends MongoRepository<User,String> {
     //TODO: cambiar por Optional«Usuer»
     User findByUserLinkedInId(String userLinkedinId);
     Optional<User> findByEmail(String email);
+    Optional<User> findByDni(String dni);
 }

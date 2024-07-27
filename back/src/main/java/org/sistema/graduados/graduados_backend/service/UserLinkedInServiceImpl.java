@@ -61,6 +61,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                     userProfile.getFamilyName(),
                     userProfile.getPicture(),
                     userProfile.getEmail(),
+                    null,
                     userProfile.getUserId(),
                     null,
                     null,

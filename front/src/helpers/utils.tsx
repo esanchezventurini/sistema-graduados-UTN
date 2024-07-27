@@ -15,6 +15,22 @@ export const dateFormatter = (input: Date) => {
     return `${date}/${month}/${year}`
 }
 
+export const formatDateStringToLocalDate = (input: string) => {
+    const year = input.substring(6, 10)
+    const month = input.substring(3, 5)
+    const day = input.substring(0, 2)
+
+    return `${year}-${month}-${day}`
+}
+
+export const dateParser: (dateDD_MM_YYYY: string) => Date = (dateDD_MM_YYYY) => {
+    const year = parseInt(dateDD_MM_YYYY.substring(6, 10), 10)
+    const month = parseInt(dateDD_MM_YYYY.substring(3, 5), 10) - 1
+    const day = parseInt(dateDD_MM_YYYY.substring(0, 2), 10)
+
+    return new Date(year, month, day)
+}
+
 export const validateEmail = (email: string) =>
     email
         .toLowerCase()
@@ -42,7 +58,7 @@ export const CloseSnackbarButton = ({ key }: { key: SnackbarKey }) => {
     const { closeSnackbar } = useSnackbar()
     return (
         <Button
-            onClick={() => closeSnackbar(key)}
+            onClick={() => closeSnackbar(bar)}
             className="absolute left-0 top-0 w-full h-full"
         />
     )
