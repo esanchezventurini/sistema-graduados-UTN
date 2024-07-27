@@ -18,6 +18,10 @@ public class UserResponseDTO {
 
     private String email;
 
+    private String dni;
+
+    private Boolean admin;
+
     private String userLinkedinId;
 
     private LocalDate dateOfBirth;
@@ -112,5 +116,21 @@ public class UserResponseDTO {
 
     public void setWorkHistories(List<WorkHistory> workHistories) {
         this.workHistories = workHistories;
+    }
+
+    public String getDni() {
+        return dni;
+    }
+
+    public void setDni(String dni) {
+        this.dni = dni;
+    }
+
+    public boolean isAdmin() {
+        return admin;
+    }
+
+    public void setAdmin(boolean admin) {
+        this.admin = admin;
     }
 }

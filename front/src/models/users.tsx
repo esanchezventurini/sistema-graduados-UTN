@@ -4,6 +4,8 @@ export interface UserDTO {
     lastName: string
     picture: string
     email: string
+    dni: String
+    admin: boolean
     userLinkedinId: string
     dateOfBirth: Date
     phone: string
