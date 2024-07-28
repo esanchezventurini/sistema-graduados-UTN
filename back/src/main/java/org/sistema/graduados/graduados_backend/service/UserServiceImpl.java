@@ -39,12 +39,15 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponseDTO getCurrentUser() {
+    public UserResponseDTO getCurrentUserDTO() {
+        return mapper.map(getCurrentUser(), UserResponseDTO.class);
+    }
+
+    @Override
+    public User getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        User currentUser = (User) authentication.getPrincipal();
-
-        return mapper.map(currentUser, UserResponseDTO.class);
+        return (User) authentication.getPrincipal();
     }
 
     @Override
@@ -85,7 +88,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public boolean currentUserIsAdmin() {
-        var currentUser = getCurrentUser();
+        var currentUser = getCurrentUserDTO();
 
         return currentUser.isAdmin();
     }

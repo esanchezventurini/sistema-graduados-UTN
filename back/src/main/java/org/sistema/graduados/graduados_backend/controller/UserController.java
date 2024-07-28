@@ -33,7 +33,7 @@ public class UserController {
 
     @GetMapping("/me")
     ResponseEntity<UserResponseDTO> authenticatedUser() {
-        var currentUser = userService.getCurrentUser();
+        var currentUser = userService.getCurrentUserDTO();
 
         return ResponseEntity.ok(currentUser);
     }

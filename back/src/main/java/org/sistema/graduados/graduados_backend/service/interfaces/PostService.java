@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.service.interfaces;
 
+import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 
@@ -9,7 +10,7 @@ public interface PostService {
     List<Post> getPostsByStatus(PostStatus status);
     void approvePost(String postId);
     void rejectPost(String postId);
-    void createPost(String postId);
+    Post createPost(CreatePostDTO post);
     void likePost(String postId);
     void dislikePost(String postId);
 }

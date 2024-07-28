@@ -1,15 +1,12 @@
 package org.sistema.graduados.graduados_backend.controller;
 
+import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
-import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -38,5 +35,12 @@ public class PostController {
         var pendingPosts = postService.getPostsByStatus(PostStatus.PUBLISHED);
 
         return ResponseEntity.ok(pendingPosts);
+    }
+
+    @PostMapping()
+    ResponseEntity<Post> createPost(@RequestBody CreatePostDTO post) {
+        var createdPost = postService.createPost(post);
+
+        return ResponseEntity.ok(createdPost);
     }
 }

@@ -5,6 +5,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -31,6 +32,17 @@ public class Post {
     private Integer status;
 
     public Post() { }
+
+    public Post(String title, String content, String image, User author, Date dateCreated, Integer status) {
+        this.title = title;
+        this.content = content;
+        this.image = image;
+        this.author = author;
+        this.dateCreated = dateCreated;
+        this.comments = new ArrayList<>();
+        this.likes = new ArrayList<>();
+        this.status = status;
+    }
 
     public String getId() {
         return id;
