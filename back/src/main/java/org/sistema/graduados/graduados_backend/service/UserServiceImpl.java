@@ -1,15 +1,12 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
-import org.sistema.graduados.graduados_backend.dto.login.LoginUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.model.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -24,15 +21,12 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final ModelMapper mapper;
     private final PasswordEncoder passwordEncoder;
-    private final AuthenticationManager authenticationManager;
 
     @Autowired
     public UserServiceImpl(UserRepository userRepository,
-                           AuthenticationManager authenticationManager,
                            PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.mapper = new ModelMapper();
-        this.authenticationManager = authenticationManager;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -63,19 +57,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User authenticate(LoginUserDTO loginUserDTO) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        loginUserDTO.getEmail(),
-                        loginUserDTO.getPassword()
-                )
-        );
-
-        return userRepository.findByEmail(loginUserDTO.getEmail())
-                .orElseThrow();
-    }
-
-    @Override
     public void updatePassword(String email, String newPassword) {
         var user = userRepository.findByEmail(email).orElseThrow();
         user.setPassword(passwordEncoder.encode(newPassword));
@@ -100,5 +81,12 @@ public class UserServiceImpl implements UserService {
         if (userDniExists.isPresent()) {
             throw new RuntimeException("An account with this DNI already exists");
         }
+    }
+
+    @Override
+    public boolean currentUserIsAdmin() {
+        var currentUser = getCurrentUser();
+
+        return currentUser.isAdmin();
     }
 }

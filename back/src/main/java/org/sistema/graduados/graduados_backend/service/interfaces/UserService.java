@@ -13,6 +13,6 @@ public interface UserService {
     List<UserResponseDTO> getUsers();
     UserResponseDTO getCurrentUser();
     UserResponseDTO createUser(RegisterUserDTO userCreateDTO);
-    User authenticate(LoginUserDTO loginUserDTO);
     void updatePassword(String email, String newPassword);
+    boolean currentUserIsAdmin();
 }
