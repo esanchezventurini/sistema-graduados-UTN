@@ -1,12 +1,12 @@
 package org.sistema.graduados.graduados_backend.dto.posts;
 
-public class CreateCommentDTO {
+public class CommentDTO {
     private String content;
 
-    public CreateCommentDTO() {
+    public CommentDTO() {
     }
 
-    public CreateCommentDTO(String content) {
+    public CommentDTO(String content) {
         this.content = content;
     }
 

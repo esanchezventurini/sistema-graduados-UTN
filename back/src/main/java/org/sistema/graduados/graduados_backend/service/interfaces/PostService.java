@@ -15,4 +15,6 @@ public interface PostService {
     void likePost(String postId);
     void undoLikePost(String postId);
     Comment addComment(String postId, String commentContent);
+    Comment editComment(String postId, String commentId, String commentContent);
+    void deleteComment(String postId, String commentId);
 }

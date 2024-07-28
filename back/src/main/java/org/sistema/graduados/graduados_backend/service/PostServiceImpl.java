@@ -124,7 +124,7 @@ public class PostServiceImpl implements PostService {
         var comment = new Comment(user, commentContent, new Date());
 
         try {
-            Post post = postRepository
+            var post = postRepository
                     .findById(postId)
                     .get();
 
@@ -135,6 +135,71 @@ public class PostServiceImpl implements PostService {
             return comment;
         } catch (OptimisticLockingFailureException ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error adding comment to post: " + ex.getMessage());
+            throw ex;
+        }
+    }
+
+    @Override
+    public Comment editComment(String postId, String commentId, String commentContent) {
+        var user = userService.getCurrentUser();
+
+        try {
+            var post = postRepository
+                    .findById(postId)
+                    .get();
+
+            var comment = post
+                    .getComments()
+                    .stream()
+                    .filter(x -> x.getId().equals(commentId))
+                    .findFirst();
+
+            if(comment.isEmpty() || !comment.get().getUser().getId().toString().equals(user.getId().toString())) {
+                throw new IllegalArgumentException("Comment not found or user is not the author");
+            }
+
+            var obtainedComment = comment.get();
+
+            obtainedComment.setContent(commentContent);
+            obtainedComment.setEdited(true);
+
+            var updatedComments = post
+                    .getComments()
+                    .stream()
+                    .map(x -> x.getId().equals(commentId) ? obtainedComment : x)
+                    .collect(Collectors.toList());
+
+            post.setComments(updatedComments);
+
+            postRepository.save(post);
+
+            return obtainedComment;
+        } catch (OptimisticLockingFailureException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error editing comment in post: " + ex.getMessage());
+            throw ex;
+        }
+    }
+
+    @Override
+    public void deleteComment(String postId, String commentId) {
+        var user = userService.getCurrentUser();
+
+        try {
+            var post = postRepository
+                    .findById(postId)
+                    .get();
+
+            var filteredComments = post
+                    .getComments()
+                    .stream()
+                    .filter(x -> !x.getId().equals(commentId) || !x.getUser().getId().equals(user.getId()))
+                    .toList();
+
+            post.setComments(filteredComments);
+
+            postRepository.save(post);
+        } catch (OptimisticLockingFailureException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error editing comment in post: " + ex.getMessage());
             throw ex;
         }
     }

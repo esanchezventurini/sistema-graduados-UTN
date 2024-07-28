@@ -1,7 +1,8 @@
 package org.sistema.graduados.graduados_backend.controller;
 
-import org.sistema.graduados.graduados_backend.dto.posts.CreateCommentDTO;
+import org.sistema.graduados.graduados_backend.dto.posts.CommentDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
+import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
@@ -56,7 +57,24 @@ public class PostController {
     }
 
     @PostMapping("/{postId}/comments")
-    void addComment(@PathVariable String postId, @RequestBody CreateCommentDTO comment) {
-        postService.addComment(postId, comment.getContent());
+    ResponseEntity<Comment> addComment(@PathVariable String postId, @RequestBody CommentDTO comment) {
+        var commentCreated = postService.addComment(postId, comment.getContent());
+
+        return ResponseEntity.ok(commentCreated);
+    }
+
+    @PatchMapping("/{postId}/comments/{commentId}")
+    ResponseEntity<Comment> editComment(@PathVariable String postId,
+                                        @PathVariable String commentId,
+                                        @RequestBody CommentDTO comment) {
+        var commentCreated = postService.editComment(postId, commentId, comment.getContent());
+
+        return ResponseEntity.ok(commentCreated);
+    }
+
+    @DeleteMapping("/{postId}/comments/{commentId}")
+    void deleteComment(@PathVariable String postId,
+                                        @PathVariable String commentId) {
+        postService.deleteComment(postId, commentId);
     }
 }
