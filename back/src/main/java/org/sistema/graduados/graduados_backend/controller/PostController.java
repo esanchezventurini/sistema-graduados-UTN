@@ -43,4 +43,14 @@ public class PostController {
 
         return ResponseEntity.ok(createdPost);
     }
+
+    @PostMapping("/{postId}/likes")
+    void likePost(@PathVariable String postId) {
+        postService.likePost(postId);
+    }
+
+    @DeleteMapping("/{postId}/likes")
+    void undoLikePost(@PathVariable String postId) {
+        postService.undoLikePost(postId);
+    }
 }

@@ -12,5 +12,5 @@ public interface PostService {
     void rejectPost(String postId);
     Post createPost(CreatePostDTO post);
     void likePost(String postId);
-    void dislikePost(String postId);
+    void undoLikePost(String postId);
 }

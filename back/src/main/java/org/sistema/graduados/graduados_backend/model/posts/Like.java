@@ -1,30 +1,24 @@
 package org.sistema.graduados.graduados_backend.model.posts;
 
+import org.sistema.graduados.graduados_backend.model.User;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+
 public class Like {
-    private String id;
-    private String userId;
+    @DBRef
+    private User user;
 
     public Like() {
     }
 
-    public Like(String id, String userId) {
-        this.id = id;
-        this.userId = userId;
+    public Like(User user) {
+        this.user = user;
     }
 
-    public String getId() {
-        return id;
+    public User getUser() {
+        return user;
     }
 
-    public String getUserId() {
-        return userId;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
 }

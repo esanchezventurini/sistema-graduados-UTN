@@ -1,24 +1,31 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import org.apache.juli.logging.Log;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
+import org.sistema.graduados.graduados_backend.model.posts.Like;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.repository.interfaces.PostRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 @Service
 public class PostServiceImpl implements PostService {
     private final PostRepository postRepository;
     private final UserService userService;
+    private final Logger logger;
 
     public PostServiceImpl(PostRepository postRepository, UserService userService) {
         this.postRepository = postRepository;
         this.userService = userService;
+        this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
     }
 
     @Override
@@ -61,11 +68,51 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void likePost(String postId) {
+        var currentUser = userService.getCurrentUser();
 
+        var like = new Like(currentUser);
+
+        try {
+            Post post = postRepository
+                    .findById(postId)
+                    .get();
+
+            if(post.getLikes()
+                    .stream()
+                    .anyMatch(x -> x.getUser().getId().equals(currentUser.getId()))) {
+                return;
+            }
+
+            post.getLikes().add(like);
+
+            postRepository.save(post);
+        } catch (OptimisticLockingFailureException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error liking post: " + ex.getMessage());
+            throw ex;
+        }
     }
 
     @Override
-    public void dislikePost(String postId) {
+    public void undoLikePost(String postId) {
+        var currentUser = userService.getCurrentUser();
 
+        try {
+            Post post = postRepository
+                    .findById(postId)
+                    .get();
+
+            var updatedLikes = post
+                    .getLikes()
+                    .stream()
+                    .filter(x -> !x.getUser().getId().equals(currentUser.getId()))
+                    .toList();
+
+            post.setLikes(updatedLikes);
+
+            postRepository.save(post);
+        } catch (OptimisticLockingFailureException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error liking post: " + ex.getMessage());
+            throw ex;
+        }
     }
 }
