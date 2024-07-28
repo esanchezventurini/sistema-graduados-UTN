@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.apache.juli.logging.Log;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
+import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Like;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
@@ -112,6 +113,28 @@ public class PostServiceImpl implements PostService {
             postRepository.save(post);
         } catch (OptimisticLockingFailureException ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error liking post: " + ex.getMessage());
+            throw ex;
+        }
+    }
+
+    @Override
+    public Comment addComment(String postId, String commentContent) {
+        var user = userService.getCurrentUser();
+
+        var comment = new Comment(user, commentContent, new Date());
+
+        try {
+            Post post = postRepository
+                    .findById(postId)
+                    .get();
+
+            post.getComments().add(comment);
+
+            postRepository.save(post);
+
+            return comment;
+        } catch (OptimisticLockingFailureException ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error adding comment to post: " + ex.getMessage());
             throw ex;
         }
     }

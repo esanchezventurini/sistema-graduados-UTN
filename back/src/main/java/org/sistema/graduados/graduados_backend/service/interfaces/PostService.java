@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.service.interfaces;
 
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
+import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 
@@ -13,4 +14,5 @@ public interface PostService {
     Post createPost(CreatePostDTO post);
     void likePost(String postId);
     void undoLikePost(String postId);
+    Comment addComment(String postId, String commentContent);
 }

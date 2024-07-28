@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
+import org.sistema.graduados.graduados_backend.dto.posts.CreateCommentDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
@@ -52,5 +53,10 @@ public class PostController {
     @DeleteMapping("/{postId}/likes")
     void undoLikePost(@PathVariable String postId) {
         postService.undoLikePost(postId);
+    }
+
+    @PostMapping("/{postId}/comments")
+    void addComment(@PathVariable String postId, @RequestBody CreateCommentDTO comment) {
+        postService.addComment(postId, comment.getContent());
     }
 }

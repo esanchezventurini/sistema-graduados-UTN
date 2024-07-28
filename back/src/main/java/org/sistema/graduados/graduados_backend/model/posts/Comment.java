@@ -1,17 +1,33 @@
 package org.sistema.graduados.graduados_backend.model.posts;
 
+import org.bson.types.ObjectId;
+import org.sistema.graduados.graduados_backend.model.User;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+
+import java.util.Date;
+
 public class Comment {
+    @Id
     private String id;
-    private String userId;
+
+    @DBRef
+    private User user;
+
     private String content;
+
+    private Date dateCreated;
+
+    private boolean edited;
 
     public Comment() {
     }
 
-    public Comment(String id, String userId, String content) {
-        this.id = id;
-        this.userId = userId;
+    public Comment(User user, String content, Date dateCreated) {
+        id = ObjectId.get().toHexString();
+        this.user = user;
         this.content = content;
+        this.dateCreated = dateCreated;
     }
 
     public String getContent() {
@@ -22,8 +38,8 @@ public class Comment {
         return id;
     }
 
-    public String getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
 
     public void setContent(String content) {
@@ -34,7 +50,7 @@ public class Comment {
         this.id = id;
     }
 
-    public void setUserId(String userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
 }
