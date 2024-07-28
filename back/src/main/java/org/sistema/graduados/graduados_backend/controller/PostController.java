@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping(
@@ -30,6 +29,13 @@ public class PostController {
     @GetMapping("/pending")
     ResponseEntity<List<Post>> getPendingPosts() {
         var pendingPosts = postService.getPostsByStatus(PostStatus.PENDING);
+
+        return ResponseEntity.ok(pendingPosts);
+    }
+
+    @GetMapping("/published")
+    ResponseEntity<List<Post>> getPublishedPosts() {
+        var pendingPosts = postService.getPostsByStatus(PostStatus.PUBLISHED);
 
         return ResponseEntity.ok(pendingPosts);
     }

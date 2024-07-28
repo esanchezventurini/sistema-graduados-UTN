@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.model.posts;
 
 import org.sistema.graduados.graduados_backend.model.User;
+import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -9,6 +10,7 @@ import java.util.List;
 
 @Document(collection = "posts")
 public class Post {
+    @Id
     private String id;
 
     private String title;
@@ -26,7 +28,7 @@ public class Post {
 
     private List<Like> likes;
 
-    PostStatus status;
+    private Integer status;
 
     public Post() { }
 
@@ -94,11 +96,11 @@ public class Post {
         this.likes = likes;
     }
 
-    public PostStatus getStatus() {
+    public Integer getStatus() {
         return status;
     }
 
-    public void setStatus(PostStatus status) {
+    public void setStatus(Integer status) {
         this.status = status;
     }
 }
