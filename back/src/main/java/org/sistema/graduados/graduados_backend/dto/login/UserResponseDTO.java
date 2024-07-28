@@ -1,4 +1,4 @@
-package org.sistema.graduados.graduados_backend.dto;
+package org.sistema.graduados.graduados_backend.dto.login;
 
 import org.bson.types.ObjectId;
 import org.sistema.graduados.graduados_backend.model.EducationalHistory;

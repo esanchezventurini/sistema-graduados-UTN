@@ -1,8 +1,8 @@
 package org.sistema.graduados.graduados_backend.controller;
 
 import jakarta.validation.Valid;
-import org.sistema.graduados.graduados_backend.dto.LinkedInLoginDTO;
-import org.sistema.graduados.graduados_backend.dto.UserLinkedInResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.linkedIn.LinkedInLoginDTO;
+import org.sistema.graduados.graduados_backend.dto.linkedIn.UserLinkedInResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

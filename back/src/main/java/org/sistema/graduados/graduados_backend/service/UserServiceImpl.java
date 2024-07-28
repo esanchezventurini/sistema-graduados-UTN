@@ -1,9 +1,9 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
-import org.sistema.graduados.graduados_backend.dto.LoginUserDTO;
-import org.sistema.graduados.graduados_backend.dto.RegisterUserDTO;
-import org.sistema.graduados.graduados_backend.dto.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.login.LoginUserDTO;
+import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
+import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.model.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;

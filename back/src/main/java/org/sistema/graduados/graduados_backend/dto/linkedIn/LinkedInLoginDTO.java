@@ -1,4 +1,4 @@
-package org.sistema.graduados.graduados_backend.dto;
+package org.sistema.graduados.graduados_backend.dto.linkedIn;
 
 public class LinkedInLoginDTO {
     private String code;

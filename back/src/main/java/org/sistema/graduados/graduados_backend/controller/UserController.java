@@ -1,7 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
-import org.sistema.graduados.graduados_backend.configuration.JwtService;
-import org.sistema.graduados.graduados_backend.dto.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
