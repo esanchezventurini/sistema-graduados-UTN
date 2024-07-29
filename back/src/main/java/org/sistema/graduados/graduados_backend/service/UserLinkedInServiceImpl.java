@@ -66,6 +66,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                     null,
                     null,
                     null,
+                    null,
                     new ArrayList<>(),
                     new ArrayList<>());
                     user = userRepository.insert(user);
@@ -75,7 +76,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
 
         String jwtToken = jwtService.generateToken(user);
 
-        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime());
+        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(), user.getPicture(), user.getFullName());
 
         var userResponseDto = mapper.map(user, UserResponseDTO.class);
 

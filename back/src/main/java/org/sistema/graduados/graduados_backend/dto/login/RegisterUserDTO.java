@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.sistema.graduados.graduados_backend.model.Country;
 import org.sistema.graduados.graduados_backend.model.EducationalHistory;
 import org.sistema.graduados.graduados_backend.model.WorkHistory;
 
@@ -29,6 +30,8 @@ public class RegisterUserDTO {
     @Size(min = 8, max = 8)
     private String dni;
 
+    private String picture;
+
     @NotNull
     private LocalDate dateOfBirth;
 
@@ -36,8 +39,11 @@ public class RegisterUserDTO {
     @Size(min = 6, max = 20)
     private String phone;
 
-    @NotBlank
-    private String region;
+    @NotNull
+    private Country nationality;
+
+    @NotNull
+    private Boolean livesAbroad;
 
     private List<EducationalHistory> educationalHistories;
 
@@ -91,12 +97,20 @@ public class RegisterUserDTO {
         this.phone = phone;
     }
 
-    public @NotBlank String getRegion() {
-        return region;
+    public @NotNull Country getNationality() {
+        return nationality;
     }
 
-    public void setRegion(@NotBlank String region) {
-        this.region = region;
+    public void setNationality(@NotNull Country nationality) {
+        this.nationality = nationality;
+    }
+
+    public @NotNull Boolean getLivesAbroad() {
+        return livesAbroad;
+    }
+
+    public void setLivesAbroad(@NotNull Boolean livesAbroad) {
+        this.livesAbroad = livesAbroad;
     }
 
     public List<EducationalHistory> getEducationalHistories() {
@@ -121,5 +135,13 @@ public class RegisterUserDTO {
 
     public void setDni(@NotBlank @Size(min = 8, max = 8) String dni) {
         this.dni = dni;
+    }
+
+    public String getPicture() {
+        return picture;
+    }
+
+    public void setPicture(String picture) {
+        this.picture = picture;
     }
 }

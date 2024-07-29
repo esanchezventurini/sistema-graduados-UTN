@@ -7,6 +7,8 @@ import org.sistema.graduados.graduados_backend.dto.login.LoginUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.AuthenticationService;
+import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceRequest;
+import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +33,11 @@ public class AuthController {
         this.authenticationService = authenticationService;
     }
 
+    @GetMapping()
+    public ResponseEntity<VerifyAccountExistenceResponse> verifyExistence(VerifyAccountExistenceRequest request) {
+        return ResponseEntity.ok(userService.verifyExistence(request.getEmail(), request.getDni()));
+    }
+
     @PostMapping()
     public ResponseEntity<UserResponseDTO> registerUser(@RequestBody @Valid RegisterUserDTO user) {
         return ResponseEntity.ok(userService.createUser(user));
@@ -42,7 +49,7 @@ public class AuthController {
 
         String jwtToken = jwtService.generateToken(authenticatedUser);
 
-        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime());
+        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(), authenticatedUser.getPicture(), authenticatedUser.getFullName());
 
         return ResponseEntity.ok(loginResponse);
     }

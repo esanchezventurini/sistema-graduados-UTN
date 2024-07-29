@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import RecoverPasswordProvider from '../../context/RecoverPasswordContext'
+import useSignOut from 'react-auth-kit/hooks/useSignOut'
 import ForgotPassword from './ForgotPassword'
 import RecoveryCode from './RecoveryCode'
 import NewPassword from './NewPassword'
@@ -12,6 +13,11 @@ export enum RecoverAccountPage {
 
 const RecoverPasswordPage = () => {
     const [page, setPage] = useState<RecoverAccountPage>(RecoverAccountPage.FORGOT_PASSWORD)
+    const signOut = useSignOut()
+
+    useEffect(() => {
+        signOut()
+    }, [signOut])
 
     const renderPage = () => {
         switch (page) {
