@@ -1,6 +1,7 @@
 import { Country } from '../helpers/enums'
 import { formatDateStringToLocalDate } from '../helpers/utils'
 import { TEducationalInfo, TProfessionalInfo, TRegisterFullInfo } from '../hooks/useFormRegister'
+import { UserDTO } from './users'
 
 export interface AuthenticatedUserData {
     picture: string
@@ -12,6 +13,12 @@ export interface LoginResponse {
     expiresIn: number
     picture: string
     fullName: string
+}
+
+export interface LinkedInLoginResponse {
+    isNewUser: boolean
+    loginResponseDTO: LoginResponse
+    userResponseDTO: UserDTO
 }
 
 class ProfessionalInfoDTO {
