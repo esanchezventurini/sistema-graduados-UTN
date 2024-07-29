@@ -21,14 +21,14 @@ public class WorkHistory {
 
     private Boolean currentJob;
 
-    private String employerCountry;
+    private Country employerCountry;
 
     private String description;
 
     public WorkHistory() {
     }
 
-    public WorkHistory(String employerName, String jobTitle, LocalDate startDate, LocalDate endDate, Boolean currentJob, String employerCountry, String description) {
+    public WorkHistory(String employerName, String jobTitle, LocalDate startDate, LocalDate endDate, Boolean currentJob, Country employerCountry, String description) {
         this.employerName = employerName;
         this.jobTitle = jobTitle;
         this.startDate = startDate;
@@ -78,11 +78,11 @@ public class WorkHistory {
         this.currentJob = currentJob;
     }
 
-    public String getEmployerCountry() {
+    public Country getEmployerCountry() {
         return employerCountry;
     }
 
-    public void setEmployerCountry(String employerCountry) {
+    public void setEmployerCountry(Country employerCountry) {
         this.employerCountry = employerCountry;
     }
 

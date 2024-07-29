@@ -10,12 +10,14 @@ export interface TRegisterFullInfo {
 
 export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
     email: '',
+    dni: '',
     password: '',
     repeatPassword: '',
 }
 
 export interface TRegisterInfo extends TRegisterFormInfo {
     email: string
+    dni: string
     password: string
     repeatPassword: string
 }
@@ -23,20 +25,20 @@ export interface TRegisterInfo extends TRegisterFormInfo {
 export const DEFAULT_PERSONAL_INFO = {
     firstName: '',
     lastName: '',
-    dni: '',
     birthdate: '',
     phone: '',
-    residence: '',
+    nationality: 'Argentina',
+    livesAbroad: false,
     image: '',
 }
 
 export interface TPersonalInfo extends TRegisterFormInfo {
     firstName: string
     lastName: string
-    dni: string
     birthdate: string
     phone: string
-    residence: string
+    nationality: string
+    livesAbroad: boolean
     image: string
 }
 
@@ -48,7 +50,7 @@ export const DEFAULT_PROFESSIONAL_INFO: TProfessionalInfo = {
     endingDate: '',
     responsabilities: '',
     achievements: '',
-    country: '',
+    country: 'Argentina',
 }
 
 export interface TProfessionalInfo extends TRegisterFormInfo {
@@ -69,7 +71,7 @@ export const DEFAULT_EDUCATIONAL_INFO: TEducationalInfo = {
     carrer: '',
     startDate: '',
     endingDate: '',
-    country: '',
+    country: 'Argentina',
 }
 
 export interface TEducationalInfo extends TRegisterFormInfo {

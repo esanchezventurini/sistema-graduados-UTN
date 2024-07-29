@@ -6,8 +6,7 @@ import UserService from '../../services/UserService'
 import ExampleUserTable from '../examples/ExampleUserTable'
 
 const HomePage = () => {
-    const [users, setUsers] = useState<{ email: string,
-        admin: boolean }>()
+    const [users, setUsers] = useState<{ email: string; admin: boolean; picture: string }>()
 
     useEffect(() => {
         new UserService().getCurrentUser().then((response) => {
@@ -23,10 +22,9 @@ const HomePage = () => {
                 </span>
                 <span className="font-semibold text-3xl">{users?.email}</span>
                 <span className="font-semibold text-3xl">{users?.admin}</span>
-
             </CustomPaper>
             <CustomPaper>
-                <ExampleUserTable/>
+                <ExampleUserTable />
             </CustomPaper>
             <CustomPaper>
                 <div className="text-secondary font-bold text-3xl flex flex-col gap-4 text-center">

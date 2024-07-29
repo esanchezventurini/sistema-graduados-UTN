@@ -1,5 +1,5 @@
 import { ApiRoutes } from '../helpers/routes'
-import { TRegisterFullInfo } from '../hooks/useFormRegister'
+import { TRegisterFullInfo, TRegisterInfo } from '../hooks/useFormRegister'
 import { RegisterInfoDTO } from '../models/auth'
 import fetchApi from './fetchApi'
 
@@ -10,6 +10,16 @@ class AuthService {
         return fetchApi(`${baseUrl}${ApiRoutes.auth.login}`, {
             method: 'POST',
             body: JSON.stringify({ email, password }),
+        })
+    }
+
+    verifyExistence = async (info: TRegisterInfo) => {
+        const params = new URLSearchParams({
+            email: info.email,
+            dni: info.dni,
+        })
+        return fetchApi(`${baseUrl}${ApiRoutes.auth.verifyExistence}?${params.toString()}`, {
+            method: 'GET',
         })
     }
 

@@ -11,6 +11,7 @@ import useIsAuthenticated from 'react-auth-kit/hooks/useIsAuthenticated'
 import { AppRoutes } from '../../helpers/routes'
 import { validateEmail } from '../../helpers/utils'
 import AuthService from '../../services/AuthService'
+import { AuthenticatedUserData, LoginResponse } from '../../models/auth'
 
 const DEFAULT_ERRORS = {
     email: '',
@@ -53,9 +54,13 @@ const LoginPage = () => {
         const response = await new AuthService().login(email, password)
 
         if (response.status === 200) {
+            const userData = response.data as LoginResponse
             signIn({
-                auth: { token: response.data.token, type: 'Bearer' },
-                userState: { name: 'example' },
+                auth: { token: userData.token, type: 'Bearer' },
+                userState: {
+                    picture: userData.picture,
+                    fullName: userData.fullName,
+                } as AuthenticatedUserData,
             })
             navigate(AppRoutes.home)
         } else if (response.status === 401) {
