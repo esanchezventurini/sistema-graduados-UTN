@@ -1,4 +1,4 @@
-package org.sistema.graduados.graduados_backend.dto;
+package org.sistema.graduados.graduados_backend.dto.login;
 
 public class LoginUserDTO {
     private String email;

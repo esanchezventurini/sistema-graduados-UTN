@@ -1,0 +1,129 @@
+package org.sistema.graduados.graduados_backend.model.posts;
+
+import org.sistema.graduados.graduados_backend.model.User;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+@Document(collection = "posts")
+public class Post {
+    @Id
+    private String id;
+
+    private String title;
+
+    private String content;
+
+    private String image;
+
+    @DBRef
+    private User author;
+
+    private Date dateCreated;
+
+    private List<Comment> comments;
+
+    private List<Like> likes;
+
+    private Integer status;
+
+    private String rejectionReason;
+
+    public Post() { }
+
+    public Post(String title, String content, String image, User author, Date dateCreated, Integer status) {
+        this.title = title;
+        this.content = content;
+        this.image = image;
+        this.author = author;
+        this.dateCreated = dateCreated;
+        this.comments = new ArrayList<>();
+        this.likes = new ArrayList<>();
+        this.status = status;
+        rejectionReason = "";
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public User getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(User author) {
+        this.author = author;
+    }
+
+    public Date getDateCreated() {
+        return dateCreated;
+    }
+
+    public void setDateCreated(Date dateCreated) {
+        this.dateCreated = dateCreated;
+    }
+
+    public List<Comment> getComments() {
+        return comments;
+    }
+
+    public void setComments(List<Comment> comments) {
+        this.comments = comments;
+    }
+
+    public List<Like> getLikes() {
+        return likes;
+    }
+
+    public void setLikes(List<Like> likes) {
+        this.likes = likes;
+    }
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
+
+    public String getRejectionReason() {
+        return rejectionReason;
+    }
+
+    public void setRejectionReason(String rejectionReason) {
+        this.rejectionReason = rejectionReason;
+    }
+}

@@ -1,4 +1,4 @@
-package org.sistema.graduados.graduados_backend.dto;
+package org.sistema.graduados.graduados_backend.dto.resetPassword;
 
 public class CheckResetPasswordDTO {
     private String email;

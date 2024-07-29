@@ -1,8 +1,7 @@
 package org.sistema.graduados.graduados_backend.controller;
 
-import org.sistema.graduados.graduados_backend.configuration.JwtService;
-import org.sistema.graduados.graduados_backend.dto.CheckResetPasswordDTO;
-import org.sistema.graduados.graduados_backend.dto.UpdatePasswordDTO;
+import org.sistema.graduados.graduados_backend.dto.resetPassword.CheckResetPasswordDTO;
+import org.sistema.graduados.graduados_backend.dto.resetPassword.UpdatePasswordDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.PasswordResetTokenService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.http.HttpStatus;

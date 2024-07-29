@@ -11,6 +11,8 @@ import org.springframework.util.StreamUtils;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
 import java.util.logging.Logger;
 
 @Service
@@ -24,23 +26,87 @@ public class EmailServiceImpl implements EmailService {
     }
 
     public void sendPasswordResetEmail(String to, String fullName, String token) {
-        MimeMessage message = mailSender.createMimeMessage();
         try {
-            MimeMessageHelper helper = new MimeMessageHelper(message, true);
-            helper.setTo(to);
-            helper.setSubject("Sistema de Graduados - Restablecer contraseña");
+            var valuesToReplace = List.of(
+                    Map.of("token", token),
+                    Map.of("fullName", fullName)
+            );
 
-            String htmlContent = loadHtmlTemplate("templates/ResetPassword.html");
+            var htmlContent = createHtmlContent("templates/ResetPassword.html", valuesToReplace);
 
-            htmlContent = htmlContent.replace("{{token}}", token);
-            htmlContent = htmlContent.replace("{{fullName}}", fullName);
-
-            helper.setText(htmlContent, true);
+            var message = setMessageHelper(to, "Sistema de Graduados - Restablecer contraseña", htmlContent);
 
             mailSender.send(message);
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending reset password email: " + ex.getMessage());
         }
+    }
+
+    @Override
+    public void sendPostApprovedEmail(String to, String fullName, String postTitle, String postId) {
+        try {
+            var redirectUrl = "http://localhost:3000/posts/" + postId;
+
+            var valuesToReplace = List.of(
+                    Map.of("postTitle", postTitle),
+                    Map.of("fullName", fullName),
+                    Map.of("redirectUrl", redirectUrl)
+            );
+
+            var htmlContent = createHtmlContent("templates/PostApproved.html", valuesToReplace);
+
+            var message = setMessageHelper(to, "Sistema de Graduados - Publicación aprobada", htmlContent);
+
+            mailSender.send(message);
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending post approval email: " + ex.getMessage());
+        }
+    }
+
+    @Override
+    public void sendPostRejectedEmail(String to, String fullName, String postTitle, String rejectionReason) {
+        try {
+            var valuesToReplace = List.of(
+                    Map.of("postTitle", postTitle),
+                    Map.of("fullName", fullName),
+                    Map.of("rejectionReason", rejectionReason)
+            );
+
+            var htmlContent = createHtmlContent("templates/PostRejected.html", valuesToReplace);
+
+            var message = setMessageHelper(to, "Sistema de Graduados - Publicación rechazada", htmlContent);
+
+            mailSender.send(message);
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending post rejection email: " + ex.getMessage());
+        }
+    }
+
+    private MimeMessage setMessageHelper(String mailTo,
+                                  String subject,
+                                  String htmlContent) throws MessagingException {
+        var message = mailSender.createMimeMessage();
+
+        var helper = new MimeMessageHelper(message, true);
+
+        helper.setTo(mailTo);
+        helper.setSubject(subject);
+
+        helper.setText(htmlContent, true);
+
+        return message;
+    }
+
+    private String createHtmlContent(String template, List<Map<String, String>> replacements) throws IOException {
+        String htmlContent = loadHtmlTemplate(template);
+
+        for (Map<String, String> replacement : replacements) {
+            for (Map.Entry<String, String> entry : replacement.entrySet()) {
+                htmlContent = htmlContent.replace("{{" + entry.getKey() + "}}", entry.getValue());
+            }
+        }
+
+        return htmlContent;
     }
 
     private String loadHtmlTemplate(String path) throws IOException {

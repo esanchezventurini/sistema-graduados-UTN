@@ -1,4 +1,7 @@
-package org.sistema.graduados.graduados_backend.dto;
+package org.sistema.graduados.graduados_backend.dto.linkedIn;
+
+import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 
 public class UserLinkedInResponseDTO {
     UserResponseDTO userResponseDTO;
