@@ -3,7 +3,7 @@ import CustomInput from '../../components/TextInput'
 import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
 import { useSnackbar } from 'notistack'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
@@ -27,15 +27,7 @@ const LoginPage = () => {
     const [password, setPassword] = useState<string>('')
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
 
-    useEffect(() => {
-        if (isAuthenticated) navigate(AppRoutes.home)
-    }, [isAuthenticated, navigate])
-
-    window.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') handleLogin()
-    })
-
-    const validateInfo = () => {
+    const validateInfo = useCallback(() => {
         const newErrors = {
             email: !email
                 ? 'Complete este campo.'
@@ -47,9 +39,9 @@ const LoginPage = () => {
 
         setErrors(newErrors)
         return Object.values(newErrors).every((x) => x === '')
-    }
+    }, [email, password])
 
-    const handleLogin = async () => {
+    const handleLogin = useCallback(async () => {
         if (!validateInfo()) return
         const response = await new AuthService().login(email, password)
 
@@ -79,7 +71,20 @@ const LoginPage = () => {
                 autoHideDuration: 6000,
             })
         }
-    }
+    }, [email, enqueueSnackbar, navigate, password, signIn, validateInfo])
+
+    const enterPress = useCallback(
+        (event: KeyboardEvent) => {
+            if (event.key === 'Enter') handleLogin()
+        },
+        [handleLogin],
+    )
+
+    useEffect(() => {
+        if (isAuthenticated) navigate(AppRoutes.home)
+        window.addEventListener('keydown', enterPress)
+        return () => window.removeEventListener('keydown', enterPress)
+    }, [isAuthenticated, enterPress, navigate])
 
     return (
         <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
