@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.controller;
 
 import org.sistema.graduados.graduados_backend.dto.posts.CommentDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
+import org.sistema.graduados.graduados_backend.dto.posts.RejectPostDTO;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
@@ -81,5 +82,10 @@ public class PostController {
     @PatchMapping("/{postId}/approve")
     void approvePost(@PathVariable String postId) {
         postService.approvePost(postId);
+    }
+
+    @PatchMapping("/{postId}/reject")
+    void rejectPost(@PathVariable String postId, @RequestBody RejectPostDTO rejectPostDTO) {
+        postService.rejectPost(postId, rejectPostDTO.getRejectionReason());
     }
 }

@@ -63,6 +63,25 @@ public class EmailServiceImpl implements EmailService {
         }
     }
 
+    @Override
+    public void sendPostRejectedEmail(String to, String fullName, String postTitle, String rejectionReason) {
+        try {
+            var valuesToReplace = List.of(
+                    Map.of("postTitle", postTitle),
+                    Map.of("fullName", fullName),
+                    Map.of("rejectionReason", rejectionReason)
+            );
+
+            var htmlContent = createHtmlContent("templates/PostRejected.html", valuesToReplace);
+
+            var message = setMessageHelper(to, "Sistema de Graduados - Publicación rechazada", htmlContent);
+
+            mailSender.send(message);
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending post rejection email: " + ex.getMessage());
+        }
+    }
+
     private MimeMessage setMessageHelper(String mailTo,
                                   String subject,
                                   String htmlContent) throws MessagingException {

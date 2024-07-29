@@ -10,7 +10,7 @@ import java.util.List;
 public interface PostService {
     List<Post> getPostsByStatus(PostStatus status);
     void approvePost(String postId);
-    void rejectPost(String postId);
+    void rejectPost(String postId, String rejectionReason);
     Post createPost(CreatePostDTO post);
     void likePost(String postId);
     void undoLikePost(String postId);

@@ -57,8 +57,22 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public void rejectPost(String postId) {
+    public void rejectPost(String postId, String rejectionReason) {
+        var post = postRepository
+                .findById(postId)
+                .get();
 
+        if(post.getStatus() == PostStatus.REJECTED.getValue()) {
+            throw new IllegalArgumentException("Post is already rejected");
+        }
+
+        post.setStatus(PostStatus.REJECTED.getValue());
+
+        var author = post.getAuthor();
+
+        emailService.sendPostRejectedEmail(author.getEmail(), author.getFullName(), post.getTitle(), rejectionReason);
+
+        postRepository.save(post);
     }
 
     @Override

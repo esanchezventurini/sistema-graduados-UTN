@@ -31,6 +31,8 @@ public class Post {
 
     private Integer status;
 
+    private String rejectionReason;
+
     public Post() { }
 
     public Post(String title, String content, String image, User author, Date dateCreated, Integer status) {
@@ -42,6 +44,7 @@ public class Post {
         this.comments = new ArrayList<>();
         this.likes = new ArrayList<>();
         this.status = status;
+        rejectionReason = "";
     }
 
     public String getId() {
@@ -114,5 +117,13 @@ public class Post {
 
     public void setStatus(Integer status) {
         this.status = status;
+    }
+
+    public String getRejectionReason() {
+        return rejectionReason;
+    }
+
+    public void setRejectionReason(String rejectionReason) {
+        this.rejectionReason = rejectionReason;
     }
 }
