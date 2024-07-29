@@ -1,12 +1,12 @@
 package org.sistema.graduados.graduados_backend.service;
 
-import org.apache.juli.logging.Log;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Like;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.repository.interfaces.PostRepository;
+import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.dao.OptimisticLockingFailureException;
@@ -21,11 +21,13 @@ import java.util.stream.Collectors;
 public class PostServiceImpl implements PostService {
     private final PostRepository postRepository;
     private final UserService userService;
+    private final EmailService emailService;
     private final Logger logger;
 
-    public PostServiceImpl(PostRepository postRepository, UserService userService) {
+    public PostServiceImpl(PostRepository postRepository, UserService userService, EmailService emailService) {
         this.postRepository = postRepository;
         this.userService = userService;
+        this.emailService = emailService;
         this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
     }
 
@@ -36,7 +38,22 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void approvePost(String postId) {
+        var post = postRepository
+                .findById(postId)
+                .get();
 
+        if(post.getStatus() == PostStatus.PUBLISHED.getValue()) {
+            throw new IllegalArgumentException("Post is already approved");
+        }
+
+        post.setStatus(PostStatus.PUBLISHED.getValue());
+        post.setDateCreated(new Date());
+
+        var author = post.getAuthor();
+
+        emailService.sendPostApprovedEmail(author.getEmail(), author.getFullName(), post.getTitle(), post.getId());
+
+        postRepository.save(post);
     }
 
     @Override

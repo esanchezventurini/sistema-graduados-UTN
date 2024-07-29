@@ -77,4 +77,9 @@ public class PostController {
                                         @PathVariable String commentId) {
         postService.deleteComment(postId, commentId);
     }
+
+    @PatchMapping("/{postId}/approve")
+    void approvePost(@PathVariable String postId) {
+        postService.approvePost(postId);
+    }
 }
