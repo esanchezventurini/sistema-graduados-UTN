@@ -7,11 +7,15 @@ import { validateEmail } from '../../helpers/utils'
 import { RegisterContext } from '../../context/RegisterContext'
 import { TRegisterInfo } from '../../hooks/useFormRegister'
 import { RegisterFormInfoTypes } from '../../helpers/enums'
+import AuthService from '../../services/AuthService'
+import { useSnackbar } from 'notistack'
+import { VerifyExistenceResponse } from '../../models/auth'
 
 const DEFAULT_ERRORS: TRegisterInfo = {
     email: '',
     password: '',
     repeatPassword: '',
+    dni: '',
 }
 
 interface Props {
@@ -21,6 +25,7 @@ const RegisterForm = ({ handleContinue }: Props) => {
     const [pending, setPending] = useState<boolean>(false)
     const [errors, setErrors] = useState<TRegisterInfo>(DEFAULT_ERRORS)
     const { registerInfo, saveInfo } = useContext(RegisterContext)
+    const { enqueueSnackbar } = useSnackbar()
 
     const handleOnChange = (event: ChangeEvent<HTMLInputElement>) => {
         const newInfo = { ...registerInfo, [event.target.name]: event.target.value }
@@ -38,20 +43,45 @@ const RegisterForm = ({ handleContinue }: Props) => {
                 registerInfo.password === registerInfo.repeatPassword
                     ? ''
                     : 'Las contraseñas no coinciden.',
+            dni:
+                registerInfo.dni.length < 8 || registerInfo.dni.length > 8
+                    ? 'El DNI debe estar compuesto únicamente por 8 caracteres numéricos'
+                    : '',
         }
 
         setErrors(newErrors)
         return Object.values(newErrors).every((x) => x === '')
     }
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         if (!validateInfo()) return
 
         setPending(true)
-        setTimeout(() => {
-            handleContinue()
-            setPending(false)
-        }, 2000)
+        const response = await new AuthService().verifyExistence(registerInfo)
+        setPending(false)
+
+        setPending(false)
+
+        if (response.status !== 200) {
+            enqueueSnackbar('Error en la solicitud.', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        } else {
+            const data: VerifyExistenceResponse = response.data
+            const newErrors = {
+                password: '',
+                repeatPassword: '',
+                dni: !data.dniAvailable ? 'Ya existe una cuenta asociada al DNI ingresado' : '',
+                email: !data.emailAvailable
+                    ? 'Ya existe una cuenta asociada al email ingresado'
+                    : '',
+            }
+            setErrors(newErrors)
+            if (Object.values(newErrors).every((x) => x === '')) {
+                handleContinue()
+            }
+        }
     }
 
     return (
@@ -77,6 +107,15 @@ const RegisterForm = ({ handleContinue }: Props) => {
                     value={registerInfo.email}
                     onChange={handleOnChange}
                     errorText={errors.email}
+                />
+                <CustomInput
+                    type="text"
+                    label="DNI"
+                    placeholder="Ingrese su DNI"
+                    name="dni"
+                    value={registerInfo.dni}
+                    onChange={handleOnChange}
+                    errorText={errors.dni}
                 />
                 <CustomInput
                     type="password"

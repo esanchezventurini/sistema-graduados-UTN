@@ -1,14 +1,17 @@
 import { AppBar, ListItemIcon, Menu, MenuItem, Toolbar } from '@mui/material'
 import { useLocation, useNavigate } from 'react-router-dom'
+import useAuthUser from 'react-auth-kit/hooks/useAuthUser'
 import useSignOut from 'react-auth-kit/hooks/useSignOut'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import LogoutIcon from '@mui/icons-material/Logout'
 import CustomIconButton from './IconButton'
 import { MouseEvent, useState } from 'react'
+import { AuthenticatedUserData } from '../models/auth'
 
 const Navbar = () => {
     const { pathname } = useLocation()
     const hiddenAt = ['login', 'register', 'recover-password', 'recovery-code', 'new-password']
+    const userData: AuthenticatedUserData | null = useAuthUser()
 
     const showNavbar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))
@@ -21,7 +24,7 @@ const Navbar = () => {
                     position="static"
                     className="bg-secondary shadow-none h-[64px]"
                 >
-                    <Toolbar className="flex justify-between mx-10">
+                    <Toolbar className="flex justify-between">
                         <div className="flex gap-4 items-center">
                             <img
                                 src="/logo.png"
@@ -33,11 +36,11 @@ const Navbar = () => {
                         </div>
                         <div className="flex gap-1 items-center">
                             <img
-                                src="/user.jpg"
+                                src={userData?.picture !== '' ? userData?.picture : '/user.jpg'}
                                 alt="user"
                                 className="h-10 w-10 py-3 rounded-[100%] mr-2"
                             />
-                            <span className="text-xl">Usuario</span>
+                            <span className="text-lg">{userData?.fullName ?? 'Usuario'}</span>
                             <AccountMenu />
                         </div>
                     </Toolbar>
@@ -82,6 +85,7 @@ const AccountMenu = () => {
                 open={openMenu}
                 onClose={() => setAnchorEl(null)}
                 slotProps={{ paper: { sx: { backgroundColor: '#333752' } } }}
+                sx={{ marginTop: '5px' }}
             >
                 <MenuItem
                     onClick={handleLogOut}

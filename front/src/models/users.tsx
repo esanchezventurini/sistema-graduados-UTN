@@ -9,7 +9,8 @@ export interface UserDTO {
     userLinkedinId: string
     dateOfBirth: Date
     phone: string
-    region: string
+    nationality: string
+    livesAbroad: boolean
     educationalHistories: [
         {
             degree: string

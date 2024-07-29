@@ -42,7 +42,6 @@ export function CustomSelect<T>({
     return (
         <FormControl
             fullWidth
-            className="my-2"
             error={!!errorText}
         >
             <InputLabel

@@ -20,14 +20,14 @@ public class EducationalHistory {
 
     private LocalDate endDate;
 
-    private String country;
+    private Country country;
 
     private String areaOfStudy;
 
     public EducationalHistory() {
     }
 
-    public EducationalHistory(String degree, String school, LocalDate startDate, LocalDate endDate, String country, String areaOfStudy) {
+    public EducationalHistory(String degree, String school, LocalDate startDate, LocalDate endDate, Country country, String areaOfStudy) {
         this.degree = degree;
         this.school = school;
         this.startDate = startDate;
@@ -68,11 +68,11 @@ public class EducationalHistory {
         this.endDate = endDate;
     }
 
-    public String getCountry() {
+    public Country getCountry() {
         return country;
     }
 
-    public void setCountry(String country) {
+    public void setCountry(Country country) {
         this.country = country;
     }
 

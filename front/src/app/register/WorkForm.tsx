@@ -7,7 +7,8 @@ import { validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
 import CustomCheckbox from '../../components/Checkbox'
 import { DEFAULT_PROFESSIONAL_INFO, TProfessionalInfo } from '../../hooks/useFormRegister'
-import { RegisterFormInfoTypes } from '../../helpers/enums'
+import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
+import CustomDropdown from '../../components/Dropdown'
 
 interface Props {
     handleClose: () => void
@@ -100,12 +101,12 @@ const WorkForm = ({ handleClose, id }: Props) => {
                     value={info.achievements}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
-                <CustomInput
-                    type="text"
+                <CustomDropdown
                     label="País"
                     name="country"
-                    value={info.country}
-                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    data={Object.keys(Country)}
+                    value={info.country ?? ''}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                 />
             </div>
             <div className="grid grid-cols-2 gap-4">

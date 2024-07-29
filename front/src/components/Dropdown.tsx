@@ -1,4 +1,11 @@
-import { FormControl, InputLabel, MenuItem, Select, SelectChangeEvent } from '@mui/material'
+import {
+    FormControl,
+    FormHelperText,
+    InputLabel,
+    MenuItem,
+    Select,
+    SelectChangeEvent,
+} from '@mui/material'
 import { createTheme, ThemeProvider } from '@mui/material/styles'
 
 const theme = createTheme({
@@ -18,10 +25,11 @@ type Props = {
     className?: string
     multiple?: boolean
     disabled?: boolean
+    errorText?: string
 }
-const CustomDropdown = ({ label, data, className, ...restOfProps }: Props) => {
+const CustomDropdown = ({ label, errorText, data, className, ...restOfProps }: Props) => {
     return (
-        <FormControl className="my-2">
+        <FormControl>
             <ThemeProvider theme={theme}>
                 <InputLabel
                     className="bg-white"
@@ -42,6 +50,7 @@ const CustomDropdown = ({ label, data, className, ...restOfProps }: Props) => {
                             },
                         },
                     }}
+                    error={!!errorText}
                     className={`${className}`}
                     color="primary"
                     id="demo-simple-select"
@@ -59,6 +68,7 @@ const CustomDropdown = ({ label, data, className, ...restOfProps }: Props) => {
                         </MenuItem>
                     ))}
                 </Select>
+                <FormHelperText>{errorText}</FormHelperText>
             </ThemeProvider>
         </FormControl>
     )

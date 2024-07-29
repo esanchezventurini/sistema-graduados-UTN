@@ -10,23 +10,18 @@ import CustomDatePicker from '../../components/DatePicker'
 import AvatarUploader, { AvatarPlaceholder } from './avatarUploader/AvatarUploader'
 import CustomModal from '../../containers/Modal'
 import FormList from './FormList'
-import {
-    TEducationalInfo,
-    TPersonalInfo,
-    TProfessionalInfo,
-    TRegisterFullInfo,
-} from '../../hooks/useFormRegister'
-import { RegisterFormInfoTypes } from '../../helpers/enums'
+import { TEducationalInfo, TProfessionalInfo, TRegisterFullInfo } from '../../hooks/useFormRegister'
+import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
 import AuthService from '../../services/AuthService'
 import { useSnackbar } from 'notistack'
+import CustomDropdown from '../../components/Dropdown'
+import CustomRadioButton from '../../components/RadioButton'
 
-const DEFAULT_ERRORS: TPersonalInfo = {
+const DEFAULT_ERRORS = {
     firstName: '',
     lastName: '',
-    dni: '',
     birthdate: '',
     phone: '',
-    residence: '',
     image: '',
 }
 
@@ -34,7 +29,7 @@ const UserForm = () => {
     const navigate = useNavigate()
     const { enqueueSnackbar } = useSnackbar()
     const [pending, setPending] = useState<boolean>(false)
-    const [errors, setErrors] = useState<TPersonalInfo>(DEFAULT_ERRORS)
+    const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
     const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
         useContext(RegisterContext)
@@ -53,7 +48,7 @@ const UserForm = () => {
     }
 
     const disableSubmit = () =>
-        Object.values(personalInfo).some((x) => x === '') ||
+        Object.entries(personalInfo).some((x) => x[0] !== 'image' && x[1] === '') ||
         professionalInfo.length === 0 ||
         educationalInfo.length === 0
 
@@ -133,9 +128,10 @@ const UserForm = () => {
                 <div className="grid grid-cols-2 gap-4 mt-3">
                     <CustomInput
                         type="text"
-                        label="DNI"
-                        name="dni"
-                        value={personalInfo.dni}
+                        label="Teléfono"
+                        name="phone"
+                        errorText={errors.phone}
+                        value={personalInfo.phone}
                         onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                     />
                     <CustomDatePicker
@@ -144,20 +140,24 @@ const UserForm = () => {
                         value={personalInfo.birthdate}
                         onChange={handleOnChange}
                     />
-                    <CustomInput
-                        type="text"
-                        label="Teléfono"
-                        name="phone"
-                        errorText={errors.phone}
-                        value={personalInfo.phone}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    <CustomDropdown
+                        label="Nacionalidad"
+                        name="nationality"
+                        data={Object.keys(Country)}
+                        value={personalInfo.nationality}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                     />
-                    <CustomInput
-                        type="text"
-                        label="Lugar de residencia"
-                        name="residence"
-                        value={personalInfo.residence}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    <CustomRadioButton
+                        name="livesAbroad"
+                        value={personalInfo.livesAbroad}
+                        onChange={(e) =>
+                            saveInfo(RegisterFormInfoTypes.Personal, {
+                                ...personalInfo,
+                                livesAbroad: e.target.value === 'true',
+                            })
+                        }
+                        label="¿Vivís en el extranjero?"
+                        className="ml-1 text-[#777777]"
                     />
                 </div>
                 <FormList<TProfessionalInfo>

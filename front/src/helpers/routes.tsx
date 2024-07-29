@@ -10,6 +10,7 @@ export const ApiRoutes = {
     auth: {
         register: '',
         login: '/login',
+        verifyExistence: '',
     },
     users: {
         me: '/me',

@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.dto;
 
 import org.bson.types.ObjectId;
+import org.sistema.graduados.graduados_backend.model.Country;
 import org.sistema.graduados.graduados_backend.model.EducationalHistory;
 import org.sistema.graduados.graduados_backend.model.WorkHistory;
 
@@ -28,7 +29,9 @@ public class UserResponseDTO {
 
     private String phone;
 
-    private String region;
+    private Country nationality;
+
+    private Boolean livesAbroad;
 
     private List<EducationalHistory> educationalHistories;
 
@@ -94,12 +97,20 @@ public class UserResponseDTO {
         this.phone = phone;
     }
 
-    public String getRegion() {
-        return region;
+    public Country getNationality() {
+        return nationality;
     }
 
-    public void setRegion(String region) {
-        this.region = region;
+    public void setNationality(Country nationality) {
+        this.nationality = nationality;
+    }
+
+    public Boolean getLivesAbroad() {
+        return livesAbroad;
+    }
+
+    public void setLivesAbroad(Boolean livesAbroad) {
+        this.livesAbroad = livesAbroad;
     }
 
     public List<EducationalHistory> getEducationalHistories() {

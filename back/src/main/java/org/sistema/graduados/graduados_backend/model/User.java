@@ -38,7 +38,9 @@ public class User implements UserDetails {
 
     private String phone;
 
-    private String region;
+    private Country nationality;
+
+    private Boolean livesAbroad;
 
     private List<EducationalHistory> educationalHistories;
 
@@ -47,7 +49,7 @@ public class User implements UserDetails {
     public User() {}
 
     public User(String firstName, String lastName, String picture, String email, String dni,
-                String userLinkedInId,LocalDate dateOfBirth, String phone, String region,
+                String userLinkedInId,LocalDate dateOfBirth, String phone, Country nationality, Boolean livesAbroad,
                 List<EducationalHistory> educationalHistories, List<WorkHistory> workHistories) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -57,7 +59,8 @@ public class User implements UserDetails {
         this.userLinkedInId = userLinkedInId;
         this.dateOfBirth = dateOfBirth;
         this.phone = phone;
-        this.region = region;
+        this.nationality = nationality;
+        this.livesAbroad = livesAbroad;
         this.educationalHistories = educationalHistories;
         this.workHistories = workHistories;
         this.admin= false;
@@ -165,13 +168,17 @@ public class User implements UserDetails {
         this.phone = phone;
     }
 
-    public String getRegion() {
-        return region;
+    public Country getNationality() {
+        return nationality;
     }
 
-    public void setRegion(String region) {
-        this.region = region;
+    public void setNationality(Country nationality) {
+        this.nationality = nationality;
     }
+
+    public Boolean getLivesAbroad() { return livesAbroad; }
+
+    public void setLivesAbroad(Boolean livesAbroad) { this.livesAbroad = livesAbroad; }
 
     public List<EducationalHistory> getEducationalHistories() {
         return educationalHistories;

@@ -1,5 +1,25 @@
+import { Country } from '../helpers/enums'
 import { formatDateStringToLocalDate } from '../helpers/utils'
 import { TEducationalInfo, TProfessionalInfo, TRegisterFullInfo } from '../hooks/useFormRegister'
+import { UserDTO } from './users'
+
+export interface AuthenticatedUserData {
+    picture: string
+    fullName: string
+}
+
+export interface LoginResponse {
+    token: string
+    expiresIn: number
+    picture: string
+    fullName: string
+}
+
+export interface LinkedInLoginResponse {
+    isNewUser: boolean
+    loginResponseDTO: LoginResponse
+    userResponseDTO: UserDTO
+}
 
 class ProfessionalInfoDTO {
     employerName: string
@@ -47,20 +67,29 @@ export class RegisterInfoDTO {
     dni: string
     dateOfBirth: string
     phone: string
-    region: string
+    nationality: number
+    livesAbroad: boolean
     educationalHistories: Array<EducationalInfoDTO>
     workHistories: Array<ProfessionalInfoDTO>
+    picture: string
 
     constructor(info: TRegisterFullInfo) {
         this.firstName = info.personalInfo.firstName
         this.lastName = info.personalInfo.lastName
         this.email = info.registerInfo.email
         this.password = info.registerInfo.password
-        this.dni = info.personalInfo.dni
+        this.dni = info.registerInfo.dni
+        this.picture = info.personalInfo.image
         this.dateOfBirth = formatDateStringToLocalDate(info.personalInfo.birthdate)
         this.phone = info.personalInfo.phone
-        this.region = info.personalInfo.residence
+        this.nationality = Country[info.personalInfo.nationality as keyof typeof Country]
+        this.livesAbroad = info.personalInfo.livesAbroad
         this.educationalHistories = info.educationalInfo.map((item) => new EducationalInfoDTO(item))
         this.workHistories = info.professionalInfo.map((item) => new ProfessionalInfoDTO(item))
     }
+}
+
+export interface VerifyExistenceResponse {
+    emailAvailable: boolean
+    dniAvailable: boolean
 }

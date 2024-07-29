@@ -7,7 +7,8 @@ import { validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
 import { DEFAULT_EDUCATIONAL_INFO, TEducationalInfo } from '../../hooks/useFormRegister'
 import CustomCheckbox from '../../components/Checkbox'
-import { RegisterFormInfoTypes } from '../../helpers/enums'
+import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
+import CustomDropdown from '../../components/Dropdown'
 
 interface Props {
     handleClose: () => void
@@ -93,12 +94,12 @@ const EducationForm = ({ handleClose, id }: Props) => {
                         />
                     </div>
                 </div>
-                <CustomInput
-                    type="text"
-                    label="Pais"
+                <CustomDropdown
+                    label="País"
                     name="country"
-                    value={info.country}
-                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    data={Object.keys(Country)}
+                    value={info.country ?? ''}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                 />
             </div>
             <div className="grid grid-cols-2 gap-4">
