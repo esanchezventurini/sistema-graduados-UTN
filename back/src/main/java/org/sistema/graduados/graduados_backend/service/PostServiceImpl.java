@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
+import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Like;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
@@ -11,10 +12,14 @@ import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.data.crossstore.ChangeSetPersister;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
@@ -47,10 +52,26 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    public void deletePost(String postId) {
+        validatePostExistenceAndAuthor(postId);
+
+        postRepository.deleteById(postId);
+    }
+
+    public void editPost(String postId, EditPostDTO editPost) {
+        var post = validatePostExistenceAndAuthor(postId);
+
+        post.setTitle(editPost.getTitle());
+        post.setContent(editPost.getContent());
+        post.setImage(editPost.getImage());
+        post.setEdited(true);
+
+        postRepository.save(post);
+    }
+
+    @Override
     public void approvePost(String postId) {
-        var post = postRepository
-                .findById(postId)
-                .get();
+        var post = validatePostExistence(postId);
 
         if(post.getStatus() == PostStatus.PUBLISHED.getValue()) {
             throw new IllegalArgumentException("Post is already approved");
@@ -68,9 +89,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void rejectPost(String postId, String rejectionReason) {
-        var post = postRepository
-                .findById(postId)
-                .get();
+        var post = validatePostExistence(postId);
 
         if(post.getStatus() == PostStatus.REJECTED.getValue()) {
             throw new IllegalArgumentException("Post is already rejected");
@@ -110,15 +129,13 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void likePost(String postId) {
+        var post = validatePostExistence(postId);
+
         var currentUser = userService.getCurrentUser();
 
         var like = new Like(currentUser);
 
         try {
-            Post post = postRepository
-                    .findById(postId)
-                    .get();
-
             if(post.getLikes()
                     .stream()
                     .anyMatch(x -> x.getUser().getId().equals(currentUser.getId()))) {
@@ -136,13 +153,11 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void undoLikePost(String postId) {
+        var post = validatePostExistence(postId);
+
         var currentUser = userService.getCurrentUser();
 
         try {
-            Post post = postRepository
-                    .findById(postId)
-                    .get();
-
             var updatedLikes = post
                     .getLikes()
                     .stream()
@@ -160,15 +175,13 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public Comment addComment(String postId, String commentContent) {
+        var post = validatePostExistence(postId);
+
         var user = userService.getCurrentUser();
 
         var comment = new Comment(user, commentContent, new Date());
 
         try {
-            var post = postRepository
-                    .findById(postId)
-                    .get();
-
             post.getComments().add(comment);
 
             postRepository.save(post);
@@ -182,39 +195,25 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public Comment editComment(String postId, String commentId, String commentContent) {
-        var user = userService.getCurrentUser();
+        var post = validatePostExistence(postId);
+
+        var comment = validateCommentExistenceAndAuthor(post, commentId);
 
         try {
-            var post = postRepository
-                    .findById(postId)
-                    .get();
-
-            var comment = post
-                    .getComments()
-                    .stream()
-                    .filter(x -> x.getId().equals(commentId))
-                    .findFirst();
-
-            if(comment.isEmpty() || !comment.get().getUser().getId().toString().equals(user.getId().toString())) {
-                throw new IllegalArgumentException("Comment not found or user is not the author");
-            }
-
-            var obtainedComment = comment.get();
-
-            obtainedComment.setContent(commentContent);
-            obtainedComment.setEdited(true);
+            comment.setContent(commentContent);
+            comment.setEdited(true);
 
             var updatedComments = post
                     .getComments()
                     .stream()
-                    .map(x -> x.getId().equals(commentId) ? obtainedComment : x)
+                    .map(x -> x.getId().equals(commentId) ? comment : x)
                     .collect(Collectors.toList());
 
             post.setComments(updatedComments);
 
             postRepository.save(post);
 
-            return obtainedComment;
+            return comment;
         } catch (OptimisticLockingFailureException ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error editing comment in post: " + ex.getMessage());
             throw ex;
@@ -223,13 +222,13 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void deleteComment(String postId, String commentId) {
+        var post = validatePostExistence(postId);
+
+        validateCommentExistenceAndAuthor(post, commentId);
+
         var user = userService.getCurrentUser();
 
         try {
-            var post = postRepository
-                    .findById(postId)
-                    .get();
-
             var filteredComments = post
                     .getComments()
                     .stream()
@@ -243,5 +242,52 @@ public class PostServiceImpl implements PostService {
             logger.log(java.util.logging.Level.SEVERE, "Error editing comment in post: " + ex.getMessage());
             throw ex;
         }
+    }
+
+    private Post validatePostExistence(String postId) {
+        var post = postRepository
+                .findById(postId);
+
+        if(post.isEmpty())
+            throw new NoSuchElementException("Post not found");
+
+        return post.get();
+    }
+
+    private Post validatePostExistenceAndAuthor(String postId) {
+        var post = validatePostExistence(postId);
+
+        var currentUser = userService.getCurrentUser();
+
+        if(!post.getAuthor().getId().equals(currentUser.getId())) {
+            throw new AccessDeniedException("The user is not the author of the post");
+        }
+
+        return post;
+    }
+
+    private Comment validateCommentExistence(Post post, String commentId) {
+        var comment = post
+                .getComments()
+                .stream()
+                .filter(x -> x.getId().equals(commentId))
+                .findFirst();
+
+        if(comment.isEmpty())
+            throw new NoSuchElementException("Comment not found");
+
+        return comment.get();
+    }
+
+    private Comment validateCommentExistenceAndAuthor(Post post, String commentId) {
+        var comment = validateCommentExistence(post, commentId);
+
+        var currentUser = userService.getCurrentUser();
+
+        if(!comment.getUser().getId().equals(currentUser.getId())) {
+            throw new AccessDeniedException("The user is not the author of the comment");
+        }
+
+        return comment;
     }
 }
