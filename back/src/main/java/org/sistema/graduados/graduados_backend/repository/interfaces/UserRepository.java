@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.repository.interfaces;
 
 import org.sistema.graduados.graduados_backend.model.User;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -13,4 +14,7 @@ public interface UserRepository extends MongoRepository<User,String> {
     User findByUserLinkedInId(String userLinkedinId);
     Optional<User> findByEmail(String email);
     Optional<User> findByDni(String dni);
+
+    @NonNull
+    Optional<User> findById(@NonNull String id);
 }

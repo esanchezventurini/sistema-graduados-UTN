@@ -33,6 +33,8 @@ public class Post {
 
     private String rejectionReason;
 
+    private boolean edited;
+
     public Post() { }
 
     public Post(String title, String content, String image, User author, Date dateCreated, Integer status) {
@@ -44,7 +46,8 @@ public class Post {
         this.comments = new ArrayList<>();
         this.likes = new ArrayList<>();
         this.status = status;
-        rejectionReason = "";
+        this.rejectionReason = "";
+        this.edited = false;
     }
 
     public String getId() {
@@ -125,5 +128,13 @@ public class Post {
 
     public void setRejectionReason(String rejectionReason) {
         this.rejectionReason = rejectionReason;
+    }
+
+    public boolean isEdited() {
+        return edited;
+    }
+
+    public void setEdited(boolean edited) {
+        this.edited = edited;
     }
 }
