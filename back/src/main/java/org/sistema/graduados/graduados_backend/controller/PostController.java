@@ -40,6 +40,16 @@ public class PostController {
         return ResponseEntity.ok(pendingPosts);
     }
 
+    @GetMapping("/published/{userId}")
+    ResponseEntity<List<Post>> getPublishedByUserPosts(@PathVariable String userId) {
+        var pendingPosts = postService.getPostsByStatusAndByUser(PostStatus.PUBLISHED, userId);
+
+        if(pendingPosts == null)
+            return ResponseEntity.notFound().build();
+
+        return ResponseEntity.ok(pendingPosts);
+    }
+
     @PostMapping()
     ResponseEntity<Post> createPost(@RequestBody CreatePostDTO post) {
         var createdPost = postService.createPost(post);

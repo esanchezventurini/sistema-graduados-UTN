@@ -6,6 +6,7 @@ import org.sistema.graduados.graduados_backend.model.posts.Like;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.repository.interfaces.PostRepository;
+import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
@@ -23,17 +24,26 @@ public class PostServiceImpl implements PostService {
     private final UserService userService;
     private final EmailService emailService;
     private final Logger logger;
+    private final UserRepository userRepository;
 
-    public PostServiceImpl(PostRepository postRepository, UserService userService, EmailService emailService) {
+    public PostServiceImpl(PostRepository postRepository, UserService userService, EmailService emailService, UserRepository userRepository) {
         this.postRepository = postRepository;
         this.userService = userService;
         this.emailService = emailService;
         this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
+        this.userRepository = userRepository;
     }
 
     @Override
     public List<Post> getPostsByStatus(PostStatus status) {
         return postRepository.findByStatus(status.getValue());
+    }
+
+    @Override
+    public List<Post> getPostsByStatusAndByUser(PostStatus status, String userId) {
+        var user = userRepository.findById(userId);
+
+        return user.map(value -> postRepository.findByStatusAndAuthor(status.getValue(), value)).orElse(null);
     }
 
     @Override
