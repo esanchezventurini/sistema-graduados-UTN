@@ -21,6 +21,13 @@ class UserService {
             method: 'POST',
         })
     }
+
+    activateUser = async (token: string | undefined) => {
+        return fetchApi(`${baseUrl}/activate-User`, {
+            method: 'POST',
+            body: JSON.stringify({token}),
+        })
+    }
 }
 
 export default UserService

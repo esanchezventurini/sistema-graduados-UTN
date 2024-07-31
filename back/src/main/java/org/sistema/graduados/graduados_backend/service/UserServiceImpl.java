@@ -97,4 +97,11 @@ public class UserServiceImpl implements UserService {
 
         return currentUser.isAdmin();
     }
+
+    @Override
+    public void updateValidation(String email) {
+        var user = userRepository.findByEmail(email).orElseThrow();
+        user.setValidated(true);
+        userRepository.save(user);
+    }
 }

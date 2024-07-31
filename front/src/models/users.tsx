@@ -31,5 +31,6 @@ export interface UserDTO {
             employerCountry: string
             description: string
         },
-    ]
+    ],
+    validated: boolean
 }

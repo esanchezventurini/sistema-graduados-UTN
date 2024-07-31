@@ -10,6 +10,7 @@ import org.sistema.graduados.graduados_backend.service.interfaces.Authentication
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceRequest;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
+import org.sistema.graduados.graduados_backend.service.interfaces.ValidateUserTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,14 +24,17 @@ public class AuthController {
     private final UserService userService;
     private final AuthenticationService authenticationService;
     private final JwtService jwtService;
+    private final ValidateUserTokenService tokenService;
+
 
     @Autowired
     public AuthController(UserService userService,
                           JwtService jwtService,
-                          AuthenticationService authenticationService) {
+                          AuthenticationService authenticationService, ValidateUserTokenService tokenService) {
         this.userService = userService;
         this.jwtService = jwtService;
         this.authenticationService = authenticationService;
+        this.tokenService = tokenService;
     }
 
     @GetMapping()
@@ -40,12 +44,16 @@ public class AuthController {
 
     @PostMapping()
     public ResponseEntity<UserResponseDTO> registerUser(@RequestBody @Valid RegisterUserDTO user) {
-        return ResponseEntity.ok(userService.createUser(user));
+        UserResponseDTO userResponse = userService.createUser(user);
+        tokenService.createUserValidationToken(userResponse.getEmail());
+        return ResponseEntity.ok(userResponse);
+
     }
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> authenticate(@RequestBody LoginUserDTO loginUserDto) {
         var authenticatedUser = authenticationService.authenticate(loginUserDto);
+
 
         String jwtToken = jwtService.generateToken(authenticatedUser);
 
