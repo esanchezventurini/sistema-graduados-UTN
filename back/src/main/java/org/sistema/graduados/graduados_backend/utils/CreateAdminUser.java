@@ -1,0 +1,25 @@
+package org.sistema.graduados.graduados_backend.utils;
+
+import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.service.UserServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CreateAdminUser implements CommandLineRunner {
+    @Autowired
+    UserServiceImpl userService;
+    @Autowired
+    UserRepository userRepository;
+
+    @Override
+    public void run(String... args) {
+        String email="admin@gmail.com";
+        String password= "cd";
+        var userMailExists = userRepository.findByEmail(email);
+        if (userMailExists.isEmpty()) {
+            userService.createAdminUser(email,password);
+        }
+    }
+}
