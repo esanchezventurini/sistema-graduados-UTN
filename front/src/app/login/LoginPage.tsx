@@ -26,7 +26,6 @@ const LoginPage = () => {
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
-
     const validateInfo = useCallback(() => {
         const newErrors = {
             email: !email
@@ -47,14 +46,22 @@ const LoginPage = () => {
 
         if (response.status === 200) {
             const userData = response.data as LoginResponse
-            signIn({
-                auth: { token: userData.token, type: 'Bearer' },
-                userState: {
-                    picture: userData.picture,
-                    fullName: userData.fullName,
-                } as AuthenticatedUserData,
-            })
-            navigate(AppRoutes.home)
+            if(!userData.validated) {
+                enqueueSnackbar('Usuario no validado. Revisa Tu Correo', {
+                    variant: 'warning',
+                    autoHideDuration: 6000,
+                })
+            }
+            else {
+                signIn({
+                    auth: {token: userData.token, type: 'Bearer'},
+                    userState: {
+                        picture: userData.picture,
+                        fullName: userData.fullName,
+                    } as AuthenticatedUserData,
+                })
+                navigate(AppRoutes.home)
+            }
         } else if (response.status === 401) {
             enqueueSnackbar('Usuario o contraseña incorrectos', {
                 variant: 'warning',

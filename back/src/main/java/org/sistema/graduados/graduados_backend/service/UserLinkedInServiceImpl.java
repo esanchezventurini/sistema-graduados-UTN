@@ -76,7 +76,8 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
 
         String jwtToken = jwtService.generateToken(user);
 
-        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(), user.getPicture(), user.getFullName());
+        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(),
+                user.getPicture(), user.getFullName(),user.isValidated());
 
         var userResponseDto = mapper.map(user, UserResponseDTO.class);
 

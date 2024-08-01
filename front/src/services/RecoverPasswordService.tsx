@@ -22,6 +22,12 @@ class RecoverPasswordService {
             body: JSON.stringify({ email, token: code, newPassword }),
         })
     }
+
+    activateUser = async (token: string) => {
+        return fetchApi(`${baseUrl}/activateUser?token=${encodeURIComponent(token)}`, {
+            method: 'POST',
+        })
+    }
 }
 
 export default RecoverPasswordService

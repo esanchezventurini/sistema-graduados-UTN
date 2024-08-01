@@ -1,30 +1,19 @@
 import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import UserService from '../../services/UserService'
+import RecoverPasswordService from "../../services/RecoverPasswordService";
 
 const ActivateUserPage = () => {
     const navigate = useNavigate()
     const { token } = useParams<{ token: string }>()
-
     useEffect(() => {
-        const activateUser = async () => {
-            try {
-                const response = await new UserService().activateUser(token)
-
-                if (response.status === 200) {
+        if (token != null) {
+            new RecoverPasswordService().activateUser(token).then((response) => {
+                if (response.ok) {
                     navigate('/login')
                 } else {
-                    console.error('Error activating user:', response.status)
+                    console.error('Error activating user:', response)
                 }
-            } catch (error) {
-                console.error('Error activating user:', error)
-            }
-        }
-
-        if (token) {
-            activateUser()
-        } else {
-            console.error('No token provided')
+            })
         }
     }, [navigate, token])
 

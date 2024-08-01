@@ -18,12 +18,10 @@ import static org.springframework.util.MimeTypeUtils.APPLICATION_JSON_VALUE;
 @CrossOrigin(origins = "http://localhost:3000")
 public class UserController {
     private final UserService userService;
-    private final ValidateUserTokenService tokenService;
 
     @Autowired
-    public UserController(UserService userService, ValidateUserTokenService tokenService) {
+    public UserController(UserService userService) {
         this.userService = userService;
-        this.tokenService = tokenService;
     }
 
     @RequestMapping(
@@ -48,12 +46,6 @@ public class UserController {
     }
 
 
-    @PostMapping("/activateUser/{token}")
-    public ResponseEntity<String> createUser(@PathVariable String token) {
-        String email = tokenService.obtainEmail(token);
-        userService.updateValidation(email);
-        tokenService.invalidateToken(email, token);
-        return ResponseEntity.ok("User created successfully.");
-    }
+
 
 }

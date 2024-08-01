@@ -57,7 +57,9 @@ public class AuthController {
 
         String jwtToken = jwtService.generateToken(authenticatedUser);
 
-        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(), authenticatedUser.getPicture(), authenticatedUser.getFullName());
+        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(),
+                authenticatedUser.getPicture(), authenticatedUser.getFullName(),
+                authenticatedUser.isValidated());
 
         return ResponseEntity.ok(loginResponse);
     }

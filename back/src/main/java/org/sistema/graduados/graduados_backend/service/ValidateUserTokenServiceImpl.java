@@ -38,7 +38,7 @@ public class ValidateUserTokenServiceImpl implements ValidateUserTokenService {
         ValidateUserToken validateToken = new ValidateUserToken();
         validateToken.setEmail(email);
         validateToken.setToken(token);
-        validateToken.setExpiryDate(LocalDateTime.now().plusMinutes(10));
+        validateToken.setExpiryDate(LocalDateTime.now().plusDays(10));
         validateToken.setAlreadyUsed(false);
         tokenRepository.save(validateToken);
         emailService.sendUserValidationEmail(email, user.get().getFullName(), token);
