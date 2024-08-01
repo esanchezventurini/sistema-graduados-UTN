@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.controller;
 
 import org.sistema.graduados.graduados_backend.dto.posts.CommentDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
+import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.RejectPostDTO;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
@@ -40,11 +41,31 @@ public class PostController {
         return ResponseEntity.ok(pendingPosts);
     }
 
+    @GetMapping("/published/{userId}")
+    ResponseEntity<List<Post>> getPublishedByUserPosts(@PathVariable String userId) {
+        var pendingPosts = postService.getPostsByStatusAndByUser(PostStatus.PUBLISHED, userId);
+
+        if(pendingPosts == null)
+            return ResponseEntity.notFound().build();
+
+        return ResponseEntity.ok(pendingPosts);
+    }
+
     @PostMapping()
     ResponseEntity<Post> createPost(@RequestBody CreatePostDTO post) {
         var createdPost = postService.createPost(post);
 
         return ResponseEntity.ok(createdPost);
+    }
+
+    @PutMapping("/{postId}")
+    void editPost(@PathVariable String postId, @RequestBody EditPostDTO editPost) {
+        postService.editPost(postId, editPost);
+    }
+
+    @DeleteMapping("/{postId}")
+    void deletePost(@PathVariable String postId) {
+        postService.deletePost(postId);
     }
 
     @PostMapping("/{postId}/likes")
