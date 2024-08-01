@@ -20,20 +20,28 @@ const LinkedInOAuth = () => {
             const response = await new LinkedInService().loginWithLinkedIn(code)
             if (response.status === 200) {
                 const data = response.data as LinkedInLoginResponse
-                signIn({
-                    auth: { token: data.loginResponseDTO.token, type: 'Bearer' },
-                    userState: {
-                        picture: data.loginResponseDTO.picture,
-                        fullName: data.loginResponseDTO.fullName,
-                    } as AuthenticatedUserData,
-                })
+                if (data.isNewUser) {
+                    navigate(AppRoutes.register, {
+                        state: { linkedInUser: data.userResponseDTO },
+                    })
+                    localStorage.setItem('linkedinToken', data.loginResponseDTO.token)
+                } else {
+                    signIn({
+                        auth: { token: data.loginResponseDTO.token, type: 'Bearer' },
+                        userState: {
+                            picture: data.loginResponseDTO.picture,
+                            fullName: data.loginResponseDTO.fullName,
+                        } as AuthenticatedUserData,
+                    })
+                    navigate(AppRoutes.home)
+                }
             } else {
                 enqueueSnackbar('Error inesperado', {
                     variant: 'error',
                     autoHideDuration: 6000,
                 })
+                navigate(AppRoutes.home)
             }
-            navigate(AppRoutes.home)
         },
         [navigate, signIn, enqueueSnackbar],
     )

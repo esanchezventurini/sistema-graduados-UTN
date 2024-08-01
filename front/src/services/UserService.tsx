@@ -1,4 +1,6 @@
 import { ApiRoutes } from '../helpers/routes'
+import { TRegisterFullInfo } from '../hooks/useFormRegister'
+import { RegisterInfoDTO } from '../models/auth'
 import fetchApi from './fetchApi'
 
 const baseUrl = `${process.env.REACT_APP_API_URL}/api/users`
@@ -13,6 +15,19 @@ class UserService {
     getAllUsers = async () => {
         return fetchApi(`${baseUrl}${ApiRoutes.users.getAll}`, {
             method: 'GET',
+        })
+    }
+
+    updateUser = async (info: TRegisterFullInfo) => {
+        const linkedinToken = localStorage.getItem('linkedinToken')
+        return fetchApi(`${baseUrl}${ApiRoutes.users.update}`, {
+            method: 'PUT',
+            body: JSON.stringify(new RegisterInfoDTO(info)),
+            headers: linkedinToken
+                ? {
+                      Authorization: `Bearer ${linkedinToken}`,
+                  }
+                : {},
         })
     }
 

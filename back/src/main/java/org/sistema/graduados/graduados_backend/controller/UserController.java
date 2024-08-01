@@ -1,5 +1,8 @@
 package org.sistema.graduados.graduados_backend.controller;
 
+import jakarta.validation.Valid;
+import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
+import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +39,11 @@ public class UserController {
         var currentUser = userService.getCurrentUserDTO();
 
         return ResponseEntity.ok(currentUser);
+    }
+
+    @PutMapping("/update")
+    ResponseEntity<UserResponseDTO> updateUserInfo(@RequestBody @Valid UpdateUserDTO infoDTO) {
+        return ResponseEntity.ok(userService.updateUser(infoDTO));
     }
 
     //Endpoint para probar el token CSRF

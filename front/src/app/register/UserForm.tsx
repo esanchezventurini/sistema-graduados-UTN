@@ -2,7 +2,7 @@ import { CircularProgress } from '@mui/material'
 import CustomInput from '../../components/TextInput'
 import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { RegisterContext } from '../../context/RegisterContext'
@@ -16,6 +16,9 @@ import AuthService from '../../services/AuthService'
 import { useSnackbar } from 'notistack'
 import CustomDropdown from '../../components/Dropdown'
 import CustomRadioButton from '../../components/RadioButton'
+import { UserDTO } from '../../models/users'
+import { FetchResponse } from '../../models/shared'
+import UserService from '../../services/UserService'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -25,7 +28,10 @@ const DEFAULT_ERRORS = {
     image: '',
 }
 
-const UserForm = () => {
+interface Props {
+    linkedInUser?: UserDTO
+}
+const UserForm = ({ linkedInUser }: Props) => {
     const navigate = useNavigate()
     const { enqueueSnackbar } = useSnackbar()
     const [pending, setPending] = useState<boolean>(false)
@@ -33,6 +39,18 @@ const UserForm = () => {
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
     const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
         useContext(RegisterContext)
+
+    useEffect(() => {
+        if (linkedInUser) {
+            const newInfo = {
+                ...personalInfo,
+                firstName: linkedInUser.firstName,
+                lastName: linkedInUser.lastName,
+                image: linkedInUser.picture,
+            }
+            saveInfo(RegisterFormInfoTypes.Personal, newInfo)
+        }
+    }, [linkedInUser, saveInfo, personalInfo])
 
     const validateInfo = () => {
         const newErrors = {
@@ -59,14 +77,25 @@ const UserForm = () => {
 
     const handleSubmit = async () => {
         if (!validateInfo()) return
+        let response: FetchResponse
 
         setPending(true)
-        const response = await new AuthService().registerUser({
-            registerInfo,
-            personalInfo,
-            professionalInfo,
-            educationalInfo,
-        } as TRegisterFullInfo)
+        if (!linkedInUser) {
+            response = await new AuthService().registerUser({
+                registerInfo,
+                personalInfo,
+                professionalInfo,
+                educationalInfo,
+            } as TRegisterFullInfo)
+        } else {
+            response = await new UserService().updateUser({
+                registerInfo,
+                personalInfo,
+                professionalInfo,
+                educationalInfo,
+            } as TRegisterFullInfo)
+            localStorage.removeItem('linkedinToken')
+        }
         setPending(false)
 
         if (response.status !== 200) {
@@ -91,9 +120,10 @@ const UserForm = () => {
                 <div className="h-[140px]">
                     <div className="flex items-center gap-4 h-full">
                         <div
-                            className="ml-2 h-full aspect-square rounded-full outline
-                             outline-primary -outline-offset-1 outline-[2px] cursor-pointer"
-                            onClick={() => setIsAvatarUploadOpen(true)}
+                            className={`ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] ${!linkedInUser ? 'cursor-pointer' : ''}`}
+                            onClick={() => {
+                                if (!linkedInUser) setIsAvatarUploadOpen(true)
+                            }}
                         >
                             {personalInfo.image !== '' ? (
                                 <img
@@ -114,6 +144,7 @@ const UserForm = () => {
                                 name="firstName"
                                 value={personalInfo.firstName}
                                 onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                                disabled={Boolean(linkedInUser)}
                             />
                             <CustomInput
                                 type="text"
@@ -121,6 +152,7 @@ const UserForm = () => {
                                 name="lastName"
                                 value={personalInfo.lastName}
                                 onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                                disabled={Boolean(linkedInUser)}
                             />
                         </div>
                     </div>
