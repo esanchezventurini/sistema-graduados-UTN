@@ -114,4 +114,26 @@ public class EmailServiceImpl implements EmailService {
         byte[] bytes = StreamUtils.copyToByteArray(resource.getInputStream());
         return new String(bytes, StandardCharsets.UTF_8);
     }
+
+    @Override
+    public void sendUserValidationEmail(String to, String fullName, String token) {
+        try {
+            String redirectUrl = "http://localhost:3000/activateUser/" + token;
+
+            var valuesToReplace = List.of(
+                    Map.of("fullName", fullName),
+                    Map.of("redirectUrl", redirectUrl),
+                    Map.of("token", token),
+                    Map.of("email", to)
+            );
+
+            var htmlContent = createHtmlContent("templates/ValidateUser.html", valuesToReplace);
+
+            var message = setMessageHelper(to, "Sistema de Graduados - Activar Usuario", htmlContent);
+
+            mailSender.send(message);
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending user creation email: " + ex.getMessage());
+        }
+    }
 }

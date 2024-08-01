@@ -13,6 +13,7 @@ export interface LoginResponse {
     expiresIn: number
     picture: string
     fullName: string
+    validated: boolean
 }
 
 export interface LinkedInLoginResponse {

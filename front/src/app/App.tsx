@@ -10,6 +10,7 @@ import { AuthContext as AuthProvider } from '../context/AuthContext'
 import { CloseSnackbarButton } from '../helpers/utils'
 import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
 import RecoverPasswordPage from './recoverAccount/RecoverPasswordPage'
+import ActivateUserPage from "./login/ActivateUserPage";
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -36,6 +37,10 @@ function App() {
         {
             path: AppRoutes.recoverPassword,
             element: <RecoverPasswordPage />,
+        },
+        {
+            path: AppRoutes.activateUser,
+            element: <ActivateUserPage />,
         },
     ]
 

@@ -104,7 +104,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                 autoHideDuration: 6000,
             })
         } else {
-            enqueueSnackbar('Usuario registrado correctamente.', {
+            enqueueSnackbar('Usuario registrado correctamente. Verifique su correo para validarlo', {
                 variant: 'success',
                 autoHideDuration: 6000,
             })

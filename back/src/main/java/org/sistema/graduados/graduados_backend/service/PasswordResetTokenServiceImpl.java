@@ -35,13 +35,7 @@ public class PasswordResetTokenServiceImpl implements PasswordResetTokenService 
             return;
         }
 
-        String token = generateRandomCode();
-        PasswordResetToken resetToken = new PasswordResetToken();
-        resetToken.setEmail(email);
-        resetToken.setToken(token);
-        resetToken.setExpiryDate(LocalDateTime.now().plusMinutes(10));
-        resetToken.setAlreadyUsed(false);
-        tokenRepository.save(resetToken);
+       String token=this.createToken(email);
         emailService.sendPasswordResetEmail(email, user.get().getFullName(), token);
     }
 
@@ -66,5 +60,16 @@ public class PasswordResetTokenServiceImpl implements PasswordResetTokenService 
         int bound = (int) Math.pow(10, PasswordResetTokenServiceImpl.CODE_LENGTH);
         int code = random.nextInt(bound);
         return String.format("%0" + PasswordResetTokenServiceImpl.CODE_LENGTH + "d", code);
+    }
+
+    public String createToken(String email){
+        String token = generateRandomCode();
+        PasswordResetToken resetToken = new PasswordResetToken();
+        resetToken.setEmail(email);
+        resetToken.setToken(token);
+        resetToken.setExpiryDate(LocalDateTime.now().plusMinutes(10));
+        resetToken.setAlreadyUsed(false);
+        tokenRepository.save(resetToken);
+        return token;
     }
 }

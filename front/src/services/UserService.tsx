@@ -36,6 +36,7 @@ class UserService {
             method: 'POST',
         })
     }
+
 }
 
 export default UserService

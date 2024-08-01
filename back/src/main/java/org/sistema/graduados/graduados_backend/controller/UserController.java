@@ -5,6 +5,7 @@ import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
+import org.sistema.graduados.graduados_backend.service.interfaces.ValidateUserTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -51,4 +52,8 @@ public class UserController {
     ResponseEntity<String> prueba() {
         return ResponseEntity.ok("Funciona bien");
     }
+
+
+
+
 }

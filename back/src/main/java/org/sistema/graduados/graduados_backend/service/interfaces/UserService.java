@@ -19,4 +19,5 @@ public interface UserService {
     VerifyAccountExistenceResponse verifyExistence(String email, String dni);
     boolean currentUserIsAdmin();
     UserResponseDTO updateUser(UpdateUserDTO userDTO);
+    void updateValidation(String email);
 }
