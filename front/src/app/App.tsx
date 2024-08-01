@@ -86,6 +86,10 @@ function App() {
                                                 />
                                             ))}
                                         </Route>
+                                        <Route
+                                            path="*"
+                                            element={<Navigate to={AppRoutes.home} />}
+                                        />
                                     </Routes>
                                 </div>
                             </div>
