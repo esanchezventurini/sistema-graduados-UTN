@@ -64,6 +64,17 @@ public class User implements UserDetails {
         this.admin= false;
     }
 
+    public Boolean isRegisterComplete() {
+        var firstNameOk = firstName != null && !firstName.trim().isEmpty();
+        var lastNameOk = lastName != null && !lastName.trim().isEmpty();
+        var emailOk = email != null && !email.trim().isEmpty();
+        var dniOk = dni != null && !dni.trim().isEmpty();
+        var phoneOk = phone != null && !phone.trim().isEmpty();
+
+        return firstNameOk && lastNameOk && emailOk && dniOk && phoneOk && dateOfBirth != null && nationality != null
+             && livesAbroad != null && workHistories.size() > 0 && educationalHistories.size() > 0;
+    }
+
     public String getFirstName() {
         return firstName;
     }

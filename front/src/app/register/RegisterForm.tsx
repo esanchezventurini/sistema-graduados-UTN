@@ -1,4 +1,4 @@
-import { ChangeEvent, useContext, useState } from 'react'
+import { ChangeEvent, useContext, useEffect, useState } from 'react'
 import { CircularProgress, Divider } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
@@ -10,6 +10,7 @@ import { RegisterFormInfoTypes } from '../../helpers/enums'
 import AuthService from '../../services/AuthService'
 import { useSnackbar } from 'notistack'
 import { VerifyExistenceResponse } from '../../models/auth'
+import { UserDTO } from '../../models/users'
 
 const DEFAULT_ERRORS: TRegisterInfo = {
     email: '',
@@ -20,8 +21,9 @@ const DEFAULT_ERRORS: TRegisterInfo = {
 
 interface Props {
     handleContinue: () => void
+    linkedInUser?: UserDTO
 }
-const RegisterForm = ({ handleContinue }: Props) => {
+const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
     const [pending, setPending] = useState<boolean>(false)
     const [errors, setErrors] = useState<TRegisterInfo>(DEFAULT_ERRORS)
     const { registerInfo, saveInfo } = useContext(RegisterContext)
@@ -32,11 +34,27 @@ const RegisterForm = ({ handleContinue }: Props) => {
         saveInfo(RegisterFormInfoTypes.Register, newInfo)
     }
 
+    const handleButtonDisabled = () => {
+        if (linkedInUser) return registerInfo.email === '' || registerInfo.dni === '' || pending
+        return Object.values(registerInfo).some((x) => x === '') || pending
+    }
+
+    useEffect(() => {
+        if (linkedInUser) {
+            const newInfo = {
+                ...registerInfo,
+                email: linkedInUser.email,
+            }
+            saveInfo(RegisterFormInfoTypes.Register, newInfo)
+        }
+    }, [linkedInUser, saveInfo, registerInfo])
+
     const validateInfo = () => {
         const newErrors = {
             email: validateEmail(registerInfo.email) ? '' : 'El email ingresado no es válido.',
             password:
-                registerInfo.password.length < 8 || registerInfo.password.length > 40
+                !linkedInUser &&
+                (registerInfo.password.length < 8 || registerInfo.password.length > 40)
                     ? 'La contraseña debe tener entre 8 y 40 caracteres'
                     : '',
             repeatPassword:
@@ -73,9 +91,10 @@ const RegisterForm = ({ handleContinue }: Props) => {
                 password: '',
                 repeatPassword: '',
                 dni: !data.dniAvailable ? 'Ya existe una cuenta asociada al DNI ingresado' : '',
-                email: !data.emailAvailable
-                    ? 'Ya existe una cuenta asociada al email ingresado'
-                    : '',
+                email:
+                    !data.emailAvailable && !linkedInUser
+                        ? 'Ya existe una cuenta asociada al email ingresado'
+                        : '',
             }
             setErrors(newErrors)
             if (Object.values(newErrors).every((x) => x === '')) {
@@ -107,6 +126,7 @@ const RegisterForm = ({ handleContinue }: Props) => {
                     value={registerInfo.email}
                     onChange={handleOnChange}
                     errorText={errors.email}
+                    disabled={Boolean(linkedInUser)}
                 />
                 <CustomInput
                     type="text"
@@ -117,29 +137,33 @@ const RegisterForm = ({ handleContinue }: Props) => {
                     onChange={handleOnChange}
                     errorText={errors.dni}
                 />
-                <CustomInput
-                    type="password"
-                    label="Contraseña"
-                    placeholder="Ingrese su contraseña"
-                    name="password"
-                    value={registerInfo.password}
-                    onChange={handleOnChange}
-                    errorText={errors.password}
-                />
-                <CustomInput
-                    type="password"
-                    label="Repetir contraseña"
-                    placeholder="Repita su contraseña"
-                    name="repeatPassword"
-                    value={registerInfo.repeatPassword}
-                    onChange={handleOnChange}
-                    errorText={errors.repeatPassword}
-                />
+                {!linkedInUser && (
+                    <CustomInput
+                        type="password"
+                        label="Contraseña"
+                        placeholder="Ingrese su contraseña"
+                        name="password"
+                        value={registerInfo.password}
+                        onChange={handleOnChange}
+                        errorText={errors.password}
+                    />
+                )}
+                {!linkedInUser && (
+                    <CustomInput
+                        type="password"
+                        label="Repetir contraseña"
+                        placeholder="Repita su contraseña"
+                        name="repeatPassword"
+                        value={registerInfo.repeatPassword}
+                        onChange={handleOnChange}
+                        errorText={errors.repeatPassword}
+                    />
+                )}
             </div>
             <CustomButton
                 className="w-full mt-6 h-[36px]"
                 onClick={handleSubmit}
-                disabled={Object.values(registerInfo).some((x) => x === '') || pending}
+                disabled={handleButtonDisabled()}
             >
                 {!pending ? (
                     'Continuar'

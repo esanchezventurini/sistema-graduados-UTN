@@ -15,5 +15,6 @@ export const ApiRoutes = {
     users: {
         me: '/me',
         getAll: '',
+        update: '/update',
     },
 }
