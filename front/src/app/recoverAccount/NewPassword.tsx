@@ -6,10 +6,10 @@ import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { validatePassword } from '../../helpers/utils'
-import ToolTip, { Position } from '../../components/Tooltip'
 import { useSnackbar } from 'notistack'
 import RecoverPasswordService from '../../services/RecoverPasswordService'
 import useRecoverPassword from '../../hooks/useRecoverPassword'
+import { Tooltip } from 'react-tooltip'
 
 interface FormInterface {
     newPassword: string
@@ -36,8 +36,8 @@ const PASSWORD_RULES: PasswordRuleInterface[] = [
 ]
 
 const Content = () => (
-    <div className="flex flex-col px-4">
-        <span className="flex w-[350px] text-base mt-2">
+    <div className="flex flex-col w-[350px] px-4">
+        <span className="flex text-base mt-2">
             La contraseña debe cumplir con los siguientes requerimientos:
         </span>
         <ul>
@@ -56,8 +56,6 @@ const Content = () => (
 const NewPassword = () => {
     const [info, setInfo] = useState<FormInterface>(DEFAULT_INFO)
     const [errors, setErrors] = useState<FormInterface>(DEFAULT_INFO)
-    const [open, setOpen] = useState<boolean>(false)
-    const [tooltipPosition, setTooltipPosition] = useState<Position>({})
     const navigate = useNavigate()
     const { enqueueSnackbar } = useSnackbar()
     const { email, code } = useRecoverPassword()
@@ -117,10 +115,6 @@ const NewPassword = () => {
         }))
     }
 
-    const handleChangeOpen = () => {
-        setOpen(!open)
-    }
-
     return (
         <>
             <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
@@ -146,11 +140,7 @@ const NewPassword = () => {
                         onChange={handleInput}
                         errorText={errors.newPassword}
                         error={errors.newPassword !== ''}
-                        onMouseEnter={() => {
-                            setTooltipPosition({ bottom: '15.5rem', right: '8rem' })
-                            handleChangeOpen()
-                        }}
-                        onMouseLeave={handleChangeOpen}
+                        className="tooltip"
                     />
                     <CustomInput
                         type="password"
@@ -161,11 +151,7 @@ const NewPassword = () => {
                         onChange={handleInput}
                         errorText={errors.confirmedPassword}
                         error={errors.confirmedPassword !== ''}
-                        onMouseEnter={() => {
-                            setTooltipPosition({ bottom: '10.5rem', right: '8rem' })
-                            handleChangeOpen()
-                        }}
-                        onMouseLeave={handleChangeOpen}
+                        className="tooltip"
                     />
                 </div>
                 <CustomButton
@@ -174,12 +160,13 @@ const NewPassword = () => {
                     onClick={handleConfirmPassword}
                 />
             </CustomPaper>
-            <ToolTip
-                open={open}
-                position={tooltipPosition}
+            <Tooltip
+                anchorSelect=".tooltip"
+                place="right"
+                className="shadow-custom bg-secondary text-white rounded-md w-[300px]"
             >
                 <Content />
-            </ToolTip>
+            </Tooltip>
         </>
     )
 }
