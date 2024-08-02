@@ -10,6 +10,7 @@ import { useSnackbar } from 'notistack'
 import RecoverPasswordService from '../../services/RecoverPasswordService'
 import useRecoverPassword from '../../hooks/useRecoverPassword'
 import { Tooltip } from 'react-tooltip'
+import { PasswordTooltip } from '../../components/Tooltip'
 
 interface FormInterface {
     newPassword: string
@@ -20,38 +21,6 @@ const DEFAULT_INFO: FormInterface = {
     newPassword: '',
     confirmedPassword: '',
 }
-
-interface PasswordRuleInterface {
-    id: number
-    rule: string
-}
-
-const PASSWORD_RULES: PasswordRuleInterface[] = [
-    { id: 0, rule: 'Al menos una letra minúscula' },
-    { id: 1, rule: 'Al menos una letra mayúscula' },
-    { id: 2, rule: 'Al menos un número' },
-    { id: 3, rule: 'Al menos 8 caracteres' },
-    { id: 4, rule: 'No debe contener espacios' },
-    { id: 5, rule: 'Las contraseñas deben coincidir' },
-]
-
-const Content = () => (
-    <div className="flex flex-col w-[350px] px-4">
-        <span className="flex text-base mt-2">
-            La contraseña debe cumplir con los siguientes requerimientos:
-        </span>
-        <ul>
-            {PASSWORD_RULES.map((ruleItem) => (
-                <li
-                    className="text-sm"
-                    key={ruleItem.id}
-                >
-                    {ruleItem.rule}
-                </li>
-            ))}
-        </ul>
-    </div>
-)
 
 const NewPassword = () => {
     const [info, setInfo] = useState<FormInterface>(DEFAULT_INFO)
@@ -71,23 +40,14 @@ const NewPassword = () => {
             confirmedPassword:
                 info.confirmedPassword === ''
                     ? 'Complete este campo.'
-                    : !validatePassword(info.confirmedPassword)
-                      ? 'La contraseña a confirmar no es válida.'
+                    : info.newPassword !== info.confirmedPassword
+                      ? 'Las contraseñas deben coincidir.'
                       : '',
-        }
-
-        const samePasswords = info.newPassword === info.confirmedPassword
-
-        if (!samePasswords) {
-            enqueueSnackbar('Las contraseñas deben coincidir', {
-                variant: 'warning',
-                autoHideDuration: 6000,
-            })
         }
 
         setErrors(newErrors)
 
-        return Object.values(newErrors).every((x) => x === '') && samePasswords
+        return Object.values(newErrors).every((x) => x === '')
     }
 
     const handleConfirmPassword = async () => {
@@ -165,7 +125,7 @@ const NewPassword = () => {
                 place="right"
                 className="shadow-custom bg-secondary text-white rounded-md w-[300px]"
             >
-                <Content />
+                <PasswordTooltip />
             </Tooltip>
         </>
     )
