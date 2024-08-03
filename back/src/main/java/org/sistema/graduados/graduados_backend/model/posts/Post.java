@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.model.posts;
 
 import org.sistema.graduados.graduados_backend.model.User;
+import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -35,9 +36,12 @@ public class Post {
 
     private boolean edited;
 
+    @DBRef
+    private Community community;
+
     public Post() { }
 
-    public Post(String title, String content, String image, User author, Date dateCreated, Integer status) {
+    public Post(String title, String content, String image, User author, Date dateCreated, Integer status, Community community) {
         this.title = title;
         this.content = content;
         this.image = image;
@@ -48,6 +52,7 @@ public class Post {
         this.status = status;
         this.rejectionReason = "";
         this.edited = false;
+        this.community = community;
     }
 
     public String getId() {
@@ -136,5 +141,13 @@ public class Post {
 
     public void setEdited(boolean edited) {
         this.edited = edited;
+    }
+
+    public Community getCommunity() {
+        return community;
+    }
+
+    public void setCommunity(Community community) {
+        this.community = community;
     }
 }

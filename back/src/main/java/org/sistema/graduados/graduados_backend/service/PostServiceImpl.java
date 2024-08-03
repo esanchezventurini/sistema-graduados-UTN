@@ -2,17 +2,19 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
+import org.sistema.graduados.graduados_backend.model.User;
+import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Like;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.repository.interfaces.PostRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.service.interfaces.CommunityService;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.dao.OptimisticLockingFailureException;
-import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
@@ -28,27 +30,33 @@ public class PostServiceImpl implements PostService {
     private final PostRepository postRepository;
     private final UserService userService;
     private final EmailService emailService;
+    private final CommunityService communityService;
     private final Logger logger;
     private final UserRepository userRepository;
 
-    public PostServiceImpl(PostRepository postRepository, UserService userService, EmailService emailService, UserRepository userRepository) {
+    public PostServiceImpl(PostRepository postRepository,
+                           UserService userService,
+                           EmailService emailService,
+                           UserRepository userRepository,
+                           CommunityService communityService) {
         this.postRepository = postRepository;
         this.userService = userService;
         this.emailService = emailService;
+        this.communityService = communityService;
         this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
         this.userRepository = userRepository;
     }
 
     @Override
     public List<Post> getPostsByStatus(PostStatus status) {
-        return postRepository.findByStatus(status.getValue());
+        return postRepository.findByStatusAndCommunity_Id(status.getValue(), null);
     }
 
     @Override
     public List<Post> getPostsByStatusAndByUser(PostStatus status, String userId) {
         var user = userRepository.findById(userId);
 
-        return user.map(value -> postRepository.findByStatusAndAuthor(status.getValue(), value)).orElse(null);
+        return user.map(value -> postRepository.findByStatusAndAuthorAndCommunity_Id(status.getValue(), value, null)).orElse(null);
     }
 
     @Override
@@ -105,8 +113,15 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public Post createPost(CreatePostDTO postDTO) {
+    public Post createPost(CreatePostDTO postDTO, String communityId) {
         var currentUser = userService.getCurrentUser();
+
+        Community community = null;
+
+        if(communityId != null) {
+            community = communityService.getCommunityById(communityId);
+            communityService.validateUserIsCommunityMember(community, currentUser);
+        }
 
         PostStatus postStatus;
 
@@ -122,7 +137,8 @@ public class PostServiceImpl implements PostService {
                 postDTO.getImage(),
                 currentUser,
                 new Date(),
-                postStatus.getValue());
+                postStatus.getValue(),
+                community);
 
         return postRepository.save(post);
     }
@@ -242,6 +258,17 @@ public class PostServiceImpl implements PostService {
             logger.log(java.util.logging.Level.SEVERE, "Error editing comment in post: " + ex.getMessage());
             throw ex;
         }
+    }
+
+    @Override
+    public List<Post> getPostsByCommunityAndStatus(String communityId, PostStatus status) {
+        var community = communityService.getCommunityById(communityId);
+
+        var currentUser = userService.getCurrentUser();
+
+        communityService.validateUserIsCommunityMember(community, currentUser);
+
+        return postRepository.findByCommunity_IdAndStatus(communityId, status.getValue());
     }
 
     private Post validatePostExistence(String postId) {

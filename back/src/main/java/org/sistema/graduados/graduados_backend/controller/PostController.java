@@ -53,7 +53,7 @@ public class PostController {
 
     @PostMapping()
     ResponseEntity<Post> createPost(@RequestBody CreatePostDTO post) {
-        var createdPost = postService.createPost(post);
+        var createdPost = postService.createPost(post, null);
 
         return ResponseEntity.ok(createdPost);
     }
