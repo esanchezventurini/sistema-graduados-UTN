@@ -1,46 +1,33 @@
-import { ReactNode } from 'react'
-
-export interface Position {
-    top?: string
-    left?: string
-    bottom?: string
-    right?: string
+interface PasswordRuleInterface {
+    id: number
+    rule: string
 }
 
-export interface ToolTipProps {
-    open: boolean
-    position: Position
-    children: ReactNode
-}
+const PASSWORD_RULES: PasswordRuleInterface[] = [
+    { id: 0, rule: 'Al menos una letra minúscula' },
+    { id: 1, rule: 'Al menos una letra mayúscula' },
+    { id: 2, rule: 'Al menos un número' },
+    { id: 3, rule: 'Al menos 8 caracteres' },
+    { id: 4, rule: 'No debe contener espacios' },
+    { id: 5, rule: 'Las contraseñas deben coincidir' },
+]
 
-const ToolTip = ({ open, position, children }: ToolTipProps) => {
-    return (
-        <>
-            {open && (
-                <div
-                    className="flex items-center absolute"
-                    style={{
-                        top: position.top,
-                        left: position.left,
-                        bottom: position.bottom,
-                        right: position.right,
-                    }}
+const PasswordTooltip = () => (
+    <div className="flex flex-col w-[350px] px-4">
+        <span className="flex text-base mt-2">
+            La contraseña debe cumplir con los siguientes requerimientos:
+        </span>
+        <ul>
+            {PASSWORD_RULES.map((ruleItem) => (
+                <li
+                    className="text-sm"
+                    key={ruleItem.id}
                 >
-                    <img
-                        src="/tooltip-arrow.svg"
-                        alt=""
-                        className="w-[8px] h-[16px]"
-                        style={{
-                            filter: 'brightness(0) saturate(100%) invert(19%) sepia(25%) saturate(799%) hue-rotate(193deg) brightness(98%) contrast(91%)',
-                        }}
-                    />
-                    <div className="shadow-custom bg-secondary text-white rounded-md">
-                        {children}
-                    </div>
-                </div>
-            )}
-        </>
-    )
-}
+                    {ruleItem.rule}
+                </li>
+            ))}
+        </ul>
+    </div>
+)
 
-export default ToolTip
+export { PasswordTooltip }

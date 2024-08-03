@@ -56,27 +56,35 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
         var response = new UserLinkedInResponseDTO();
 
         if(user == null) {
-            user = new User(
-                    userProfile.getGivenName(),
-                    userProfile.getFamilyName(),
-                    userProfile.getPicture(),
-                    userProfile.getEmail(),
-                    null,
-                    userProfile.getUserId(),
-                    null,
-                    null,
-                    null,
-                    null,
-                    new ArrayList<>(),
-                    new ArrayList<>());
-                    user = userRepository.insert(user);
-            response.setIsNewUser(true);
+            user = userRepository.findByEmail(userProfile.getEmail()).orElse(null);
+
+            if (user != null) {
+                user.setUserLinkedInId(userProfile.getUserId());
+                user = userRepository.save(user);
+            } else {
+                user = new User(
+                        userProfile.getGivenName(),
+                        userProfile.getFamilyName(),
+                        userProfile.getPicture(),
+                        userProfile.getEmail(),
+                        null,
+                        userProfile.getUserId(),
+                        null,
+                        null,
+                        null,
+                        null,
+                        new ArrayList<>(),
+                        new ArrayList<>());
+                user = userRepository.insert(user);
+            }
         }
 
+        response.setIsNewUser(!user.isRegisterComplete());
 
         String jwtToken = jwtService.generateToken(user);
 
-        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(), user.getPicture(), user.getFullName());
+        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(),
+                user.getPicture(), user.getFullName(),user.isValidated());
 
         var userResponseDto = mapper.map(user, UserResponseDTO.class);
 

@@ -4,6 +4,7 @@ import org.sistema.graduados.graduados_backend.dto.resetPassword.CheckResetPassw
 import org.sistema.graduados.graduados_backend.dto.resetPassword.UpdatePasswordDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.PasswordResetTokenService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
+import org.sistema.graduados.graduados_backend.service.interfaces.ValidateUserTokenService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,10 +17,13 @@ import org.springframework.web.bind.annotation.*;
 public class PasswordRecoverController {
     private final UserService userService;
     private final PasswordResetTokenService tokenService;
+    private final ValidateUserTokenService tokenServiceUser;
 
-    public PasswordRecoverController(UserService userService, PasswordResetTokenService tokenService) {
+
+    public PasswordRecoverController(UserService userService, PasswordResetTokenService tokenService, ValidateUserTokenService tokenServiceUser) {
         this.userService = userService;
         this.tokenService = tokenService;
+        this.tokenServiceUser = tokenServiceUser;
     }
 
     @PostMapping("/forgotPassword")
@@ -44,4 +48,13 @@ public class PasswordRecoverController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid or expired token.");
         }
     }
+
+    @PostMapping("/activateUser")
+    ResponseEntity<String> createUser(@RequestParam String token) {
+        String email = tokenServiceUser.obtainEmail(token);
+        userService.updateValidation(email);
+        tokenServiceUser.invalidateToken(email, token);
+        return ResponseEntity.ok("User created successfully.");
+    }
+
 }

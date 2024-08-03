@@ -44,6 +44,8 @@ public class User implements UserDetails {
 
     private List<WorkHistory> workHistories;
 
+    private boolean validated;
+
     public User() {}
 
     public User(String firstName, String lastName, String picture, String email, String dni,
@@ -62,6 +64,18 @@ public class User implements UserDetails {
         this.educationalHistories = educationalHistories;
         this.workHistories = workHistories;
         this.admin= false;
+        this.validated= false;
+    }
+
+    public Boolean isRegisterComplete() {
+        var firstNameOk = firstName != null && !firstName.trim().isEmpty();
+        var lastNameOk = lastName != null && !lastName.trim().isEmpty();
+        var emailOk = email != null && !email.trim().isEmpty();
+        var dniOk = dni != null && !dni.trim().isEmpty();
+        var phoneOk = phone != null && !phone.trim().isEmpty();
+
+        return firstNameOk && lastNameOk && emailOk && dniOk && phoneOk && dateOfBirth != null && nationality != null
+             && livesAbroad != null && workHistories.size() > 0 && educationalHistories.size() > 0;
     }
 
     public String getFirstName() {
@@ -212,5 +226,13 @@ public class User implements UserDetails {
 
     public void setAdmin(Boolean admin) {
         this.admin = admin;
+    }
+
+    public boolean isValidated() {
+        return validated;
+    }
+
+    public void setValidated(boolean validated) {
+        this.validated = validated;
     }
 }

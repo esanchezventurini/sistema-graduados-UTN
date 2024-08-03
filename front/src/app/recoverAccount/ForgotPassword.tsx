@@ -1,4 +1,4 @@
-import { Divider } from '@mui/material'
+import { CircularProgress, Divider } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
 import { useState } from 'react'
@@ -18,6 +18,7 @@ const ForgotPassword = ({ handleContinue }: Props) => {
     const [error, setError] = useState<string>('')
     const { enqueueSnackbar } = useSnackbar()
     const { setEmail } = useRecoverPassword()
+    const [pending, setPending] = useState<boolean>(false)
 
     const validateInfo = () => {
         const newError =
@@ -35,6 +36,7 @@ const ForgotPassword = ({ handleContinue }: Props) => {
     const handleRecoverPassword = async () => {
         if (!validateInfo()) return
 
+        setPending(true)
         const response = await new RecoverPasswordService().forgotPassword(userEmail)
         if (response.status === 200) {
             setEmail(userEmail)
@@ -45,6 +47,7 @@ const ForgotPassword = ({ handleContinue }: Props) => {
                 autoHideDuration: 6000,
             })
         }
+        setPending(false)
     }
 
     return (
@@ -76,11 +79,19 @@ const ForgotPassword = ({ handleContinue }: Props) => {
                 />
             </div>
             <CustomButton
-                text="Enviar"
                 className="w-full mt-6"
                 onClick={handleRecoverPassword}
-                disabled={userEmail.length === 0}
-            />
+                disabled={userEmail.length === 0 || pending}
+            >
+                {!pending ? (
+                    'Enviar'
+                ) : (
+                    <CircularProgress
+                        className="text-primary"
+                        size={24}
+                    />
+                )}
+            </CustomButton>
         </CustomPaper>
     )
 }

@@ -6,10 +6,11 @@ import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { validatePassword } from '../../helpers/utils'
-import ToolTip, { Position } from '../../components/Tooltip'
 import { useSnackbar } from 'notistack'
 import RecoverPasswordService from '../../services/RecoverPasswordService'
 import useRecoverPassword from '../../hooks/useRecoverPassword'
+import { Tooltip } from 'react-tooltip'
+import { PasswordTooltip } from '../../components/Tooltip'
 
 interface FormInterface {
     newPassword: string
@@ -21,43 +22,9 @@ const DEFAULT_INFO: FormInterface = {
     confirmedPassword: '',
 }
 
-interface PasswordRuleInterface {
-    id: number
-    rule: string
-}
-
-const PASSWORD_RULES: PasswordRuleInterface[] = [
-    { id: 0, rule: 'Al menos una letra minúscula' },
-    { id: 1, rule: 'Al menos una letra mayúscula' },
-    { id: 2, rule: 'Al menos un número' },
-    { id: 3, rule: 'Al menos 8 caracteres' },
-    { id: 4, rule: 'No debe contener espacios' },
-    { id: 5, rule: 'Las contraseñas deben coincidir' },
-]
-
-const Content = () => (
-    <div className="flex flex-col px-4">
-        <span className="flex w-[350px] text-base mt-2">
-            La contraseña debe cumplir con los siguientes requerimientos:
-        </span>
-        <ul>
-            {PASSWORD_RULES.map((ruleItem) => (
-                <li
-                    className="text-sm"
-                    key={ruleItem.id}
-                >
-                    {ruleItem.rule}
-                </li>
-            ))}
-        </ul>
-    </div>
-)
-
 const NewPassword = () => {
     const [info, setInfo] = useState<FormInterface>(DEFAULT_INFO)
     const [errors, setErrors] = useState<FormInterface>(DEFAULT_INFO)
-    const [open, setOpen] = useState<boolean>(false)
-    const [tooltipPosition, setTooltipPosition] = useState<Position>({})
     const navigate = useNavigate()
     const { enqueueSnackbar } = useSnackbar()
     const { email, code } = useRecoverPassword()
@@ -73,23 +40,14 @@ const NewPassword = () => {
             confirmedPassword:
                 info.confirmedPassword === ''
                     ? 'Complete este campo.'
-                    : !validatePassword(info.confirmedPassword)
-                      ? 'La contraseña a confirmar no es válida.'
+                    : info.newPassword !== info.confirmedPassword
+                      ? 'Las contraseñas deben coincidir.'
                       : '',
-        }
-
-        const samePasswords = info.newPassword === info.confirmedPassword
-
-        if (!samePasswords) {
-            enqueueSnackbar('Las contraseñas deben coincidir', {
-                variant: 'warning',
-                autoHideDuration: 6000,
-            })
         }
 
         setErrors(newErrors)
 
-        return Object.values(newErrors).every((x) => x === '') && samePasswords
+        return Object.values(newErrors).every((x) => x === '')
     }
 
     const handleConfirmPassword = async () => {
@@ -117,10 +75,6 @@ const NewPassword = () => {
         }))
     }
 
-    const handleChangeOpen = () => {
-        setOpen(!open)
-    }
-
     return (
         <>
             <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
@@ -146,11 +100,7 @@ const NewPassword = () => {
                         onChange={handleInput}
                         errorText={errors.newPassword}
                         error={errors.newPassword !== ''}
-                        onMouseEnter={() => {
-                            setTooltipPosition({ bottom: '15.5rem', right: '8rem' })
-                            handleChangeOpen()
-                        }}
-                        onMouseLeave={handleChangeOpen}
+                        className="tooltip"
                     />
                     <CustomInput
                         type="password"
@@ -161,11 +111,7 @@ const NewPassword = () => {
                         onChange={handleInput}
                         errorText={errors.confirmedPassword}
                         error={errors.confirmedPassword !== ''}
-                        onMouseEnter={() => {
-                            setTooltipPosition({ bottom: '10.5rem', right: '8rem' })
-                            handleChangeOpen()
-                        }}
-                        onMouseLeave={handleChangeOpen}
+                        className="tooltip"
                     />
                 </div>
                 <CustomButton
@@ -174,12 +120,13 @@ const NewPassword = () => {
                     onClick={handleConfirmPassword}
                 />
             </CustomPaper>
-            <ToolTip
-                open={open}
-                position={tooltipPosition}
+            <Tooltip
+                anchorSelect=".tooltip"
+                place="right"
+                className="shadow-custom bg-secondary text-white rounded-md w-[300px]"
             >
-                <Content />
-            </ToolTip>
+                <PasswordTooltip />
+            </Tooltip>
         </>
     )
 }

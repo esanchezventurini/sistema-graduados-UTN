@@ -9,14 +9,17 @@ public class LoginResponseDTO {
 
     private long expiresIn;
 
+    private Boolean validated;
+
     public LoginResponseDTO() {
     }
 
-    public LoginResponseDTO(String token, long expiresIn, String picture, String fullName) {
+    public LoginResponseDTO(String token, long expiresIn, String picture, String fullName, Boolean validated) {
         this.token = token;
         this.expiresIn = expiresIn;
         this.picture = picture;
         this.fullName = fullName;
+        this.validated = validated;
     }
 
     public String getToken() {
@@ -46,4 +49,12 @@ public class LoginResponseDTO {
     }
 
     public void setFullName(String fullName) { this.fullName = fullName; }
+
+    public Boolean getValidated() {
+        return validated;
+    }
+
+    public void setValidated(Boolean validated) {
+        this.validated = validated;
+    }
 }

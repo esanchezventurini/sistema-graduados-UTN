@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
+import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
 import org.sistema.graduados.graduados_backend.model.Country;
@@ -70,6 +71,34 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public UserResponseDTO updateUser(UpdateUserDTO newInfo) {
+        var user = getCurrentUser();
+
+        var userExists = verifyExistence(newInfo.getEmail(), newInfo.getDni());
+        if (!newInfo.getEmail().equals(user.getEmail()) && !userExists.getEmailAvailable()) {
+            throw new RuntimeException("There's already an user with that email");
+        }
+        if (!newInfo.getDni().equals(user.getDni()) && !userExists.getDniAvailable()) {
+            throw new RuntimeException("There's already an user with that DNI");
+        }
+
+        user.setFirstName(newInfo.getFirstName());
+        user.setLastName(newInfo.getLastName());
+        user.setEmail(newInfo.getEmail());
+        user.setDni(newInfo.getDni());
+        user.setPicture(newInfo.getPicture());
+        user.setDateOfBirth(newInfo.getDateOfBirth());
+        user.setPhone(newInfo.getPhone());
+        user.setNationality(newInfo.getNationality());
+        user.setLivesAbroad(newInfo.getLivesAbroad());
+        user.setWorkHistories(newInfo.getWorkHistories());
+        user.setEducationalHistories(newInfo.getEducationalHistories());
+
+        var updatedUser = userRepository.save(user);
+        return mapper.map(updatedUser, UserResponseDTO.class);
+    }
+
+    @Override
     public void updatePassword(String email, String newPassword) {
         var user = userRepository.findByEmail(email).orElseThrow();
         user.setPassword(passwordEncoder.encode(newPassword));
@@ -96,6 +125,13 @@ public class UserServiceImpl implements UserService {
         var currentUser = getCurrentUserDTO();
 
         return currentUser.isAdmin();
+    }
+
+    @Override
+    public void updateValidation(String email) {
+        var user = userRepository.findByEmail(email).orElseThrow();
+        user.setValidated(true);
+        userRepository.save(user);
     }
 
     @Override

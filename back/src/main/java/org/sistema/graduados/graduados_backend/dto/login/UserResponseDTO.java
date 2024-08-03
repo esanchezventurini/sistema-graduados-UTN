@@ -37,6 +37,8 @@ public class UserResponseDTO {
 
     private List<WorkHistory> workHistories;
 
+    private Boolean isValidated;
+
     public String getId() { return this.id; }
 
     public void setId(ObjectId id) { this.id = id.toString(); }
@@ -142,6 +144,22 @@ public class UserResponseDTO {
     }
 
     public void setAdmin(boolean admin) {
+        this.admin = admin;
+    }
+
+    public Boolean getValidated() {
+        return isValidated;
+    }
+
+    public void setValidated(Boolean validated) {
+        isValidated = validated;
+    }
+
+    public Boolean getAdmin() {
+        return admin;
+    }
+
+    public void setAdmin(Boolean admin) {
         this.admin = admin;
     }
 }
