@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
+import org.sistema.graduados.graduados_backend.dto.UserIdDTO;
 import org.sistema.graduados.graduados_backend.dto.communities.CommunityDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
@@ -44,9 +45,9 @@ public class CommunityController {
 
     @GetMapping("/{communityId}/posts")
     ResponseEntity<List<Post>> getPostsByCommunity(@PathVariable String communityId) {
-        var communities = postService.getPostsByCommunityAndStatus(communityId, PostStatus.PUBLISHED);
+        var posts = postService.getPostsByCommunityAndStatus(communityId, PostStatus.PUBLISHED);
 
-        return ResponseEntity.ok(communities);
+        return ResponseEntity.ok(posts);
     }
 
     @PostMapping("/{communityId}/posts")
@@ -64,14 +65,14 @@ public class CommunityController {
     }
 
     @PostMapping("/{communityId}/members")
-    ResponseEntity<Community> addMember(@PathVariable String communityId, @RequestBody String userId) {
-        var community = communityService.addMember(communityId, userId);
+    ResponseEntity<Community> addMember(@PathVariable String communityId, @RequestBody UserIdDTO dto) {
+        var community = communityService.addMember(communityId, dto.getUserId());
 
         return ResponseEntity.ok(community);
     }
 
-    @DeleteMapping("/{communityId}/members")
-    ResponseEntity<Community> removeMember(@PathVariable String communityId, @RequestBody String userId) {
+    @DeleteMapping("/{communityId}/members/{userId}")
+    ResponseEntity<Community> removeMember(@PathVariable String communityId, @PathVariable String userId) {
         var community = communityService.removeMember(communityId, userId);
 
         return ResponseEntity.ok(community);
