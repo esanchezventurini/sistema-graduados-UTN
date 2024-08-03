@@ -25,7 +25,7 @@ public class Community {
     private List<User> administrators;
 
     @DBRef
-    private List<User> pendingApprovalUsers;
+    private List<User> pendingMembers;
 
     public Community() {
     }
@@ -37,12 +37,17 @@ public class Community {
         this.isPrivate = isPrivate;
         this.members = new ArrayList<>();
         this.administrators = new ArrayList<>();
+        this.pendingMembers = new ArrayList<>();
         members.add(creator);
         administrators.add(creator);
     }
 
     public boolean isMember(ObjectId userId) {
         return members.stream().anyMatch(user -> user.getId().equals(userId));
+    }
+
+    public boolean isAdmin(ObjectId userId) {
+        return administrators.stream().anyMatch(user -> user.getId().equals(userId));
     }
 
     public String getId() {
@@ -103,5 +108,17 @@ public class Community {
 
     public void setPrivate(boolean isPrivate) {
         this.isPrivate = isPrivate;
+    }
+
+    public List<User> getPendingMembers() {
+        return pendingMembers;
+    }
+
+    public void setPendingMembers(List<User> pendingMembers) {
+        this.pendingMembers = pendingMembers;
+    }
+
+    public void addPendingMember(User user) {
+        pendingMembers.add(user);
     }
 }

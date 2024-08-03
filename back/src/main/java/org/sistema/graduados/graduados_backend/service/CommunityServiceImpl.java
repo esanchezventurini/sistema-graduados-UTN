@@ -45,34 +45,93 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
+    public Community editCommunity(String communityId, CommunityDTO communityDTO) {
+        var community = getCommunityById(communityId);
+
+        var currentUser = userService.getCurrentUser();
+
+        validateUserIsCommunityAdmin(community, currentUser);
+
+        community.setName(communityDTO.getName());
+        community.setDescription(communityDTO.getDescription());
+        community.setImage(communityDTO.getImage());
+        community.setPrivate(communityDTO.isPrivate());
+
+        return communityRepository.save(community);
+    }
+
+    @Override
+    public Community addMember(String communityId, String userId) {
+        var community = getCommunityById(communityId);
+
+        if(community.isPrivate()) {
+            validateUserIsCommunityAdmin(community, userService.getCurrentUser());
+
+            removePendingMember(community, userId);
+        }
+
+        var user = userService.findById(userId);
+
+        community.addMember(user);
+
+        return communityRepository.save(community);
+    }
+
+    @Override
+    public Community removeMember(String communityId, String userId) {
+        var community = getCommunityById(communityId);
+
+        validateUserIsCommunityAdmin(community, userService.getCurrentUser());
+
+        var updatedMembers = community.getMembers().stream().filter(user -> !user.getId().toString().equals(userId)).toList();
+
+        community.setMembers(updatedMembers);
+
+        return communityRepository.save(community);
+    }
+
+    @Override
+    public void rejectMember(String communityId, String userId) {
+        var community = getCommunityById(communityId);
+
+        validateUserIsCommunityAdmin(community, userService.getCurrentUser());
+
+        removePendingMember(community, userId);
+
+        communityRepository.save(community);
+    }
+
+    @Override
+    public void requestMembership(String communityId) {
+        var community = getCommunityById(communityId);
+
+        var currentUser = userService.getCurrentUser();
+
+        if(community.isMember(currentUser.getId())) {
+            throw new AccessDeniedException("The user is already a member of the community");
+        }
+
+        community.addPendingMember(currentUser);
+
+        communityRepository.save(community);
+    }
+
+    @Override
     public void validateUserIsCommunityMember(Community community, User user) {
         if(!community.isMember(user.getId())) {
             throw new AccessDeniedException("The user is not a member of the community");
         }
     }
 
-    @Override
-    public Community editCommunity(String communityId, CommunityDTO communityDTO) {
-        return null;
+    private void validateUserIsCommunityAdmin(Community community, User user) {
+        if(!community.isAdmin(user.getId())) {
+            throw new AccessDeniedException("The user is not an admin of the community");
+        }
     }
 
-    @Override
-    public Community addMember(String communityId, String userId) {
-        return null;
-    }
+    private void removePendingMember(Community community, String userId) {
+        var updatedMembers = community.getPendingMembers().stream().filter(user -> !user.getId().toString().equals(userId)).toList();
 
-    @Override
-    public Community removeMember(String communityId, String userId) {
-        return null;
-    }
-
-    @Override
-    public void rejectMember(String communityId, String userId) {
-
-    }
-
-    @Override
-    public void requestMembership(String communityId) {
-
+        community.setPendingMembers(updatedMembers);
     }
 }

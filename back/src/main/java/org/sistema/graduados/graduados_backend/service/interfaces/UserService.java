@@ -17,4 +17,5 @@ public interface UserService {
     void updatePassword(String email, String newPassword);
     VerifyAccountExistenceResponse verifyExistence(String email, String dni);
     boolean currentUserIsAdmin();
+    User findById(String userId);
 }

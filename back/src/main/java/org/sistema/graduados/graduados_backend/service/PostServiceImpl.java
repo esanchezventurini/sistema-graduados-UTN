@@ -2,7 +2,6 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
-import org.sistema.graduados.graduados_backend.model.User;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Like;
@@ -21,7 +20,6 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Optional;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 

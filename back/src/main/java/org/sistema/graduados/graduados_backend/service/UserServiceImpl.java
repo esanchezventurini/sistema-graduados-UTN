@@ -97,4 +97,9 @@ public class UserServiceImpl implements UserService {
 
         return currentUser.isAdmin();
     }
+
+    @Override
+    public User findById(String userId) {
+        return userRepository.findById(userId).orElseThrow();
+    }
 }
