@@ -22,4 +22,5 @@ public interface PostService {
     Comment editComment(String postId, String commentId, String commentContent);
     void deleteComment(String postId, String commentId);
     List<Post> getPostsByCommunityAndStatus(String communityId, PostStatus status);
+    List<Post> getAdminPosts();
 }

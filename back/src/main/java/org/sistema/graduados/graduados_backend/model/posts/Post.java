@@ -36,12 +36,14 @@ public class Post {
 
     private boolean edited;
 
+    private boolean createdByAdmin;
+
     @DBRef
     private Community community;
 
     public Post() { }
 
-    public Post(String title, String content, String image, User author, Date dateCreated, Integer status, Community community) {
+    public Post(String title, String content, String image, User author, Date dateCreated, Integer status, Community community, boolean createdByAdmin) {
         this.title = title;
         this.content = content;
         this.image = image;
@@ -50,6 +52,7 @@ public class Post {
         this.comments = new ArrayList<>();
         this.likes = new ArrayList<>();
         this.status = status;
+        this.createdByAdmin = createdByAdmin;
         this.rejectionReason = "";
         this.edited = false;
         this.community = community;
@@ -149,5 +152,13 @@ public class Post {
 
     public void setCommunity(Community community) {
         this.community = community;
+    }
+
+    public boolean isCreatedByAdmin() {
+        return createdByAdmin;
+    }
+
+    public void setCreatedByAdmin(boolean createdByAdmin) {
+        this.createdByAdmin = createdByAdmin;
     }
 }

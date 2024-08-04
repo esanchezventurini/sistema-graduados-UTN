@@ -9,7 +9,8 @@ import java.util.List;
 
 @Repository
 public interface PostRepository extends MongoRepository<Post,String> {
-    List<Post> findByStatusAndCommunity_Id(Integer status, String communityId);
+    List<Post> findByStatusAndCommunity_IdAndCreatedByAdmin(Integer status, String communityId, boolean createdByAdmin);
     List<Post> findByStatusAndAuthorAndCommunity_Id(Integer status, User author, String communityId);
     List<Post> findByCommunity_IdAndStatus(String communityId, Integer status);
+    List<Post> findByCreatedByAdminAndCommunity_Id(boolean createdByAdmin, String communityId);
 }

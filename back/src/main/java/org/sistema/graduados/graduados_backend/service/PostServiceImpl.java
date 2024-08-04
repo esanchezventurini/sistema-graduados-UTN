@@ -47,7 +47,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<Post> getPostsByStatus(PostStatus status) {
-        return postRepository.findByStatusAndCommunity_Id(status.getValue(), null);
+        return postRepository.findByStatusAndCommunity_IdAndCreatedByAdmin(status.getValue(), null, false);
     }
 
     @Override
@@ -136,7 +136,8 @@ public class PostServiceImpl implements PostService {
                 currentUser,
                 new Date(),
                 postStatus.getValue(),
-                community);
+                community,
+                currentUser.getAdmin());
 
         return postRepository.save(post);
     }
@@ -267,6 +268,11 @@ public class PostServiceImpl implements PostService {
         communityService.validateUserIsCommunityMember(community, currentUser);
 
         return postRepository.findByCommunity_IdAndStatus(communityId, status.getValue());
+    }
+
+    @Override
+    public List<Post> getAdminPosts() {
+        return postRepository.findByCreatedByAdminAndCommunity_Id(true, null);
     }
 
     private Post validatePostExistence(String postId) {

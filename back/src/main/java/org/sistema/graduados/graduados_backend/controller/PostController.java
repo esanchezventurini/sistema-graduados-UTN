@@ -109,4 +109,11 @@ public class PostController {
     void rejectPost(@PathVariable String postId, @RequestBody RejectPostDTO rejectPostDTO) {
         postService.rejectPost(postId, rejectPostDTO.getRejectionReason());
     }
+
+    @GetMapping("/posts/news")
+    ResponseEntity<List<Post>> getNewsPosts() {
+        var newsPosts = postService.getAdminPosts();
+
+        return ResponseEntity.ok(newsPosts);
+    }
 }
