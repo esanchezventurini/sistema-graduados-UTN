@@ -1,12 +1,12 @@
 import { AppBar, ListItemIcon, Menu, MenuItem, Toolbar } from '@mui/material'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import useAuthUser from 'react-auth-kit/hooks/useAuthUser'
-import useSignOut from 'react-auth-kit/hooks/useSignOut'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import LogoutIcon from '@mui/icons-material/Logout'
 import CustomIconButton from './IconButton'
 import { MouseEvent, useState } from 'react'
 import { AuthenticatedUserData } from '../models/auth'
+import useLogout from '../hooks/useLogout'
 
 const Navbar = () => {
     const { pathname } = useLocation()
@@ -53,16 +53,14 @@ const Navbar = () => {
 const AccountMenu = () => {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
     const openMenu = Boolean(anchorEl)
-    const navigate = useNavigate()
-    const signOut = useSignOut()
+    const logout = useLogout()
 
     const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget)
     }
 
-    const handleLogOut = () => {
-        signOut()
-        navigate('/login')
+    const handleLogOut = async () => {
+        logout('/login')
     }
 
     return (
