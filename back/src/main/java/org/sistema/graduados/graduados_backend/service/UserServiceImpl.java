@@ -133,4 +133,9 @@ public class UserServiceImpl implements UserService {
         user.setValidated(true);
         userRepository.save(user);
     }
+
+    @Override
+    public User findById(String userId) {
+        return userRepository.findById(userId).orElseThrow();
+    }
 }

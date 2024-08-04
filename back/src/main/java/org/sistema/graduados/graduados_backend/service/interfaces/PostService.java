@@ -15,10 +15,11 @@ public interface PostService {
     void deletePost(String postId);
     void approvePost(String postId);
     void rejectPost(String postId, String rejectionReason);
-    Post createPost(CreatePostDTO post);
+    Post createPost(CreatePostDTO post, String communityId);
     void likePost(String postId);
     void undoLikePost(String postId);
     Comment addComment(String postId, String commentContent);
     Comment editComment(String postId, String commentId, String commentContent);
     void deleteComment(String postId, String commentId);
+    List<Post> getPostsByCommunityAndStatus(String communityId, PostStatus status);
 }
