@@ -36,6 +36,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests((requests) -> requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/auth/logout").authenticated()
                         .requestMatchers("/api/linkedInUsers/**").permitAll()
                         .requestMatchers("/api/passwordRecover/**").permitAll()
                         .requestMatchers("/swagger-ui/**").permitAll()

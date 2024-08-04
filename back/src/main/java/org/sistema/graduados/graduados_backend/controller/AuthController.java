@@ -9,6 +9,7 @@ import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.AuthenticationService;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceRequest;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
+import org.sistema.graduados.graduados_backend.service.interfaces.BlacklistService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.sistema.graduados.graduados_backend.service.interfaces.ValidateUserTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,16 +26,19 @@ public class AuthController {
     private final AuthenticationService authenticationService;
     private final JwtService jwtService;
     private final ValidateUserTokenService tokenService;
-
+    private final BlacklistService blacklistService;
 
     @Autowired
     public AuthController(UserService userService,
                           JwtService jwtService,
-                          AuthenticationService authenticationService, ValidateUserTokenService tokenService) {
+                          AuthenticationService authenticationService,
+                          ValidateUserTokenService tokenService,
+                          BlacklistService blacklistService) {
         this.userService = userService;
         this.jwtService = jwtService;
         this.authenticationService = authenticationService;
         this.tokenService = tokenService;
+        this.blacklistService = blacklistService;
     }
 
     @GetMapping()
@@ -62,5 +66,11 @@ public class AuthController {
                 authenticatedUser.isValidated());
 
         return ResponseEntity.ok(loginResponse);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(@RequestHeader("Authorization") String token) {
+        blacklistService.addToBlacklist(token);
+        return ResponseEntity.ok().build();
     }
 }

@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+import org.sistema.graduados.graduados_backend.service.interfaces.BlacklistService;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,12 @@ import javax.crypto.SecretKey;
 public class JwtService {
     private final String secretKey = System.getenv("JWT_SECRET_KEY");
     private final long jwtExpiration = Long.parseLong(System.getenv("JWT_EXPIRATION"));
+
+    private final BlacklistService blacklistService;
+
+    public JwtService(BlacklistService blacklistService) {
+        this.blacklistService = blacklistService;
+    }
 
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
@@ -62,7 +69,7 @@ public class JwtService {
     }
 
     private boolean isTokenExpired(String token) {
-        return extractExpiration(token).before(new Date());
+        return extractExpiration(token).before(new Date()) || blacklistService.isInBlacklist(token);
     }
 
     private Date extractExpiration(String token) {
