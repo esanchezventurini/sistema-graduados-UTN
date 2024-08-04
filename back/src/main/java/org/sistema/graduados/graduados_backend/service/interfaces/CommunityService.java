@@ -16,4 +16,6 @@ public interface CommunityService {
     Community removeMember(String communityId, String userId);
     void rejectMember(String communityId, String userId);
     void requestMembership(String communityId);
+    List<Community> getMyCommunities();
+    List<Community> getMyPendingCommunities();
 }

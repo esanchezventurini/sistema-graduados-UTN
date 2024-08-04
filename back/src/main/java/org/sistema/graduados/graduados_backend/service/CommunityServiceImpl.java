@@ -117,6 +117,20 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
+    public List<Community> getMyCommunities() {
+        var currentUser = userService.getCurrentUser();
+
+        return communityRepository.findByMembersContaining(currentUser);
+    }
+
+    @Override
+    public List<Community> getMyPendingCommunities() {
+        var currentUser = userService.getCurrentUser();
+
+        return communityRepository.findByPendingMembersContaining(currentUser);
+    }
+
+    @Override
     public void validateUserIsCommunityMember(Community community, User user) {
         if(!community.isMember(user.getId())) {
             throw new AccessDeniedException("The user is not a member of the community");

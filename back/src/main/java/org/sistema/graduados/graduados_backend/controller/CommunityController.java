@@ -91,4 +91,18 @@ public class CommunityController {
 
         return ResponseEntity.ok().build();
     }
+
+    @GetMapping("/communities/me")
+    ResponseEntity<List<Community>> getMyCommunities() {
+        var communities = communityService.getMyCommunities();
+
+        return ResponseEntity.ok(communities);
+    }
+
+    @GetMapping("/communities/pending/me")
+    ResponseEntity<List<Community>> getMyPendingCommunities() {
+        var communities = communityService.getMyPendingCommunities();
+
+        return ResponseEntity.ok(communities);
+    }
 }
