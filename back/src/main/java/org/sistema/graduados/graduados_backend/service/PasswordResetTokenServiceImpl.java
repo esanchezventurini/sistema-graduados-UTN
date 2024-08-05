@@ -1,6 +1,6 @@
 package org.sistema.graduados.graduados_backend.service;
 
-import org.sistema.graduados.graduados_backend.model.PasswordResetToken;
+import org.sistema.graduados.graduados_backend.model.Tokens.PasswordResetToken;
 import org.sistema.graduados.graduados_backend.repository.interfaces.PasswordResetTokenRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;

@@ -254,7 +254,7 @@ public class PostServiceImpl implements PostService {
 
             postRepository.save(post);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error editing comment in post: " + ex.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, "Error deleting comment in post: " + ex.getMessage());
             throw ex;
         }
     }

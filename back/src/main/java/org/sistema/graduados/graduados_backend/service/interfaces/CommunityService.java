@@ -1,7 +1,7 @@
 package org.sistema.graduados.graduados_backend.service.interfaces;
 
 import org.sistema.graduados.graduados_backend.dto.communities.CommunityDTO;
-import org.sistema.graduados.graduados_backend.model.User;
+import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 
 import java.util.List;

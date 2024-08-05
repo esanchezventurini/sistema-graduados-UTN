@@ -5,8 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.sistema.graduados.graduados_backend.model.Country;
-import org.sistema.graduados.graduados_backend.model.EducationalHistory;
-import org.sistema.graduados.graduados_backend.model.WorkHistory;
+import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
+import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
 
 import java.time.LocalDate;
 import java.util.List;

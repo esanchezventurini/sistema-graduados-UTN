@@ -1,6 +1,6 @@
 package org.sistema.graduados.graduados_backend.model.posts;
 
-import org.sistema.graduados.graduados_backend.model.User;
+import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 
 public class Like {

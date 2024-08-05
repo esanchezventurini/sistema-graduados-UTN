@@ -1,4 +1,4 @@
-package org.sistema.graduados.graduados_backend.model;
+package org.sistema.graduados.graduados_backend.model.Users;
 
 public class UserLinkedInProfile {
     private String UserId;
