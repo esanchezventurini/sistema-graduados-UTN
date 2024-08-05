@@ -4,9 +4,20 @@ import ExampleSelectObject from '../examples/ExampleSelects'
 import ExampleTable from '../examples/ExampleTable'
 import UserService from '../../services/UserService'
 import ExampleUserTable from '../examples/ExampleUserTable'
+import CustomButton from '../../components/Button'
+import CustomModal from '../../containers/Modal'
+import NewPost from './NewPost'
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+
+export interface Post {
+    title: string
+    content: string
+    image: null | string
+}
 
 const HomePage = () => {
     const [users, setUsers] = useState<{ email: string; admin: boolean; picture: string }>()
+    const [isNewPostOpen, setisNewPostOpen] = useState<boolean>(false)
 
     useEffect(() => {
         new UserService().getCurrentUser().then((response) => {
@@ -16,12 +27,14 @@ const HomePage = () => {
 
     return (
         <div className="flex flex-col gap-4 w-full">
-            <CustomPaper className="flex flex-col mt-2 gap-1 text-error">
-                <span className="text-2xl">
-                    Usuario logeado: (usando el /me, si aparece algo es que funciona bien)
-                </span>
-                <span className="font-semibold text-3xl">{users?.email}</span>
-                <span className="font-semibold text-3xl">{users?.admin}</span>
+            <CustomPaper className="flex flex-col mt-2 gap-4 text-error">
+                <CustomButton
+                    text={`Crear Publicación`}
+                    className="w-full h-[36px]"
+                    onClick={() => setisNewPostOpen(true)}
+                    startIcon={<AddCircleOutlineIcon />}
+                    secondary
+                />
             </CustomPaper>
             <CustomPaper>
                 <ExampleUserTable />
@@ -34,6 +47,12 @@ const HomePage = () => {
                 <ExampleTable />
                 <ExampleSelectObject />
             </CustomPaper>
+            <CustomModal
+                isOpen={isNewPostOpen}
+                handleClose={() => setisNewPostOpen(false)}
+            >
+                <NewPost />
+            </CustomModal>
         </div>
     )
 }
