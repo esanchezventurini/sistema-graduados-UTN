@@ -4,33 +4,33 @@ export interface UserDTO {
     lastName: string
     picture: string
     email: string
-    dni: String
+    dni: string
     admin: boolean
     userLinkedinId: string
     dateOfBirth: Date
     phone: string
     nationality: string
     livesAbroad: boolean
-    educationalHistories: [
-        {
-            degree: string
-            school: string
-            startDate: Date
-            endDate: Date
-            country: string
-            areaOfStudy: string
-        },
-    ]
-    workHistories: [
-        {
-            employerName: string
-            jobTitle: string
-            startDate: Date
-            endDate: Date
-            currentJob: boolean
-            employerCountry: string
-            description: string
-        },
-    ],
+    educationalHistories: Array<UserEducationalHistoryDTO>
+    workHistories: Array<UserWorkHistoryDTO>
     validated: boolean
+}
+
+export interface UserWorkHistoryDTO {
+    employerName: string
+    jobTitle: string
+    startDate: Date
+    endDate: Date
+    currentJob: boolean
+    employerCountry: string
+    description: string
+}
+
+export interface UserEducationalHistoryDTO {
+    degree: string
+    school: string
+    startDate: Date
+    endDate: Date
+    country: string
+    areaOfStudy: string
 }

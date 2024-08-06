@@ -49,7 +49,6 @@ export const DEFAULT_PROFESSIONAL_INFO: TProfessionalInfo = {
     startDate: '',
     endingDate: '',
     responsabilities: '',
-    achievements: '',
     country: 'Argentina',
 }
 
@@ -60,7 +59,6 @@ export interface TProfessionalInfo extends TRegisterFormInfo {
     startDate?: string
     endingDate?: string
     responsabilities?: string
-    achievements?: string
     country?: string
 }
 

@@ -18,6 +18,12 @@ class UserService {
         })
     }
 
+    getUserById = async (userId: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.getById.replace(':userId', userId)}`, {
+            method: 'GET',
+        })
+    }
+
     updateUser = async (info: TRegisterFullInfo) => {
         const linkedinToken = localStorage.getItem('linkedinToken')
         return fetchApi(`${baseUrl}${ApiRoutes.users.update}`, {
@@ -36,7 +42,6 @@ class UserService {
             method: 'POST',
         })
     }
-
 }
 
 export default UserService

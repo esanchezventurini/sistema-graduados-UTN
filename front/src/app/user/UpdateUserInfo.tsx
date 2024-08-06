@@ -1,0 +1,312 @@
+import { CircularProgress } from '@mui/material'
+import CustomInput from '../../components/TextInput'
+import CustomButton from '../../components/Button'
+import { useContext, useEffect, useState } from 'react'
+import CustomDatePicker from '../../components/DatePicker'
+import { useSnackbar } from 'notistack'
+import CustomModal from '../../containers/Modal'
+import { TEducationalInfo, TProfessionalInfo, TRegisterFullInfo } from '../../hooks/useFormRegister'
+import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
+import CustomDropdown from '../../components/Dropdown'
+import CustomRadioButton from '../../components/RadioButton'
+import { FetchResponse } from '../../models/shared'
+import UserService from '../../services/UserService'
+import AvatarUploader, { AvatarPlaceholder } from '../register/avatarUploader/AvatarUploader'
+import FormList from '../register/FormList'
+import { UserDTO } from '../../models/users'
+import { dateFormatter, validateEmail } from '../../helpers/utils'
+import { RegisterContext } from '../../context/RegisterContext'
+import AuthService from '../../services/AuthService'
+import { VerifyExistenceResponse } from '../../models/auth'
+import { useNavigate } from 'react-router-dom'
+import useSignOut from 'react-auth-kit/hooks/useSignOut'
+
+const DEFAULT_ERRORS = {
+    firstName: '',
+    lastName: '',
+    birthdate: '',
+    phone: '',
+    image: '',
+    email: '',
+}
+
+interface Props {
+    handleClose: () => void
+    user: UserDTO
+}
+const UpdateUserInfo = ({ handleClose, user }: Props) => {
+    const { enqueueSnackbar } = useSnackbar()
+    const navigate = useNavigate()
+    const signOut = useSignOut()
+    const [loading, setLoading] = useState<boolean>(true)
+    const [pending, setPending] = useState<boolean>(false)
+    const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
+    const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
+    const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
+        useContext(RegisterContext)
+
+    useEffect(() => {
+        if (!loading || registerInfo.dni !== '') return
+        saveInfo(RegisterFormInfoTypes.Register, {
+            dni: user.dni,
+            email: user.email,
+            password: '',
+            repeatPassword: '',
+        })
+        saveInfo(RegisterFormInfoTypes.Personal, {
+            firstName: user.firstName,
+            lastName: user.lastName,
+            birthdate: dateFormatter(new Date(user.dateOfBirth)),
+            phone: user.phone,
+            nationality: user.nationality,
+            livesAbroad: user.livesAbroad,
+            image: user.picture,
+        })
+        user.workHistories.forEach((x) =>
+            saveInfo(RegisterFormInfoTypes.Professional, {
+                companyName: x.employerName,
+                job: x.jobTitle,
+                startDate: dateFormatter(new Date(x.startDate)),
+                endingDate: x.endDate ? dateFormatter(new Date(x.endDate)) : '',
+                responsabilities: x.description,
+                country: x.employerCountry,
+            }),
+        )
+        user.educationalHistories.forEach((x) =>
+            saveInfo(RegisterFormInfoTypes.Educational, {
+                degree: x.degree,
+                school: x.school,
+                carrer: x.areaOfStudy,
+                startDate: dateFormatter(new Date(x.startDate)),
+                endingDate: x.endDate ? dateFormatter(new Date(x.endDate)) : '',
+                country: x.country,
+            }),
+        )
+        setLoading(false)
+    }, [user, saveInfo, loading, registerInfo])
+
+    const validateInfo = () => {
+        const newErrors = {
+            ...errors,
+            phone:
+                personalInfo.phone.length < 6 || personalInfo.phone.length > 20
+                    ? 'El teléfono debe tener entre 6 y 20 caracteres'
+                    : '',
+            email: validateEmail(registerInfo.email) ? '' : 'El email ingresado no es válido.',
+        }
+
+        setErrors(newErrors)
+        return Object.values(newErrors).every((x) => x === '')
+    }
+
+    const disableSubmit = () =>
+        Object.entries(personalInfo).some((x) => x[0] !== 'image' && x[1] === '') ||
+        professionalInfo.length === 0 ||
+        educationalInfo.length === 0 ||
+        registerInfo.email === ''
+
+    const handleOnChange = (name: string, value: string) => {
+        const newInfo = { ...personalInfo, [name]: value }
+        saveInfo(RegisterFormInfoTypes.Personal, newInfo)
+    }
+
+    const handleEmailChange = (name: string, value: string) => {
+        const newInfo = { ...registerInfo, [name]: value }
+        saveInfo(RegisterFormInfoTypes.Register, newInfo)
+    }
+
+    const handleSubmit = async () => {
+        if (!validateInfo()) return
+        let response: FetchResponse
+        const emailChanged = registerInfo.email !== user.email
+        setPending(true)
+
+        if (emailChanged) {
+            response = await new AuthService().verifyExistence(registerInfo)
+            if (response.status !== 200) {
+                enqueueSnackbar('Error en la solicitud.', {
+                    variant: 'error',
+                    autoHideDuration: 6000,
+                })
+                return
+            }
+
+            const data: VerifyExistenceResponse = response.data
+            const newErrors = {
+                ...errors,
+                email: !data.emailAvailable
+                    ? 'Ya existe una cuenta asociada al email ingresado'
+                    : '',
+            }
+            setErrors(newErrors)
+            if (Object.values(newErrors).some((x) => x !== '')) {
+                setPending(false)
+                return
+            }
+        }
+
+        localStorage.removeItem('linkedinToken')
+        response = await new UserService().updateUser({
+            registerInfo,
+            personalInfo,
+            professionalInfo,
+            educationalInfo,
+        } as TRegisterFullInfo)
+        setPending(false)
+
+        if (response.status === 200) {
+            enqueueSnackbar('Información actualizada correctamente', {
+                variant: 'success',
+                autoHideDuration: 6000,
+            })
+            if (emailChanged) signOut()
+            setTimeout(() => navigate(0), 1500)
+        } else {
+            enqueueSnackbar('Error en la solicitud.', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+            handleClose()
+        }
+    }
+
+    return (
+        <div className="w-full min-h-full flex justify-center items-center">
+            <div className="flex flex-col w-[50vw] max-h-[75vh] px-3 pb-2 text-primary overflow-auto">
+                <span className="text-2xl">Actualizar información</span>
+                <span className="my-3 text-xl">Información personal</span>
+                <div className="h-[140px]">
+                    <div className="flex items-center gap-4 h-full">
+                        <div
+                            className={`ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] cursor-pointer`}
+                            onClick={() => {
+                                setIsAvatarUploadOpen(true)
+                            }}
+                        >
+                            {personalInfo.image !== '' ? (
+                                <img
+                                    width="100%"
+                                    height="100%"
+                                    alt="userImage"
+                                    src={personalInfo.image}
+                                    className="rounded-full"
+                                />
+                            ) : (
+                                <AvatarPlaceholder />
+                            )}
+                        </div>
+                        <div className="flex flex-col gap-4 w-full">
+                            <CustomInput
+                                type="text"
+                                label="Nombres"
+                                name="firstName"
+                                value={personalInfo.firstName}
+                                onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                            />
+                            <CustomInput
+                                type="text"
+                                label="Apellidos"
+                                name="lastName"
+                                value={personalInfo.lastName}
+                                onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                            />
+                        </div>
+                    </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4 mt-3">
+                    <CustomInput
+                        type="text"
+                        label="Email"
+                        name="email"
+                        errorText={errors.email}
+                        value={registerInfo.email}
+                        onChange={(e) => handleEmailChange(e.target.name, e.target.value)}
+                    />
+                    <CustomInput
+                        type="text"
+                        label="DNI"
+                        name="dni"
+                        value={registerInfo.dni}
+                        disabled
+                    />
+                    <CustomInput
+                        type="text"
+                        label="Teléfono"
+                        name="phone"
+                        errorText={errors.phone}
+                        value={personalInfo.phone}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    />
+                    <CustomDatePicker
+                        label="Fecha de nacimiento"
+                        name="birthdate"
+                        value={personalInfo.birthdate}
+                        onChange={handleOnChange}
+                    />
+                    <CustomDropdown
+                        label="Nacionalidad"
+                        name="nationality"
+                        data={Object.keys(Country)}
+                        value={personalInfo.nationality}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
+                    />
+                    <CustomRadioButton
+                        name="livesAbroad"
+                        value={personalInfo.livesAbroad}
+                        onChange={(e) =>
+                            saveInfo(RegisterFormInfoTypes.Personal, {
+                                ...personalInfo,
+                                livesAbroad: e.target.value === 'true',
+                            })
+                        }
+                        label="¿Vivís en el extranjero?"
+                        className="ml-1 text-[#777777]"
+                    />
+                </div>
+                <FormList<TProfessionalInfo>
+                    infoArray={professionalInfo}
+                    title="Información Profesional"
+                    type={RegisterFormInfoTypes.Professional}
+                />
+                <FormList<TEducationalInfo>
+                    infoArray={educationalInfo}
+                    title="Información Educacional"
+                    type={RegisterFormInfoTypes.Educational}
+                />
+                <div className="grid grid-cols-2 gap-4">
+                    <CustomButton
+                        className="w-full mt-6 h-[36px]"
+                        onClick={handleClose}
+                        secondary
+                        text="Cerrar"
+                    />
+                    <CustomButton
+                        className="w-full mt-6 h-[36px]"
+                        onClick={handleSubmit}
+                        disabled={disableSubmit() || pending}
+                    >
+                        {!pending ? (
+                            'Enviar'
+                        ) : (
+                            <CircularProgress
+                                className="text-primary"
+                                size={24}
+                            />
+                        )}
+                    </CustomButton>
+                </div>
+            </div>
+            <CustomModal
+                isOpen={isAvatarUploadOpen}
+                handleClose={() => setIsAvatarUploadOpen(false)}
+            >
+                <AvatarUploader
+                    handleClose={() => setIsAvatarUploadOpen(false)}
+                    setAvatarImage={(image?: string) => handleOnChange('image', image!)}
+                />
+            </CustomModal>
+        </div>
+    )
+}
+
+export default UpdateUserInfo
