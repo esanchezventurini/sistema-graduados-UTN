@@ -68,6 +68,8 @@ const CreatePost = ({ handleClose }: Props) => {
                 autoHideDuration: 6000,
             })
         }
+
+        handleClose()
     }
 
     const handleImageRemove = () => {

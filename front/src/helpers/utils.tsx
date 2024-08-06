@@ -31,6 +31,15 @@ export const dateParser: (dateDD_MM_YYYY: string) => Date = (dateDD_MM_YYYY) => 
     return new Date(year, month, day)
 }
 
+export const getDate = (stringDate: string) => {
+    const date = new Date(stringDate)
+    const day = String(date.getDate()).padStart(2, '0')
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const year = date.getFullYear()
+
+    return `${day}/${month}/${year}`
+}
+
 export const validateEmail = (email: string) =>
     email
         .toLowerCase()

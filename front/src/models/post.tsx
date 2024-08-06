@@ -19,7 +19,7 @@ export interface PostDTO {
     content: string
     image: string
     author: UserDTO
-    dateCreated: Date
+    dateCreated: string
     comments: CommentDTO[]
     likes: LikeDTO[]
     status: number

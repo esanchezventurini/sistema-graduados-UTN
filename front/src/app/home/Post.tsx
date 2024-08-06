@@ -1,8 +1,6 @@
-import React from 'react'
 import { PostDTO } from '../../models/post'
-import styles from '../register/avatarUploader/avatarUploader.module.css'
 import AvatarEditor from 'react-avatar-editor'
-import { dateFormatter } from '../../helpers/utils'
+import { getDate } from '../../helpers/utils'
 import ThumbUpAltIcon from '@mui/icons-material/ThumbUpAlt'
 import CommentIcon from '@mui/icons-material/Comment'
 import { IconButton } from '@mui/material'
@@ -18,19 +16,15 @@ const Post = ({ info }: Props) => {
                 <div>
                     <AvatarEditor
                         image={info.author.picture}
-                        disableBoundaryChecks
-                        borderRadius={0}
                         height={40}
                         width={40}
-                        border={5}
-                        rotate={0}
-                        scale={5}
-                        className="z-1 rounded-full"
+                        border={0}
+                        className="z-1 rounded-full pointer-events-none"
                     />
                 </div>
                 <div className="flex flex-col">
                     <span>{info.author.firstName + ' ' + info.author.lastName}</span>
-                    <span className="text-xs">{'02/03/12'}</span>
+                    <span className="text-xs">{getDate(info.dateCreated)}</span>
                 </div>
             </div>
             <span>{info.title}</span>
