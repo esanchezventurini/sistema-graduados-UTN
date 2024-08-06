@@ -28,3 +28,15 @@ export interface PostDTO {
     createdByAdmin: boolean
     community: CommunityDTO
 }
+
+export class SimplePostDTO {
+    title: string
+    content: string
+    image: null | string
+
+    constructor(info: PostDTO) {
+        this.title = info.title
+        this.content = info.content
+        this.image = info.image
+    }
+}

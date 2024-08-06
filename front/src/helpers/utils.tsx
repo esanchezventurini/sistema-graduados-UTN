@@ -1,5 +1,7 @@
 import { Button } from '@mui/material'
 import { SnackbarKey, useSnackbar } from 'notistack'
+import { AuthenticatedUserData } from '../models/auth'
+import { UserDTO } from '../models/users'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
@@ -71,4 +73,8 @@ export const CloseSnackbarButton = ({ bar }: { bar: SnackbarKey }) => {
             className="absolute left-0 top-0 w-full h-full"
         />
     )
+}
+
+export const isCurrentUser = (currentUser: AuthenticatedUserData | null, user: UserDTO) => {
+    return currentUser?.fullName === user.firstName + ' ' + user.lastName
 }

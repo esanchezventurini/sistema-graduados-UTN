@@ -7,25 +7,23 @@ import CustomButton from '../../components/Button'
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
 import ClearIcon from '@mui/icons-material/Clear'
-
-export interface Post {
-    title: string
-    content: string
-    image: null | string
-}
+import { PostDTO, SimplePostDTO } from '../../models/post'
 
 interface Props {
+    info?: PostDTO
+    mutate?: boolean
+    setMutate?: (arg: boolean) => void
     handleClose: () => void
 }
 
-const DEFAULT_POST: Post = {
+const DEFAULT_POST: SimplePostDTO = {
     title: '',
     content: '',
     image: null,
 }
 
-const CreatePost = ({ handleClose }: Props) => {
-    const [post, setPost] = useState<Post>(DEFAULT_POST)
+const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props) => {
+    const [post, setPost] = useState<SimplePostDTO>(info ?? DEFAULT_POST)
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [errors, setErrors] = useState<typeof DEFAULT_POST>(DEFAULT_POST)
     const { enqueueSnackbar } = useSnackbar()
@@ -56,9 +54,23 @@ const CreatePost = ({ handleClose }: Props) => {
     const handleSubmit = async () => {
         if (!validateInfo()) return
 
-        const response = await new PostService().createPost(post)
+        let response
+        if (info) {
+            response = await new PostService().editPost(info.id, post)
+        } else {
+            response = await new PostService().createPost(post)
+        }
+
         if (response.status === 200) {
-            enqueueSnackbar('Publicación creada. Espera a que un admin la apruebe para verla', {
+            let message
+            if (info) {
+                message = 'Publicación editada'
+                setMutate(!mutate)
+            } else {
+                message = 'Publicación creada. Espera a que un admin la apruebe para verla'
+            }
+
+            enqueueSnackbar(message, {
                 variant: 'success',
                 autoHideDuration: 6000,
             })
@@ -87,7 +99,7 @@ const CreatePost = ({ handleClose }: Props) => {
                     className="text-secondary font-semibold"
                     htmlFor="postInput"
                 >
-                    Nueva Publicación
+                    {info ? 'Editar Publicación' : 'Nueva Publicación'}
                 </label>
                 <div className="flex items-center">
                     <CustomInput
@@ -122,24 +134,24 @@ const CreatePost = ({ handleClose }: Props) => {
                 </div>
             </div>
             <CustomInput
-                type="text"
                 label="Título"
                 name="title"
                 onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                title={post.title}
+                value={post.title}
                 errorText={errors.title}
                 error={errors.title !== ''}
+                multiline
             />
             <CustomInput
-                value={post.content}
-                className="w-full h-16 border mb-10"
                 label="Descripción"
                 name="content"
                 onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                multiline
-                rows={3}
+                value={post.content}
                 errorText={errors.content}
                 error={errors.content !== ''}
+                className="w-full h-16 border mb-10"
+                multiline
+                rows={3}
             />
             {post.image && (
                 <div className="relative mt-4 max-w-full max-h-32 overflow-y-auto">
@@ -158,11 +170,11 @@ const CreatePost = ({ handleClose }: Props) => {
             )}
             <CustomButton
                 className={post.image ?? 'mt-4'}
-                text="Publicar"
+                text={info ? 'Editar' : 'Publicar'}
                 onClick={handleSubmit}
             />
         </div>
     )
 }
 
-export default CreatePost
+export default PostModal

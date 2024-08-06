@@ -1,47 +1,129 @@
 import { PostDTO } from '../../models/post'
 import AvatarEditor from 'react-avatar-editor'
-import { getDate } from '../../helpers/utils'
+import { getDate, isCurrentUser } from '../../helpers/utils'
 import ThumbUpAltIcon from '@mui/icons-material/ThumbUpAlt'
 import CommentIcon from '@mui/icons-material/Comment'
 import { IconButton } from '@mui/material'
+import EditIcon from '@mui/icons-material/Edit'
+import DeleteIcon from '@mui/icons-material/Delete'
+import useAuthUser from 'react-auth-kit/hooks/useAuthUser'
+import { AuthenticatedUserData } from '../../models/auth'
+import MenuDropdown, { MenuOption } from '../../components/MenuDropdown'
+import PostService from '../../services/PostService'
+import { useSnackbar } from 'notistack'
+import CustomModal from '../../containers/Modal'
+import PostModal from './PostModal'
+import { useState } from 'react'
+import TextModal from './TextModal'
 
 interface Props {
     info: PostDTO
+    mutate: boolean
+    setMutate: (arg: boolean) => void
 }
 
-const Post = ({ info }: Props) => {
+const Post = ({ info, mutate, setMutate }: Props) => {
+    const userData: AuthenticatedUserData | null = useAuthUser()
+    const { enqueueSnackbar } = useSnackbar()
+    const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
+    const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
+
+    const handleDeletePost = async () => {
+        const response = await new PostService().deletePost(info.id)
+        if (response.status === 200) {
+            enqueueSnackbar('Publicación eliminada', {
+                variant: 'success',
+                autoHideDuration: 6000,
+            })
+            setMutate(!mutate)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
+    }
+
+    const options: MenuOption[] = [
+        {
+            title: 'Editar',
+            icon: (
+                <IconButton className="pointer-events-none">
+                    <EditIcon />
+                </IconButton>
+            ),
+            action: () => setIsNewPostOpen(true),
+        },
+        {
+            title: 'Eliminar',
+            icon: (
+                <IconButton className="pointer-events-none">
+                    <DeleteIcon />
+                </IconButton>
+            ),
+            action: () => setIsDeletePostOpen(true),
+        },
+    ]
+
     return (
-        <div className="flex flex-col gap-4">
-            <div className="flex gap-4 items-center">
+        <>
+            <div className="flex flex-col gap-4">
+                <div className="flex gap-4 justify-between">
+                    <div className="flex gap-4 items-center">
+                        <div>
+                            <AvatarEditor
+                                image={info.author.picture}
+                                height={40}
+                                width={40}
+                                border={0}
+                                className="z-1 rounded-full pointer-events-none"
+                            />
+                        </div>
+                        <div className="flex flex-col">
+                            <span>{info.author.firstName + ' ' + info.author.lastName}</span>
+                            <span className="text-xs">{getDate(info.dateCreated)}</span>
+                        </div>
+                    </div>
+                    {isCurrentUser(userData, info.author) && <MenuDropdown options={options} />}
+                </div>
+                <span>{info.title}</span>
+                <img
+                    alt="Post"
+                    src={info.image}
+                />
+                <span>{info.content}</span>
                 <div>
-                    <AvatarEditor
-                        image={info.author.picture}
-                        height={40}
-                        width={40}
-                        border={0}
-                        className="z-1 rounded-full pointer-events-none"
-                    />
-                </div>
-                <div className="flex flex-col">
-                    <span>{info.author.firstName + ' ' + info.author.lastName}</span>
-                    <span className="text-xs">{getDate(info.dateCreated)}</span>
+                    <IconButton>
+                        <ThumbUpAltIcon />
+                    </IconButton>
+                    <IconButton>
+                        <CommentIcon />
+                    </IconButton>
                 </div>
             </div>
-            <span>{info.title}</span>
-            <img
-                alt="Post"
-                src={info.image}
-            />
-            <span>{info.content}</span>
-            <div>
-                <IconButton>
-                    <ThumbUpAltIcon />
-                </IconButton>
-                <IconButton>
-                    <CommentIcon />
-                </IconButton>
-            </div>
-        </div>
+            <CustomModal
+                isOpen={isNewPostOpen}
+                handleClose={() => setIsNewPostOpen(false)}
+            >
+                <PostModal
+                    info={info}
+                    mutate={mutate}
+                    setMutate={setMutate}
+                    handleClose={() => setIsNewPostOpen(false)}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isDeletePostOpen}
+                handleClose={() => setIsDeletePostOpen(false)}
+            >
+                <TextModal
+                    title={'Eliminar Publicación'}
+                    content={'¿Estás seguro que deseas eliminar esta publicación?'}
+                    onAction={handleDeletePost}
+                    onClose={() => setIsDeletePostOpen(false)}
+                />
+            </CustomModal>
+        </>
     )
 }
 

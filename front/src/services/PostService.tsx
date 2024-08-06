@@ -1,10 +1,10 @@
-import { NewPost } from '../app/home/HomePage'
+import { PostDTO, SimplePostDTO } from '../models/post'
 import fetchApi from './fetchApi'
 
 const baseUrl = `${process.env.REACT_APP_API_URL}/api/posts`
 
 class PostService {
-    createPost = async (post: NewPost) => {
+    createPost = async (post: SimplePostDTO) => {
         return fetchApi(`${baseUrl}`, {
             method: 'POST',
             body: JSON.stringify(post),
@@ -14,6 +14,19 @@ class PostService {
     getPublishedPosts = async () => {
         return fetchApi(`${baseUrl}/published`, {
             method: 'GET',
+        })
+    }
+
+    editPost = async (postId: string, post: SimplePostDTO) => {
+        return fetchApi(`${baseUrl}/${postId}`, {
+            method: 'PUT',
+            body: JSON.stringify(post),
+        })
+    }
+
+    deletePost = async (postId: string) => {
+        return fetchApi(`${baseUrl}/${postId}`, {
+            method: 'DELETE',
         })
     }
 }
