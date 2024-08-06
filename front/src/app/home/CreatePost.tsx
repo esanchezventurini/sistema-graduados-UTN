@@ -6,11 +6,16 @@ import { IconButton } from '@mui/material'
 import CustomButton from '../../components/Button'
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
+import ClearIcon from '@mui/icons-material/Clear'
 
 export interface Post {
     title: string
     content: string
     image: null | string
+}
+
+interface Props {
+    handleClose: () => void
 }
 
 const DEFAULT_POST: Post = {
@@ -19,7 +24,7 @@ const DEFAULT_POST: Post = {
     image: null,
 }
 
-const NewPost = () => {
+const CreatePost = ({ handleClose }: Props) => {
     const [post, setPost] = useState<Post>(DEFAULT_POST)
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [errors, setErrors] = useState<typeof DEFAULT_POST>(DEFAULT_POST)
@@ -38,12 +43,13 @@ const NewPost = () => {
 
     const validateInfo = () => {
         const newErrors = {
-            ...errors,
+            image: '',
             title: post.title === '' ? 'Complete este campo' : '',
             content: post.content === '' ? 'Complete este campo' : '',
         }
-
+        console.log(Object.values(newErrors).every((x) => x === ''))
         setErrors(newErrors)
+
         return Object.values(newErrors).every((x) => x === '')
     }
 
@@ -52,7 +58,7 @@ const NewPost = () => {
 
         const response = await new PostService().createPost(post)
         if (response.status === 200) {
-            enqueueSnackbar('Publicación creada. Espera a que un admin la apruebe para ver', {
+            enqueueSnackbar('Publicación creada. Espera a que un admin la apruebe para verla', {
                 variant: 'success',
                 autoHideDuration: 6000,
             })
@@ -105,6 +111,12 @@ const NewPost = () => {
                             <AddPhotoAlternateIcon />
                         </IconButton>
                     </label>
+                    <IconButton
+                        className="text-primary"
+                        onClick={handleClose}
+                    >
+                        <ClearIcon />
+                    </IconButton>
                 </div>
             </div>
             <CustomInput
@@ -151,4 +163,4 @@ const NewPost = () => {
     )
 }
 
-export default NewPost
+export default CreatePost

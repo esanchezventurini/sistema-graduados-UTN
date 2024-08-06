@@ -1,0 +1,30 @@
+import { CommunityDTO } from './community'
+import { UserDTO } from './users'
+
+export interface CommentDTO {
+    id: string
+    user: UserDTO
+    content: string
+    dateCreated: Date
+    edited: boolean
+}
+
+export interface LikeDTO {
+    user: UserDTO
+}
+
+export interface PostDTO {
+    id: string
+    title: string
+    content: string
+    image: string
+    author: UserDTO
+    dateCreated: Date
+    comments: CommentDTO[]
+    likes: LikeDTO[]
+    status: number
+    rejectionReason: string
+    edited: boolean
+    createdByAdmin: boolean
+    community: CommunityDTO
+}

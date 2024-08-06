@@ -6,10 +6,14 @@ import UserService from '../../services/UserService'
 import ExampleUserTable from '../examples/ExampleUserTable'
 import CustomButton from '../../components/Button'
 import CustomModal from '../../containers/Modal'
-import NewPost from './NewPost'
+import CreatePost from './CreatePost'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import { UserDTO } from '../../models/users'
+import { PostDTO } from '../../models/post'
+import PostService from '../../services/PostService'
+import Post from './Post'
 
-export interface Post {
+export interface NewPost {
     title: string
     content: string
     image: null | string
@@ -17,11 +21,16 @@ export interface Post {
 
 const HomePage = () => {
     const [users, setUsers] = useState<{ email: string; admin: boolean; picture: string }>()
+    const [posts, setPosts] = useState<PostDTO[]>([])
     const [isNewPostOpen, setisNewPostOpen] = useState<boolean>(false)
 
     useEffect(() => {
         new UserService().getCurrentUser().then((response) => {
             setUsers(response.data)
+        })
+
+        new PostService().getPublishedPosts().then((response) => {
+            setPosts(response.data)
         })
     }, [])
 
@@ -36,22 +45,18 @@ const HomePage = () => {
                     secondary
                 />
             </CustomPaper>
-            <CustomPaper>
-                <ExampleUserTable />
-            </CustomPaper>
-            <CustomPaper>
-                <div className="text-secondary font-bold text-3xl flex flex-col gap-4 text-center">
-                    <span>Sistema de seguimiento de graduados</span>
-                    <span className="text-primary">Home</span>
-                </div>
-                <ExampleTable />
-                <ExampleSelectObject />
-            </CustomPaper>
+
+            {posts.map((post) => (
+                <CustomPaper key={post.id}>
+                    <Post info={post} />
+                </CustomPaper>
+            ))}
+
             <CustomModal
                 isOpen={isNewPostOpen}
                 handleClose={() => setisNewPostOpen(false)}
             >
-                <NewPost />
+                <CreatePost handleClose={() => setisNewPostOpen(false)} />
             </CustomModal>
         </div>
     )
