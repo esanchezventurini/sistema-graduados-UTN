@@ -54,6 +54,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public UserResponseDTO getUserById(String userId) {
+        var user = userRepository.findById(userId).orElse(null);
+
+        return (user != null) ? mapper.map(user, UserResponseDTO.class) : null;
+    }
+
+    @Override
     public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
 

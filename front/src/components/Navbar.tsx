@@ -1,12 +1,16 @@
 import { AppBar, ListItemIcon, Menu, MenuItem, Toolbar } from '@mui/material'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import useAuthUser from 'react-auth-kit/hooks/useAuthUser'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import AccountCircleIcon from '@mui/icons-material/AccountCircle'
 import LogoutIcon from '@mui/icons-material/Logout'
 import CustomIconButton from './IconButton'
 import { MouseEvent, useState } from 'react'
 import { AuthenticatedUserData } from '../models/auth'
 import useLogout from '../hooks/useLogout'
+import { AppRoutes } from '../helpers/routes'
+import UserService from '../services/UserService'
+import { UserDTO } from '../models/users'
 
 const Navbar = () => {
     const { pathname } = useLocation()
@@ -32,7 +36,7 @@ const Navbar = () => {
                                 className="h-10 py-3"
                                 style={{ filter: 'brightness(0) invert(1)' }}
                             />
-                            <span className="text-xl">Sistema de seguimiento de graduados</span>
+                            <span className="text-xl">Sistema de Seguimiento de Graduados</span>
                         </div>
                         <div className="flex gap-1 items-center">
                             <img
@@ -53,6 +57,7 @@ const Navbar = () => {
 const AccountMenu = () => {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
     const openMenu = Boolean(anchorEl)
+    const navigate = useNavigate()
     const logout = useLogout()
 
     const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
@@ -60,7 +65,16 @@ const AccountMenu = () => {
     }
 
     const handleLogOut = async () => {
-        logout('/login')
+        logout(AppRoutes.login)
+    }
+
+    const handleProfile = async () => {
+        setAnchorEl(null)
+        const userInfo = await new UserService().getCurrentUser()
+        if (userInfo.status === 200) {
+            const userId = (userInfo.data as UserDTO).id
+            navigate(AppRoutes.user.replace(':userId', userId))
+        }
     }
 
     return (
@@ -85,6 +99,18 @@ const AccountMenu = () => {
                 slotProps={{ paper: { sx: { backgroundColor: '#333752' } } }}
                 sx={{ marginTop: '5px' }}
             >
+                <MenuItem
+                    onClick={handleProfile}
+                    className="bg-secondary"
+                >
+                    <ListItemIcon>
+                        <AccountCircleIcon
+                            className="text-white"
+                            fontSize="small"
+                        />
+                    </ListItemIcon>
+                    <span>Ver Perfil</span>
+                </MenuItem>
                 <MenuItem
                     onClick={handleLogOut}
                     className="bg-secondary"

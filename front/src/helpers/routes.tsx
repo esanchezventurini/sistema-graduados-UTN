@@ -3,6 +3,7 @@ export const AppRoutes = {
     home: '/home',
     login: '/login',
     register: '/register',
+    user: '/user/:userId',
     recoverPassword: '/recover-password',
     activateUser: '/activateUser/:token',
 }
@@ -17,6 +18,7 @@ export const ApiRoutes = {
     users: {
         me: '/me',
         getAll: '',
+        getById: '/:userId',
         update: '/update',
         activateUser: '/activateUser',
     },

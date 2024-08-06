@@ -14,6 +14,7 @@ public interface UserService {
     List<UserResponseDTO> getUsers();
     User getCurrentUser();
     UserResponseDTO getCurrentUserDTO();
+    UserResponseDTO getUserById(String userId);
     UserResponseDTO createUser(RegisterUserDTO userCreateDTO);
     void updatePassword(String email, String newPassword);
     VerifyAccountExistenceResponse verifyExistence(String email, String dni);

@@ -6,7 +6,7 @@ type Props = {
 }
 const CustomPaper = ({ className, children }: Props) => {
     return (
-        <div className={`bg-white rounded-[20px] p-5 shadow box-border -:w-full ${className}`}>
+        <div className={`bg-white rounded-default shadow box-border -:p-5 -:w-full ${className}`}>
             {children}
         </div>
     )
