@@ -35,6 +35,13 @@ public class UserController {
         return ResponseEntity.ok(userService.getUsers());
     }
 
+    @GetMapping("/{userId}")
+    ResponseEntity<UserResponseDTO> getUserById(@PathVariable String userId) {
+        var user = userService.getUserById(userId);
+
+        return (user != null) ? ResponseEntity.ok(user) : ResponseEntity.notFound().build();
+    }
+
     @GetMapping("/me")
     ResponseEntity<UserResponseDTO> authenticatedUser() {
         var currentUser = userService.getCurrentUserDTO();

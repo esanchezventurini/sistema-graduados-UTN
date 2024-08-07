@@ -13,6 +13,12 @@ class AuthService {
         })
     }
 
+    logout = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.auth.logout}`, {
+            method: 'POST',
+        })
+    }
+
     verifyExistence = async (info: TRegisterInfo) => {
         const params = new URLSearchParams({
             email: info.email,

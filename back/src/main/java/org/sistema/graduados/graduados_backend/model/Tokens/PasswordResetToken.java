@@ -1,4 +1,4 @@
-package org.sistema.graduados.graduados_backend.model;
+package org.sistema.graduados.graduados_backend.model.Tokens;
 
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;

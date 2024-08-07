@@ -1,7 +1,7 @@
 package org.sistema.graduados.graduados_backend.model.posts;
 
 import org.bson.types.ObjectId;
-import org.sistema.graduados.graduados_backend.model.User;
+import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 

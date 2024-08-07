@@ -1,0 +1,90 @@
+import CustomPaper from '../../containers/Paper'
+import { UserDTO } from '../../models/users'
+import CustomButton from '../../components/Button'
+import EditIcon from '@mui/icons-material/Edit'
+import EmailIcon from '@mui/icons-material/Email'
+import { useState } from 'react'
+import CustomModal from '../../containers/Modal'
+import UpdateUserInfo from './UpdateUserInfo'
+
+interface Props {
+    user: UserDTO
+    self: boolean
+}
+const UserBasicInfo = ({ user, self }: Props) => {
+    const [isUpdateInfoOpen, setIsUpdateInfoOpen] = useState<boolean>(false)
+
+    const jobSummary = () => {
+        const lastJob =
+            user.workHistories.find((x) => x.currentJob) ??
+            user.workHistories
+                .sort((x, y) => new Date(x.endDate).getTime() - new Date(y.endDate).getTime())
+                .at(0)!
+
+        return lastJob
+            ? `${lastJob.jobTitle}${lastJob.currentJob ? ` - ${lastJob.employerName}` : ''}`
+            : ''
+    }
+
+    return (
+        <CustomPaper className="h-[208px] flex p-0 overflow-hidden text-primary relative">
+            <div className="rounded-l-default aspect-square h-48 border-solid border-[8px] border-white shadow-default">
+                <img
+                    alt="userImage"
+                    src={user.picture && user.picture !== '' ? user.picture : '/user.jpg'}
+                    className="rounded-l-[14px]"
+                    width="100%"
+                    height="100%"
+                />
+            </div>
+            <div className="flex w-[60%] justify-between px-24 py-10 text-2xl">
+                <div className="flex flex-col justify-around h-full">
+                    <span className="font-bold text-4xl">
+                        {user.firstName + ' ' + user.lastName}
+                    </span>
+                    <div className="flex flex-col gap-1">
+                        <span>{jobSummary()}</span>
+                        <span className="text-xl">
+                            {user.livesAbroad ? 'Viviendo en el extranjero' : user.nationality}
+                        </span>
+                    </div>
+                </div>
+                <div className="flex flex-col justify-around h-full">
+                    <span className="font-semibold">Información de contacto</span>
+                    <div className="flex flex-col gap-1 text-xl">
+                        <span>Email: {user.email}</span>
+                        <span>Teléfono: {user.phone}</span>
+                    </div>
+                </div>
+            </div>
+            <div className="absolute right-0 p-5">
+                {self ? (
+                    <CustomButton
+                        startIcon={<EditIcon />}
+                        text="Actualizar perfil"
+                        onClick={() => setIsUpdateInfoOpen(true)}
+                        secondary
+                    />
+                ) : (
+                    <CustomButton
+                        startIcon={<EmailIcon />}
+                        text="Enviar mensaje"
+                        onClick={() => window.alert('Proximamente')}
+                        secondary
+                    />
+                )}
+            </div>
+            <CustomModal
+                isOpen={isUpdateInfoOpen}
+                handleClose={() => setIsUpdateInfoOpen(false)}
+            >
+                <UpdateUserInfo
+                    user={user}
+                    handleClose={() => setIsUpdateInfoOpen(false)}
+                />
+            </CustomModal>
+        </CustomPaper>
+    )
+}
+
+export default UserBasicInfo

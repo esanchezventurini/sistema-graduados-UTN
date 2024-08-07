@@ -1,7 +1,8 @@
-package org.sistema.graduados.graduados_backend.model;
+package org.sistema.graduados.graduados_backend.model.Users;
 
 import jakarta.validation.constraints.Email;
 import org.bson.types.ObjectId;
+import org.sistema.graduados.graduados_backend.model.Country;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.security.core.GrantedAuthority;

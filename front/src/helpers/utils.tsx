@@ -78,3 +78,9 @@ export const CloseSnackbarButton = ({ bar }: { bar: SnackbarKey }) => {
 export const isCurrentUser = (currentUser: AuthenticatedUserData | null, user: UserDTO) => {
     return currentUser?.fullName === user.firstName + ' ' + user.lastName
 }
+
+export const sortDates = (first: Date | null, second: Date | null) => {
+    if (!first) return -1
+    if (!second) return 1
+    return new Date(second).getTime() - new Date(first).getTime()
+}

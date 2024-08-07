@@ -1,6 +1,6 @@
 package org.sistema.graduados.graduados_backend.repository.interfaces;
 
-import org.sistema.graduados.graduados_backend.model.User;
+import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Repository;

@@ -94,13 +94,6 @@ const WorkForm = ({ handleClose, id }: Props) => {
                     value={info.responsabilities}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
-                <CustomInput
-                    type="text"
-                    label="Logros"
-                    name="achievements"
-                    value={info.achievements}
-                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                />
                 <CustomDropdown
                     label="País"
                     name="country"

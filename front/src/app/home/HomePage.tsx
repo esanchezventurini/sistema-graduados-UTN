@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react'
 import CustomPaper from '../../containers/Paper'
-import UserService from '../../services/UserService'
 import CustomButton from '../../components/Button'
 import CustomModal from '../../containers/Modal'
 import PostModal from '../../components/Modal/PostModal'
@@ -8,18 +6,12 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import { PostDTO } from '../../models/post'
 import PostService from '../../services/PostService'
 import Post from './Post'
+import { useEffect, useState } from 'react'
 
 const HomePage = () => {
-    const [users, setUsers] = useState<{ email: string; admin: boolean; picture: string }>()
     const [posts, setPosts] = useState<PostDTO[]>([])
     const [isNewPostOpen, setisNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
-
-    useEffect(() => {
-        new UserService().getCurrentUser().then((response) => {
-            setUsers(response.data)
-        })
-    }, [])
 
     useEffect(() => {
         new PostService().getPublishedPosts().then((response) => {
@@ -38,7 +30,6 @@ const HomePage = () => {
                     secondary
                 />
             </CustomPaper>
-
             {posts.map((post) => (
                 <CustomPaper key={post.id}>
                     <Post
@@ -48,7 +39,6 @@ const HomePage = () => {
                     />
                 </CustomPaper>
             ))}
-
             <CustomModal
                 isOpen={isNewPostOpen}
                 handleClose={() => setisNewPostOpen(false)}

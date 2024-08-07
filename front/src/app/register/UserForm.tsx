@@ -105,7 +105,7 @@ const UserForm = ({ linkedInUser }: Props) => {
             })
         } else {
             enqueueSnackbar(
-                'Usuario registrado correctamente. Verifique su correo para validarlo',
+                `Usuario registrado correctamente.${!linkedInUser ? ' Verifique su correo para activarlo.' : ''}`,
                 {
                     variant: 'success',
                     autoHideDuration: 6000,

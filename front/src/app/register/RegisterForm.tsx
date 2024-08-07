@@ -79,8 +79,6 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
         const response = await new AuthService().verifyExistence(registerInfo)
         setPending(false)
 
-        setPending(false)
-
         if (response.status !== 200) {
             enqueueSnackbar('Error en la solicitud.', {
                 variant: 'error',

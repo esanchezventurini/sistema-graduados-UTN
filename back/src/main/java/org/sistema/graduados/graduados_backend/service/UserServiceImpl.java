@@ -6,7 +6,7 @@ import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
 import org.sistema.graduados.graduados_backend.model.Country;
-import org.sistema.graduados.graduados_backend.model.User;
+import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,6 +51,13 @@ public class UserServiceImpl implements UserService {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         return (User) authentication.getPrincipal();
+    }
+
+    @Override
+    public UserResponseDTO getUserById(String userId) {
+        var user = userRepository.findById(userId).orElse(null);
+
+        return (user != null) ? mapper.map(user, UserResponseDTO.class) : null;
     }
 
     @Override

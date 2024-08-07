@@ -1,6 +1,6 @@
 package org.sistema.graduados.graduados_backend.service;
 
-import org.sistema.graduados.graduados_backend.model.ValidateUserToken;
+import org.sistema.graduados.graduados_backend.model.Tokens.ValidateUserToken;
 import org.sistema.graduados.graduados_backend.repository.interfaces.CreateUserTokenRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
