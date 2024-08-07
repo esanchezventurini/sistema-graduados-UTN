@@ -1,4 +1,4 @@
-import { PostDTO, SimplePostDTO } from '../models/post'
+import { SimplePostDTO } from '../models/post'
 import fetchApi from './fetchApi'
 
 const baseUrl = `${process.env.REACT_APP_API_URL}/api/posts`
@@ -26,6 +26,18 @@ class PostService {
 
     deletePost = async (postId: string) => {
         return fetchApi(`${baseUrl}/${postId}`, {
+            method: 'DELETE',
+        })
+    }
+
+    likePost = async (postId: string) => {
+        return fetchApi(`${baseUrl}/${postId}/likes`, {
+            method: 'POST',
+        })
+    }
+
+    dislikePost = async (postId: string) => {
+        return fetchApi(`${baseUrl}/${postId}/likes`, {
             method: 'DELETE',
         })
     }

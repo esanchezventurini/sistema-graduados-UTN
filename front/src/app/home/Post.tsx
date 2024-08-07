@@ -28,6 +28,8 @@ const Post = ({ info, mutate, setMutate }: Props) => {
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
 
+    const isLikedByCurrentUser = info.likes.some((like) => isCurrentUser(userData, like.user))
+
     const handleDeletePost = async () => {
         const response = await new PostService().deletePost(info.id)
         if (response.status === 200) {
@@ -65,6 +67,25 @@ const Post = ({ info, mutate, setMutate }: Props) => {
         },
     ]
 
+    const handleLike = async (like: boolean) => {
+        let response
+
+        if (like) {
+            response = await new PostService().likePost(info.id)
+        } else {
+            response = await new PostService().dislikePost(info.id)
+        }
+
+        if (response.status === 200) {
+            setMutate(!mutate)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
+    }
+
     return (
         <>
             <div className="flex flex-col gap-4">
@@ -92,13 +113,22 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                     src={info.image}
                 />
                 <span>{info.content}</span>
-                <div>
-                    <IconButton>
-                        <ThumbUpAltIcon />
-                    </IconButton>
-                    <IconButton>
-                        <CommentIcon />
-                    </IconButton>
+                <div className="flex gap-4">
+                    <div className="flex items-center">
+                        <IconButton
+                            className={isLikedByCurrentUser ? 'text-primary' : ''}
+                            onClick={() => handleLike(isLikedByCurrentUser ? false : true)}
+                        >
+                            <ThumbUpAltIcon />
+                        </IconButton>
+                        <span>{info.likes.length}</span>
+                    </div>
+                    <div className="flex items-center">
+                        <IconButton>
+                            <CommentIcon />
+                        </IconButton>
+                        <span>{info.comments.length}</span>
+                    </div>
                 </div>
             </div>
             <CustomModal
