@@ -1,4 +1,3 @@
-import React from 'react'
 import CustomButton from '../../components/Button'
 import { IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'

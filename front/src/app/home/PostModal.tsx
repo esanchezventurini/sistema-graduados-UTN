@@ -45,7 +45,7 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
             title: post.title === '' ? 'Complete este campo' : '',
             content: post.content === '' ? 'Complete este campo' : '',
         }
-        console.log(Object.values(newErrors).every((x) => x === ''))
+
         setErrors(newErrors)
 
         return Object.values(newErrors).every((x) => x === '')

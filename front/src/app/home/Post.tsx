@@ -16,6 +16,9 @@ import PostModal from './PostModal'
 import { useState } from 'react'
 import TextModal from './TextModal'
 import CommentModal from './CommentModal'
+import { LikesTooltip } from '../../components/Tooltip'
+import { Tooltip } from 'react-tooltip'
+import LikesModal from './LikesModal'
 
 interface Props {
     info: PostDTO
@@ -29,6 +32,7 @@ const Post = ({ info, mutate, setMutate }: Props) => {
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
     const [isCommentPostOpen, setIsCommentPostOpen] = useState<boolean>(false)
+    const [isLikesPostOpen, setIsLikesPostOpen] = useState<boolean>(false)
 
     const isLikedByCurrentUser = info.likes.some((like) => isCurrentUser(userData, like.user))
 
@@ -119,17 +123,28 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                     <div className="flex items-center">
                         <IconButton
                             className={isLikedByCurrentUser ? 'text-primary' : ''}
-                            onClick={() => handleLike(isLikedByCurrentUser ? false : true)}
+                            onClick={() => handleLike(!isLikedByCurrentUser)}
                         >
                             <ThumbUpAltIcon />
                         </IconButton>
-                        <span>{info.likes.length}</span>
+                        <span
+                            className={
+                                info.likes.length > 0
+                                    ? 'tooltip hover:underline cursor-pointer'
+                                    : ''
+                            }
+                            onClick={() => {
+                                info.likes.length > 0 && setIsLikesPostOpen(true)
+                            }}
+                        >
+                            {info.likes.length} Me gusta
+                        </span>
                     </div>
                     <div className="flex items-center">
                         <IconButton onClick={() => setIsCommentPostOpen(true)}>
                             <CommentIcon />
                         </IconButton>
-                        <span>{info.comments.length}</span>
+                        <span>{info.comments.length} Comentarios</span>
                     </div>
                 </div>
             </div>
@@ -167,6 +182,24 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                     setMutate={setMutate}
                 />
             </CustomModal>
+            <CustomModal
+                isOpen={isLikesPostOpen}
+                handleClose={() => setIsLikesPostOpen(false)}
+            >
+                <LikesModal
+                    likes={info.likes}
+                    onClose={() => setIsLikesPostOpen(false)}
+                />
+            </CustomModal>
+            {info.likes.length > 0 && (
+                <Tooltip
+                    anchorSelect=".tooltip"
+                    place="right"
+                    className="shadow-custom bg-secondary text-white rounded-md"
+                >
+                    <LikesTooltip likes={info.likes} />
+                </Tooltip>
+            )}
         </>
     )
 }

@@ -118,8 +118,6 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
         setIsDeleteCommentOpen(false)
     }
 
-    console.log(editable)
-    console.log(editableComment)
     return (
         <>
             <div className="flex flex-col w-[35vw] gap-4">

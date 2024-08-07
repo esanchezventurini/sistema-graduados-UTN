@@ -25,7 +25,6 @@ const HomePage = () => {
         new PostService().getPublishedPosts().then((response) => {
             setPosts(response.data)
         })
-        console.log('get posts')
     }, [mutate])
 
     return (
