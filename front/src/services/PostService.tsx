@@ -41,6 +41,26 @@ class PostService {
             method: 'DELETE',
         })
     }
+
+    commentPost = async (postId: string, comment: string) => {
+        return fetchApi(`${baseUrl}/${postId}/comments`, {
+            method: 'POST',
+            body: JSON.stringify({ content: comment }),
+        })
+    }
+
+    editCommentPost = async (postId: string, commentId: string, comment: string) => {
+        return fetchApi(`${baseUrl}/${postId}/comments/${commentId}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ content: comment }),
+        })
+    }
+
+    deleteCommentPost = async (postId: string, commentId: string) => {
+        return fetchApi(`${baseUrl}/${postId}/comments/${commentId}`, {
+            method: 'DELETE',
+        })
+    }
 }
 
 export default PostService

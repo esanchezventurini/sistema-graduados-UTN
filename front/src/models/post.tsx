@@ -5,7 +5,7 @@ export interface CommentDTO {
     id: string
     user: UserDTO
     content: string
-    dateCreated: Date
+    dateCreated: string
     edited: boolean
 }
 

@@ -1,0 +1,246 @@
+import { IconButton, InputAdornment } from '@mui/material'
+import ClearIcon from '@mui/icons-material/Clear'
+import { CommentDTO } from '../../models/post'
+import AvatarEditor from 'react-avatar-editor'
+import { getDate } from '../../helpers/utils'
+import CustomInput from '../../components/TextInput'
+import { useState } from 'react'
+import SendIcon from '@mui/icons-material/Send'
+import PostService from '../../services/PostService'
+import { useSnackbar } from 'notistack'
+import MenuDropdown, { MenuOption } from '../../components/MenuDropdown'
+import EditIcon from '@mui/icons-material/Edit'
+import DeleteIcon from '@mui/icons-material/Delete'
+import CustomModal from '../../containers/Modal'
+import TextModal from './TextModal'
+
+interface Props {
+    handleClose: () => void
+    comments: CommentDTO[]
+    postId: string
+    mutate: boolean
+    setMutate: (arg: boolean) => void
+}
+
+const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Props) => {
+    const [comment, setComment] = useState<string>('')
+    const [error, setError] = useState<string>('')
+    const { enqueueSnackbar } = useSnackbar()
+    const [editable, setEditable] = useState<boolean>(false)
+    const [editableComment, setEditableComment] = useState<string>('')
+    const [isDeleteCommentOpen, setIsDeleteCommentOpen] = useState<boolean>(false)
+    const [selectedComment, setSelectedComment] = useState<string>('')
+
+    const options: MenuOption[] = [
+        {
+            title: 'Editar',
+            icon: (
+                <IconButton className="pointer-events-none">
+                    <EditIcon />
+                </IconButton>
+            ),
+            action: (commentId: string | undefined) => {
+                setEditable(true)
+                setSelectedComment(commentId as string)
+                const newComment = comments.find((c) => c.id === commentId)
+                setEditableComment(newComment?.content as string)
+            },
+        },
+        {
+            title: 'Eliminar',
+            icon: (
+                <IconButton className="pointer-events-none">
+                    <DeleteIcon />
+                </IconButton>
+            ),
+            action: (commentId: string | undefined) => {
+                setSelectedComment(commentId as string)
+                setIsDeleteCommentOpen(true)
+            },
+        },
+    ]
+
+    const validateInfo = () => {
+        const newError = comment === '' ? 'Complete este campo' : ''
+
+        setError(newError)
+
+        return newError === ''
+    }
+
+    const handleCommentPost = async () => {
+        if (!validateInfo()) return
+
+        const response = await new PostService().commentPost(postId, comment)
+        if (response.status === 200) {
+            setMutate(!mutate)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
+
+        setComment('')
+    }
+
+    const handleEditComment = async () => {
+        const response = await new PostService().editCommentPost(
+            postId,
+            selectedComment,
+            editableComment,
+        )
+        if (response.status === 200) {
+            setMutate(!mutate)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
+
+        setSelectedComment('')
+        setEditableComment('')
+    }
+
+    const handleDeleteComment = async () => {
+        const response = await new PostService().deleteCommentPost(postId, selectedComment)
+        if (response.status === 200) {
+            setMutate(!mutate)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
+
+        setSelectedComment('')
+        setIsDeleteCommentOpen(false)
+    }
+
+    console.log(editable)
+    console.log(editableComment)
+    return (
+        <>
+            <div className="flex flex-col w-[35vw] gap-4">
+                <div className="flex justify-between items-center">
+                    <label
+                        className="text-secondary font-semibold"
+                        htmlFor="postInput"
+                    >
+                        Comentarios
+                    </label>
+                    <IconButton
+                        className="text-primary p-0"
+                        onClick={handleClose}
+                    >
+                        <ClearIcon />
+                    </IconButton>
+                </div>
+                <div className="flex flex-col gap-1 max-h-64 overflow-y-auto">
+                    {comments.map((comment) => (
+                        <div
+                            key={comment.id}
+                            className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full"
+                        >
+                            <div className="flex flex-col">
+                                <div className="flex justify-between">
+                                    <div className="flex gap-4 items-center">
+                                        <div>
+                                            <AvatarEditor
+                                                image={comment.user.picture}
+                                                height={40}
+                                                width={40}
+                                                border={0}
+                                                className="z-1 rounded-full pointer-events-none"
+                                            />
+                                        </div>
+                                        <div className="flex flex-col">
+                                            <span className="text-sm">
+                                                {comment.user.firstName +
+                                                    ' ' +
+                                                    comment.user.lastName}
+                                            </span>
+                                            <span className="text-[10px]">
+                                                {getDate(comment.dateCreated)}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <MenuDropdown
+                                        options={options}
+                                        selectedItem={comment.id}
+                                    />
+                                </div>
+                                {editable && comment.id === selectedComment ? (
+                                    <CustomInput
+                                        value={editableComment}
+                                        onChange={(e) => setEditableComment(e.target.value)}
+                                        className="bg:primary"
+                                        InputProps={{
+                                            endAdornment: (
+                                                <InputAdornment position="end">
+                                                    <IconButton
+                                                        className="text-primary"
+                                                        onClick={() => {
+                                                            setEditable(false)
+                                                            setSelectedComment('')
+                                                        }}
+                                                    >
+                                                        <ClearIcon />
+                                                    </IconButton>
+                                                    <IconButton
+                                                        onClick={handleEditComment}
+                                                        edge="end"
+                                                        className="text-primary"
+                                                    >
+                                                        <SendIcon />
+                                                    </IconButton>
+                                                </InputAdornment>
+                                            ),
+                                        }}
+                                    />
+                                ) : (
+                                    <span className="p-2">{comment.content}</span>
+                                )}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <CustomInput
+                    type="text"
+                    placeholder="Deja un comentario"
+                    name="comment"
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    errorText={error}
+                    InputProps={{
+                        endAdornment: (
+                            <InputAdornment position="end">
+                                <IconButton
+                                    onClick={handleCommentPost}
+                                    edge="end"
+                                    className="text-primary"
+                                >
+                                    <SendIcon />
+                                </IconButton>
+                            </InputAdornment>
+                        ),
+                    }}
+                />
+            </div>
+            <CustomModal
+                isOpen={isDeleteCommentOpen}
+                handleClose={() => setIsDeleteCommentOpen(false)}
+            >
+                <TextModal
+                    title={'Eliminar Comentario'}
+                    content={'¿Estás seguro que deseas eliminar este comentario?'}
+                    onAction={handleDeleteComment}
+                    onClose={() => setIsDeleteCommentOpen(false)}
+                />
+            </CustomModal>
+        </>
+    )
+}
+
+export default CommentModal

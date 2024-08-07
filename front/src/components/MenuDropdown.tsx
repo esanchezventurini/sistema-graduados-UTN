@@ -5,14 +5,15 @@ import { ReactNode, useState } from 'react'
 export interface MenuOption {
     title: string
     icon: ReactNode
-    action: () => void
+    action: (item: string | undefined) => void
 }
 
 interface Props {
     options: MenuOption[]
+    selectedItem?: string
 }
 
-const MenuDropdown = ({ options }: Props) => {
+const MenuDropdown = ({ options, selectedItem }: Props) => {
     const [anchorEl, setAnchorEl] = useState(null)
     const open = Boolean(anchorEl)
 
@@ -58,7 +59,7 @@ const MenuDropdown = ({ options }: Props) => {
                         key={option.title}
                         onClick={() => {
                             handleClose()
-                            option.action()
+                            option.action(selectedItem)
                         }}
                     >
                         <div className="flex items-center">

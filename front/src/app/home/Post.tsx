@@ -15,6 +15,7 @@ import CustomModal from '../../containers/Modal'
 import PostModal from './PostModal'
 import { useState } from 'react'
 import TextModal from './TextModal'
+import CommentModal from './CommentModal'
 
 interface Props {
     info: PostDTO
@@ -27,6 +28,7 @@ const Post = ({ info, mutate, setMutate }: Props) => {
     const { enqueueSnackbar } = useSnackbar()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
+    const [isCommentPostOpen, setIsCommentPostOpen] = useState<boolean>(false)
 
     const isLikedByCurrentUser = info.likes.some((like) => isCurrentUser(userData, like.user))
 
@@ -124,7 +126,7 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                         <span>{info.likes.length}</span>
                     </div>
                     <div className="flex items-center">
-                        <IconButton>
+                        <IconButton onClick={() => setIsCommentPostOpen(true)}>
                             <CommentIcon />
                         </IconButton>
                         <span>{info.comments.length}</span>
@@ -151,6 +153,18 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                     content={'¿Estás seguro que deseas eliminar esta publicación?'}
                     onAction={handleDeletePost}
                     onClose={() => setIsDeletePostOpen(false)}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isCommentPostOpen}
+                handleClose={() => setIsCommentPostOpen(false)}
+            >
+                <CommentModal
+                    comments={info.comments}
+                    postId={info.id}
+                    handleClose={() => setIsCommentPostOpen(false)}
+                    mutate={mutate}
+                    setMutate={setMutate}
                 />
             </CustomModal>
         </>
