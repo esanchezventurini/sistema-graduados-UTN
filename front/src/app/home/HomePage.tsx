@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react'
 
 const HomePage = () => {
     const [posts, setPosts] = useState<PostDTO[]>([])
-    const [isNewPostOpen, setisNewPostOpen] = useState<boolean>(false)
+    const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
 
     useEffect(() => {
@@ -25,7 +25,7 @@ const HomePage = () => {
                 <CustomButton
                     text={`Crear Publicación`}
                     className="w-full h-[36px]"
-                    onClick={() => setisNewPostOpen(true)}
+                    onClick={() => setIsNewPostOpen(true)}
                     startIcon={<AddCircleOutlineIcon />}
                     secondary
                 />
@@ -41,9 +41,9 @@ const HomePage = () => {
             ))}
             <CustomModal
                 isOpen={isNewPostOpen}
-                handleClose={() => setisNewPostOpen(false)}
+                handleClose={() => setIsNewPostOpen(false)}
             >
-                <PostModal handleClose={() => setisNewPostOpen(false)} />
+                <PostModal handleClose={() => setIsNewPostOpen(false)} />
             </CustomModal>
         </div>
     )
