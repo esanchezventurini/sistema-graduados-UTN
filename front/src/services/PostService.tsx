@@ -18,6 +18,12 @@ class PostService {
         })
     }
 
+    getPublishedPostsByUser = async (userId: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.published}/${userId}`, {
+            method: 'GET',
+        })
+    }
+
     editPost = async (postId: string, post: SimplePostDTO) => {
         return fetchApi(`${baseUrl}/${postId}`, {
             method: 'PUT',

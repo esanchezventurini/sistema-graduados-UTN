@@ -114,10 +114,12 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                     {isCurrentUser(userData, info.author) && <MenuDropdown options={options} />}
                 </div>
                 <span>{info.title}</span>
-                <img
-                    alt="Post"
-                    src={info.image}
-                />
+                {info.image && (
+                    <img
+                        alt="Post"
+                        src={info.image}
+                    />
+                )}
                 <span>{info.content}</span>
                 <div className="flex gap-4">
                     <div className="flex items-center">
