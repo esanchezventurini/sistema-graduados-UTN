@@ -1,9 +1,9 @@
 import { useSnackbar } from 'notistack'
 import { ChangeEvent, useRef, useState } from 'react'
 import PostService from '../../services/PostService'
-import CustomInput from '../../components/TextInput'
+import CustomInput from '../TextInput'
 import { IconButton } from '@mui/material'
-import CustomButton from '../../components/Button'
+import CustomButton from '../Button'
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
 import ClearIcon from '@mui/icons-material/Clear'
@@ -30,10 +30,18 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
-            setPost((prev) => ({
-                ...prev,
-                image: URL.createObjectURL(files[0]),
-            }))
+            const file = files[0]
+            const reader = new FileReader()
+
+            reader.onloadend = () => {
+                const base64String = reader.result as string
+                setPost((prev) => ({
+                    ...prev,
+                    [name]: base64String,
+                }))
+            }
+
+            reader.readAsDataURL(file)
         } else {
             setPost((prev) => ({ ...prev, [name]: value }))
         }
@@ -162,7 +170,7 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
                     />
                     <IconButton
                         onClick={handleImageRemove}
-                        className="absolute top-2 right-2 text-white p-1 rounded-full"
+                        className="absolute top-2 right-2 text-white bg-black p-0 rounded-full"
                     >
                         <HighlightOffIcon />
                     </IconButton>

@@ -1,4 +1,4 @@
-import CustomButton from '../../components/Button'
+import CustomButton from '../Button'
 import { IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
 

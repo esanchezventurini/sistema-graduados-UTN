@@ -12,13 +12,13 @@ import MenuDropdown, { MenuOption } from '../../components/MenuDropdown'
 import PostService from '../../services/PostService'
 import { useSnackbar } from 'notistack'
 import CustomModal from '../../containers/Modal'
-import PostModal from './PostModal'
+import PostModal from '../../components/Modal/PostModal'
 import { useState } from 'react'
-import TextModal from './TextModal'
-import CommentModal from './CommentModal'
+import TextModal from '../../components/Modal/TextModal'
+import CommentModal from '../../components/Modal/CommentModal'
 import { LikesTooltip } from '../../components/Tooltip'
 import { Tooltip } from 'react-tooltip'
-import LikesModal from './LikesModal'
+import LikesModal from '../../components/Modal/LikesModal'
 
 interface Props {
     info: PostDTO
