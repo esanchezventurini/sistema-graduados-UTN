@@ -1,5 +1,7 @@
 import { Button } from '@mui/material'
+import { jwtDecode } from 'jwt-decode'
 import { SnackbarKey, useSnackbar } from 'notistack'
+import { AuthToken } from '../models/auth'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
@@ -68,4 +70,11 @@ export const sortDates = (first: Date | null, second: Date | null) => {
     if (!first) return -1
     if (!second) return 1
     return new Date(second).getTime() - new Date(first).getTime()
+}
+
+export const isAdmin = () => {
+    const token = localStorage.getItem('_auth')
+    if (!token) return false
+    const decodedToken: AuthToken = jwtDecode(token)
+    return decodedToken.admin
 }

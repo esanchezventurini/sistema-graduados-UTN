@@ -11,8 +11,8 @@ import { CloseSnackbarButton } from '../helpers/utils'
 import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
 import RecoverPasswordPage from './recoverAccount/RecoverPasswordPage'
 import ActivateUserPage from './login/ActivateUserPage'
-import ExamplePage from './examples/ExamplePage'
 import UserPage from './user/UserPage'
+import AdminsPage from './admins/AdminsPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -48,16 +48,16 @@ function App() {
 
     const privateRoutes = [
         {
-            path: '/example', // BORRAR CUANDO NO LA USEMOS MAS
-            element: <ExamplePage />,
-        },
-        {
             path: AppRoutes.home,
             element: <HomePage />,
         },
         {
             path: AppRoutes.user,
             element: <UserPage />,
+        },
+        {
+            path: AppRoutes.admins,
+            element: <AdminsPage />,
         },
     ]
 

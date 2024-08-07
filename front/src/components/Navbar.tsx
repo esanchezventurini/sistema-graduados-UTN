@@ -14,7 +14,14 @@ import { UserDTO } from '../models/users'
 
 const Navbar = () => {
     const { pathname } = useLocation()
-    const hiddenAt = ['login', 'register', 'recover-password', 'recovery-code', 'new-password']
+    const hiddenAt = [
+        'login',
+        'register',
+        'recover-password',
+        'recovery-code',
+        'new-password',
+        'activateUser',
+    ]
     const userData: AuthenticatedUserData | null = useAuthUser()
 
     const showNavbar = () => {

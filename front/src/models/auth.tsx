@@ -94,3 +94,8 @@ export interface VerifyExistenceResponse {
     emailAvailable: boolean
     dniAvailable: boolean
 }
+
+export interface AuthToken {
+    sub: string
+    admin: boolean
+}
