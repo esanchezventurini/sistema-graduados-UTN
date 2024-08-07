@@ -22,4 +22,14 @@ export const ApiRoutes = {
         update: '/update',
         activateUser: '/activateUser',
     },
+    recoverPassword: {
+        forgot: '/forgotPassword',
+        check: '/checkResetPassword',
+        activate: '/activateUser',
+    },
+    posts: {
+        published: '/published',
+        likes: '/likes',
+        comments: '/comments',
+    },
 }
