@@ -91,5 +91,5 @@ export const isAdmin = () => {
     const token = localStorage.getItem('_auth')
     if (!token) return false
     const decodedToken: AuthToken = jwtDecode(token)
-    return decodedToken.admin
+    return decodedToken.isAdmin
 }

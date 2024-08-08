@@ -20,7 +20,7 @@ public class CreateAdminUser implements CommandLineRunner {
         String password= "cd";
         var userMailExists = userRepository.findByEmail(email);
         if (userMailExists.isEmpty()) {
-            var adminUser = new CreateAdminUserDTO();
+            var adminUser = new CreateAdminUserDTO("Root", "Admin", email, password);
             userService.createAdminUser(adminUser);
         }
     }

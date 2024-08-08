@@ -97,5 +97,5 @@ export interface VerifyExistenceResponse {
 
 export interface AuthToken {
     sub: string
-    admin: boolean
+    isAdmin: boolean
 }
