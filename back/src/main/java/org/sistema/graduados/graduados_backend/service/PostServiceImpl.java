@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
+import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Like;
@@ -17,6 +18,7 @@ import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -58,7 +60,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public void deletePost(String postId) {
+    public void deletePostOrEvent(String postId) {
         validatePostExistenceAndAuthor(postId);
 
         postRepository.deleteById(postId);
@@ -84,7 +86,7 @@ public class PostServiceImpl implements PostService {
         }
 
         post.setStatus(PostStatus.PUBLISHED.getValue());
-        post.setDateCreated(new Date());
+        post.setDateCreated(LocalDateTime.now());
 
         var author = post.getAuthor();
 
@@ -134,10 +136,11 @@ public class PostServiceImpl implements PostService {
                 postDTO.getContent(),
                 postDTO.getImage(),
                 currentUser,
-                new Date(),
+                LocalDateTime.now(),
                 postStatus.getValue(),
                 community,
-                currentUser.getAdmin());
+                currentUser.getAdmin(),
+                false);
 
         return postRepository.save(post);
     }
@@ -161,7 +164,7 @@ public class PostServiceImpl implements PostService {
 
             postRepository.save(post);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error liking post: " + ex.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, "Error liking : " + ex.getMessage());
             throw ex;
         }
     }
@@ -183,7 +186,7 @@ public class PostServiceImpl implements PostService {
 
             postRepository.save(post);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error liking post: " + ex.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, "Error unliking : " + ex.getMessage());
             throw ex;
         }
     }
@@ -203,7 +206,7 @@ public class PostServiceImpl implements PostService {
 
             return comment;
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error adding comment to post: " + ex.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, "Error adding comment: " + ex.getMessage());
             throw ex;
         }
     }
@@ -230,7 +233,7 @@ public class PostServiceImpl implements PostService {
 
             return comment;
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error editing comment in post: " + ex.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, "Error editing comment: " + ex.getMessage());
             throw ex;
         }
     }
@@ -254,7 +257,7 @@ public class PostServiceImpl implements PostService {
 
             postRepository.save(post);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error deleting comment in post: " + ex.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, "Error deleting comment: " + ex.getMessage());
             throw ex;
         }
     }
@@ -272,7 +275,11 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<Post> getAdminPosts() {
-        return postRepository.findByCreatedByAdminAndCommunity_Id(true, null);
+        List<Post> news= postRepository.findByCreatedByAdminAndEventIsFalse(true);
+        List<Post> events= this.getEventsNotHappenedYet();
+        news.addAll(events);
+        news.sort((x, y) -> y.getDateCreated().compareTo(x.getDateCreated())); //Revisar si ordena bien
+        return news;
     }
 
     private Post validatePostExistence(String postId) {
@@ -320,5 +327,76 @@ public class PostServiceImpl implements PostService {
         }
 
         return comment;
+    }
+
+    //Events
+
+    @Override
+    public Event createEvent(CreatePostDTO eventDTO) {
+        var currentUser = userService.getCurrentUser();
+
+        var event = new Event(List.of(currentUser), eventDTO.getDayOfEvent(),
+                eventDTO.getTitle(),
+                eventDTO.getContent(),
+                eventDTO.getImage(),
+                currentUser,
+                LocalDateTime.now(),
+                PostStatus.PUBLISHED.getValue());
+        return postRepository.save(event);
+    }
+    @Override
+    public void editEvent(String eventId, EditPostDTO editEventDTO) {
+        var event = (Event)validatePostExistence(eventId);
+        event.setTitle(editEventDTO.getTitle());
+        event.setContent(editEventDTO.getContent());
+        event.setImage(editEventDTO.getImage());
+        event.setDayOfTheEvent(editEventDTO.getDayOfEventNew());
+        postRepository.save(event);
+
+        //Enviar mail avisando cambio de fecha si ocurre
+    }
+
+    @Override
+    public List<Post> getEventsNotHappenedYet() {
+      List<Post> events= postRepository.findByEvent(true);
+        return events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isAfter(LocalDateTime.now())).collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Post> getEventsHappened() {
+        List<Post> events= postRepository.findByEvent(true);
+        return events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isBefore(LocalDateTime.now())).collect(Collectors.toList());
+    }
+
+    @Override
+    public void addAttendee(String eventId) {
+        var event = (Event)validatePostExistence(eventId);
+        var currentUser = userService.getCurrentUser();
+
+        if(event.getAttendees().stream().noneMatch(x -> x.getId().equals(currentUser.getId()))) {
+            event.getAttendees().add(currentUser);
+            postRepository.save(event); //Revisar si se guarda en la misma instancia
+        }
+    }
+
+    @Override
+    public void removeAttendee(String eventId) {
+        var event = (Event)validatePostExistence(eventId);
+        var currentUser = userService.getCurrentUser();
+
+        if(event.getAttendees().stream().anyMatch(x -> x.getId().equals(currentUser.getId()))) {
+            var updatedAttendees = event.getAttendees()
+                    .stream()
+                    .filter(x -> !x.getId().equals(currentUser.getId()))
+                    .toList();
+
+            event.setAttendees(updatedAttendees);
+            postRepository.save(event);
+        }
+    }
+
+    @Override
+    public Event getEvent(String eventId) {
+        return (Event)validatePostExistence(eventId);
     }
 }
