@@ -9,6 +9,7 @@ import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 
 import java.util.List;
 
+
 public interface PostService {
     List<Post> getPostsByStatus(PostStatus status);
     List<Post> getPostsByStatusAndByUser(PostStatus status, String userId);
@@ -24,18 +25,11 @@ public interface PostService {
     void deleteComment(String postId, String commentId);
     List<Post> getPostsByCommunityAndStatus(String communityId, PostStatus status);
     List<Post> getAdminPosts();
-
     Event createEvent(CreatePostDTO eventDTO);
-
     void editEvent(String eventId, EditPostDTO editEventDTO);
-
     List<Post> getEventsNotHappenedYet();
-
     List<Post> getEventsHappened();
-
     void addAttendee(String eventId);
-
     void removeAttendee(String eventId);
-
     Event getEvent(String eventId);
 }

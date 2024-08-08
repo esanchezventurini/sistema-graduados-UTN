@@ -66,6 +66,7 @@ public class PostServiceImpl implements PostService {
         postRepository.deleteById(postId);
     }
 
+    @Override
     public void editPost(String postId, EditPostDTO editPost) {
         var post = validatePostExistenceAndAuthor(postId);
 
@@ -282,6 +283,78 @@ public class PostServiceImpl implements PostService {
         return news;
     }
 
+    //Events
+
+    @Override
+    public Event createEvent(CreatePostDTO eventDTO) {
+        var currentUser = userService.getCurrentUser();
+
+        var event = new Event(List.of(currentUser), eventDTO.getDayOfEvent(),
+                eventDTO.getTitle(),
+                eventDTO.getContent(),
+                eventDTO.getImage(),
+                currentUser,
+                LocalDateTime.now(),
+                PostStatus.PUBLISHED.getValue());
+        return postRepository.save(event);
+    }
+    @Override
+    public void editEvent(String eventId, EditPostDTO editEventDTO) {
+        var event = (Event)validatePostExistence(eventId);
+        event.setTitle(editEventDTO.getTitle());
+        event.setContent(editEventDTO.getContent());
+        event.setImage(editEventDTO.getImage());
+        event.setDayOfTheEvent(editEventDTO.getDayOfEventNew());
+        postRepository.save(event);
+
+        //Enviar mail avisando cambio de fecha si ocurre
+    }
+
+    @Override
+    public List<Post> getEventsNotHappenedYet() {
+        List<Post> events= postRepository.findByEvent(true);
+        return events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isAfter(LocalDateTime.now())).collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Post> getEventsHappened() {
+        List<Post> events= postRepository.findByEvent(true);
+        return events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isBefore(LocalDateTime.now())).collect(Collectors.toList());
+    }
+
+    @Override
+    public void addAttendee(String eventId) {
+        var event = (Event)validatePostExistence(eventId);
+        var currentUser = userService.getCurrentUser();
+
+        if(event.getAttendees().stream().noneMatch(x -> x.getId().equals(currentUser.getId()))) {
+            event.getAttendees().add(currentUser);
+            postRepository.save(event); //Revisar si se guarda en la misma instancia
+        }
+    }
+
+    @Override
+    public void removeAttendee(String eventId) {
+        var event = (Event)validatePostExistence(eventId);
+        var currentUser = userService.getCurrentUser();
+
+        if(event.getAttendees().stream().anyMatch(x -> x.getId().equals(currentUser.getId()))) {
+            var updatedAttendees = event.getAttendees()
+                    .stream()
+                    .filter(x -> !x.getId().equals(currentUser.getId()))
+                    .toList();
+
+            event.setAttendees(updatedAttendees);
+            postRepository.save(event);
+        }
+    }
+
+    @Override
+    public Event getEvent(String eventId) {
+        return (Event)validatePostExistence(eventId);
+    }
+
+
     private Post validatePostExistence(String postId) {
         var post = postRepository
                 .findById(postId);
@@ -329,74 +402,4 @@ public class PostServiceImpl implements PostService {
         return comment;
     }
 
-    //Events
-
-    @Override
-    public Event createEvent(CreatePostDTO eventDTO) {
-        var currentUser = userService.getCurrentUser();
-
-        var event = new Event(List.of(currentUser), eventDTO.getDayOfEvent(),
-                eventDTO.getTitle(),
-                eventDTO.getContent(),
-                eventDTO.getImage(),
-                currentUser,
-                LocalDateTime.now(),
-                PostStatus.PUBLISHED.getValue());
-        return postRepository.save(event);
-    }
-    @Override
-    public void editEvent(String eventId, EditPostDTO editEventDTO) {
-        var event = (Event)validatePostExistence(eventId);
-        event.setTitle(editEventDTO.getTitle());
-        event.setContent(editEventDTO.getContent());
-        event.setImage(editEventDTO.getImage());
-        event.setDayOfTheEvent(editEventDTO.getDayOfEventNew());
-        postRepository.save(event);
-
-        //Enviar mail avisando cambio de fecha si ocurre
-    }
-
-    @Override
-    public List<Post> getEventsNotHappenedYet() {
-      List<Post> events= postRepository.findByEvent(true);
-        return events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isAfter(LocalDateTime.now())).collect(Collectors.toList());
-    }
-
-    @Override
-    public List<Post> getEventsHappened() {
-        List<Post> events= postRepository.findByEvent(true);
-        return events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isBefore(LocalDateTime.now())).collect(Collectors.toList());
-    }
-
-    @Override
-    public void addAttendee(String eventId) {
-        var event = (Event)validatePostExistence(eventId);
-        var currentUser = userService.getCurrentUser();
-
-        if(event.getAttendees().stream().noneMatch(x -> x.getId().equals(currentUser.getId()))) {
-            event.getAttendees().add(currentUser);
-            postRepository.save(event); //Revisar si se guarda en la misma instancia
-        }
-    }
-
-    @Override
-    public void removeAttendee(String eventId) {
-        var event = (Event)validatePostExistence(eventId);
-        var currentUser = userService.getCurrentUser();
-
-        if(event.getAttendees().stream().anyMatch(x -> x.getId().equals(currentUser.getId()))) {
-            var updatedAttendees = event.getAttendees()
-                    .stream()
-                    .filter(x -> !x.getId().equals(currentUser.getId()))
-                    .toList();
-
-            event.setAttendees(updatedAttendees);
-            postRepository.save(event);
-        }
-    }
-
-    @Override
-    public Event getEvent(String eventId) {
-        return (Event)validatePostExistence(eventId);
-    }
-}
+   }

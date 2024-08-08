@@ -2,17 +2,13 @@ package org.sistema.graduados.graduados_backend.model.Events;
 
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
-import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.List;
 
 @Document(collection = "posts")
 public class Event extends Post{
-    @Id
-    private String id;
     private List<User> attendees;
     private LocalDateTime dayOfTheEvent;
 
