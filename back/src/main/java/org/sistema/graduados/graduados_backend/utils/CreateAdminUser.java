@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.utils;
 
+import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +20,8 @@ public class CreateAdminUser implements CommandLineRunner {
         String password= "cd";
         var userMailExists = userRepository.findByEmail(email);
         if (userMailExists.isEmpty()) {
-            userService.createAdminUser(email,password);
+            var adminUser = new CreateAdminUserDTO();
+            userService.createAdminUser(adminUser);
         }
     }
 }

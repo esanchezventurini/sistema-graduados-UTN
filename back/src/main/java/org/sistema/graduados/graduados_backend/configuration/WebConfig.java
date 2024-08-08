@@ -17,6 +17,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(adminInterceptor)
                 .addPathPatterns("/api/posts/pending")
                 .addPathPatterns("/api/posts/{postId}/approve")
-                .addPathPatterns("/api/posts/{postId}/reject");
+                .addPathPatterns("/api/posts/{postId}/reject")
+                .addPathPatterns("/api/admin/**");
     }
 }
