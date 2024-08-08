@@ -58,7 +58,6 @@ public class AuthController {
     public ResponseEntity<LoginResponseDTO> authenticate(@RequestBody LoginUserDTO loginUserDto) {
         var authenticatedUser = authenticationService.authenticate(loginUserDto);
 
-
         String jwtToken = jwtService.generateToken(authenticatedUser);
 
         var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(),
