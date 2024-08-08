@@ -1,3 +1,5 @@
+import { LikeDTO } from '../models/post'
+
 interface PasswordRuleInterface {
     id: number
     rule: string
@@ -30,4 +32,27 @@ const PasswordTooltip = () => (
     </div>
 )
 
-export { PasswordTooltip }
+interface LikesTooltipProps {
+    likes: LikeDTO[]
+}
+
+const LikesTooltip = ({ likes }: LikesTooltipProps) => {
+    return (
+        <>
+            {likes.length > 0 && (
+                <div className="flex flex-col px-4">
+                    {likes.slice(0, 5).map((like) => (
+                        <span key={like.user.id}>
+                            {like.user.firstName + ' ' + like.user.lastName}
+                        </span>
+                    ))}
+                </div>
+            )}
+            {likes.length > 5 && (
+                <div className="flex flex-col px-4">{`${likes.length - 5} más`}</div>
+            )}
+        </>
+    )
+}
+
+export { PasswordTooltip, LikesTooltip }

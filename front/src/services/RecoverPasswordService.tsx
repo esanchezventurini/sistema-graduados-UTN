@@ -1,16 +1,20 @@
+import { ApiRoutes } from '../helpers/routes'
 import fetchApi from './fetchApi'
 
 const baseUrl = `${process.env.REACT_APP_API_URL}/api/passwordRecover`
 
 class RecoverPasswordService {
     forgotPassword = async (email: string) => {
-        return fetchApi(`${baseUrl}/forgotPassword?email=${encodeURIComponent(email)}`, {
+        const params = new URLSearchParams({
+            email: email,
+        })
+        return fetchApi(`${baseUrl}${ApiRoutes.recoverPassword.forgot}?${params.toString()}`, {
             method: 'POST',
         })
     }
 
     resetPassword = async (email: string, code: string) => {
-        return fetchApi(`${baseUrl}/checkResetPassword`, {
+        return fetchApi(`${baseUrl}${ApiRoutes.recoverPassword.check}`, {
             method: 'POST',
             body: JSON.stringify({ email, token: code }),
         })
@@ -24,7 +28,10 @@ class RecoverPasswordService {
     }
 
     activateUser = async (token: string) => {
-        return fetchApi(`${baseUrl}/activateUser?token=${encodeURIComponent(token)}`, {
+        const params = new URLSearchParams({
+            token: token,
+        })
+        return fetchApi(`${baseUrl}${ApiRoutes.recoverPassword.activate}?${params.toString()}`, {
             method: 'POST',
         })
     }
