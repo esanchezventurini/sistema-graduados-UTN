@@ -1,6 +1,7 @@
 import { Button } from '@mui/material'
+import { jwtDecode } from 'jwt-decode'
 import { SnackbarKey, useSnackbar } from 'notistack'
-import { AuthenticatedUserData } from '../models/auth'
+import { AuthToken } from '../models/auth'
 import { UserDTO } from '../models/users'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
@@ -75,12 +76,22 @@ export const CloseSnackbarButton = ({ bar }: { bar: SnackbarKey }) => {
     )
 }
 
-export const isCurrentUser = (currentUser: AuthenticatedUserData | null, user: UserDTO) => {
-    return currentUser?.fullName === user.firstName + ' ' + user.lastName
-}
-
 export const sortDates = (first: Date | null, second: Date | null) => {
     if (!first) return -1
     if (!second) return 1
     return new Date(second).getTime() - new Date(first).getTime()
+}
+
+export const isAdmin = () => {
+    const token = localStorage.getItem('_auth')
+    if (!token) return false
+    const decodedToken: AuthToken = jwtDecode(token)
+    return decodedToken.isAdmin
+}
+
+export const isCurrentUser = (user: UserDTO) => {
+    const token = localStorage.getItem('_auth')
+    if (!token) return false
+    const decodedToken: AuthToken = jwtDecode(token)
+    return decodedToken.sub === user.email
 }

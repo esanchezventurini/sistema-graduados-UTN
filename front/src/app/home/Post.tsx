@@ -6,8 +6,6 @@ import CommentIcon from '@mui/icons-material/Comment'
 import { IconButton } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
-import useAuthUser from 'react-auth-kit/hooks/useAuthUser'
-import { AuthenticatedUserData } from '../../models/auth'
 import MenuDropdown, { MenuOption } from '../../components/MenuDropdown'
 import PostService from '../../services/PostService'
 import { useSnackbar } from 'notistack'
@@ -27,14 +25,13 @@ interface Props {
 }
 
 const Post = ({ info, mutate, setMutate }: Props) => {
-    const userData: AuthenticatedUserData | null = useAuthUser()
     const { enqueueSnackbar } = useSnackbar()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
     const [isCommentPostOpen, setIsCommentPostOpen] = useState<boolean>(false)
     const [isLikesPostOpen, setIsLikesPostOpen] = useState<boolean>(false)
 
-    const isLikedByCurrentUser = info.likes.some((like) => isCurrentUser(userData, like.user))
+    const isLikedByCurrentUser = info.likes.some((like) => isCurrentUser(like.user))
 
     const handleDeletePost = async () => {
         const response = await new PostService().deletePost(info.id)
@@ -111,7 +108,7 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                             <span className="text-xs">{getDate(info.dateCreated)}</span>
                         </div>
                     </div>
-                    {isCurrentUser(userData, info.author) && <MenuDropdown options={options} />}
+                    {isCurrentUser(info.author) && <MenuDropdown options={options} />}
                 </div>
                 <span>{info.title}</span>
                 {info.image && (

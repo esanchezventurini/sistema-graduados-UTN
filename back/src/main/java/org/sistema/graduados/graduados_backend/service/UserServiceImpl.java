@@ -76,6 +76,7 @@ public class UserServiceImpl implements UserService {
         }
 
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
+        user.setAdmin(false);
         var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);
     }
@@ -125,6 +126,8 @@ public class UserServiceImpl implements UserService {
                 encodedPassword,
                 true);
 
+        user.setValidated(true);
+        user.setPicture("");
         var admin = userRepository.save(user);
 
         return mapper.map(admin, AdminUserResponseDTO.class);

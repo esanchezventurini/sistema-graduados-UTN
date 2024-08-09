@@ -11,10 +11,18 @@ import useLogout from '../hooks/useLogout'
 import { AppRoutes } from '../helpers/routes'
 import UserService from '../services/UserService'
 import { UserDTO } from '../models/users'
+import { isAdmin } from '../helpers/utils'
 
 const Navbar = () => {
     const { pathname } = useLocation()
-    const hiddenAt = ['login', 'register', 'recover-password', 'recovery-code', 'new-password']
+    const hiddenAt = [
+        'login',
+        'register',
+        'recover-password',
+        'recovery-code',
+        'new-password',
+        'activateUser',
+    ]
     const userData: AuthenticatedUserData | null = useAuthUser()
 
     const showNavbar = () => {
@@ -99,18 +107,20 @@ const AccountMenu = () => {
                 slotProps={{ paper: { sx: { backgroundColor: '#333752' } } }}
                 sx={{ marginTop: '5px' }}
             >
-                <MenuItem
-                    onClick={handleProfile}
-                    className="bg-secondary"
-                >
-                    <ListItemIcon>
-                        <AccountCircleIcon
-                            className="text-white"
-                            fontSize="small"
-                        />
-                    </ListItemIcon>
-                    <span>Ver Perfil</span>
-                </MenuItem>
+                {!isAdmin() && (
+                    <MenuItem
+                        onClick={handleProfile}
+                        className="bg-secondary"
+                    >
+                        <ListItemIcon>
+                            <AccountCircleIcon
+                                className="text-white"
+                                fontSize="small"
+                            />
+                        </ListItemIcon>
+                        <span>Ver Perfil</span>
+                    </MenuItem>
+                )}
                 <MenuItem
                     onClick={handleLogOut}
                     className="bg-secondary"

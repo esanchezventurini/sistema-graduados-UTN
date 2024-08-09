@@ -42,7 +42,7 @@ const LikesTooltip = ({ likes }: LikesTooltipProps) => {
             {likes.length > 0 && (
                 <div className="flex flex-col px-4">
                     {likes.slice(0, 5).map((like) => (
-                        <span key={like.user.id}>
+                        <span key={like.user.email}>
                             {like.user.firstName + ' ' + like.user.lastName}
                         </span>
                     ))}
