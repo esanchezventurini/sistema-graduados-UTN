@@ -1,24 +1,47 @@
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table'
 import CustomTable from '../../containers/Table'
 import { useEffect, useState } from 'react'
-import UserService from '../../services/UserService'
 import { UserDTO } from '../../models/users'
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever'
+import VerifiedUserIcon from '@mui/icons-material/VerifiedUser'
 import CustomIconButton from '../../components/IconButton'
+import AdminService from '../../services/AdminService'
+import { Tooltip } from '@mui/material'
+import { useSnackbar } from 'notistack'
+import { useNavigate } from 'react-router-dom'
+import CustomModal from '../../containers/Modal'
+import ConfirmationModal from '../../components/Modal/ConfirmationModal'
 
 const AdminsTable = () => {
+    const [adminToDelete, setAdminToDelete] = useState<string>('')
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false)
     const [admins, setAdmins] = useState<Array<UserDTO>>([])
+    const ROOT_ADMIN_EMAIL = 'admin@gmail.com'
+    const { enqueueSnackbar } = useSnackbar()
+    const navigate = useNavigate()
 
     useEffect(() => {
-        new UserService().getAllUsers().then((response) => {
+        new AdminService().getAll().then((response) => {
             if (response.status !== 200) return
             setAdmins(response.data)
         })
     }, [])
 
-    const handleRemoveAdmin = (id: string) => {
-        // enviar
-        console.log('delete admin ' + id)
+    const handleRemoveAdmin = async (id: string) => {
+        const response = await new AdminService().delete(id)
+        if (response.status !== 200) {
+            enqueueSnackbar('Error en la solicitud.', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        } else {
+            enqueueSnackbar('Administrador eliminado correctamente.', {
+                variant: 'success',
+                autoHideDuration: 6000,
+            })
+        }
+        setIsDeleteModalOpen(false)
+        setTimeout(() => navigate(0), 1500)
     }
 
     const columnHelper = createColumnHelper<UserDTO>()
@@ -43,12 +66,26 @@ const AdminsTable = () => {
         }),
         columnHelper.accessor('id', {
             header: '',
-            cell: ({ getValue }) => (
+            cell: ({ row }) => (
                 <div className="w-4">
-                    <CustomIconButton
-                        icon={<DeleteForeverIcon />}
-                        onClick={() => handleRemoveAdmin(getValue<string>())}
-                    />
+                    {row.original.email !== ROOT_ADMIN_EMAIL ? (
+                        <CustomIconButton
+                            icon={<DeleteForeverIcon />}
+                            onClick={() => {
+                                setAdminToDelete(row.original.id)
+                                setIsDeleteModalOpen(true)
+                            }}
+                        />
+                    ) : (
+                        <Tooltip
+                            title="Administrador principal"
+                            placement="left"
+                        >
+                            <div>
+                                <CustomIconButton icon={<VerifiedUserIcon />} />
+                            </div>
+                        </Tooltip>
+                    )}
                 </div>
             ),
         }),
@@ -62,6 +99,17 @@ const AdminsTable = () => {
                 pageSize={10}
                 withPagination
             />
+            <CustomModal
+                isOpen={isDeleteModalOpen}
+                handleClose={() => setIsDeleteModalOpen(false)}
+            >
+                <ConfirmationModal
+                    title="¿Estás seguro de que deseas eliminar a este administrador?"
+                    subtitle="Esta acción es irreversible"
+                    confirm={() => handleRemoveAdmin(adminToDelete)}
+                    close={() => setIsDeleteModalOpen(false)}
+                />
+            </CustomModal>
         </div>
     )
 }

@@ -33,4 +33,9 @@ export const ApiRoutes = {
         likes: '/likes',
         comments: '/comments',
     },
+    admin: {
+        getAll: '',
+        create: '',
+        delete: '/:id',
+    },
 }

@@ -9,6 +9,8 @@ import { useSnackbar } from 'notistack'
 import { VerifyExistenceResponse } from '../../models/auth'
 import { Tooltip } from 'react-tooltip'
 import { PasswordTooltip } from '../../components/Tooltip'
+import AdminService from '../../services/AdminService'
+import { useNavigate } from 'react-router-dom'
 
 const DEFAULT_ERRORS = {
     email: '',
@@ -33,6 +35,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
     const [pending, setPending] = useState<boolean>(false)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
+    const navigate = useNavigate()
 
     const handleOnChange = (event: ChangeEvent<HTMLInputElement>) => {
         setInfo((prev) => ({ ...prev, [event.target.name]: event.target.value }))
@@ -80,10 +83,22 @@ const NewAdminForm = ({ handleClose }: Props) => {
             setErrors(newErrors)
             if (Object.values(newErrors).some((x) => x !== '')) return
 
-            console.log(info) // enviar
+            const createdResponse = await new AdminService().create(info)
+            if (createdResponse.status !== 200) {
+                enqueueSnackbar('Error en la solicitud.', {
+                    variant: 'error',
+                    autoHideDuration: 6000,
+                })
+            } else {
+                enqueueSnackbar('Administrador creado correctamente.', {
+                    variant: 'success',
+                    autoHideDuration: 6000,
+                })
+            }
         }
         setPending(false)
         handleClose()
+        setTimeout(() => navigate(0), 1500)
     }
 
     return (

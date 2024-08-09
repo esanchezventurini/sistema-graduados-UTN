@@ -16,7 +16,6 @@ const HomePage = () => {
     useEffect(() => {
         new PostService().getPublishedPosts().then((response) => {
             setPosts(response.data)
-            console.log(response)
         })
     }, [mutate])
 

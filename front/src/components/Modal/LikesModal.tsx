@@ -23,7 +23,7 @@ const LikesModal = ({ likes, onClose }: Props) => {
             <div className="flex flex-col gap-1 max-h-64 overflow-y-auto">
                 {likes.map((like) => (
                     <div
-                        key={like.user.id}
+                        key={like.user.email}
                         className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full"
                     >
                         <div className="flex gap-4 items-center">
