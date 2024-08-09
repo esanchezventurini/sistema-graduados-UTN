@@ -6,6 +6,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -24,7 +25,7 @@ public class Post {
     @DBRef
     private User author;
 
-    private Date dateCreated;
+    private LocalDateTime dateCreated;
 
     private List<Comment> comments;
 
@@ -41,9 +42,12 @@ public class Post {
     @DBRef
     private Community community;
 
+    private boolean isEvent;
+
     public Post() { }
 
-    public Post(String title, String content, String image, User author, Date dateCreated, Integer status, Community community, boolean createdByAdmin) {
+    public Post(String title, String content, String image, User author, LocalDateTime dateCreated, Integer status,
+                Community community, boolean createdByAdmin,boolean isEvent) {
         this.title = title;
         this.content = content;
         this.image = image;
@@ -56,6 +60,7 @@ public class Post {
         this.rejectionReason = "";
         this.edited = false;
         this.community = community;
+        this.isEvent=isEvent;
     }
 
     public String getId() {
@@ -98,11 +103,11 @@ public class Post {
         this.author = author;
     }
 
-    public Date getDateCreated() {
+    public LocalDateTime getDateCreated() {
         return dateCreated;
     }
 
-    public void setDateCreated(Date dateCreated) {
+    public void setDateCreated(LocalDateTime dateCreated) {
         this.dateCreated = dateCreated;
     }
 
@@ -160,5 +165,13 @@ public class Post {
 
     public void setCreatedByAdmin(boolean createdByAdmin) {
         this.createdByAdmin = createdByAdmin;
+    }
+
+    public boolean isEvent() {
+        return isEvent;
+    }
+
+    public void setEvent(boolean event) {
+        isEvent = event;
     }
 }

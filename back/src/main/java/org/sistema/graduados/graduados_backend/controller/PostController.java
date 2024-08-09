@@ -4,6 +4,7 @@ import org.sistema.graduados.graduados_backend.dto.posts.CommentDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.RejectPostDTO;
+import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
@@ -65,7 +66,7 @@ public class PostController {
 
     @DeleteMapping("/{postId}")
     void deletePost(@PathVariable String postId) {
-        postService.deletePost(postId);
+        postService.deletePostOrEvent(postId);
     }
 
     @PostMapping("/{postId}/likes")
@@ -110,10 +111,38 @@ public class PostController {
         postService.rejectPost(postId, rejectPostDTO.getRejectionReason());
     }
 
-    @GetMapping("/news")
-    ResponseEntity<List<Post>> getNewsPosts() {
-        var newsPosts = postService.getAdminPosts();
+    @GetMapping("/newsAndEvents")
+    ResponseEntity<List<Post>> getNewsAndEventsPosts() {
+        var newsAndEvents = postService.getAdminPosts();
 
-        return ResponseEntity.ok(newsPosts);
+        return ResponseEntity.ok(newsAndEvents);
     }
+
+    @PostMapping("/events")
+    ResponseEntity<Event> createEvent(@RequestBody CreatePostDTO eventDTO) {
+        var createdEvent = postService.createEvent(eventDTO);
+        return ResponseEntity.ok(createdEvent);
+    }
+
+    @GetMapping("/events/{eventId}")
+    ResponseEntity<Event> getEvent(@PathVariable String eventId) {
+        var event = postService.getEvent(eventId);
+        return ResponseEntity.ok(event);
+    }
+
+    @PutMapping("/events/{eventId}")
+    void editEvent(@PathVariable String eventId, @RequestBody EditPostDTO editEventDTO) {
+        postService.editEvent(eventId, editEventDTO);
+    }
+
+    @PutMapping("/events/{eventId}/addAttendees")
+    void addAttendeeEvent(@PathVariable String eventId) {
+        postService.addAttendee(eventId);
+    }
+
+    @PutMapping("/events/{eventId}/removeAttendees")
+    void removeAttendeeEvent(@PathVariable String eventId) {
+        postService.removeAttendee(eventId);
+    }
+
 }
