@@ -42,12 +42,12 @@ public class Post {
     @DBRef
     private Community community;
 
-    private boolean isEvent;
+    private boolean event;
 
     public Post() { }
 
     public Post(String title, String content, String image, User author, LocalDateTime dateCreated, Integer status,
-                Community community, boolean createdByAdmin,boolean isEvent) {
+                Community community, boolean createdByAdmin,boolean event) {
         this.title = title;
         this.content = content;
         this.image = image;
@@ -60,7 +60,7 @@ public class Post {
         this.rejectionReason = "";
         this.edited = false;
         this.community = community;
-        this.isEvent=isEvent;
+        this.event=event;
     }
 
     public String getId() {
@@ -167,11 +167,11 @@ public class Post {
         this.createdByAdmin = createdByAdmin;
     }
 
-    public boolean isEvent() {
-        return isEvent;
+    public boolean event() {
+        return event;
     }
 
-    public void setEvent(boolean event) {
-        isEvent = event;
+    public void setEvent(boolean eventBool) {
+        event = eventBool;
     }
 }
