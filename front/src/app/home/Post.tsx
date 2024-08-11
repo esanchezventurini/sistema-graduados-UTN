@@ -129,7 +129,7 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                         <span
                             className={
                                 info.likes.length > 0
-                                    ? 'tooltip hover:underline cursor-pointer'
+                                    ? `tooltip-${info.id} hover:underline cursor-pointer`
                                     : ''
                             }
                             onClick={() => {
@@ -192,7 +192,7 @@ const Post = ({ info, mutate, setMutate }: Props) => {
             </CustomModal>
             {info.likes.length > 0 && (
                 <Tooltip
-                    anchorSelect=".tooltip"
+                    anchorSelect={`.tooltip-${info.id}`}
                     place="right"
                     className="shadow-custom bg-secondary text-white rounded-md"
                 >

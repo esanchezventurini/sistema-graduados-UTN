@@ -19,7 +19,7 @@ interface Props {
 const DEFAULT_POST: SimplePostDTO = {
     title: '',
     content: '',
-    image: null,
+    image: '',
 }
 
 const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props) => {
@@ -27,6 +27,7 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [errors, setErrors] = useState<typeof DEFAULT_POST>(DEFAULT_POST)
     const { enqueueSnackbar } = useSnackbar()
+    const [inputKey, setInputKey] = useState(0)
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
@@ -35,9 +36,10 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
 
             reader.onloadend = () => {
                 const base64String = reader.result as string
+
                 setPost((prev) => ({
                     ...prev,
-                    [name]: base64String,
+                    image: base64String,
                 }))
             }
 
@@ -93,11 +95,8 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
     }
 
     const handleImageRemove = () => {
-        setPost((prevState) => ({ ...prevState, image: null }))
-
-        if (fileInputRef.current) {
-            fileInputRef.current.value = ''
-        }
+        setPost((prevState) => ({ ...prevState, image: '' }))
+        setInputKey((prevKey) => prevKey + 1)
     }
 
     return (
@@ -111,6 +110,7 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
                 </label>
                 <div className="flex items-center">
                     <CustomInput
+                        key={inputKey}
                         id="image"
                         name="image"
                         type="file"
@@ -166,7 +166,7 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
                     <img
                         src={post.image}
                         alt="Selected"
-                        className="relative max-w-full rounded-md"
+                        className="max-w-full rounded-md"
                     />
                     <IconButton
                         onClick={handleImageRemove}
