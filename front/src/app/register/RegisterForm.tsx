@@ -1,11 +1,10 @@
 import { ChangeEvent, useContext, useEffect, useState } from 'react'
-import { CircularProgress, Divider } from '@mui/material'
+import { CircularProgress, Divider, SelectChangeEvent } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { validateEmail, validatePassword } from '../../helpers/utils'
 import { RegisterContext } from '../../context/RegisterContext'
-import { TRegisterInfo } from '../../hooks/useFormRegister'
 import { RegisterFormInfoTypes } from '../../helpers/enums'
 import AuthService from '../../services/AuthService'
 import { useSnackbar } from 'notistack'
@@ -13,12 +12,14 @@ import { VerifyExistenceResponse } from '../../models/auth'
 import { UserDTO } from '../../models/users'
 import { Tooltip } from 'react-tooltip'
 import { PasswordTooltip } from '../../components/Tooltip'
+import CustomDropdown from '../../components/Dropdown'
 
-const DEFAULT_ERRORS: TRegisterInfo = {
+const DEFAULT_ERRORS = {
     email: '',
     password: '',
     repeatPassword: '',
     dni: '',
+    documentType: '',
 }
 
 interface Props {
@@ -27,11 +28,13 @@ interface Props {
 }
 const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
     const [pending, setPending] = useState<boolean>(false)
-    const [errors, setErrors] = useState<TRegisterInfo>(DEFAULT_ERRORS)
+    const [errors, setErrors] = useState(DEFAULT_ERRORS)
     const { registerInfo, saveInfo } = useContext(RegisterContext)
     const { enqueueSnackbar } = useSnackbar()
 
-    const handleOnChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const handleOnChange = (
+        event: ChangeEvent<HTMLInputElement> | SelectChangeEvent<string | Array<string>>,
+    ) => {
         const newInfo = { ...registerInfo, [event.target.name]: event.target.value }
         saveInfo(RegisterFormInfoTypes.Register, newInfo)
     }
@@ -66,6 +69,8 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                 registerInfo.dni.length < 8 || registerInfo.dni.length > 8
                     ? 'El DNI debe estar compuesto únicamente por 8 caracteres numéricos'
                     : '',
+            documentType:
+                registerInfo.documentType === '' ? 'Falta seleccionar el tipo de documento' : '',
         }
 
         setErrors(newErrors)
@@ -90,6 +95,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                 password: '',
                 repeatPassword: '',
                 dni: !data.dniAvailable ? 'Ya existe una cuenta asociada al DNI ingresado' : '',
+                documentType: '',
                 email:
                     !data.emailAvailable && !linkedInUser
                         ? 'Ya existe una cuenta asociada al email ingresado'
@@ -124,17 +130,24 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                         placeholder="Ingrese su email"
                         name="email"
                         value={registerInfo.email}
-                        onChange={handleOnChange}
+                        onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                         errorText={errors.email}
                         disabled={Boolean(linkedInUser)}
                     />
+                    <CustomDropdown
+                        label="Tipo de Documento"
+                        name="documentType"
+                        data={['DNI', 'Cédula de Identidad', 'Libreta Cívica']}
+                        value={registerInfo.documentType}
+                        onChange={(e) => handleOnChange(e)}
+                    />
                     <CustomInput
                         type="text"
-                        label="DNI"
+                        label="Número de Documento"
                         placeholder="Ingrese su DNI"
                         name="dni"
                         value={registerInfo.dni}
-                        onChange={handleOnChange}
+                        onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                         errorText={errors.dni}
                     />
                     {!linkedInUser && (
@@ -144,7 +157,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                             placeholder="Ingrese su contraseña"
                             name="password"
                             value={registerInfo.password}
-                            onChange={handleOnChange}
+                            onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                             errorText={errors.password}
                             className="tooltip"
                         />
@@ -156,7 +169,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                             placeholder="Repita su contraseña"
                             name="repeatPassword"
                             value={registerInfo.repeatPassword}
-                            onChange={handleOnChange}
+                            onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                             errorText={errors.repeatPassword}
                             className="tooltip"
                         />
@@ -180,7 +193,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
             <Tooltip
                 anchorSelect=".tooltip"
                 place="right"
-                className="shadow-custom bg-secondary text-white rounded-md w-[300px]"
+                className="shadow-custom bg-secondary text-white rounded-md w-[260px]"
             >
                 <PasswordTooltip />
             </Tooltip>
