@@ -8,10 +8,13 @@ module.exports = {
         extend: {
             boxShadow: {
                 default: '6px 3px 20px 0 rgba(51, 55, 82, 0.3)',
-                custom: `5px 0px 5px -2px #00000040, 0px 5px 5px -2px #00000040, 0px -5px 5px -2px #00000040`,
+                secondary: '1px 0px 16px 0px rgba(31, 34, 50, 0.25)',
             },
             dropShadow: {
                 default: '1px 0px 16px 0 rgba(31, 34, 50, 0.15)',
+            },
+            borderRadius: {
+                default: '20px',
             },
             colors: {
                 primary: '#434a73',

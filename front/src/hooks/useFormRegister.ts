@@ -11,13 +11,17 @@ export interface TRegisterFullInfo {
 export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
     email: '',
     dni: '',
+    documentType: '',
     password: '',
     repeatPassword: '',
 }
 
+type DocumentType = 'DNI' | 'Cédula de Identidad' | 'Libreta Cívica' | ''
+
 export interface TRegisterInfo extends TRegisterFormInfo {
     email: string
     dni: string
+    documentType: DocumentType
     password: string
     repeatPassword: string
 }
@@ -49,7 +53,6 @@ export const DEFAULT_PROFESSIONAL_INFO: TProfessionalInfo = {
     startDate: '',
     endingDate: '',
     responsabilities: '',
-    achievements: '',
     country: 'Argentina',
 }
 
@@ -60,7 +63,6 @@ export interface TProfessionalInfo extends TRegisterFormInfo {
     startDate?: string
     endingDate?: string
     responsabilities?: string
-    achievements?: string
     country?: string
 }
 

@@ -1,0 +1,114 @@
+import { useParams } from 'react-router-dom'
+import CustomPaper from '../../containers/Paper'
+import UserBasicInfo from './UserBasicInfo'
+import { useEffect, useState } from 'react'
+import { UserDTO } from '../../models/users'
+import UserService from '../../services/UserService'
+import RegisterProvider from '../../context/RegisterContext'
+import {
+    UserEducationalExperienceCard,
+    UserProfessionalExperienceCard,
+} from './UserExperienceCards'
+import { sortDates } from '../../helpers/utils'
+import PostService from '../../services/PostService'
+import { PostDTO } from '../../models/post'
+import Post from '../home/Post'
+import CustomModal from '../../containers/Modal'
+import PostModal from '../../components/Modal/PostModal'
+import CustomButton from '../../components/Button'
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+
+const UserPage = () => {
+    const { userId } = useParams<{ userId: string }>()
+    const [user, setUser] = useState<UserDTO>()
+    const [self, setSelf] = useState<boolean>(false)
+    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
+    const [mutate, setMutate] = useState<boolean>(false)
+
+    useEffect(() => {
+        const userService = new UserService()
+        userService.getUserById(userId!).then((response) => {
+            if (response.status !== 200) return
+            setUser(response.data)
+        })
+        userService.getCurrentUser().then((response) => {
+            if (response.status !== 200) return
+            setSelf((response.data as UserDTO).id === userId)
+        })
+    }, [userId])
+
+    useEffect(() => {
+        new PostService().getPublishedPostsByUser(userId as string).then((response) => {
+            setPosts(response.data)
+        })
+    }, [userId, mutate])
+
+    return (
+        <RegisterProvider>
+            <div className="w-full">
+                {user && (
+                    <div className="flex flex-col gap-4 w-full text-primary">
+                        <UserBasicInfo
+                            user={user}
+                            self={self}
+                        />
+                        <CustomPaper>
+                            <span className="text-2xl font-semibold">Experiencia laboral</span>
+                            <div className="flex flex-col gap-5 mt-2">
+                                {user.workHistories
+                                    .sort((x, y) => sortDates(x.endDate, y.endDate))
+                                    .map((info) => (
+                                        <UserProfessionalExperienceCard
+                                            info={info}
+                                            key={`work${info.startDate}`}
+                                        />
+                                    ))}
+                            </div>
+                        </CustomPaper>
+                        <CustomPaper>
+                            <span className="text-2xl font-semibold">Educación</span>
+                            <div className="flex flex-col gap-5 mt-2">
+                                {user.educationalHistories
+                                    .sort((x, y) => sortDates(x.endDate, y.endDate))
+                                    .map((info) => (
+                                        <UserEducationalExperienceCard
+                                            info={info}
+                                            key={`education${info.startDate}`}
+                                        />
+                                    ))}
+                            </div>
+                        </CustomPaper>
+                        <CustomPaper className="flex justify-between items-center">
+                            <span className="text-2xl font-semibold">Publicaciones</span>
+                            <CustomButton
+                                text={`Crear Publicación`}
+                                className="h-[36px]"
+                                onClick={() => setIsNewPostOpen(true)}
+                                startIcon={<AddCircleOutlineIcon />}
+                                secondary
+                            />
+                        </CustomPaper>
+                        {posts.map((post) => (
+                            <CustomPaper key={post.id}>
+                                <Post
+                                    info={post}
+                                    mutate={mutate}
+                                    setMutate={setMutate}
+                                />
+                            </CustomPaper>
+                        ))}
+                    </div>
+                )}
+                <CustomModal
+                    isOpen={isNewPostOpen}
+                    handleClose={() => setIsNewPostOpen(false)}
+                >
+                    <PostModal handleClose={() => setIsNewPostOpen(false)} />
+                </CustomModal>
+            </div>
+        </RegisterProvider>
+    )
+}
+
+export default UserPage

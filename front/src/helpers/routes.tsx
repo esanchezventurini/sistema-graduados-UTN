@@ -3,8 +3,10 @@ export const AppRoutes = {
     home: '/home',
     login: '/login',
     register: '/register',
+    user: '/user/:userId',
     recoverPassword: '/recover-password',
     activateUser: '/activateUser/:token',
+    admins: '/admins',
 }
 
 export const ApiRoutes = {
@@ -17,7 +19,23 @@ export const ApiRoutes = {
     users: {
         me: '/me',
         getAll: '',
+        getById: '/:userId',
         update: '/update',
         activateUser: '/activateUser',
+    },
+    recoverPassword: {
+        forgot: '/forgotPassword',
+        check: '/checkResetPassword',
+        activate: '/activateUser',
+    },
+    posts: {
+        published: '/published',
+        likes: '/likes',
+        comments: '/comments',
+    },
+    admin: {
+        getAll: '',
+        create: '',
+        delete: '/:id',
     },
 }

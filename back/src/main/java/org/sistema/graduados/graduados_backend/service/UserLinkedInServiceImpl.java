@@ -75,6 +75,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                         null,
                         new ArrayList<>(),
                         new ArrayList<>());
+                user.setValidated(true);
                 user = userRepository.insert(user);
             }
         }

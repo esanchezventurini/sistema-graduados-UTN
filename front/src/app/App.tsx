@@ -10,7 +10,9 @@ import { AuthContext as AuthProvider } from '../context/AuthContext'
 import { CloseSnackbarButton } from '../helpers/utils'
 import AuthOutlet from '@auth-kit/react-router/AuthOutlet'
 import RecoverPasswordPage from './recoverAccount/RecoverPasswordPage'
-import ActivateUserPage from "./login/ActivateUserPage";
+import ActivateUserPage from './login/ActivateUserPage'
+import UserPage from './user/UserPage'
+import AdminsPage from './admins/AdminsPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -24,7 +26,7 @@ function App() {
     const publicRoutes = [
         {
             path: AppRoutes.root,
-            element: <Navigate to={AppRoutes.login} />,
+            element: <Navigate to={AppRoutes.home} />,
         },
         {
             path: AppRoutes.login,
@@ -49,16 +51,24 @@ function App() {
             path: AppRoutes.home,
             element: <HomePage />,
         },
+        {
+            path: AppRoutes.user,
+            element: <UserPage />,
+        },
+        {
+            path: AppRoutes.admins,
+            element: <AdminsPage />,
+        },
     ]
 
-    const sanckbarAction = (bar: SnackbarKey) => <CloseSnackbarButton bar={bar} />
+    const snackbarAction = (bar: SnackbarKey) => <CloseSnackbarButton bar={bar} />
 
     return (
         <StyledEngineProvider injectFirst>
             <ThemeProvider theme={theme}>
                 <SnackbarProvider
                     maxSnack={10}
-                    action={sanckbarAction}
+                    action={snackbarAction}
                 >
                     <AuthProvider>
                         <BrowserRouter>

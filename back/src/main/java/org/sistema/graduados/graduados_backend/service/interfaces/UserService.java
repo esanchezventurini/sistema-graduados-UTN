@@ -1,5 +1,7 @@
 package org.sistema.graduados.graduados_backend.service.interfaces;
 
+import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
@@ -14,6 +16,7 @@ public interface UserService {
     List<UserResponseDTO> getUsers();
     User getCurrentUser();
     UserResponseDTO getCurrentUserDTO();
+    UserResponseDTO getUserById(String userId);
     UserResponseDTO createUser(RegisterUserDTO userCreateDTO);
     void updatePassword(String email, String newPassword);
     VerifyAccountExistenceResponse verifyExistence(String email, String dni);
@@ -21,4 +24,7 @@ public interface UserService {
     User findById(String userId);
     UserResponseDTO updateUser(UpdateUserDTO userDTO);
     void updateValidation(String email);
+    List<AdminUserResponseDTO> getAdminUsers();
+    AdminUserResponseDTO createAdminUser(CreateAdminUserDTO adminUserDTO);
+    void deleteAdminUser(String userId);
 }

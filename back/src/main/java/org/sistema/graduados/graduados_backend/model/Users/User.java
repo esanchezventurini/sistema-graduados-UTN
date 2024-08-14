@@ -6,10 +6,12 @@ import org.sistema.graduados.graduados_backend.model.Country;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 @Document(collection = "users")
@@ -48,6 +50,14 @@ public class User implements UserDetails {
     private boolean validated;
 
     public User() {}
+
+    public User(String firstName, String lastName, String email, String password, boolean admin) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.password = password;
+        this.admin = admin;
+    }
 
     public User(String firstName, String lastName, String picture, String email, String dni,
                 String userLinkedInId,LocalDate dateOfBirth, String phone, Country nationality, Boolean livesAbroad,
@@ -129,7 +139,11 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        if (admin) {
+            return Collections.singleton(new SimpleGrantedAuthority("ADMIN"));
+        } else {
+            return Collections.emptyList();
+        }
     }
 
     public String getPassword() {

@@ -1,0 +1,48 @@
+import { IconButton } from '@mui/material'
+import { LikeDTO } from '../../models/post'
+import ClearIcon from '@mui/icons-material/Clear'
+import AvatarEditor from 'react-avatar-editor'
+
+interface Props {
+    likes: LikeDTO[]
+    onClose: () => void
+}
+
+const LikesModal = ({ likes, onClose }: Props) => {
+    return (
+        <div className="flex flex-col w-[25vw] gap-2">
+            <div className="flex items-center">
+                <label className="text-secondary font-semibold">{'Me gusta'}</label>
+                <IconButton
+                    onClick={onClose}
+                    className="ml-auto p-0 text-primary"
+                >
+                    <ClearIcon />
+                </IconButton>
+            </div>
+            <div className="flex flex-col gap-1 max-h-64 overflow-y-auto">
+                {likes.map((like) => (
+                    <div
+                        key={like.user.email}
+                        className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full"
+                    >
+                        <div className="flex gap-4 items-center">
+                            <div>
+                                <AvatarEditor
+                                    image={like.user.picture}
+                                    height={40}
+                                    width={40}
+                                    border={0}
+                                    className="z-1 rounded-full pointer-events-none"
+                                />
+                            </div>
+                            <span>{like.user.firstName + ' ' + like.user.lastName}</span>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}
+
+export default LikesModal

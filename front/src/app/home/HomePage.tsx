@@ -1,39 +1,50 @@
-import { useEffect, useState } from 'react'
 import CustomPaper from '../../containers/Paper'
-import ExampleSelectObject from '../examples/ExampleSelects'
-import ExampleTable from '../examples/ExampleTable'
-import UserService from '../../services/UserService'
-import ExampleUserTable from '../examples/ExampleUserTable'
+import CustomButton from '../../components/Button'
+import CustomModal from '../../containers/Modal'
+import PostModal from '../../components/Modal/PostModal'
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import { PostDTO } from '../../models/post'
+import PostService from '../../services/PostService'
+import Post from './Post'
+import { useEffect, useState } from 'react'
 
 const HomePage = () => {
-    const [users, setUsers] = useState<{ email: string; admin: boolean; picture: string }>()
+    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
+    const [mutate, setMutate] = useState<boolean>(false)
 
     useEffect(() => {
-        new UserService().getCurrentUser().then((response) => {
-            setUsers(response.data)
+        new PostService().getPublishedPosts().then((response) => {
+            setPosts(response.data)
         })
-    }, [])
+    }, [mutate])
 
     return (
         <div className="flex flex-col gap-4 w-full">
-            <CustomPaper className="flex flex-col mt-2 gap-1 text-error">
-                <span className="text-2xl">
-                    Usuario logeado: (usando el /me, si aparece algo es que funciona bien)
-                </span>
-                <span className="font-semibold text-3xl">{users?.email}</span>
-                <span className="font-semibold text-3xl">{users?.admin}</span>
+            <CustomPaper className="flex flex-col mt-2 gap-4 text-error">
+                <CustomButton
+                    text={`Crear Publicación`}
+                    className="w-full h-[36px]"
+                    onClick={() => setIsNewPostOpen(true)}
+                    startIcon={<AddCircleOutlineIcon />}
+                    secondary
+                />
             </CustomPaper>
-            <CustomPaper>
-                <ExampleUserTable />
-            </CustomPaper>
-            <CustomPaper>
-                <div className="text-secondary font-bold text-3xl flex flex-col gap-4 text-center">
-                    <span>Sistema de seguimiento de graduados</span>
-                    <span className="text-primary">Home</span>
-                </div>
-                <ExampleTable />
-                <ExampleSelectObject />
-            </CustomPaper>
+            {posts.map((post) => (
+                <CustomPaper key={post.id}>
+                    <Post
+                        info={post}
+                        mutate={mutate}
+                        setMutate={setMutate}
+                    />
+                </CustomPaper>
+            ))}
+            <CustomModal
+                isOpen={isNewPostOpen}
+                handleClose={() => setIsNewPostOpen(false)}
+            >
+                <PostModal handleClose={() => setIsNewPostOpen(false)} />
+            </CustomModal>
         </div>
     )
 }

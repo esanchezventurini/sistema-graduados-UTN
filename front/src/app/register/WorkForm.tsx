@@ -3,18 +3,20 @@ import CustomInput from '../../components/TextInput'
 import CustomPaper from '../../containers/Paper'
 import { RegisterContext } from '../../context/RegisterContext'
 import CustomButton from '../../components/Button'
-import { validateFormInfo } from '../../helpers/utils'
+import { dateParser, validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
 import CustomCheckbox from '../../components/Checkbox'
 import { DEFAULT_PROFESSIONAL_INFO, TProfessionalInfo } from '../../hooks/useFormRegister'
 import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
 import CustomDropdown from '../../components/Dropdown'
+import dayjs from 'dayjs'
 
 interface Props {
     handleClose: () => void
     id?: string
+    dateRef: string
 }
-const WorkForm = ({ handleClose, id }: Props) => {
+const WorkForm = ({ handleClose, id, dateRef }: Props) => {
     const index = parseInt(id as string) - 1
     const { professionalInfo, saveInfo } = useContext(RegisterContext)
     const [present, setPresent] = useState<boolean>(
@@ -69,13 +71,19 @@ const WorkForm = ({ handleClose, id }: Props) => {
                             name="startDate"
                             value={info.startDate}
                             onChange={handleOnChange}
+                            minValue={dayjs(
+                                dateParser(dateRef).setFullYear(
+                                    dateParser(dateRef).getFullYear() + 18,
+                                ),
+                            )}
                         />
                         <CustomDatePicker
                             label="Fecha de Fin"
                             name="endingDate"
                             value={info.endingDate}
                             onChange={handleOnChange}
-                            disabled={present}
+                            disabled={present || info.startDate === ''}
+                            minValue={dayjs(dateParser(info.startDate as string))}
                         />
                     </div>
                     <div className="flex justify-between items-center text-[#777777]">
@@ -92,13 +100,6 @@ const WorkForm = ({ handleClose, id }: Props) => {
                     label="Responsabilidades"
                     name="responsabilities"
                     value={info.responsabilities}
-                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                />
-                <CustomInput
-                    type="text"
-                    label="Logros"
-                    name="achievements"
-                    value={info.achievements}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
                 <CustomDropdown

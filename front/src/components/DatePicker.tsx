@@ -13,6 +13,7 @@ type DatePickerProps = {
     errorText?: string
     size?: 'small' | 'medium'
     maxValue?: dayjs.Dayjs
+    minValue?: dayjs.Dayjs
     disabled?: boolean
 }
 
@@ -25,6 +26,7 @@ function CustomDatePicker({
     size = 'medium',
     disabled = false,
     maxValue = dayjs(Date.now()),
+    minValue,
 }: DatePickerProps) {
     return (
         <FormControl fullWidth>
@@ -34,6 +36,7 @@ function CustomDatePicker({
             >
                 <DatePicker
                     maxDate={maxValue}
+                    minDate={minValue}
                     slotProps={{
                         textField: {
                             variant: 'outlined',
@@ -47,6 +50,9 @@ function CustomDatePicker({
                                         fontWeight: 500,
                                     },
                                 },
+                            },
+                            inputProps: {
+                                readOnly: true,
                             },
                         },
                         inputAdornment: { sx: { marginRight: '1.5%' } },

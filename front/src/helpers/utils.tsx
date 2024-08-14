@@ -1,5 +1,8 @@
 import { Button } from '@mui/material'
+import { jwtDecode } from 'jwt-decode'
 import { SnackbarKey, useSnackbar } from 'notistack'
+import { AuthToken } from '../models/auth'
+import { UserDTO } from '../models/users'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
@@ -31,6 +34,15 @@ export const dateParser: (dateDD_MM_YYYY: string) => Date = (dateDD_MM_YYYY) => 
     return new Date(year, month, day)
 }
 
+export const getDate = (stringDate: string) => {
+    const date = new Date(stringDate)
+    const day = String(date.getDate()).padStart(2, '0')
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const year = date.getFullYear()
+
+    return `${day}/${month}/${year}`
+}
+
 export const validateEmail = (email: string) =>
     email
         .toLowerCase()
@@ -48,7 +60,7 @@ export function validateFormInfo<T extends Object>(info: T) {
 }
 
 export const validatePassword = (password: string) => {
-    const regex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/
+    const regex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/
     const noSpaces = /^\S*$/
 
     return regex.test(password) && noSpaces.test(password)
@@ -62,4 +74,24 @@ export const CloseSnackbarButton = ({ bar }: { bar: SnackbarKey }) => {
             className="absolute left-0 top-0 w-full h-full"
         />
     )
+}
+
+export const sortDates = (first: Date | null, second: Date | null) => {
+    if (!first) return -1
+    if (!second) return 1
+    return new Date(second).getTime() - new Date(first).getTime()
+}
+
+export const isAdmin = () => {
+    const token = localStorage.getItem('_auth')
+    if (!token) return false
+    const decodedToken: AuthToken = jwtDecode(token)
+    return decodedToken.isAdmin
+}
+
+export const isCurrentUser = (user: UserDTO) => {
+    const token = localStorage.getItem('_auth')
+    if (!token) return false
+    const decodedToken: AuthToken = jwtDecode(token)
+    return decodedToken.sub === user.email
 }

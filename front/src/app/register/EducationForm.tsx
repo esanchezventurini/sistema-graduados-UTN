@@ -3,18 +3,20 @@ import { RegisterContext } from '../../context/RegisterContext'
 import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
-import { validateFormInfo } from '../../helpers/utils'
+import { dateParser, validateFormInfo } from '../../helpers/utils'
 import CustomDatePicker from '../../components/DatePicker'
 import { DEFAULT_EDUCATIONAL_INFO, TEducationalInfo } from '../../hooks/useFormRegister'
 import CustomCheckbox from '../../components/Checkbox'
 import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
 import CustomDropdown from '../../components/Dropdown'
+import dayjs from 'dayjs'
 
 interface Props {
     handleClose: () => void
     id?: string
+    dateRef: string
 }
-const EducationForm = ({ handleClose, id }: Props) => {
+const EducationForm = ({ handleClose, id, dateRef }: Props) => {
     const index = parseInt(id as string) - 1
     const { educationalInfo, saveInfo } = useContext(RegisterContext)
     const [present, setPresent] = useState<boolean>(
@@ -76,13 +78,19 @@ const EducationForm = ({ handleClose, id }: Props) => {
                             name="startDate"
                             value={info.startDate}
                             onChange={handleOnChange}
+                            minValue={dayjs(
+                                dateParser(dateRef).setFullYear(
+                                    dateParser(dateRef).getFullYear() + 18,
+                                ),
+                            )}
                         />
                         <CustomDatePicker
                             label="Fecha de Fin"
                             name="endingDate"
                             value={info.endingDate}
                             onChange={handleOnChange}
-                            disabled={present}
+                            disabled={present || info.startDate === ''}
+                            minValue={dayjs(dateParser(info.startDate as string))}
                         />
                     </div>
                     <div className="flex justify-between items-center text-[#777777]">
