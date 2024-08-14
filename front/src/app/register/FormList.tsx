@@ -16,12 +16,14 @@ interface Props<T> {
     title: string
     infoArray: T[]
     type: RegisterFormInfoTypes.Educational | RegisterFormInfoTypes.Professional
+    dateRef?: string
 }
 
 function FormList<T extends TProfessionalInfo | TEducationalInfo>({
     type,
     title,
     infoArray,
+    dateRef,
 }: Props<T>) {
     const [isFormOpen, setIsFormOpen] = useState<boolean>(false)
     const [selectedId, setSelectedId] = useState<string>()
@@ -80,6 +82,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                 onClick={handleAddItem}
                 startIcon={<AddCircleOutlineIcon />}
                 secondary
+                disabled={dateRef === ''}
             />
             <CustomModal
                 isOpen={isFormOpen}
@@ -89,11 +92,13 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                     <EducationForm
                         handleClose={() => setIsFormOpen(false)}
                         id={selectedId}
+                        dateRef={dateRef as string}
                     />
                 ) : (
                     <WorkForm
                         handleClose={() => setIsFormOpen(false)}
                         id={selectedId}
+                        dateRef={dateRef as string}
                     />
                 )}
             </CustomModal>
