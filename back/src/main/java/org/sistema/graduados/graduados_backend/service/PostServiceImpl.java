@@ -320,8 +320,10 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostResponseDTO createEvent(CreatePostDTO eventDTO) {
+        if(eventDTO.getDayOfEvent().isBefore(LocalDateTime.now())){
+            throw new IllegalArgumentException("The date of the event cannot be before the current date");
+        }
         var currentUser = userService.getCurrentUser();
-
         var event = new Event(List.of(currentUser), eventDTO.getDayOfEvent(),
                 eventDTO.getTitle(),
                 eventDTO.getContent(),
@@ -334,14 +336,22 @@ public class PostServiceImpl implements PostService {
     }
     @Override
     public void editEvent(String eventId, EditPostDTO editEventDTO) {
+        if(editEventDTO.getDayOfEventNew().isBefore(LocalDateTime.now())){
+            throw new IllegalArgumentException("The date of the event cannot be before the current date");
+        }
         var event = (Event)validatePostExistence(eventId);
+        if(!event.getTitle().equals(editEventDTO.getTitle() )||
+                !event.getContent().equals(editEventDTO.getContent()) ||
+                !event.getDayOfTheEvent().equals(editEventDTO.getDayOfEventNew()))
+        {
+            event.getAttendees().forEach(attendee->emailService.sendChangesOnEvent(attendee.getEmail(),
+                    attendee.getFullName(),editEventDTO,event));
+        }
         event.setTitle(editEventDTO.getTitle());
         event.setContent(editEventDTO.getContent());
         event.setImage(editEventDTO.getImage());
         event.setDayOfTheEvent(editEventDTO.getDayOfEventNew());
         postRepository.save(event);
-
-        //Enviar mail avisando cambio de fecha si ocurre
     }
 
     @Override
