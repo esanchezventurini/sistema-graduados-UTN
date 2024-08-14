@@ -123,7 +123,7 @@ const NewPassword = () => {
             <Tooltip
                 anchorSelect=".tooltip"
                 place="right"
-                className="shadow-custom bg-secondary text-white rounded-md w-[300px]"
+                className="shadow-custom bg-secondary text-white rounded-md w-[260px]"
             >
                 <PasswordTooltip />
             </Tooltip>
