@@ -59,6 +59,14 @@ function App() {
             path: AppRoutes.user,
             element: <UserPage />,
         },
+        {
+            path: AppRoutes.admins,
+            element: <AdminsPage />,
+        },
+        {
+            path: AppRoutes.posts,
+            element: <HomePage />,
+        },
     ]
 
     const snackbarAction = (bar: SnackbarKey) => <CloseSnackbarButton bar={bar} />

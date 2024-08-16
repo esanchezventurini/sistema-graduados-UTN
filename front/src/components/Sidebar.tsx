@@ -7,8 +7,12 @@ import WorkIcon from '@mui/icons-material/Work'
 import EmailIcon from '@mui/icons-material/Email'
 import PeopleIcon from '@mui/icons-material/People'
 import CustomButton from '../components/Button'
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings'
+import BarChartIcon from '@mui/icons-material/BarChart'
+import PendingActionsIcon from '@mui/icons-material/PendingActions'
+import { useEffect, useState } from 'react'
 
-const tabs = [
+const userTabs: Tab[] = [
     {
         label: 'Home',
         route: '/home',
@@ -46,10 +50,49 @@ const tabs = [
     },
 ]
 
+const adminTabs: Tab[] = [
+    {
+        label: 'Administradores',
+        route: '/admins',
+        icon: <AdminPanelSettingsIcon />,
+    },
+    {
+        label: 'Publicaciones',
+        route: '/posts',
+        icon: <PendingActionsIcon />,
+    },
+    {
+        label: 'Novedades',
+        route: '/news',
+        icon: <NewspaperIcon />,
+    },
+    {
+        label: 'Estadísticas',
+        route: '/statistics',
+        icon: <BarChartIcon />,
+    },
+]
+
+export interface Tab {
+    label: string
+    route?: string
+    icon: JSX.Element
+    id?: number
+}
+
 const Sidebar = () => {
     const navigate = useNavigate()
+    const [tabs, setTabs] = useState<Tab[]>([])
     const { pathname } = useLocation()
     const hiddenAt = ['login', 'register', 'recover-password', 'recovery-code', 'new-password']
+
+    useEffect(() => {
+        /* if (isAdmin()) {
+            setTabs(adminTabs)
+        } else {
+            setTabs(userTabs)
+        } */
+    }, [])
 
     const showSidebar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))
@@ -69,8 +112,8 @@ const Sidebar = () => {
                             <CustomButton
                                 key={tab.label}
                                 text={tab.label}
-                                onClick={() => navigate(tab.route)}
-                                className={`w-64 h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route)}`}
+                                onClick={() => navigate(tab.route as string)}
+                                className={`w-64 h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route as string)}`}
                                 startIcon={tab.icon}
                             />
                         ))}
