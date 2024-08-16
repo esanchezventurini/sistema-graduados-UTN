@@ -61,6 +61,10 @@ function App() {
             element: <AdminsPage />,
         },
         {
+            path: AppRoutes.posts,
+            element: <HomePage />,
+        },
+        {
             path: AppRoutes.news,
             element: <NewsPage />,
         },

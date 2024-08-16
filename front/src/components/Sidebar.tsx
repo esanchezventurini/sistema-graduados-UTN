@@ -10,9 +10,10 @@ import CustomButton from '../components/Button'
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings'
 import BarChartIcon from '@mui/icons-material/BarChart'
 import PendingActionsIcon from '@mui/icons-material/PendingActions'
+import { useEffect, useState } from 'react'
 import { isAdmin, isRootAdmin } from '../helpers/utils'
 
-const userTabs = [
+const userTabs: Tab[] = [
     {
         label: 'Home',
         route: '/home',
@@ -50,7 +51,7 @@ const userTabs = [
     },
 ]
 
-const adminTabs = [
+const adminTabs: Tab[] = [
     {
         label: 'Novedades',
         route: '/news',
@@ -68,8 +69,16 @@ const adminTabs = [
     },
 ]
 
+export interface Tab {
+    label: string
+    route?: string
+    icon: JSX.Element
+    id?: number
+}
+
 const Sidebar = () => {
     const navigate = useNavigate()
+    const [tabs, setTabs] = useState<Tab[]>([])
     const { pathname } = useLocation()
     const hiddenAt = [
         'login',
@@ -89,12 +98,12 @@ const Sidebar = () => {
             ? 'bg-white text-primary'
             : 'bg-secondary text-white'
 
-    const TabButton = ({ tab }: { tab: { label: string; route: string; icon: JSX.Element } }) => (
+    const TabButton = ({ tab }: { tab: Tab }) => (
         <CustomButton
             key={tab.label}
             text={tab.label}
-            onClick={() => navigate(tab.route)}
-            className={`w-64 h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route)}`}
+            onClick={() => navigate(tab.route as string)}
+            className={`w-64 h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route as string)}`}
             startIcon={tab.icon}
         />
     )
@@ -116,13 +125,17 @@ const Sidebar = () => {
                         {isAdmin() ? (
                             <>
                                 {adminTabs.map((tab) => (
-                                    <TabButton tab={tab} />
+                                    <div key={tab.label}>
+                                        <TabButton tab={tab} />
+                                    </div>
                                 ))}
                             </>
                         ) : (
                             <>
                                 {userTabs.map((tab) => (
-                                    <TabButton tab={tab} />
+                                    <div key={tab.label}>
+                                        <TabButton tab={tab} />
+                                    </div>
                                 ))}
                             </>
                         )}
