@@ -13,6 +13,7 @@ import RecoverPasswordPage from './recoverAccount/RecoverPasswordPage'
 import ActivateUserPage from './login/ActivateUserPage'
 import UserPage from './user/UserPage'
 import AdminsPage from './admins/AdminsPage'
+import NewsPage from './news/NewsPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -58,6 +59,10 @@ function App() {
         {
             path: AppRoutes.admins,
             element: <AdminsPage />,
+        },
+        {
+            path: AppRoutes.news,
+            element: <NewsPage />,
         },
     ]
 

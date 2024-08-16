@@ -10,8 +10,7 @@ import CustomButton from '../components/Button'
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings'
 import BarChartIcon from '@mui/icons-material/BarChart'
 import PendingActionsIcon from '@mui/icons-material/PendingActions'
-import { isAdmin } from '../helpers/utils'
-import { Divider } from '@mui/material'
+import { isAdmin, isRootAdmin } from '../helpers/utils'
 
 const userTabs = [
     {
@@ -46,16 +45,16 @@ const userTabs = [
     },
     {
         label: 'Comunidades',
-        route: '/comunities',
+        route: '/communities',
         icon: <PeopleIcon />,
     },
 ]
 
 const adminTabs = [
     {
-        label: 'Administradores',
-        route: '/admins',
-        icon: <AdminPanelSettingsIcon />,
+        label: 'Novedades',
+        route: '/news',
+        icon: <NewspaperIcon />,
     },
     {
         label: 'Publicaciones',
@@ -90,31 +89,40 @@ const Sidebar = () => {
             ? 'bg-white text-primary'
             : 'bg-secondary text-white'
 
+    const TabButton = ({ tab }: { tab: { label: string; route: string; icon: JSX.Element } }) => (
+        <CustomButton
+            key={tab.label}
+            text={tab.label}
+            onClick={() => navigate(tab.route)}
+            className={`w-64 h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route)}`}
+            startIcon={tab.icon}
+        />
+    )
+
     return (
         <div>
             {showSidebar() && (
                 <aside className="sticky top-16 left-0 px-4 pt-8 pb-4 w-fit h-full bg-light shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col justify-between">
                     <div className="flex flex-col">
-                        {userTabs.map((tab) => (
-                            <CustomButton
-                                key={tab.label}
-                                text={tab.label}
-                                onClick={() => navigate(tab.route)}
-                                className={`w-64 h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route)}`}
-                                startIcon={tab.icon}
+                        {isRootAdmin() && (
+                            <TabButton
+                                tab={{
+                                    label: 'Administradores',
+                                    route: '/admins',
+                                    icon: <AdminPanelSettingsIcon />,
+                                }}
                             />
-                        ))}
-                        {isAdmin() && (
+                        )}
+                        {isAdmin() ? (
                             <>
-                                <Divider className="my-2" />
                                 {adminTabs.map((tab) => (
-                                    <CustomButton
-                                        key={tab.label}
-                                        text={tab.label}
-                                        onClick={() => navigate(tab.route)}
-                                        className={`w-64 h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route)}`}
-                                        startIcon={tab.icon}
-                                    />
+                                    <TabButton tab={tab} />
+                                ))}
+                            </>
+                        ) : (
+                            <>
+                                {userTabs.map((tab) => (
+                                    <TabButton tab={tab} />
                                 ))}
                             </>
                         )}
