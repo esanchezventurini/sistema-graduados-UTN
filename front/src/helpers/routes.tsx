@@ -7,6 +7,7 @@ export const AppRoutes = {
     recoverPassword: '/recover-password',
     activateUser: '/activateUser/:token',
     admins: '/admins',
+    news: '/news',
 }
 
 export const ApiRoutes = {

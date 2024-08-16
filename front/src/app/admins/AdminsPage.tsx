@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom'
-import { isAdmin } from '../../helpers/utils'
+import { isRootAdmin } from '../../helpers/utils'
 import { AppRoutes } from '../../helpers/routes'
 import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
@@ -14,7 +14,7 @@ const AdminsPage = () => {
 
     return (
         <div className="w-full">
-            {isAdmin() ? (
+            {isRootAdmin() ? (
                 <div>
                     <CustomPaper className="flex flex-col">
                         <div className="flex justify-between items-center  mb-4">
