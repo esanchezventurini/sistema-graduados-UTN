@@ -6,8 +6,6 @@ import CommentIcon from '@mui/icons-material/Comment'
 import { IconButton } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
-import useAuthUser from 'react-auth-kit/hooks/useAuthUser'
-import { AuthenticatedUserData } from '../../models/auth'
 import MenuDropdown, { MenuOption } from '../../components/MenuDropdown'
 import PostService from '../../services/PostService'
 import { useSnackbar } from 'notistack'
@@ -34,7 +32,6 @@ interface Props {
 type ActionPost = 'APPROVE' | 'REJECT' | 'DELETE'
 
 const Post = ({ info, mutate, setMutate }: Props) => {
-    const userData: AuthenticatedUserData | null = useAuthUser()
     const { enqueueSnackbar } = useSnackbar()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
@@ -44,7 +41,7 @@ const Post = ({ info, mutate, setMutate }: Props) => {
     const [isRejectPostOpen, setIsRejectPostOpen] = useState<boolean>(false)
     const [isPending, setIsPending] = useState<boolean>(false)
 
-    const isLikedByCurrentUser = info.likes.some((like) => isCurrentUser(userData, like.user))
+    const isLikedByCurrentUser = info.likes.some((like) => isCurrentUser(like.user))
 
     const handleActionPost = async (action: ActionPost, object?: {}) => {
         let response
@@ -129,9 +126,7 @@ const Post = ({ info, mutate, setMutate }: Props) => {
             <div className="flex flex-col gap-4">
                 <div className="flex gap-4 justify-between">
                     <span className="text-2xl">{info.title}</span>
-                    {isCurrentUser(userData, info.author) && !isAdmin() && (
-                        <MenuDropdown options={options} />
-                    )}
+                    {isCurrentUser(info.author) && !isAdmin() && <MenuDropdown options={options} />}
                 </div>
                 {info.image && (
                     <img

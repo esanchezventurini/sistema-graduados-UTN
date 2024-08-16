@@ -5,6 +5,7 @@ import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 public class Comment {
@@ -16,14 +17,14 @@ public class Comment {
 
     private String content;
 
-    private Date dateCreated;
+    private LocalDateTime dateCreated;
 
     private boolean edited;
 
     public Comment() {
     }
 
-    public Comment(User user, String content, Date dateCreated) {
+    public Comment(User user, String content, LocalDateTime dateCreated) {
         id = ObjectId.get().toHexString();
         this.user = user;
         this.content = content;
@@ -54,11 +55,11 @@ public class Comment {
         this.user = user;
     }
 
-    public Date getDateCreated() {
+    public LocalDateTime getDateCreated() {
         return dateCreated;
     }
 
-    public void setDateCreated(Date dateCreated) {
+    public void setDateCreated(LocalDateTime dateCreated) {
         this.dateCreated = dateCreated;
     }
 

@@ -19,6 +19,9 @@ import CustomRadioButton from '../../components/RadioButton'
 import { UserDTO } from '../../models/users'
 import { FetchResponse } from '../../models/shared'
 import UserService from '../../services/UserService'
+import dayjs from 'dayjs'
+import 'react-phone-input-2/lib/style.css'
+import CustomPhoneInput from '../../components/PhoneInput'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -161,19 +164,16 @@ const UserForm = ({ linkedInUser }: Props) => {
                     </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 mt-3">
-                    <CustomInput
-                        type="text"
-                        label="Teléfono"
-                        name="phone"
-                        errorText={errors.phone}
+                    <CustomPhoneInput
                         value={personalInfo.phone}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                        onChange={(e) => handleOnChange('phone', e)}
                     />
                     <CustomDatePicker
                         label="Fecha de nacimiento"
                         name="birthdate"
                         value={personalInfo.birthdate}
                         onChange={handleOnChange}
+                        maxValue={dayjs().subtract(22, 'year')}
                     />
                     <CustomDropdown
                         label="Nacionalidad"
@@ -199,11 +199,13 @@ const UserForm = ({ linkedInUser }: Props) => {
                     infoArray={professionalInfo}
                     title="Información Profesional"
                     type={RegisterFormInfoTypes.Professional}
+                    dateRef={personalInfo.birthdate}
                 />
                 <FormList<TEducationalInfo>
                     infoArray={educationalInfo}
                     title="Información Educacional"
                     type={RegisterFormInfoTypes.Educational}
+                    dateRef={personalInfo.birthdate}
                 />
                 <CustomButton
                     className="w-full mt-6 h-[36px]"

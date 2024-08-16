@@ -1,6 +1,8 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
+import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
@@ -10,6 +12,7 @@ import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -73,6 +76,7 @@ public class UserServiceImpl implements UserService {
         }
 
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
+        user.setAdmin(false);
         var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);
     }
@@ -112,13 +116,32 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
     }
 
-    public void createAdminUser(String email, String password){
-        User user = new User("admin","admin",null, email, null,
-                null,null, null, Country.Argentina, false,
-                new ArrayList<>(), new ArrayList<>());
-        user.setPassword(passwordEncoder.encode(password));
-        user.setAdmin(true);
-        userRepository.save(user);
+    @Override
+    public AdminUserResponseDTO createAdminUser(CreateAdminUserDTO adminUserDTO){
+        var encodedPassword = passwordEncoder.encode(adminUserDTO.getPassword());
+
+        User user = new User(adminUserDTO.getFirstName(),
+                adminUserDTO.getLastName(),
+                adminUserDTO.getEmail(),
+                encodedPassword,
+                true);
+
+        user.setValidated(true);
+        user.setPicture("");
+        var admin = userRepository.save(user);
+
+        return mapper.map(admin, AdminUserResponseDTO.class);
+    }
+
+    @Override
+    public void deleteAdminUser(String userId) {
+        var user = userRepository.findById(userId).orElseThrow();
+
+        if(!user.getAdmin()){
+            throw new AccessDeniedException("User is not an admin");
+        }
+
+        userRepository.delete(user);
     }
 
     public VerifyAccountExistenceResponse verifyExistence(String email, String dni){
@@ -139,6 +162,14 @@ public class UserServiceImpl implements UserService {
         var user = userRepository.findByEmail(email).orElseThrow();
         user.setValidated(true);
         userRepository.save(user);
+    }
+
+    @Override
+    public List<AdminUserResponseDTO> getAdminUsers() {
+        var adminUsers = userRepository.findAllByAdmin(true);
+        return adminUsers.stream()
+                .map(user -> mapper.map(user, AdminUserResponseDTO.class))
+                .collect(Collectors.toList());
     }
 
     @Override

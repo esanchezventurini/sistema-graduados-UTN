@@ -8,6 +8,7 @@ export const AppRoutes = {
     activateUser: '/activateUser/:token',
     admins: '/admins',
     posts: '/posts',
+    news: '/news',
 }
 
 export const ApiRoutes = {
@@ -36,5 +37,10 @@ export const ApiRoutes = {
         comments: '/comments',
         approve: '/approve',
         reject: '/reject',
+    },
+    admin: {
+        getAll: '',
+        create: '',
+        delete: '/:id',
     },
 }

@@ -4,8 +4,8 @@ import org.sistema.graduados.graduados_backend.dto.posts.CommentDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.RejectPostDTO;
-import org.sistema.graduados.graduados_backend.model.posts.Comment;
-import org.sistema.graduados.graduados_backend.model.posts.Post;
+import org.sistema.graduados.graduados_backend.dto.posts.responses.CommentResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.posts.responses.PostResponseDTO;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,21 +28,21 @@ public class PostController {
     }
 
     @GetMapping("/pending")
-    ResponseEntity<List<Post>> getPendingPosts() {
+    ResponseEntity<List<PostResponseDTO>> getPendingPosts() {
         var pendingPosts = postService.getPostsByStatus(PostStatus.PENDING);
 
         return ResponseEntity.ok(pendingPosts);
     }
 
     @GetMapping("/published")
-    ResponseEntity<List<Post>> getPublishedPosts() {
+    ResponseEntity<List<PostResponseDTO>> getPublishedPosts() {
         var pendingPosts = postService.getPostsByStatus(PostStatus.PUBLISHED);
 
         return ResponseEntity.ok(pendingPosts);
     }
 
     @GetMapping("/published/{userId}")
-    ResponseEntity<List<Post>> getPublishedByUserPosts(@PathVariable String userId) {
+    ResponseEntity<List<PostResponseDTO>> getPublishedByUserPosts(@PathVariable String userId) {
         var pendingPosts = postService.getPostsByStatusAndByUser(PostStatus.PUBLISHED, userId);
 
         if(pendingPosts == null)
@@ -52,7 +52,7 @@ public class PostController {
     }
 
     @PostMapping()
-    ResponseEntity<Post> createPost(@RequestBody CreatePostDTO post) {
+    ResponseEntity<PostResponseDTO> createPost(@RequestBody CreatePostDTO post) {
         var createdPost = postService.createPost(post, null);
 
         return ResponseEntity.ok(createdPost);
@@ -65,7 +65,7 @@ public class PostController {
 
     @DeleteMapping("/{postId}")
     void deletePost(@PathVariable String postId) {
-        postService.deletePost(postId);
+        postService.deletePostOrEvent(postId);
     }
 
     @PostMapping("/{postId}/likes")
@@ -79,14 +79,14 @@ public class PostController {
     }
 
     @PostMapping("/{postId}/comments")
-    ResponseEntity<Comment> addComment(@PathVariable String postId, @RequestBody CommentDTO comment) {
+    ResponseEntity<CommentResponseDTO> addComment(@PathVariable String postId, @RequestBody CommentDTO comment) {
         var commentCreated = postService.addComment(postId, comment.getContent());
 
         return ResponseEntity.ok(commentCreated);
     }
 
     @PatchMapping("/{postId}/comments/{commentId}")
-    ResponseEntity<Comment> editComment(@PathVariable String postId,
+    ResponseEntity<CommentResponseDTO> editComment(@PathVariable String postId,
                                         @PathVariable String commentId,
                                         @RequestBody CommentDTO comment) {
         var commentCreated = postService.editComment(postId, commentId, comment.getContent());
@@ -110,10 +110,38 @@ public class PostController {
         postService.rejectPost(postId, rejectPostDTO.getRejectionReason());
     }
 
-    @GetMapping("/news")
-    ResponseEntity<List<Post>> getNewsPosts() {
-        var newsPosts = postService.getAdminPosts();
+    @GetMapping("/newsAndEvents")
+    ResponseEntity<List<PostResponseDTO>> getNewsAndEventsPosts() {
+        var newsAndEvents = postService.getAdminPosts();
 
-        return ResponseEntity.ok(newsPosts);
+        return ResponseEntity.ok(newsAndEvents);
     }
+
+    @PostMapping("/events")
+    ResponseEntity<PostResponseDTO> createEvent(@RequestBody CreatePostDTO eventDTO) {
+        var createdEvent = postService.createEvent(eventDTO);
+        return ResponseEntity.ok(createdEvent);
+    }
+
+    @GetMapping("/events/{eventId}")
+    ResponseEntity<PostResponseDTO> getEvent(@PathVariable String eventId) {
+        var event = postService.getEvent(eventId);
+        return ResponseEntity.ok(event);
+    }
+
+    @PutMapping("/events/{eventId}")
+    void editEvent(@PathVariable String eventId, @RequestBody EditPostDTO editEventDTO) {
+        postService.editEvent(eventId, editEventDTO);
+    }
+
+    @PutMapping("/events/{eventId}/addAttendees")
+    void addAttendeeEvent(@PathVariable String eventId) {
+        postService.addAttendee(eventId);
+    }
+
+    @PutMapping("/events/{eventId}/removeAttendees")
+    void removeAttendeeEvent(@PathVariable String eventId) {
+        postService.removeAttendee(eventId);
+    }
+
 }

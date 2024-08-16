@@ -2,6 +2,8 @@ package org.sistema.graduados.graduados_backend.service;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
+import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -134,6 +136,30 @@ public class EmailServiceImpl implements EmailService {
             mailSender.send(message);
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending user creation email: " + ex.getMessage());
+        }
+    }
+
+    public void sendChangesOnEvent(String email, String fullName, EditPostDTO eventNew, Event eventPre) {
+        try {
+            var valuesToReplace = List.of(
+                    Map.of("fullName", fullName),
+                    Map.of("titleNew", eventNew.getTitle()),
+                    Map.of("dayOfEventNew", eventNew.getDayOfEventNew().getYear() + "-" + eventNew.getDayOfEventNew().getMonth().getValue() + "-" + eventNew.getDayOfEventNew().getDayOfMonth()),
+                    Map.of("timeOfEventNew", eventNew.getDayOfEventNew().getHour() + ":" + String.format("%02d", eventNew.getDayOfEventNew().getMinute())),
+                    Map.of("contentNew", eventNew.getContent()),
+                    Map.of("titlePre", eventPre.getTitle()),
+                    Map.of("dayOfEventPre", eventPre.getDayOfTheEvent().getYear() + "-" + eventPre.getDayOfTheEvent().getMonth().getValue() + "-" + eventPre.getDayOfTheEvent().getDayOfMonth()),
+                    Map.of("timeOfEventPre", eventPre.getDayOfTheEvent().getHour() + ":" + String.format("%02d", eventPre.getDayOfTheEvent().getMinute())),
+                    Map.of("contentPre", eventPre.getContent())
+            );
+
+            var htmlContent = createHtmlContent("templates/ChangeEvent.html", valuesToReplace);
+
+            var message = setMessageHelper(email, "Sistema de Graduados - Cambios En el Evento", htmlContent);
+
+            mailSender.send(message);
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending change event email: " + ex.getMessage());
         }
     }
 }

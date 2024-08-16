@@ -9,7 +9,7 @@ import { useSnackbar } from 'notistack'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import useIsAuthenticated from 'react-auth-kit/hooks/useIsAuthenticated'
 import { AppRoutes } from '../../helpers/routes'
-import { validateEmail } from '../../helpers/utils'
+import { isAdmin, isRootAdmin, validateEmail } from '../../helpers/utils'
 import AuthService from '../../services/AuthService'
 import { AuthenticatedUserData, LoginResponse } from '../../models/auth'
 
@@ -46,21 +46,26 @@ const LoginPage = () => {
 
         if (response.status === 200) {
             const userData = response.data as LoginResponse
-            if(!userData.validated) {
+            if (!userData.validated) {
                 enqueueSnackbar('Usuario no validado. Revisa Tu Correo', {
                     variant: 'warning',
                     autoHideDuration: 6000,
                 })
-            }
-            else {
+            } else {
                 signIn({
-                    auth: {token: userData.token, type: 'Bearer'},
+                    auth: { token: userData.token, type: 'Bearer' },
                     userState: {
                         picture: userData.picture,
                         fullName: userData.fullName,
                     } as AuthenticatedUserData,
                 })
-                navigate(AppRoutes.home)
+                if (isRootAdmin()) {
+                    navigate(AppRoutes.admins)
+                } else if (isAdmin()) {
+                    navigate(AppRoutes.news)
+                } else {
+                    navigate(AppRoutes.home)
+                }
             }
         } else if (response.status === 401) {
             enqueueSnackbar('Usuario o contraseña incorrectos', {

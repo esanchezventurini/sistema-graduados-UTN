@@ -5,6 +5,7 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -14,6 +15,7 @@ public interface UserRepository extends MongoRepository<User,String> {
     User findByUserLinkedInId(String userLinkedinId);
     Optional<User> findByEmail(String email);
     Optional<User> findByDni(String dni);
+    List<User> findAllByAdmin(boolean admin);
 
     @NonNull
     Optional<User> findById(@NonNull String id);
