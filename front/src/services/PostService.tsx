@@ -18,6 +18,12 @@ class PostService {
         })
     }
 
+    getPendingPosts = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.pending}`, {
+            method: 'GET',
+        })
+    }
+
     getPublishedPostsByUser = async (userId: string) => {
         return fetchApi(`${baseUrl}${ApiRoutes.posts.published}/${userId}`, {
             method: 'GET',
@@ -34,6 +40,19 @@ class PostService {
     deletePost = async (postId: string) => {
         return fetchApi(`${baseUrl}/${postId}`, {
             method: 'DELETE',
+        })
+    }
+
+    approvePost = async (postId: string) => {
+        return fetchApi(`${baseUrl}/${postId}${ApiRoutes.posts.approve}`, {
+            method: 'PATCH',
+        })
+    }
+
+    rejectPost = async (postId: string, object: { rejectionReason: string }) => {
+        return fetchApi(`${baseUrl}/${postId}${ApiRoutes.posts.reject}`, {
+            method: 'PATCH',
+            body: JSON.stringify(object),
         })
     }
 
