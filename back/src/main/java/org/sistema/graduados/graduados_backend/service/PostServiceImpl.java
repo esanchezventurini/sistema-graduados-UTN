@@ -59,7 +59,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponseDTO> getPostsByStatus(PostStatus status) {
-        List<Post> posts=postRepository.findByStatusAndCommunity_IdAndCreatedByAdmin(status.getValue(), null, false);
+        List<Post> posts=postRepository.findByStatusAndCommunity_IdAndCreatedByAdminOrderByDateCreatedDesc(status.getValue(), null, false);
         if(!posts.isEmpty()) {
             return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
         }
