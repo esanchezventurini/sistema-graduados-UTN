@@ -12,6 +12,8 @@ import { AppRoutes } from '../../helpers/routes'
 import { validateEmail } from '../../helpers/utils'
 import AuthService from '../../services/AuthService'
 import { AuthenticatedUserData, LoginResponse } from '../../models/auth'
+import VisibilityIcon from '@mui/icons-material/Visibility'
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 
 const DEFAULT_ERRORS = {
     email: '',
@@ -26,6 +28,8 @@ const LoginPage = () => {
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
+    const [showPassword, setShowPassword] = useState<boolean>(false)
+
     const validateInfo = useCallback(() => {
         const newErrors = {
             email: !email
@@ -46,15 +50,14 @@ const LoginPage = () => {
 
         if (response.status === 200) {
             const userData = response.data as LoginResponse
-            if(!userData.validated) {
+            if (!userData.validated) {
                 enqueueSnackbar('Usuario no validado. Revisa Tu Correo', {
                     variant: 'warning',
                     autoHideDuration: 6000,
                 })
-            }
-            else {
+            } else {
                 signIn({
-                    auth: {token: userData.token, type: 'Bearer'},
+                    auth: { token: userData.token, type: 'Bearer' },
                     userState: {
                         picture: userData.picture,
                         fullName: userData.fullName,
@@ -118,13 +121,19 @@ const LoginPage = () => {
                     errorText={errors.email}
                 />
                 <CustomInput
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     label="Contraseña"
                     placeholder="Ingrese su contraseña"
                     name="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     errorText={errors.password}
+                    iconButtons={[
+                        {
+                            icon: showPassword ? <VisibilityIcon /> : <VisibilityOffIcon />,
+                            action: () => setShowPassword(!showPassword),
+                        },
+                    ]}
                 />
             </div>
             <CustomButton
