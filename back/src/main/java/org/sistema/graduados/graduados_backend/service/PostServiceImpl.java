@@ -1,7 +1,11 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import org.modelmapper.ModelMapper;
+import org.modelmapper.convention.MatchingStrategies;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
+import org.sistema.graduados.graduados_backend.dto.posts.responses.CommentResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.posts.responses.PostResponseDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
@@ -19,7 +23,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Date;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.logging.Logger;
@@ -33,6 +37,8 @@ public class PostServiceImpl implements PostService {
     private final CommunityService communityService;
     private final Logger logger;
     private final UserRepository userRepository;
+    private final ModelMapper mapper;
+
 
     public PostServiceImpl(PostRepository postRepository,
                            UserService userService,
@@ -45,18 +51,31 @@ public class PostServiceImpl implements PostService {
         this.communityService = communityService;
         this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
         this.userRepository = userRepository;
+        this.mapper = new ModelMapper();
+        this.mapper.getConfiguration()
+                .setMatchingStrategy(MatchingStrategies.STRICT);
+
     }
 
     @Override
-    public List<Post> getPostsByStatus(PostStatus status) {
-        return postRepository.findByStatusAndCommunity_IdAndCreatedByAdmin(status.getValue(), null, false);
+    public List<PostResponseDTO> getPostsByStatus(PostStatus status) {
+        List<Post> posts=postRepository.findByStatusAndCommunity_IdAndCreatedByAdminOrderByDateCreatedDesc(status.getValue(), null, false);
+        if(!posts.isEmpty()) {
+            return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
+        }
+        return new ArrayList<>();
     }
 
     @Override
-    public List<Post> getPostsByStatusAndByUser(PostStatus status, String userId) {
+    public List<PostResponseDTO> getPostsByStatusAndByUser(PostStatus status, String userId) {
         var user = userRepository.findById(userId);
-
-        return user.map(value -> postRepository.findByStatusAndAuthorAndCommunity_Id(status.getValue(), value, null)).orElse(null);
+        if(user.isPresent()) {
+            List<Post> posts = user.map(value -> postRepository.findByStatusAndAuthorAndCommunity_IdOrderByDateCreatedDesc(status.getValue(), value, null)).orElse(null);
+            if (!posts.isEmpty()) {
+                return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
+            }
+        }
+        return new ArrayList<>();
     }
 
     @Override
@@ -114,7 +133,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public Post createPost(CreatePostDTO postDTO, String communityId) {
+    public PostResponseDTO createPost(CreatePostDTO postDTO, String communityId) {
         var currentUser = userService.getCurrentUser();
 
         Community community = null;
@@ -143,7 +162,8 @@ public class PostServiceImpl implements PostService {
                 currentUser.getAdmin(),
                 false);
 
-        return postRepository.save(post);
+        var postResponse = postRepository.save(post);
+        return mapper.map(postResponse, PostResponseDTO.class);
     }
 
     @Override
@@ -193,19 +213,19 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public Comment addComment(String postId, String commentContent) {
+    public CommentResponseDTO addComment(String postId, String commentContent) {
         var post = validatePostExistence(postId);
 
         var user = userService.getCurrentUser();
 
-        var comment = new Comment(user, commentContent, new Date());
+        var comment = new Comment(user, commentContent,LocalDateTime.now());
 
         try {
             post.getComments().add(comment);
 
             postRepository.save(post);
 
-            return comment;
+            return mapper.map(comment, CommentResponseDTO.class);
         } catch (OptimisticLockingFailureException ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error adding comment: " + ex.getMessage());
             throw ex;
@@ -213,7 +233,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public Comment editComment(String postId, String commentId, String commentContent) {
+    public CommentResponseDTO editComment(String postId, String commentId, String commentContent) {
         var post = validatePostExistence(postId);
 
         var comment = validateCommentExistenceAndAuthor(post, commentId);
@@ -232,7 +252,7 @@ public class PostServiceImpl implements PostService {
 
             postRepository.save(post);
 
-            return comment;
+            return mapper.map(comment, CommentResponseDTO.class);
         } catch (OptimisticLockingFailureException ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error editing comment: " + ex.getMessage());
             throw ex;
@@ -264,31 +284,46 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public List<Post> getPostsByCommunityAndStatus(String communityId, PostStatus status) {
+    public List<PostResponseDTO> getPostsByCommunityAndStatus(String communityId, PostStatus status) {
         var community = communityService.getCommunityById(communityId);
 
         var currentUser = userService.getCurrentUser();
 
         communityService.validateUserIsCommunityMember(community, currentUser);
 
-        return postRepository.findByCommunity_IdAndStatus(communityId, status.getValue());
+        List<Post> posts=postRepository.findByCommunity_IdAndStatus(communityId, status.getValue());
+        if (!posts.isEmpty()) {
+            return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
+        }
+        return new ArrayList<>();
+
     }
 
     @Override
-    public List<Post> getAdminPosts() {
-        List<Post> news= postRepository.findByCreatedByAdminAndEventIsFalse(true);
-        List<Post> events= this.getEventsNotHappenedYet();
-        news.addAll(events);
-        news.sort((x, y) -> y.getDateCreated().compareTo(x.getDateCreated())); //Revisar si ordena bien
-        return news;
+    public List<PostResponseDTO> getAdminPosts() {
+        List<Post> news= postRepository.findByCreatedByAdminAndAndEvent(true,false);
+        List<PostResponseDTO> posts= news.stream().map(post -> mapper.map(post, PostResponseDTO.class)).toList();
+        List<PostResponseDTO> events= this.getEventsNotHappenedYet();// hacer el map individual antes
+        List<PostResponseDTO> newsAndEvents= new ArrayList<>();
+        newsAndEvents.addAll(posts);
+        newsAndEvents.addAll(events);
+        if(newsAndEvents.size()>1) {
+            newsAndEvents.sort((x, y) -> y.getDateCreated().compareTo(x.getDateCreated())); //Revisar si ordena bien
+        }
+        if (!newsAndEvents.isEmpty()) {
+            return newsAndEvents;
+        }
+        return new ArrayList<>();
     }
 
     //Events
 
     @Override
-    public Event createEvent(CreatePostDTO eventDTO) {
+    public PostResponseDTO createEvent(CreatePostDTO eventDTO) {
+        if(eventDTO.getDayOfEvent().isBefore(LocalDateTime.now())){
+            throw new IllegalArgumentException("The date of the event cannot be before the current date");
+        }
         var currentUser = userService.getCurrentUser();
-
         var event = new Event(List.of(currentUser), eventDTO.getDayOfEvent(),
                 eventDTO.getTitle(),
                 eventDTO.getContent(),
@@ -296,30 +331,47 @@ public class PostServiceImpl implements PostService {
                 currentUser,
                 LocalDateTime.now(),
                 PostStatus.PUBLISHED.getValue());
-        return postRepository.save(event);
+        var post =postRepository.save(event);
+        return mapper.map(post, PostResponseDTO.class);
     }
     @Override
     public void editEvent(String eventId, EditPostDTO editEventDTO) {
+        if(editEventDTO.getDayOfEventNew().isBefore(LocalDateTime.now())){
+            throw new IllegalArgumentException("The date of the event cannot be before the current date");
+        }
         var event = (Event)validatePostExistence(eventId);
+        if(!event.getTitle().equals(editEventDTO.getTitle() )||
+                !event.getContent().equals(editEventDTO.getContent()) ||
+                !event.getDayOfTheEvent().equals(editEventDTO.getDayOfEventNew()))
+        {
+            event.getAttendees().forEach(attendee->emailService.sendChangesOnEvent(attendee.getEmail(),
+                    attendee.getFullName(),editEventDTO,event));
+        }
         event.setTitle(editEventDTO.getTitle());
         event.setContent(editEventDTO.getContent());
         event.setImage(editEventDTO.getImage());
         event.setDayOfTheEvent(editEventDTO.getDayOfEventNew());
         postRepository.save(event);
-
-        //Enviar mail avisando cambio de fecha si ocurre
     }
 
     @Override
-    public List<Post> getEventsNotHappenedYet() {
+    public List<PostResponseDTO> getEventsNotHappenedYet() {
         List<Post> events= postRepository.findByEvent(true);
-        return events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isAfter(LocalDateTime.now())).collect(Collectors.toList());
+        if (!events.isEmpty()) {
+            List<Post> posts=events.stream().filter(x -> ((Event) x).getDayOfTheEvent().isAfter(LocalDateTime.now())).toList();
+            return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
+        }
+        return new ArrayList<>();
     }
 
     @Override
-    public List<Post> getEventsHappened() {
+    public List<PostResponseDTO> getEventsHappened() {
         List<Post> events= postRepository.findByEvent(true);
-        return events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isBefore(LocalDateTime.now())).collect(Collectors.toList());
+        List<Post> posts=events.stream().filter(x -> ((Event)x).getDayOfTheEvent().isBefore(LocalDateTime.now())).toList();
+        if (!posts.isEmpty()) {
+            return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
+        }
+        return new ArrayList<>();
     }
 
     @Override
@@ -350,8 +402,9 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public Event getEvent(String eventId) {
-        return (Event)validatePostExistence(eventId);
+    public PostResponseDTO getEvent(String eventId) {
+        var event = postRepository.findById(eventId);
+            return mapper.map(event, PostResponseDTO.class);
     }
 
 

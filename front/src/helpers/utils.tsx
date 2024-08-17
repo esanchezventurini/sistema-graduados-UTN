@@ -89,6 +89,14 @@ export const isAdmin = () => {
     return decodedToken.isAdmin
 }
 
+export const ROOT_ADMIN_EMAIL = 'admin@gmail.com'
+export const isRootAdmin = () => {
+    const token = localStorage.getItem('_auth')
+    if (!token) return false
+    const decodedToken: AuthToken = jwtDecode(token)
+    return decodedToken.isAdmin && decodedToken.sub === ROOT_ADMIN_EMAIL
+}
+
 export const isCurrentUser = (user: UserDTO) => {
     const token = localStorage.getItem('_auth')
     if (!token) return false

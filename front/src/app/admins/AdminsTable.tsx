@@ -11,12 +11,12 @@ import { useSnackbar } from 'notistack'
 import { useNavigate } from 'react-router-dom'
 import CustomModal from '../../containers/Modal'
 import ConfirmationModal from '../../components/Modal/ConfirmationModal'
+import { ROOT_ADMIN_EMAIL } from '../../helpers/utils'
 
 const AdminsTable = () => {
     const [adminToDelete, setAdminToDelete] = useState<string>('')
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false)
     const [admins, setAdmins] = useState<Array<UserDTO>>([])
-    const ROOT_ADMIN_EMAIL = 'admin@gmail.com'
     const { enqueueSnackbar } = useSnackbar()
     const navigate = useNavigate()
 

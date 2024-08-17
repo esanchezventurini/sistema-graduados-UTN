@@ -9,7 +9,7 @@ import { useSnackbar } from 'notistack'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import useIsAuthenticated from 'react-auth-kit/hooks/useIsAuthenticated'
 import { AppRoutes } from '../../helpers/routes'
-import { validateEmail } from '../../helpers/utils'
+import { isAdmin, isRootAdmin, validateEmail } from '../../helpers/utils'
 import AuthService from '../../services/AuthService'
 import { AuthenticatedUserData, LoginResponse } from '../../models/auth'
 import VisibilityIcon from '@mui/icons-material/Visibility'
@@ -63,7 +63,13 @@ const LoginPage = () => {
                         fullName: userData.fullName,
                     } as AuthenticatedUserData,
                 })
-                navigate(AppRoutes.home)
+                if (isRootAdmin()) {
+                    navigate(AppRoutes.admins)
+                } else if (isAdmin()) {
+                    navigate(AppRoutes.news)
+                } else {
+                    navigate(AppRoutes.home)
+                }
             }
         } else if (response.status === 401) {
             enqueueSnackbar('Usuario o contraseña incorrectos', {

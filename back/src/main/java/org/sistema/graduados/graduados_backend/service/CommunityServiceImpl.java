@@ -1,6 +1,8 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.communities.CommunityDTO;
+import org.sistema.graduados.graduados_backend.dto.communities.CommunityResponseDTO;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.repository.interfaces.CommunityRepository;
@@ -9,20 +11,24 @@ import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class CommunityServiceImpl implements CommunityService {
     private final CommunityRepository communityRepository;
     private final UserService userService;
+    private final ModelMapper mapper;
+
 
     public CommunityServiceImpl(CommunityRepository communityRepository, UserService userService) {
         this.communityRepository = communityRepository;
         this.userService = userService;
+        this.mapper= new ModelMapper();
     }
 
     @Override
-    public Community createCommunity(CommunityDTO communityDTO) {
+    public CommunityResponseDTO createCommunity(CommunityDTO communityDTO) {
         var currentUser = userService.getCurrentUser();
 
         var community = new Community(communityDTO.getName(),
@@ -31,12 +37,17 @@ public class CommunityServiceImpl implements CommunityService {
                 currentUser,
                 communityDTO.isPrivate());
 
-        return communityRepository.save(community);
+        var communityResponse=communityRepository.save(community);
+        return mapper.map(communityResponse, CommunityResponseDTO.class);
     }
 
     @Override
-    public List<Community> getCommunities() {
-        return communityRepository.findAll();
+    public List<CommunityResponseDTO> getCommunities() {
+        List<Community> communities=communityRepository.findAll();
+        if( !communities.isEmpty()){
+            return communities.stream().map(community -> mapper.map(community, CommunityResponseDTO.class)).toList();
+        }
+        return new ArrayList<>();
     }
 
     @Override
@@ -45,7 +56,7 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
-    public Community editCommunity(String communityId, CommunityDTO communityDTO) {
+    public CommunityResponseDTO editCommunity(String communityId, CommunityDTO communityDTO) {
         var community = getCommunityById(communityId);
 
         var currentUser = userService.getCurrentUser();
@@ -57,11 +68,12 @@ public class CommunityServiceImpl implements CommunityService {
         community.setImage(communityDTO.getImage());
         community.setPrivate(communityDTO.isPrivate());
 
-        return communityRepository.save(community);
+        var communityResponse=communityRepository.save(community);
+        return mapper.map(communityResponse, CommunityResponseDTO.class);
     }
 
     @Override
-    public Community addMember(String communityId, String userId) {
+    public CommunityResponseDTO addMember(String communityId, String userId) {
         var community = getCommunityById(communityId);
 
         if(community.isPrivate()) {
@@ -74,11 +86,13 @@ public class CommunityServiceImpl implements CommunityService {
 
         community.addMember(user);
 
-        return communityRepository.save(community);
+        var communityResponse= communityRepository.save(community);
+
+        return mapper.map(communityResponse, CommunityResponseDTO.class);
     }
 
     @Override
-    public Community removeMember(String communityId, String userId) {
+    public CommunityResponseDTO removeMember(String communityId, String userId) {
         var community = getCommunityById(communityId);
 
         validateUserIsCommunityAdmin(community, userService.getCurrentUser());
@@ -87,7 +101,8 @@ public class CommunityServiceImpl implements CommunityService {
 
         community.setMembers(updatedMembers);
 
-        return communityRepository.save(community);
+        var communityResponse= communityRepository.save(community);
+        return mapper.map(communityResponse, CommunityResponseDTO.class);
     }
 
     @Override
@@ -117,17 +132,26 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
-    public List<Community> getMyCommunities() {
+    public List<CommunityResponseDTO> getMyCommunities() {
         var currentUser = userService.getCurrentUser();
 
-        return communityRepository.findByMembersContaining(currentUser);
+        List<Community> communities=communityRepository.findByMembersContaining(currentUser);
+        if( !communities.isEmpty()){
+            return communities.stream().map(community -> mapper.map(community, CommunityResponseDTO.class)).toList();
+        }
+        return new ArrayList<>();
     }
 
     @Override
-    public List<Community> getMyPendingCommunities() {
+    public List<CommunityResponseDTO> getMyPendingCommunities() {
         var currentUser = userService.getCurrentUser();
 
-        return communityRepository.findByPendingMembersContaining(currentUser);
+        List<Community> communities=communityRepository
+                .findByPendingMembersContaining(currentUser);
+        if( !communities.isEmpty()){
+            return communities.stream().map(community -> mapper.map(community, CommunityResponseDTO.class)).toList();
+        }
+        return new ArrayList<>();
     }
 
     @Override

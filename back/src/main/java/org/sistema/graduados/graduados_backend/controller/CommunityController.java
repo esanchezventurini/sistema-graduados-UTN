@@ -2,9 +2,9 @@ package org.sistema.graduados.graduados_backend.controller;
 
 import org.sistema.graduados.graduados_backend.dto.UserIdDTO;
 import org.sistema.graduados.graduados_backend.dto.communities.CommunityDTO;
+import org.sistema.graduados.graduados_backend.dto.communities.CommunityResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
-import org.sistema.graduados.graduados_backend.model.communities.Community;
-import org.sistema.graduados.graduados_backend.model.posts.Post;
+import org.sistema.graduados.graduados_backend.dto.posts.responses.PostResponseDTO;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.service.interfaces.CommunityService;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
@@ -30,77 +30,77 @@ public class CommunityController {
     }
 
     @PostMapping()
-    ResponseEntity<Community> createCommunity(@RequestBody CommunityDTO community) {
+    ResponseEntity<CommunityResponseDTO> createCommunity(@RequestBody CommunityDTO community) {
         var createdCommunity = communityService.createCommunity(community);
 
         return ResponseEntity.ok(createdCommunity);
     }
 
     @GetMapping()
-    ResponseEntity<List<Community>> getCommunities() {
+    ResponseEntity<List<CommunityResponseDTO>> getCommunities() {
         var communities = communityService.getCommunities();
 
         return ResponseEntity.ok(communities);
     }
 
     @GetMapping("/{communityId}/posts")
-    ResponseEntity<List<Post>> getPostsByCommunity(@PathVariable String communityId) {
+    ResponseEntity<List<PostResponseDTO>> getPostsByCommunity(@PathVariable String communityId) {
         var posts = postService.getPostsByCommunityAndStatus(communityId, PostStatus.PUBLISHED);
 
         return ResponseEntity.ok(posts);
     }
 
     @PostMapping("/{communityId}/posts")
-    ResponseEntity<Post> createCommunityPost(@RequestBody CreatePostDTO post, @PathVariable String communityId) {
+    ResponseEntity<PostResponseDTO> createCommunityPost(@RequestBody CreatePostDTO post, @PathVariable String communityId) {
         var createdPost = postService.createPost(post, communityId);
 
         return ResponseEntity.ok(createdPost);
     }
 
     @PutMapping("/{communityId}")
-    ResponseEntity<Community> editCommunity(@PathVariable String communityId, @RequestBody CommunityDTO community) {
+    ResponseEntity<CommunityResponseDTO> editCommunity(@PathVariable String communityId, @RequestBody CommunityDTO community) {
         var editedCommunity = communityService.editCommunity(communityId, community);
 
         return ResponseEntity.ok(editedCommunity);
     }
 
     @PostMapping("/{communityId}/members")
-    ResponseEntity<Community> addMember(@PathVariable String communityId, @RequestBody UserIdDTO dto) {
+    ResponseEntity<CommunityResponseDTO> addMember(@PathVariable String communityId, @RequestBody UserIdDTO dto) {
         var community = communityService.addMember(communityId, dto.getUserId());
 
         return ResponseEntity.ok(community);
     }
 
     @DeleteMapping("/{communityId}/members/{userId}")
-    ResponseEntity<Community> removeMember(@PathVariable String communityId, @PathVariable String userId) {
+    ResponseEntity<CommunityResponseDTO> removeMember(@PathVariable String communityId, @PathVariable String userId) {
         var community = communityService.removeMember(communityId, userId);
 
         return ResponseEntity.ok(community);
     }
 
     @DeleteMapping("/{communityId}/pendingMembers/{userId}")
-    ResponseEntity<Community> rejectMember(@PathVariable String communityId, @PathVariable String userId) {
+    ResponseEntity<CommunityResponseDTO> rejectMember(@PathVariable String communityId, @PathVariable String userId) {
         communityService.rejectMember(communityId, userId);
 
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/{communityId}/pendingMembers")
-    ResponseEntity<Community> requestMembership(@PathVariable String communityId) {
+    ResponseEntity<CommunityResponseDTO> requestMembership(@PathVariable String communityId) {
         communityService.requestMembership(communityId);
 
         return ResponseEntity.ok().build();
     }
 
     @GetMapping("/communities/me")
-    ResponseEntity<List<Community>> getMyCommunities() {
+    ResponseEntity<List<CommunityResponseDTO>> getMyCommunities() {
         var communities = communityService.getMyCommunities();
 
         return ResponseEntity.ok(communities);
     }
 
     @GetMapping("/communities/pending/me")
-    ResponseEntity<List<Community>> getMyPendingCommunities() {
+    ResponseEntity<List<CommunityResponseDTO>> getMyPendingCommunities() {
         var communities = communityService.getMyPendingCommunities();
 
         return ResponseEntity.ok(communities);
