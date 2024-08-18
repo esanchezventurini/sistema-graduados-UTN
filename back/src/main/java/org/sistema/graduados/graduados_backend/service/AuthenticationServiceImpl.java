@@ -1,5 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import org.sistema.graduados.graduados_backend.configuration.JwtService;
+import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.login.LoginUserDTO;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;

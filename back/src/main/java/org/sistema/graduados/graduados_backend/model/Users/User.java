@@ -10,6 +10,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -74,6 +75,18 @@ public class User implements UserDetails {
         this.livesAbroad = livesAbroad;
         this.educationalHistories = educationalHistories;
         this.workHistories = workHistories;
+        this.admin= false;
+        this.validated= false;
+    }
+
+    public User(String firstName, String lastName, String picture, String email, String userLinkedInId) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.picture = picture;
+        this.email = email;
+        this.userLinkedInId = userLinkedInId;
+        this.educationalHistories = new ArrayList<>();
+        this.workHistories = new ArrayList<>();
         this.admin= false;
         this.validated= false;
     }
