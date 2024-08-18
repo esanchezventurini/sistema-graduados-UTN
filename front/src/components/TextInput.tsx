@@ -25,6 +25,7 @@ const CustomInput = ({ className, errorText, iconButtons = [], ...restOfProps }:
                     <InputAdornment position="end">
                         {iconButtons.map((iconButton) => (
                             <IconButton
+                                key={`button-${iconButton.icon?.toString()}`}
                                 className="text-primary"
                                 onClick={iconButton.action}
                             >
