@@ -10,7 +10,6 @@ import CustomButton from '../components/Button'
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings'
 import BarChartIcon from '@mui/icons-material/BarChart'
 import PendingActionsIcon from '@mui/icons-material/PendingActions'
-import { useEffect, useState } from 'react'
 import { isAdmin, isRootAdmin } from '../helpers/utils'
 
 const userTabs: Tab[] = [
@@ -78,7 +77,6 @@ export interface Tab {
 
 const Sidebar = () => {
     const navigate = useNavigate()
-    const [tabs, setTabs] = useState<Tab[]>([])
     const { pathname } = useLocation()
     const hiddenAt = [
         'login',
