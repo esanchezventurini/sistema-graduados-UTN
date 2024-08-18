@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
+import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.resetPassword.CheckResetPasswordDTO;
 import org.sistema.graduados.graduados_backend.dto.resetPassword.UpdatePasswordDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.PasswordResetTokenService;
@@ -50,11 +51,10 @@ public class PasswordRecoverController {
     }
 
     @PostMapping("/activateUser")
-    ResponseEntity<String> createUser(@RequestParam String token) {
+    ResponseEntity<LoginResponseDTO> createUser(@RequestParam String token) {
         String email = tokenServiceUser.obtainEmail(token);
-        userService.updateValidation(email);
+        var response = userService.updateValidation(email);
         tokenServiceUser.invalidateToken(email, token);
-        return ResponseEntity.ok("User created successfully.");
+        return ResponseEntity.ok(response);
     }
-
 }

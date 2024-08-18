@@ -1,8 +1,10 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
+import org.sistema.graduados.graduados_backend.configuration.JwtService;
 import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
+import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
@@ -10,6 +12,8 @@ import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.Verify
 import org.sistema.graduados.graduados_backend.model.Country;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.service.interfaces.AuthenticationService;
+import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
@@ -27,11 +31,14 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final ModelMapper mapper;
     private final PasswordEncoder passwordEncoder;
+    private final LoginResponseFactory loginResponseFactory;
 
     @Autowired
     public UserServiceImpl(UserRepository userRepository,
-                           PasswordEncoder passwordEncoder) {
+                           PasswordEncoder passwordEncoder,
+                           LoginResponseFactory loginResponseFactory) {
         this.userRepository = userRepository;
+        this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
         this.passwordEncoder = passwordEncoder;
     }
@@ -158,10 +165,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updateValidation(String email) {
+    public LoginResponseDTO updateValidation(String email) {
         var user = userRepository.findByEmail(email).orElseThrow();
         user.setValidated(true);
         userRepository.save(user);
+        return loginResponseFactory.createLoginResponse(user);
     }
 
     @Override

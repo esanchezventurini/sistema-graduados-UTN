@@ -20,7 +20,10 @@ import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.Users.UserLinkedInProfile;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.service.interfaces.AuthenticationService;
+import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
+import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -29,12 +32,12 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
     private final UserRepository userRepository;
     private final ModelMapper mapper;
     private final Logger logger;
-    private final JwtService jwtService;
+    private final LoginResponseFactory loginResponseFactory;
 
     @Autowired
-    public UserLinkedInServiceImpl(UserRepository userRepository, JwtService jwtService) {
+    public UserLinkedInServiceImpl(UserRepository userRepository, LoginResponseFactory loginResponseFactory) {
         this.userRepository = userRepository;
-        this.jwtService = jwtService;
+        this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
         this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
     }
@@ -67,14 +70,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                         userProfile.getFamilyName(),
                         userProfile.getPicture(),
                         userProfile.getEmail(),
-                        null,
-                        userProfile.getUserId(),
-                        null,
-                        null,
-                        null,
-                        null,
-                        new ArrayList<>(),
-                        new ArrayList<>());
+                        userProfile.getUserId());
                 user.setValidated(true);
                 user = userRepository.insert(user);
             }
@@ -82,10 +78,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
 
         response.setIsNewUser(!user.isRegisterComplete());
 
-        String jwtToken = jwtService.generateToken(user);
-
-        var loginResponse = new LoginResponseDTO(jwtToken, jwtService.getExpirationTime(),
-                user.getPicture(), user.getFullName(),user.isValidated());
+        var loginResponse = loginResponseFactory.createLoginResponse(user);
 
         var userResponseDto = mapper.map(user, UserResponseDTO.class);
 
