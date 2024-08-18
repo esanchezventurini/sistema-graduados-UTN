@@ -5,10 +5,13 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.CreateUserT
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.ValidateUserTokenService;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
 
+import javax.security.auth.login.CredentialExpiredException;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -45,7 +48,7 @@ public class ValidateUserTokenServiceImpl implements ValidateUserTokenService {
     }
 
     public boolean validateToken(String email, String token) {
-        Optional<ValidateUserToken> resetToken = tokenRepository.findFirstByOrderByExpiryDateDesc(email);
+        Optional<ValidateUserToken> resetToken = tokenRepository.findFirstByEmailOrderByExpiryDateDesc(email);
         return resetToken.isPresent()
                 && resetToken.get().getToken().equals(token)
                 && !resetToken.get().wasAlreadyUsed()
@@ -69,6 +72,23 @@ public class ValidateUserTokenServiceImpl implements ValidateUserTokenService {
     @Override
     public String obtainEmail(String token) {
         Optional<ValidateUserToken> resetToken = tokenRepository.findFirstByTokenOrderByExpiryDateDesc(token);
-        return resetToken.map(ValidateUserToken::getEmail).orElse(null);
+
+        var resetTokenFound = resendMailIfTokenExpired(resetToken);
+
+        return resetTokenFound.getEmail();
+    }
+
+    @Override
+    public ValidateUserToken resendMailIfTokenExpired(Optional<ValidateUserToken> resetToken) {
+        if(resetToken.isEmpty()){
+            throw new NoSuchElementException("Token not found");
+        }
+
+        if(!resetToken.get().getExpiryDate().isAfter(LocalDateTime.now())) {
+            createUserValidationToken(resetToken.get().getEmail());
+            throw new BadCredentialsException("Token expired");
+        }
+
+        return resetToken.get();
     }
 }
