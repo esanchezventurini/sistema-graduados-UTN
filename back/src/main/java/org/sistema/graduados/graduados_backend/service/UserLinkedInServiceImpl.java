@@ -40,7 +40,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
     }
 
     public UserLinkedInResponseDTO getLinkedInUser(String code) {
-        String redirectUri = "http://localhost:3000/login";
+        String redirectUri = "http://localhost:3000/activateLinkedinUser";
         String clientId = System.getenv("LINKEDIN_CLIENT_ID");
         String clientSecret = System.getenv("LINKEDIN_CLIENT_SECRET");
 
