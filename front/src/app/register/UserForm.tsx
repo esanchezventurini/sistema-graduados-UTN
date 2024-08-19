@@ -22,6 +22,8 @@ import UserService from '../../services/UserService'
 import dayjs from 'dayjs'
 import 'react-phone-input-2/lib/style.css'
 import CustomPhoneInput from '../../components/PhoneInput'
+import useSignIn from 'react-auth-kit/hooks/useSignIn'
+import { AuthenticatedUserData } from '../../models/auth'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -42,6 +44,7 @@ const UserForm = ({ linkedInUser }: Props) => {
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
     const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
         useContext(RegisterContext)
+    const signIn = useSignIn()
 
     useEffect(() => {
         if (linkedInUser) {
@@ -97,9 +100,10 @@ const UserForm = ({ linkedInUser }: Props) => {
                 professionalInfo,
                 educationalInfo,
             } as TRegisterFullInfo)
-            localStorage.removeItem('linkedinToken')
         }
         setPending(false)
+
+        const userData = response.data
 
         if (response.status !== 200) {
             enqueueSnackbar('Error en la solicitud.', {
@@ -114,6 +118,19 @@ const UserForm = ({ linkedInUser }: Props) => {
                     autoHideDuration: 6000,
                 },
             )
+
+            if (linkedInUser) {
+                signIn({
+                    auth: { token: localStorage.getItem('linkedinToken') ?? '', type: 'Bearer' },
+                    userState: {
+                        picture: userData.picture,
+                        fullName: userData.firstName + ' ' + userData.lastName,
+                    } as AuthenticatedUserData,
+                })
+                localStorage.removeItem('linkedinToken')
+                navigate(AppRoutes.home)
+            }
+
             navigate(AppRoutes.login)
         }
     }

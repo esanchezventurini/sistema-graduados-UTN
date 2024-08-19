@@ -85,6 +85,7 @@ const Sidebar = () => {
         'recovery-code',
         'new-password',
         'activateUser',
+        'activateLinkedinUser',
     ]
 
     const showSidebar = () => {
