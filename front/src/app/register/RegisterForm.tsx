@@ -143,7 +143,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     <CustomDropdown
                         label="Tipo de Documento"
                         name="documentType"
-                        data={['DNI', 'PASSPORT', 'Libreta Cívica']}
+                        data={['DNI', 'Pasaporte', 'Libreta Cívica']}
                         value={registerInfo.documentType}
                         onChange={(e) => handleOnChange(e)}
                     />
