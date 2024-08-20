@@ -1,16 +1,13 @@
-import CustomButton from '../../../components/Button'
-import { useNavigate } from 'react-router-dom'
-import LinkedInIcon from '@mui/icons-material/LinkedIn'
+import { CircularProgress } from '@mui/material'
 import { useCallback, useEffect } from 'react'
-import { AppRoutes } from '../../../helpers/routes'
+import LinkedInService from '../../services/LinkedInService'
+import { AuthenticatedUserData, LinkedInLoginResponse } from '../../models/auth'
+import { AppRoutes } from '../../helpers/routes'
+import { useNavigate } from 'react-router-dom'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import { useSnackbar } from 'notistack'
-import LinkedInService from '../../../services/LinkedInService'
-import { AuthenticatedUserData, LinkedInLoginResponse } from '../../../models/auth'
 
-const linkedinOAuthURL = `${process.env.REACT_APP_LINKEDIN_OAUTH_URL}?response_type=code&client_id=${process.env.REACT_APP_LINKEDIN_CLIENT_ID}&redirect_uri=${encodeURIComponent(process.env.REACT_APP_LOGIN_URL as string)}&scope=openid profile email`
-
-const LinkedInOAuth = () => {
+const ActivateLikedinUserPage = () => {
     const navigate = useNavigate()
     const signIn = useSignIn()
     const { enqueueSnackbar } = useSnackbar()
@@ -40,7 +37,7 @@ const LinkedInOAuth = () => {
                     variant: 'error',
                     autoHideDuration: 6000,
                 })
-                navigate(AppRoutes.home)
+                navigate(AppRoutes.login)
             }
         },
         [navigate, signIn, enqueueSnackbar],
@@ -57,20 +54,12 @@ const LinkedInOAuth = () => {
         handleLinkedInCallback()
     }, [handleLinkedInCallback])
 
-    const handleNavigate = () => {
-        window.location.href = linkedinOAuthURL
-    }
-
     return (
-        <div>
-            <CustomButton
-                text="Ingresar con LinkedIn"
-                onClick={handleNavigate}
-                className="w-full mt-2 bg-linkedin hover:bg-hoverLinkedin"
-                startIcon={<LinkedInIcon sx={{ width: '1.5rem', height: '1.5rem' }} />}
-            />
+        <div className="flex flex-col justify-center items-center w-full h-full gap-16">
+            <span className="text-2xl">Sincronizando con LinkedIn...</span>
+            <CircularProgress size={128} />
         </div>
     )
 }
 
-export default LinkedInOAuth
+export default ActivateLikedinUserPage

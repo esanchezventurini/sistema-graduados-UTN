@@ -22,6 +22,7 @@ const Navbar = () => {
         'recovery-code',
         'new-password',
         'activateUser',
+        'activateLinkedinUser',
     ]
     const userData: AuthenticatedUserData | null = useAuthUser()
 
