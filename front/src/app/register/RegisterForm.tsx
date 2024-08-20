@@ -46,7 +46,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
     }
 
     const handleButtonDisabled = () => {
-        if (linkedInUser) return registerInfo.email === '' || registerInfo.dni === '' || pending
+        if (linkedInUser) return registerInfo.email === '' || registerInfo.documentValue === '' || pending
         return Object.values(registerInfo).some((x) => x === '') || pending
     }
 
@@ -72,7 +72,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     ? ''
                     : 'Las contraseñas no coinciden.',
             dni:
-                registerInfo.dni.length < 8 || registerInfo.dni.length > 8
+                registerInfo.documentValue.length < 8 || registerInfo.documentValue.length > 8
                     ? 'El DNI debe estar compuesto únicamente por 8 caracteres numéricos'
                     : '',
             documentType:
@@ -143,16 +143,16 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     <CustomDropdown
                         label="Tipo de Documento"
                         name="documentType"
-                        data={['DNI', 'Cédula de Identidad', 'Libreta Cívica']}
+                        data={['DNI', 'PASSPORT', 'Libreta Cívica']}
                         value={registerInfo.documentType}
                         onChange={(e) => handleOnChange(e)}
                     />
                     <CustomInput
                         type="text"
                         label="Número de Documento"
-                        placeholder="Ingrese su DNI"
-                        name="dni"
-                        value={registerInfo.dni}
+                        placeholder="Ingrese su Número de Docuemtno"
+                        name="documentValue"
+                        value={registerInfo.documentValue}
                         onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                         errorText={errors.dni}
                     />

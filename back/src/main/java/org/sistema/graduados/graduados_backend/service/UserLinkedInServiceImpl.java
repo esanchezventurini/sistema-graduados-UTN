@@ -5,7 +5,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.Optional;
 import java.util.logging.Logger;
 
@@ -13,17 +12,13 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.modelmapper.ModelMapper;
-import org.sistema.graduados.graduados_backend.configuration.JwtService;
-import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.linkedIn.UserLinkedInResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.Users.UserLinkedInProfile;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
-import org.sistema.graduados.graduados_backend.service.interfaces.AuthenticationService;
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
-import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -71,7 +66,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                         userProfile.getPicture(),
                         userProfile.getEmail(),
                         userProfile.getUserId());
-                user.setValidated(true);
+                user.setValidatedMail(true);
                 user = userRepository.insert(user);
             }
         }

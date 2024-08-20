@@ -63,7 +63,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
         setPending(true)
         const response = await new AuthService().verifyExistence({
             email: info.email,
-            dni: 'dni',
+            documentValue: 'dni',
         } as TRegisterInfo)
 
         if (response.status !== 200) {

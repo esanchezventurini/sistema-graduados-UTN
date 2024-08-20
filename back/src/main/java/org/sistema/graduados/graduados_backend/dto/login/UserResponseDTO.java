@@ -19,7 +19,9 @@ public class UserResponseDTO {
 
     private String email;
 
-    private String dni;
+    private String  documentType;
+
+    private String documentValue;
 
     private Boolean admin;
 
@@ -131,12 +133,20 @@ public class UserResponseDTO {
         this.workHistories = workHistories;
     }
 
-    public String getDni() {
-        return dni;
+    public String getDocumentType() {
+        return documentType;
     }
 
-    public void setDni(String dni) {
-        this.dni = dni;
+    public void setDocumentType(String documentType) {
+        this.documentType = documentType;
+    }
+
+    public String getDocumentValue() {
+        return documentValue;
+    }
+
+    public void setDocumentValue(String documentValue) {
+        this.documentValue = documentValue;
     }
 
     public boolean isAdmin() {

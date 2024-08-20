@@ -3,6 +3,7 @@ package org.sistema.graduados.graduados_backend.controller;
 import jakarta.validation.Valid;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -56,5 +57,10 @@ public class UserController {
     @PostMapping("/prueba")
     ResponseEntity<String> prueba() {
         return ResponseEntity.ok("Funciona bien");
+    }
+
+    @PostMapping("/validateDocumentIdentifier")
+    ResponseEntity<Boolean> validateDocumentIdentifier(@RequestParam String documentType, @RequestParam String documentValue) {
+        return ResponseEntity.ok(userService.validateDocumentIdentifier(DocumentType.valueOf(documentType), documentValue));
     }
 }

@@ -22,7 +22,8 @@ class AuthService {
     verifyExistence = async (info: TRegisterInfo) => {
         const params = new URLSearchParams({
             email: info.email,
-            dni: info.dni,
+            documentType: info.documentType,
+            documentValue: info.documentValue,
         })
         return fetchApi(`${baseUrl}${ApiRoutes.auth.verifyExistence}?${params.toString()}`, {
             method: 'GET',

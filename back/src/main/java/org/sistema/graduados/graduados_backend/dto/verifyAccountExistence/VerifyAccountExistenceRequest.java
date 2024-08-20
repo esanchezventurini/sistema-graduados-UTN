@@ -2,7 +2,7 @@ package org.sistema.graduados.graduados_backend.dto.verifyAccountExistence;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+
 
 public class VerifyAccountExistenceRequest {
     @Email
@@ -10,8 +10,10 @@ public class VerifyAccountExistenceRequest {
     private String email;
 
     @NotBlank
-    @Size(min = 8, max = 8)
-    private String dni;
+    private String documentType;
+
+    @NotBlank
+    private String documentValue;
 
     public @Email @NotBlank String getEmail() {
         return email;
@@ -21,12 +23,20 @@ public class VerifyAccountExistenceRequest {
         this.email = email;
     }
 
-    public @NotBlank @Size(min = 8, max = 8) String getDni() {
-        return dni;
+    public @NotBlank String getDocumentType() {
+        return documentType;
     }
 
-    public void setDni(@NotBlank @Size(min = 8, max = 8) String dni) {
-        this.dni = dni;
+    public void setDocumentType(@NotBlank String documentType) {
+        this.documentType = documentType;
+    }
+
+    public @NotBlank String getDocumentValue() {
+        return documentValue;
+    }
+
+    public void setDocumentValue(@NotBlank String documentValue) {
+        this.documentValue = documentValue;
     }
 }
 

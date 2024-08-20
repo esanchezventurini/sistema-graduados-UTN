@@ -22,6 +22,6 @@ public class LoginResponseFactoryImpl implements LoginResponseFactory {
                 jwtService.getExpirationTime(),
                 authenticatedUser.getPicture(),
                 authenticatedUser.getFullName(),
-                authenticatedUser.isValidated());
+                authenticatedUser.isValidatedMail());
     }
 }
