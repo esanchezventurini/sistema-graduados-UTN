@@ -53,7 +53,7 @@ const LoginPage = () => {
         if (response.status === 200) {
             const userData = response.data as LoginResponse
             if (!userData.validated) {
-                enqueueSnackbar('Usuario no validado. Revisa Tu Correo', {
+                enqueueSnackbar('Usuario no validado. Revise su correo', {
                     variant: 'warning',
                     autoHideDuration: 6000,
                 })
@@ -73,12 +73,17 @@ const LoginPage = () => {
                     navigate(AppRoutes.home)
                 }
             }
+        } else if (response.status === 401 && response.data.errorCode === 2) {
+            enqueueSnackbar('Usuario no validado. Revise su correo', {
+                variant: 'warning',
+                autoHideDuration: 6000,
+            })
         } else if (response.status === 401) {
             enqueueSnackbar('Usuario o contraseña incorrectos', {
                 variant: 'warning',
                 autoHideDuration: 6000,
             })
-        } else if (response.status === 403) {
+        }else if (response.status === 403) {
             enqueueSnackbar(`Problema de sesión: ${response.statusText}`, {
                 variant: 'error',
                 autoHideDuration: 6000,
@@ -101,6 +106,17 @@ const LoginPage = () => {
     useEffect(() => {
         if (isAuthenticated) navigate(AppRoutes.home)
         window.addEventListener('keydown', enterPress)
+
+        var error = localStorage.getItem('error')
+
+        if(error === '1') {
+            enqueueSnackbar('El link de activación ha expirado. Se ha enviado uno nuevo a su correo.', {
+                variant: 'warning',
+                autoHideDuration: 6000,
+            })
+            //localStorage.removeItem('error')
+        }
+
         return () => window.removeEventListener('keydown', enterPress)
     }, [isAuthenticated, enterPress, navigate])
 

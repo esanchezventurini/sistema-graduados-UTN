@@ -6,6 +6,7 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.UserReposit
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.ValidateUserTokenService;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.CredentialsExpiredException;
 import org.springframework.stereotype.Service;
 
 import javax.security.auth.login.CredentialExpiredException;
@@ -86,7 +87,7 @@ public class ValidateUserTokenServiceImpl implements ValidateUserTokenService {
 
         if(!resetToken.get().getExpiryDate().isAfter(LocalDateTime.now())) {
             createUserValidationToken(resetToken.get().getEmail());
-            throw new BadCredentialsException("Token expired");
+            throw new CredentialsExpiredException("Token expired");
         }
 
         return resetToken.get();

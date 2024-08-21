@@ -39,7 +39,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         var user = userRepository.findByEmail(loginUserDTO.getEmail())
                 .orElseThrow();
 
-        if(!user.isValidated()){
+        if(!user.isValidatedMail()){
             var resetToken = tokenRepository.findFirstByEmailOrderByExpiryDateDesc(user.getEmail());
             validateUserTokenService.resendMailIfTokenExpired(resetToken);
         }

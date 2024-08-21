@@ -26,6 +26,10 @@ const ActivateUserPage = () => {
                         } as AuthenticatedUserData,
                     })
                     navigate(AppRoutes.home)
+                } else if(response.status === 401) {
+                    localStorage.setItem('error', '1')
+
+                    navigate(AppRoutes.home)
                 } else {
                     enqueueSnackbar(response.statusText, {
                         variant: 'error',
