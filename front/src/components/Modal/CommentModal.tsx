@@ -174,28 +174,19 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
                                         value={editableComment}
                                         onChange={(e) => setEditableComment(e.target.value)}
                                         className="bg:primary"
-                                        InputProps={{
-                                            endAdornment: (
-                                                <InputAdornment position="end">
-                                                    <IconButton
-                                                        className="text-primary"
-                                                        onClick={() => {
-                                                            setEditable(false)
-                                                            setSelectedComment('')
-                                                        }}
-                                                    >
-                                                        <ClearIcon />
-                                                    </IconButton>
-                                                    <IconButton
-                                                        onClick={handleEditComment}
-                                                        edge="end"
-                                                        className="text-primary"
-                                                    >
-                                                        <SendIcon />
-                                                    </IconButton>
-                                                </InputAdornment>
-                                            ),
-                                        }}
+                                        iconButtons={[
+                                            {
+                                                icon: <ClearIcon />,
+                                                action: () => {
+                                                    setEditable(false)
+                                                    setSelectedComment('')
+                                                },
+                                            },
+                                            {
+                                                icon: <SendIcon />,
+                                                action: handleEditComment,
+                                            },
+                                        ]}
                                     />
                                 ) : (
                                     <span className="p-2">{comment.content}</span>

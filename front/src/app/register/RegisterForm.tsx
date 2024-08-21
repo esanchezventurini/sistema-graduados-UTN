@@ -13,6 +13,8 @@ import { UserDTO } from '../../models/users'
 import { Tooltip } from 'react-tooltip'
 import { PasswordTooltip } from '../../components/Tooltip'
 import CustomDropdown from '../../components/Dropdown'
+import VisibilityIcon from '@mui/icons-material/Visibility'
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 
 const DEFAULT_ERRORS = {
     email: '',
@@ -30,6 +32,10 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
     const [pending, setPending] = useState<boolean>(false)
     const [errors, setErrors] = useState(DEFAULT_ERRORS)
     const { registerInfo, saveInfo } = useContext(RegisterContext)
+    const [show, setShow] = useState<{ password: boolean; repeteadPassword: boolean }>({
+        password: false,
+        repeteadPassword: false,
+    })
     const { enqueueSnackbar } = useSnackbar()
 
     const handleOnChange = (
@@ -40,7 +46,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
     }
 
     const handleButtonDisabled = () => {
-        if (linkedInUser) return registerInfo.email === '' || registerInfo.dni === '' || pending
+        if (linkedInUser) return registerInfo.email === '' || registerInfo.documentValue === '' || pending
         return Object.values(registerInfo).some((x) => x === '') || pending
     }
 
@@ -66,7 +72,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     ? ''
                     : 'Las contraseñas no coinciden.',
             dni:
-                registerInfo.dni.length < 8 || registerInfo.dni.length > 8
+                registerInfo.documentValue.length < 8 || registerInfo.documentValue.length > 8
                     ? 'El DNI debe estar compuesto únicamente por 8 caracteres numéricos'
                     : '',
             documentType:
@@ -137,22 +143,22 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     <CustomDropdown
                         label="Tipo de Documento"
                         name="documentType"
-                        data={['DNI', 'Cédula de Identidad', 'Libreta Cívica']}
+                        data={['DNI', 'Pasaporte', 'Libreta Cívica']}
                         value={registerInfo.documentType}
                         onChange={(e) => handleOnChange(e)}
                     />
                     <CustomInput
                         type="text"
                         label="Número de Documento"
-                        placeholder="Ingrese su DNI"
-                        name="dni"
-                        value={registerInfo.dni}
+                        placeholder="Ingrese su Número de Docuemtno"
+                        name="documentValue"
+                        value={registerInfo.documentValue}
                         onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                         errorText={errors.dni}
                     />
                     {!linkedInUser && (
                         <CustomInput
-                            type="password"
+                            type={show.password ? 'text' : 'password'}
                             label="Contraseña"
                             placeholder="Ingrese su contraseña"
                             name="password"
@@ -160,11 +166,22 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                             onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                             errorText={errors.password}
                             className="tooltip"
+                            iconButtons={[
+                                {
+                                    icon: show.password ? (
+                                        <VisibilityIcon />
+                                    ) : (
+                                        <VisibilityOffIcon />
+                                    ),
+                                    action: () =>
+                                        setShow((prev) => ({ ...prev, password: !prev.password })),
+                                },
+                            ]}
                         />
                     )}
                     {!linkedInUser && (
                         <CustomInput
-                            type="password"
+                            type={show.repeteadPassword ? 'text' : 'password'}
                             label="Repetir contraseña"
                             placeholder="Repita su contraseña"
                             name="repeatPassword"
@@ -172,6 +189,20 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                             onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                             errorText={errors.repeatPassword}
                             className="tooltip"
+                            iconButtons={[
+                                {
+                                    icon: show.repeteadPassword ? (
+                                        <VisibilityIcon />
+                                    ) : (
+                                        <VisibilityOffIcon />
+                                    ),
+                                    action: () =>
+                                        setShow((prev) => ({
+                                            ...prev,
+                                            repeteadPassword: !prev.repeteadPassword,
+                                        })),
+                                },
+                            ]}
                         />
                     )}
                 </div>

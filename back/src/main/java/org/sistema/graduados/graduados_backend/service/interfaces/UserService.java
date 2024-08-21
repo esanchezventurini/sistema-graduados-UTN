@@ -7,6 +7,8 @@ import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
+import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
+import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +22,7 @@ public interface UserService {
     UserResponseDTO getUserById(String userId);
     UserResponseDTO createUser(RegisterUserDTO userCreateDTO);
     void updatePassword(String email, String newPassword);
-    VerifyAccountExistenceResponse verifyExistence(String email, String dni);
+    VerifyAccountExistenceResponse verifyExistence(String email, DocumentIdentifier documentIdentifier);
     boolean currentUserIsAdmin();
     User findById(String userId);
     UserResponseDTO updateUser(UpdateUserDTO userDTO);
@@ -28,4 +30,5 @@ public interface UserService {
     List<AdminUserResponseDTO> getAdminUsers();
     AdminUserResponseDTO createAdminUser(CreateAdminUserDTO adminUserDTO);
     void deleteAdminUser(String userId);
+    Boolean validateDocumentIdentifier(DocumentType type, String valueDoc);
 }

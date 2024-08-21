@@ -30,7 +30,9 @@ public class User implements UserDetails {
 
     private String password;
 
-    private String dni;
+    private DocumentType documentType;
+
+    private String documentValue;
 
     private Boolean admin;
 
@@ -48,7 +50,9 @@ public class User implements UserDetails {
 
     private List<WorkHistory> workHistories;
 
-    private boolean validated;
+    private boolean validatedMail;
+
+    private boolean validatedDocumentIdentifier;
 
     public User() {}
 
@@ -60,14 +64,16 @@ public class User implements UserDetails {
         this.admin = admin;
     }
 
-    public User(String firstName, String lastName, String picture, String email, String dni,
-                String userLinkedInId,LocalDate dateOfBirth, String phone, Country nationality, Boolean livesAbroad,
-                List<EducationalHistory> educationalHistories, List<WorkHistory> workHistories) {
+    public User(String firstName, String lastName, String picture, String email,DocumentType documentType,
+                String documentValue,String userLinkedInId,LocalDate dateOfBirth, String phone,
+                Country nationality, Boolean livesAbroad,List<EducationalHistory> educationalHistories,
+                List<WorkHistory> workHistories) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
         this.email = email;
-        this.dni = dni;
+       this.documentType=documentType;
+       this.documentValue=documentValue;
         this.userLinkedInId = userLinkedInId;
         this.dateOfBirth = dateOfBirth;
         this.phone = phone;
@@ -76,7 +82,8 @@ public class User implements UserDetails {
         this.educationalHistories = educationalHistories;
         this.workHistories = workHistories;
         this.admin= false;
-        this.validated= false;
+        this.validatedMail = false;
+        this.validatedDocumentIdentifier=false;
     }
 
     public User(String firstName, String lastName, String picture, String email, String userLinkedInId) {
@@ -88,14 +95,14 @@ public class User implements UserDetails {
         this.educationalHistories = new ArrayList<>();
         this.workHistories = new ArrayList<>();
         this.admin= false;
-        this.validated= false;
+        this.validatedMail = false;
     }
 
     public Boolean isRegisterComplete() {
         var firstNameOk = firstName != null && !firstName.trim().isEmpty();
         var lastNameOk = lastName != null && !lastName.trim().isEmpty();
         var emailOk = email != null && !email.trim().isEmpty();
-        var dniOk = dni != null && !dni.trim().isEmpty();
+        var dniOk = documentType != null && documentValue != null && !documentValue.trim().isEmpty();
         var phoneOk = phone != null && !phone.trim().isEmpty();
 
         return firstNameOk && lastNameOk && emailOk && dniOk && phoneOk && dateOfBirth != null && nationality != null
@@ -240,12 +247,20 @@ public class User implements UserDetails {
         return firstName + " " + lastName;
     }
 
-    public String getDni() {
-        return dni;
+    public DocumentType getDocumentType() {
+        return documentType;
     }
 
-    public void setDni(String dni) {
-        this.dni = dni;
+    public void setDocumentType(DocumentType documentType) {
+        this.documentType = documentType;
+    }
+
+    public String getDocumentValue() {
+        return documentValue;
+    }
+
+    public void setDocumentValue(String documentValue) {
+        this.documentValue = documentValue;
     }
 
     public Boolean getAdmin() {
@@ -256,11 +271,19 @@ public class User implements UserDetails {
         this.admin = admin;
     }
 
-    public boolean isValidated() {
-        return validated;
+    public boolean isValidatedMail() {
+        return validatedMail;
     }
 
-    public void setValidated(boolean validated) {
-        this.validated = validated;
+    public void setValidatedMail(boolean validatedMail) {
+        this.validatedMail = validatedMail;
+    }
+
+    public boolean isValidatedDocumentIdentifier() {
+        return validatedDocumentIdentifier;
+    }
+
+    public void setValidatedDocumentIdentifier(boolean validatedDocumentIdentifier) {
+        this.validatedDocumentIdentifier = validatedDocumentIdentifier;
     }
 }

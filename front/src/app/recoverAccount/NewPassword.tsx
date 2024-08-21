@@ -11,6 +11,8 @@ import RecoverPasswordService from '../../services/RecoverPasswordService'
 import useRecoverPassword from '../../hooks/useRecoverPassword'
 import { Tooltip } from 'react-tooltip'
 import { PasswordTooltip } from '../../components/Tooltip'
+import VisibilityIcon from '@mui/icons-material/Visibility'
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 
 interface FormInterface {
     newPassword: string
@@ -28,6 +30,10 @@ const NewPassword = () => {
     const navigate = useNavigate()
     const { enqueueSnackbar } = useSnackbar()
     const { email, code } = useRecoverPassword()
+    const [show, setShow] = useState<{ password: boolean; confirmedPassword: boolean }>({
+        password: false,
+        confirmedPassword: false,
+    })
 
     const validateInfo = () => {
         const newErrors = {
@@ -92,7 +98,7 @@ const NewPassword = () => {
                 <Divider />
                 <div className="flex flex-col gap-6 mt-4">
                     <CustomInput
-                        type="password"
+                        type={show.password ? 'text' : 'password'}
                         label="Nueva Contraseña"
                         placeholder="Ingresa una nueva contraseña"
                         name="newPassword"
@@ -101,9 +107,19 @@ const NewPassword = () => {
                         errorText={errors.newPassword}
                         error={errors.newPassword !== ''}
                         className="tooltip"
+                        iconButtons={[
+                            {
+                                icon: show.password ? <VisibilityIcon /> : <VisibilityOffIcon />,
+                                action: () =>
+                                    setShow((prev) => ({
+                                        ...prev,
+                                        password: !prev.password,
+                                    })),
+                            },
+                        ]}
                     />
                     <CustomInput
-                        type="password"
+                        type={show.confirmedPassword ? 'text' : 'password'}
                         label="Confirmar Contraseña"
                         placeholder="Confirma la nueva contraseña"
                         name="confirmedPassword"
@@ -112,6 +128,20 @@ const NewPassword = () => {
                         errorText={errors.confirmedPassword}
                         error={errors.confirmedPassword !== ''}
                         className="tooltip"
+                        iconButtons={[
+                            {
+                                icon: show.confirmedPassword ? (
+                                    <VisibilityIcon />
+                                ) : (
+                                    <VisibilityOffIcon />
+                                ),
+                                action: () =>
+                                    setShow((prev) => ({
+                                        ...prev,
+                                        confirmedPassword: !prev.confirmedPassword,
+                                    })),
+                            },
+                        ]}
                     />
                 </div>
                 <CustomButton

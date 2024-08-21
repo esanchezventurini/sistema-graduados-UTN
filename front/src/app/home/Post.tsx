@@ -17,31 +17,28 @@ import CommentModal from '../../components/Modal/CommentModal'
 import { LikesTooltip } from '../../components/Tooltip'
 import { Tooltip } from 'react-tooltip'
 import LikesModal from '../../components/Modal/LikesModal'
-import CustomButton from '../../components/Button'
-import CancelIcon from '@mui/icons-material/Cancel'
-import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import { FetchResponse } from '../../models/shared'
-import RejectPostModal from '../../components/Modal/RejectPostModal'
+import ClearIcon from '@mui/icons-material/Clear'
 
 interface Props {
     info: PostDTO
-    mutate: boolean
-    setMutate: (arg: boolean) => void
+    mutate?: boolean
+    setMutate?: (arg: boolean) => void
+    handleClose?: () => void
 }
 
 type ActionPost = 'APPROVE' | 'REJECT' | 'DELETE'
 
-const Post = ({ info, mutate, setMutate }: Props) => {
+const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props) => {
     const { enqueueSnackbar } = useSnackbar()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
     const [isCommentPostOpen, setIsCommentPostOpen] = useState<boolean>(false)
     const [isLikesPostOpen, setIsLikesPostOpen] = useState<boolean>(false)
-    const [isAprovePostOpen, setIsAprovePostOpen] = useState<boolean>(false)
-    const [isRejectPostOpen, setIsRejectPostOpen] = useState<boolean>(false)
-    const [isPending, setIsPending] = useState<boolean>(false)
 
-    const isLikedByCurrentUser = info.likes.some((like) => isCurrentUser(like.user))
+    const isLikedByCurrentUser = isAdmin()
+        ? false
+        : info.likes.some((like) => isCurrentUser(like.user))
 
     const handleActionPost = async (action: ActionPost, object?: {}) => {
         let response
@@ -124,33 +121,53 @@ const Post = ({ info, mutate, setMutate }: Props) => {
     return (
         <>
             <div className="flex flex-col gap-4">
+                {handleClose && (
+                    <div className="flex gap-4 justify-between items-center">
+                        <label className="text-secondary font-semibold">{'Detalle'}</label>
+                        <IconButton
+                            className="text-primary"
+                            onClick={handleClose}
+                        >
+                            <ClearIcon />
+                        </IconButton>
+                    </div>
+                )}
                 <div className="flex gap-4 justify-between">
-                    <span className="text-2xl">{info.title}</span>
+                    <span className={`block break-words max-w-full ${!isAdmin() && 'text-2xl'}`}>
+                        {info.title}
+                    </span>
                     {isCurrentUser(info.author) && !isAdmin() && <MenuDropdown options={options} />}
                 </div>
                 {info.image && (
                     <img
                         alt="Post"
                         src={info.image}
+                        className="overflow-y-auto"
                     />
                 )}
                 <div className="flex gap-4 items-center">
                     <div>
                         <AvatarEditor
                             image={info.author.picture}
-                            height={40}
-                            width={40}
+                            height={isAdmin() ? 30 : 40}
+                            width={isAdmin() ? 30 : 40}
                             border={0}
                             className="z-1 rounded-full pointer-events-none"
                         />
                     </div>
                     <div className="flex flex-col">
-                        <span>{info.author.firstName + ' ' + info.author.lastName}</span>
-                        <span className="text-xs">{getDate(info.dateCreated)}</span>
+                        <span className={`${isAdmin() && 'text-sm'}`}>
+                            {info.author.firstName + ' ' + info.author.lastName}
+                        </span>
+                        <span className={`text-${isAdmin() ? '[10px]' : 'xs'}`}>
+                            {getDate(info.dateCreated)}
+                        </span>
                     </div>
                 </div>
-                <span className="block break-words max-w-full overflow-hidden">{info.content}</span>
-                {!isAdmin() ? (
+                <span className={`block break-words max-w-full ${isAdmin() && 'text-xs'}`}>
+                    {info.content}
+                </span>
+                {!isAdmin() && (
                     <div className="flex gap-4">
                         <div className="flex items-center">
                             <IconButton
@@ -178,23 +195,6 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                             </IconButton>
                             <span>{info.comments.length} Comentarios</span>
                         </div>
-                    </div>
-                ) : (
-                    <div className="flex gap-4">
-                        <CustomButton
-                            className="w-full h-[36px]"
-                            text="Aprobar"
-                            startIcon={<CheckCircleIcon />}
-                            onClick={() => setIsAprovePostOpen(true)}
-                            secondary
-                        />
-                        <CustomButton
-                            className="w-full h-[36px]"
-                            text="Rechazar"
-                            startIcon={<CancelIcon />}
-                            onClick={() => setIsRejectPostOpen(true)}
-                            secondary
-                        />
                     </div>
                 )}
             </div>
@@ -239,28 +239,6 @@ const Post = ({ info, mutate, setMutate }: Props) => {
                 <LikesModal
                     likes={info.likes}
                     onClose={() => setIsLikesPostOpen(false)}
-                />
-            </CustomModal>
-            <CustomModal
-                isOpen={isAprovePostOpen}
-                handleClose={() => setIsAprovePostOpen(false)}
-            >
-                <TextModal
-                    title={'Aprobar Publicación'}
-                    content={'¿Estás seguro que deseas aprobar esta publicación?'}
-                    onAction={() => handleActionPost('APPROVE')}
-                    onClose={() => setIsAprovePostOpen(false)}
-                />
-            </CustomModal>
-            <CustomModal
-                isOpen={isRejectPostOpen}
-                handleClose={() => setIsRejectPostOpen(false)}
-            >
-                <RejectPostModal
-                    title={'Rechazar Publicación'}
-                    content={'¿Por qué motivo quieres rechazar esta publicación?'}
-                    onAction={(object) => handleActionPost('REJECT', object)}
-                    onClose={() => setIsRejectPostOpen(false)}
                 />
             </CustomModal>
             {info.likes.length > 0 && (

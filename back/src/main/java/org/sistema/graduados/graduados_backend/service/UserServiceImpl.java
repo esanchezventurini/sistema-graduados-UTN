@@ -1,7 +1,6 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
-import org.sistema.graduados.graduados_backend.configuration.JwtService;
 import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
@@ -9,10 +8,11 @@ import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
-import org.sistema.graduados.graduados_backend.model.Country;
+import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
+import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
-import org.sistema.graduados.graduados_backend.service.interfaces.AuthenticationService;
+import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +22,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -32,15 +31,17 @@ public class UserServiceImpl implements UserService {
     private final ModelMapper mapper;
     private final PasswordEncoder passwordEncoder;
     private final LoginResponseFactory loginResponseFactory;
-
+    private final ValidatedIDRepository validatedIDRepository;
     @Autowired
     public UserServiceImpl(UserRepository userRepository,
                            PasswordEncoder passwordEncoder,
-                           LoginResponseFactory loginResponseFactory) {
+                           LoginResponseFactory loginResponseFactory,
+                           ValidatedIDRepository validatedIDRepository) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
         this.passwordEncoder = passwordEncoder;
+        this.validatedIDRepository = validatedIDRepository;
     }
 
     @Override
@@ -74,16 +75,20 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
 
-        var userExists = verifyExistence(user.getEmail(), user.getDni());
+        var userExists = verifyExistence(user.getEmail(), new DocumentIdentifier(DocumentType.valueOf(userCreateDTO.getDocumentType()),
+                userCreateDTO.getDocumentValue()));
         if (!userExists.getEmailAvailable()) {
             throw new RuntimeException("User already exists");
         }
         if (!userExists.getDniAvailable()) {
-            throw new RuntimeException("An account with this DNI already exists");
+            throw new RuntimeException("An account with this Document already exists");
         }
 
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         user.setAdmin(false);
+        if(validatedIDRepository.existsByTypeAndNumber(user.getDocumentType(),user.getDocumentValue())){
+            user.setValidatedDocumentIdentifier(true);
+        }
         var userCreated = userRepository.save(user);
         return mapper.map(userCreated, UserResponseDTO.class);
     }
@@ -92,18 +97,23 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO updateUser(UpdateUserDTO newInfo) {
         var user = getCurrentUser();
 
-        var userExists = verifyExistence(newInfo.getEmail(), newInfo.getDni());
+        var userExists = verifyExistence(newInfo.getEmail(),
+                new DocumentIdentifier(DocumentType.valueOf(newInfo.getDocumentType()),
+                        newInfo.getDocumentValue()));
         if (!newInfo.getEmail().equals(user.getEmail()) && !userExists.getEmailAvailable()) {
             throw new RuntimeException("There's already an user with that email");
         }
-        if (!newInfo.getDni().equals(user.getDni()) && !userExists.getDniAvailable()) {
-            throw new RuntimeException("There's already an user with that DNI");
+        if (!newInfo.getDocumentType().equals(user.getDocumentType().toString())
+                && !newInfo.getDocumentValue().equals(user.getDocumentValue())
+                && !userExists.getDniAvailable()) {
+            throw new RuntimeException("There's already an user with that Document Identifier");
         }
 
         user.setFirstName(newInfo.getFirstName());
         user.setLastName(newInfo.getLastName());
         user.setEmail(newInfo.getEmail());
-        user.setDni(newInfo.getDni());
+        user.setDocumentType(DocumentType.valueOf(newInfo.getDocumentType()));
+        user.setDocumentValue(newInfo.getDocumentValue());
         user.setPicture(newInfo.getPicture());
         user.setDateOfBirth(newInfo.getDateOfBirth());
         user.setPhone(newInfo.getPhone());
@@ -133,7 +143,7 @@ public class UserServiceImpl implements UserService {
                 encodedPassword,
                 true);
 
-        user.setValidated(true);
+        user.setValidatedMail(true);
         user.setPicture("");
         var admin = userRepository.save(user);
 
@@ -151,9 +161,9 @@ public class UserServiceImpl implements UserService {
         userRepository.delete(user);
     }
 
-    public VerifyAccountExistenceResponse verifyExistence(String email, String dni){
+    public VerifyAccountExistenceResponse verifyExistence(String email, DocumentIdentifier documentIdentifier){
         var userMailExists = userRepository.findByEmail(email);
-        var userDniExists = userRepository.findByDni(dni);
+        var userDniExists = userRepository.findByDocumentTypeAndDocumentValue(documentIdentifier.getType(),documentIdentifier.getNumber());
         return new VerifyAccountExistenceResponse(userMailExists.isEmpty(), userDniExists.isEmpty());
     }
 
@@ -167,7 +177,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public LoginResponseDTO updateValidation(String email) {
         var user = userRepository.findByEmail(email).orElseThrow();
-        user.setValidated(true);
+        user.setValidatedMail(true);
         userRepository.save(user);
         return loginResponseFactory.createLoginResponse(user);
     }
@@ -183,5 +193,18 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findById(String userId) {
         return userRepository.findById(userId).orElseThrow();
+    }
+
+    public Boolean validateDocumentIdentifier(DocumentType type,String valueDoc){
+        if(!validatedIDRepository.existsByTypeAndNumber(type,valueDoc)){
+            validatedIDRepository.save(new DocumentIdentifier(type,valueDoc));
+            var user= userRepository.findByDocumentTypeAndDocumentValue(type,valueDoc);
+            if(user.isPresent()) {
+                user.get().setValidatedDocumentIdentifier(true);
+                userRepository.save(user.get());
+            }
+            return true;
+        }
+        return false;
     }
 }

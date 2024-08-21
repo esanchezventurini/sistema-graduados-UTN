@@ -7,31 +7,10 @@ import { PostDTO } from '../../models/post'
 import PostService from '../../services/PostService'
 import Post from './Post'
 import { useEffect, useState } from 'react'
-import { isAdmin } from '../../helpers/utils'
 import { Tab } from '../../components/Sidebar'
-import CancelIcon from '@mui/icons-material/Cancel'
-import CheckCircleIcon from '@mui/icons-material/CheckCircle'
-import PendingIcon from '@mui/icons-material/Pending'
+import { useLocation } from 'react-router-dom'
 
-const adminTabs: Tab[] = [
-    {
-        label: 'Pendientes',
-        icon: <PendingIcon />,
-        id: 0,
-    },
-    {
-        label: 'Aprobadas',
-        icon: <CheckCircleIcon />,
-        id: 1,
-    },
-    {
-        label: 'Rechazadas',
-        icon: <CancelIcon />,
-        id: 2,
-    },
-]
-
-const userTabs: Tab[] = [
+const tabs: Tab[] = [
     {
         label: 'Crear Publicación',
         icon: <AddCircleOutlineIcon />,
@@ -41,26 +20,31 @@ const userTabs: Tab[] = [
 
 const HomePage = () => {
     const [posts, setPosts] = useState<PostDTO[]>([])
-    const [tabs, setTabs] = useState<Tab[]>([])
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
-    const [selectedTab, setSelectedTab] = useState<number>(0)
+    const location = useLocation()
 
     useEffect(() => {
-        if (isAdmin()) {
-            setTabs(adminTabs)
-            new PostService().getPendingPosts().then((response) => {
-                setPosts(response.data)
-            })
-        } else {
-            setTabs(userTabs)
-            new PostService().getPublishedPosts().then((response) => {
-                setPosts(response.data)
-            })
-        }
+        new PostService().getPublishedPosts().then((response) => {
+            setPosts(response.data)
+        })
     }, [mutate])
 
-    const tabStyle = (selected: number) => selected === selectedTab && 'bg-secondary text-white'
+    /* useEffect(() => {
+        if (posts.length > 0) {
+            const params = new URLSearchParams(location.search)
+            const postId = params.get('post')
+
+            if (postId) {
+                setTimeout(() => {
+                    const element = document.getElementById(postId)
+                    if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' })
+                    }
+                }, 2000)
+            }
+        }
+    }, [location, posts]) */
 
     return (
         <div className="flex flex-col gap-4 w-full">
@@ -69,17 +53,18 @@ const HomePage = () => {
                     <CustomButton
                         key={tab.label}
                         text={tab.label}
-                        onClick={() =>
-                            isAdmin() ? setSelectedTab(tab.id as number) : setIsNewPostOpen(true)
-                        }
-                        className={`w-full h-[36px] ${tabStyle(tab.id as number)}`}
+                        onClick={() => setIsNewPostOpen(true)}
+                        className={`w-full h-[36px] bg-secondary text-white`}
                         startIcon={tab.icon}
                         secondary
                     />
                 ))}
             </CustomPaper>
             {posts.map((post) => (
-                <CustomPaper key={post.id}>
+                <CustomPaper
+                    id={post.id}
+                    key={post.id}
+                >
                     <Post
                         info={post}
                         mutate={mutate}

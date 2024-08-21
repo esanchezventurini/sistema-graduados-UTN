@@ -4,7 +4,6 @@ import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { useCallback, useEffect, useState } from 'react'
-import LinkedInOAuth from './LinkedIn/LinkedInOAuth'
 import { useSnackbar } from 'notistack'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import useIsAuthenticated from 'react-auth-kit/hooks/useIsAuthenticated'
@@ -12,11 +11,16 @@ import { AppRoutes } from '../../helpers/routes'
 import { isAdmin, isRootAdmin, validateEmail } from '../../helpers/utils'
 import AuthService from '../../services/AuthService'
 import { AuthenticatedUserData, LoginResponse } from '../../models/auth'
+import VisibilityIcon from '@mui/icons-material/Visibility'
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
+import LinkedInIcon from '@mui/icons-material/LinkedIn'
 
 const DEFAULT_ERRORS = {
     email: '',
     password: '',
 }
+
+const linkedinOAuthURL = `${process.env.REACT_APP_LINKEDIN_OAUTH_URL}?response_type=code&client_id=${process.env.REACT_APP_LINKEDIN_CLIENT_ID}&redirect_uri=${encodeURIComponent(`${process.env.REACT_APP_BASE_URL as string}${AppRoutes.activateLikedinUser}`)}&scope=openid profile email`
 
 const LoginPage = () => {
     const signIn = useSignIn()
@@ -26,6 +30,8 @@ const LoginPage = () => {
     const [email, setEmail] = useState<string>('')
     const [password, setPassword] = useState<string>('')
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
+    const [showPassword, setShowPassword] = useState<boolean>(false)
+
     const validateInfo = useCallback(() => {
         const newErrors = {
             email: !email
@@ -123,13 +129,19 @@ const LoginPage = () => {
                     errorText={errors.email}
                 />
                 <CustomInput
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     label="Contraseña"
                     placeholder="Ingrese su contraseña"
                     name="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     errorText={errors.password}
+                    iconButtons={[
+                        {
+                            icon: showPassword ? <VisibilityIcon /> : <VisibilityOffIcon />,
+                            action: () => setShowPassword(!showPassword),
+                        },
+                    ]}
                 />
             </div>
             <CustomButton
@@ -152,7 +164,14 @@ const LoginPage = () => {
                     <span className="text-primary">o</span>
                     <Divider className="flex w-[44%]" />
                 </div>
-                <LinkedInOAuth />
+                <CustomButton
+                    text="Ingresar con LinkedIn"
+                    onClick={() => {
+                        window.location.href = linkedinOAuthURL
+                    }}
+                    className="w-full mt-2 bg-linkedin hover:bg-hoverLinkedin"
+                    startIcon={<LinkedInIcon sx={{ width: '1.5rem', height: '1.5rem' }} />}
+                />
                 <div className="flex items-center justify-center gap-2 mt-2">
                     <span>¿Sos nuevo?</span>
                     <span

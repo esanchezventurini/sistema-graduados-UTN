@@ -23,8 +23,10 @@ public class UpdateUserDTO {
     private String email;
 
     @NotBlank
-    @Size(min = 8, max = 8)
-    private String dni;
+    private String documentType;
+
+    @NotBlank
+    private String documentValue;
 
     private String picture;
 
@@ -117,12 +119,20 @@ public class UpdateUserDTO {
         this.workHistories = workHistories;
     }
 
-    public @NotBlank @Size(min = 8, max = 8) String getDni() {
-        return dni;
+    public @NotBlank String getDocumentType() {
+        return documentType;
     }
 
-    public void setDni(@NotBlank @Size(min = 8, max = 8) String dni) {
-        this.dni = dni;
+    public void setDocumentType(@NotBlank String documentType) {
+        this.documentType = documentType;
+    }
+
+    public @NotBlank String getDocumentValue() {
+        return documentValue;
+    }
+
+    public void setDocumentValue(@NotBlank String documentValue) {
+        this.documentValue = documentValue;
     }
 
     public String getPicture() {

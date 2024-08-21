@@ -10,7 +10,7 @@ export interface TRegisterFullInfo {
 
 export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
     email: '',
-    dni: '',
+    documentValue: '',
     documentType: '',
     password: '',
     repeatPassword: '',
@@ -20,7 +20,7 @@ type DocumentType = 'DNI' | 'Cédula de Identidad' | 'Libreta Cívica' | ''
 
 export interface TRegisterInfo extends TRegisterFormInfo {
     email: string
-    dni: string
+    documentValue: string
     documentType: DocumentType
     password: string
     repeatPassword: string

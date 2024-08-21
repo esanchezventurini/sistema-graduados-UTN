@@ -2,11 +2,15 @@ import { ReactNode } from 'react'
 
 type Props = {
     className?: string
+    id?: string
     children: ReactNode
 }
-const CustomPaper = ({ className, children }: Props) => {
+const CustomPaper = ({ className, id, children }: Props) => {
     return (
-        <div className={`bg-white rounded-default shadow box-border -:p-5 -:w-full ${className}`}>
+        <div
+            id={id}
+            className={`bg-white rounded-default shadow box-border -:p-5 -:w-full ${className}`}
+        >
             {children}
         </div>
     )

@@ -1,10 +1,12 @@
-import { StandardTextFieldProps, TextField } from '@mui/material'
+import { IconButton, InputAdornment, StandardTextFieldProps, TextField } from '@mui/material'
+import { ReactNode } from 'react'
 
 interface Props extends StandardTextFieldProps {
     errorText?: string
     className?: string
+    iconButtons?: { icon: ReactNode; action?: () => void }[]
 }
-const CustomInput = ({ className, errorText, ...restOfProps }: Props) => {
+const CustomInput = ({ className, errorText, iconButtons = [], ...restOfProps }: Props) => {
     return (
         <TextField
             className={`${className}`}
@@ -17,6 +19,21 @@ const CustomInput = ({ className, errorText, ...restOfProps }: Props) => {
                         fontWeight: 500,
                     },
                 },
+            }}
+            InputProps={{
+                endAdornment: iconButtons.length > 0 && (
+                    <InputAdornment position="end">
+                        {iconButtons.map((iconButton) => (
+                            <IconButton
+                                key={`button-${iconButton.icon?.toString()}`}
+                                className="text-primary"
+                                onClick={iconButton.action}
+                            >
+                                {iconButton.icon}
+                            </IconButton>
+                        ))}
+                    </InputAdornment>
+                ),
             }}
             sx={{
                 '& .MuiOutlinedInput-root': {

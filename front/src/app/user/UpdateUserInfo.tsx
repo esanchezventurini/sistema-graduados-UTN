@@ -46,7 +46,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
         useContext(RegisterContext)
 
     useEffect(() => {
-        if (!loading || registerInfo.dni !== '') return
+        if (!loading || registerInfo.documentValue !== '') return
         saveInfo(RegisterFormInfoTypes.Register, {
             dni: user.dni,
             email: user.email,
@@ -226,7 +226,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                         type="text"
                         label="DNI"
                         name="dni"
-                        value={registerInfo.dni}
+                        value={registerInfo.documentValue}
                         disabled
                     />
                     <CustomInput
