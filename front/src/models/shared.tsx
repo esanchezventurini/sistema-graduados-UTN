@@ -3,4 +3,5 @@ export interface FetchResponse {
     status: number
     statusText: string
     data: any
+    errorCode?: number
 }
