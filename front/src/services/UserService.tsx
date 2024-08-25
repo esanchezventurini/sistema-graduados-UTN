@@ -1,5 +1,5 @@
 import { ApiRoutes } from '../helpers/routes'
-import { TRegisterFullInfo } from '../hooks/useFormRegister'
+import { TRegisterFullInfo, TRegisterInfo } from '../hooks/useFormRegister'
 import { RegisterInfoDTO } from '../models/auth'
 import fetchApi from './fetchApi'
 
@@ -35,6 +35,19 @@ class UserService {
                   }
                 : {},
         })
+    }
+
+    validateDocumentIdentifier = async (info: TRegisterInfo) => {
+        const params = new URLSearchParams({
+            documentType: info.documentType,
+            documentValue: info.documentValue,
+        })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.users.validateDocumentIdentifier}?${params.toString()}`,
+            {
+                method: 'POST',
+            },
+        )
     }
 
     pruebaCSRF = async () => {

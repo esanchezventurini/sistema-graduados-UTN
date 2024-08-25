@@ -25,6 +25,7 @@ export const ApiRoutes = {
         getById: '/:userId',
         update: '/update',
         activateUser: '/activateUser',
+        validateDocumentIdentifier: '/validateDocumentIdentifier',
     },
     recoverPassword: {
         forgot: '/forgotPassword',

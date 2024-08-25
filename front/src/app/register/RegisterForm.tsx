@@ -15,6 +15,7 @@ import { PasswordTooltip } from '../../components/Tooltip'
 import CustomDropdown from '../../components/Dropdown'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
+import UserService from '../../services/UserService'
 
 const DEFAULT_ERRORS = {
     email: '',
@@ -46,7 +47,8 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
     }
 
     const handleButtonDisabled = () => {
-        if (linkedInUser) return registerInfo.email === '' || registerInfo.documentValue === '' || pending
+        if (linkedInUser)
+            return registerInfo.email === '' || registerInfo.documentValue === '' || pending
         return Object.values(registerInfo).some((x) => x === '') || pending
     }
 
@@ -87,16 +89,17 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
         if (!validateInfo()) return
 
         setPending(true)
-        const response = await new AuthService().verifyExistence(registerInfo)
+        const authResponse = await new AuthService().verifyExistence(registerInfo)
+        const userResponse = await new UserService().validateDocumentIdentifier(registerInfo)
         setPending(false)
 
-        if (response.status !== 200) {
+        if (authResponse.status !== 200 || userResponse.status !== 200) {
             enqueueSnackbar('Error en la solicitud.', {
                 variant: 'error',
                 autoHideDuration: 6000,
             })
         } else {
-            const data: VerifyExistenceResponse = response.data
+            const data: VerifyExistenceResponse = authResponse.data
             const newErrors = {
                 password: '',
                 repeatPassword: '',
