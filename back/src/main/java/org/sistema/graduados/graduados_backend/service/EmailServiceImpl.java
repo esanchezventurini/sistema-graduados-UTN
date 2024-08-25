@@ -47,7 +47,7 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public void sendPostApprovedEmail(String to, String fullName, String postTitle, String postId) {
         try {
-            var redirectUrl = "http://localhost:3000/posts/" + postId;
+            var redirectUrl = "http://localhost:3000/home?post=" + postId;
 
             var valuesToReplace = List.of(
                     Map.of("postTitle", postTitle),
