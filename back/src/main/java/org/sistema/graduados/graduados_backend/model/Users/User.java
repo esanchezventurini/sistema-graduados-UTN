@@ -72,8 +72,8 @@ public class User implements UserDetails {
         this.lastName = lastName;
         this.picture = picture;
         this.email = email;
-       this.documentType=documentType;
-       this.documentValue=documentValue;
+        this.documentType=documentType;
+        this.documentValue=documentValue;
         this.userLinkedInId = userLinkedInId;
         this.dateOfBirth = dateOfBirth;
         this.phone = phone;
@@ -91,6 +91,8 @@ public class User implements UserDetails {
         this.lastName = lastName;
         this.picture = picture;
         this.email = email;
+        this.documentType = DocumentType.Otro;
+        this.documentValue = "";
         this.userLinkedInId = userLinkedInId;
         this.educationalHistories = new ArrayList<>();
         this.workHistories = new ArrayList<>();

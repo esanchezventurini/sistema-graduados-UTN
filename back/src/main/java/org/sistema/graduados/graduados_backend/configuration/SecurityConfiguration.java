@@ -40,6 +40,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/api/auth/logout").authenticated()
                         .requestMatchers("/api/linkedInUsers/**").permitAll()
                         .requestMatchers("/api/passwordRecover/**").permitAll()
+                        .requestMatchers("/api/users/validateDocumentIdentifier").permitAll()
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())
