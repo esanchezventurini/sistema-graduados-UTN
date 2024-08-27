@@ -1,0 +1,60 @@
+import { IconButton } from '@mui/material'
+import ClearIcon from '@mui/icons-material/Clear'
+import AvatarEditor from 'react-avatar-editor'
+import { UserDTO } from '../../models/users'
+import { useNavigate } from 'react-router-dom'
+import { AppRoutes } from '../../helpers/routes'
+
+interface Props {
+    attendees: UserDTO[]
+    onClose: () => void
+}
+
+const AtteendeesModal = ({ attendees, onClose }: Props) => {
+    const navigate = useNavigate()
+
+    return (
+        <div className="flex flex-col w-[25vw] gap-2">
+            <div className="flex items-center">
+                <label className="text-secondary font-semibold">Asistentes</label>
+                <IconButton
+                    onClick={onClose}
+                    className="ml-auto p-0 text-primary"
+                >
+                    <ClearIcon />
+                </IconButton>
+            </div>
+            <div className="flex flex-col gap-1 max-h-64 overflow-y-auto">
+                {attendees.map((user) => (
+                    <div
+                        key={user.email}
+                        className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full"
+                    >
+                        <div className="flex gap-4 items-center">
+                            <div
+                                onClick={() => navigate(AppRoutes.user.replace(':userId', user.id))}
+                                className="cursor-pointer"
+                            >
+                                <AvatarEditor
+                                    image={user.picture}
+                                    height={40}
+                                    width={40}
+                                    border={0}
+                                    className="z-1 rounded-full pointer-events-none"
+                                />
+                            </div>
+                            <span
+                                onClick={() => navigate(AppRoutes.user.replace(':userId', user.id))}
+                                className="cursor-pointer hover:underline"
+                            >
+                                {user.firstName + ' ' + user.lastName}
+                            </span>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}
+
+export default AtteendeesModal

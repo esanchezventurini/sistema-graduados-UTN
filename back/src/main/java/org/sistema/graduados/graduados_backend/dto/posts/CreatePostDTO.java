@@ -9,18 +9,18 @@ public class CreatePostDTO {
 
     private String image;
 
-    private Boolean isEvent;
+    private Boolean event;
 
     private LocalDateTime dayOfEvent;
 
     public CreatePostDTO() {
     }
 
-    public CreatePostDTO(String title, String content, String image, Boolean isEvent, LocalDateTime dayOfEvent) {
+    public CreatePostDTO(String title, String content, String image, Boolean event, LocalDateTime dayOfEvent) {
         this.title = title;
         this.content = content;
         this.image = image;
-        this.isEvent = isEvent;
+        this.event = event;
         this.dayOfEvent = dayOfEvent;
     }
 
@@ -49,11 +49,11 @@ public class CreatePostDTO {
     }
 
     public Boolean getEvent() {
-        return isEvent;
+        return event;
     }
 
     public void setEvent(Boolean event) {
-        isEvent = event;
+        this.event = event;
     }
 
     public LocalDateTime getDayOfEvent() {

@@ -8,7 +8,9 @@ import PostService from '../../services/PostService'
 import Post from './Post'
 import { useEffect, useState } from 'react'
 import { Tab } from '../../components/Sidebar'
-import { useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
+import { isAdmin } from '../../helpers/utils'
+import { AppRoutes } from '../../helpers/routes'
 
 const tabs: Tab[] = [
     {
@@ -48,36 +50,42 @@ const HomePage = () => {
 
     return (
         <div className="flex flex-col gap-4 w-full">
-            <CustomPaper className="flex mt-2 gap-4 text-error">
-                {tabs.map((tab) => (
-                    <CustomButton
-                        key={tab.label}
-                        text={tab.label}
-                        onClick={() => setIsNewPostOpen(true)}
-                        className={`w-full h-[36px] bg-secondary text-white`}
-                        startIcon={tab.icon}
-                        secondary
-                    />
-                ))}
-            </CustomPaper>
-            {posts.map((post) => (
-                <CustomPaper
-                    id={post.id}
-                    key={post.id}
-                >
-                    <Post
-                        info={post}
-                        mutate={mutate}
-                        setMutate={setMutate}
-                    />
-                </CustomPaper>
-            ))}
-            <CustomModal
-                isOpen={isNewPostOpen}
-                handleClose={() => setIsNewPostOpen(false)}
-            >
-                <PostModal handleClose={() => setIsNewPostOpen(false)} />
-            </CustomModal>
+            {isAdmin() ? (
+                <Navigate to={AppRoutes.news} />
+            ) : (
+                <>
+                    <CustomPaper className="flex mt-2 gap-4 text-error">
+                        {tabs.map((tab) => (
+                            <CustomButton
+                                key={tab.label}
+                                text={tab.label}
+                                onClick={() => setIsNewPostOpen(true)}
+                                className={`w-full h-[36px] bg-secondary text-white`}
+                                startIcon={tab.icon}
+                                secondary
+                            />
+                        ))}
+                    </CustomPaper>
+                    {posts.map((post) => (
+                        <CustomPaper
+                            id={post.id}
+                            key={post.id}
+                        >
+                            <Post
+                                info={post}
+                                mutate={mutate}
+                                setMutate={setMutate}
+                            />
+                        </CustomPaper>
+                    ))}
+                    <CustomModal
+                        isOpen={isNewPostOpen}
+                        handleClose={() => setIsNewPostOpen(false)}
+                    >
+                        <PostModal handleClose={() => setIsNewPostOpen(false)} />
+                    </CustomModal>
+                </>
+            )}
         </div>
     )
 }

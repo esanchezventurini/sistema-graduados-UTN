@@ -13,11 +13,12 @@ const CustomPhoneInput = ({ country = 'ar', value, onChange }: Props) => {
             value={value}
             onChange={(e) => onChange(e)}
             inputStyle={{
-                height: '55px',
+                height: '56.7px',
                 paddingLeft: '55px',
+                width: '100%',
             }}
             buttonStyle={{
-                height: '55px',
+                height: '56.7px',
             }}
         />
     )

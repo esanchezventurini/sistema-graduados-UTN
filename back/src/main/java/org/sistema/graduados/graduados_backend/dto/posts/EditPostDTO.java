@@ -6,8 +6,8 @@ public class EditPostDTO {
     private String title;
     private String content;
     private String image;
-    private Boolean isEvent;
-    private LocalDateTime dayOfEventNew;
+    private Boolean event;
+    private LocalDateTime dayOfEvent;
 
 
     public EditPostDTO() {
@@ -38,18 +38,18 @@ public class EditPostDTO {
     }
 
     public Boolean getEvent() {
-        return isEvent;
+        return event;
     }
 
     public void setEvent(Boolean event) {
-        isEvent = event;
+        this.event = event;
     }
 
-    public LocalDateTime getDayOfEventNew() {
-        return dayOfEventNew;
+    public LocalDateTime getDayOfEvent() {
+        return dayOfEvent;
     }
 
-    public void setDayOfEventNew(LocalDateTime dayOfEventNew) {
-        this.dayOfEventNew = dayOfEventNew;
+    public void setDayOfEvent(LocalDateTime dayOfEvent) {
+        this.dayOfEvent = dayOfEvent;
     }
 }

@@ -39,6 +39,8 @@ export const ApiRoutes = {
         comments: '/comments',
         approve: '/approve',
         reject: '/reject',
+        newsAndEvents: '/newsAndEvents',
+        events: '/events',
     },
     admin: {
         getAll: '',

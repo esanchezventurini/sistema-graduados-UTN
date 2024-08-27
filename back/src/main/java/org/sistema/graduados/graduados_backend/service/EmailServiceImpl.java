@@ -144,8 +144,8 @@ public class EmailServiceImpl implements EmailService {
             var valuesToReplace = List.of(
                     Map.of("fullName", fullName),
                     Map.of("titleNew", eventNew.getTitle()),
-                    Map.of("dayOfEventNew", eventNew.getDayOfEventNew().getYear() + "-" + eventNew.getDayOfEventNew().getMonth().getValue() + "-" + eventNew.getDayOfEventNew().getDayOfMonth()),
-                    Map.of("timeOfEventNew", eventNew.getDayOfEventNew().getHour() + ":" + String.format("%02d", eventNew.getDayOfEventNew().getMinute())),
+                    Map.of("dayOfEventNew", eventNew.getDayOfEvent().getYear() + "-" + eventNew.getDayOfEvent().getMonth().getValue() + "-" + eventNew.getDayOfEvent().getDayOfMonth()),
+                    Map.of("timeOfEventNew", eventNew.getDayOfEvent().getHour() + ":" + String.format("%02d", eventNew.getDayOfEvent().getMinute())),
                     Map.of("contentNew", eventNew.getContent()),
                     Map.of("titlePre", eventPre.getTitle()),
                     Map.of("dayOfEventPre", eventPre.getDayOfTheEvent().getYear() + "-" + eventPre.getDayOfTheEvent().getMonth().getValue() + "-" + eventPre.getDayOfTheEvent().getDayOfMonth()),

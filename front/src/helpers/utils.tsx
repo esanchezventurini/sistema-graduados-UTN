@@ -18,6 +18,19 @@ export const dateFormatter = (input: Date) => {
     return `${date}/${month}/${year}`
 }
 
+export const dateTimeFormatter = (input: Date) => {
+    const inputDate = input.getUTCDate()
+    const inputMonth = input.getUTCMonth() + 1
+
+    const date = inputDate < 10 ? `0${inputDate}` : inputDate
+    const month = inputMonth < 10 ? `0${inputMonth}` : inputMonth
+    const year = input.getUTCFullYear()
+    const hours = input.getHours()
+    const minutes = input.getMinutes()
+
+    return `${date}/${month}/${year} ${hours}:${minutes}`
+}
+
 export const formatDateStringToLocalDate = (input: string) => {
     const year = input.substring(6, 10)
     const month = input.substring(3, 5)

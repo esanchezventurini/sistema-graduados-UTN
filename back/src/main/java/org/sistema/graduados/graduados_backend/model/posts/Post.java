@@ -167,7 +167,7 @@ public class Post {
         this.createdByAdmin = createdByAdmin;
     }
 
-    public boolean event() {
+    public boolean getEvent() {
         return event;
     }
 
