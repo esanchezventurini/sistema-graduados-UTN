@@ -6,6 +6,7 @@ import EmailIcon from '@mui/icons-material/Email'
 import { useState } from 'react'
 import CustomModal from '../../containers/Modal'
 import UpdateUserInfo from './UpdateUserInfo'
+import { isAdmin } from '../../helpers/utils'
 
 interface Props {
     user: UserDTO
@@ -57,23 +58,25 @@ const UserBasicInfo = ({ user, self }: Props) => {
                     </div>
                 </div>
             </div>
-            <div className="absolute right-0 p-5">
-                {self ? (
-                    <CustomButton
-                        startIcon={<EditIcon />}
-                        text="Actualizar perfil"
-                        onClick={() => setIsUpdateInfoOpen(true)}
-                        secondary
-                    />
-                ) : (
-                    <CustomButton
-                        startIcon={<EmailIcon />}
-                        text="Enviar mensaje"
-                        onClick={() => window.alert('Proximamente')}
-                        secondary
-                    />
-                )}
-            </div>
+            {!isAdmin() && (
+                <div className="absolute right-0 p-5">
+                    {self ? (
+                        <CustomButton
+                            startIcon={<EditIcon />}
+                            text="Actualizar perfil"
+                            onClick={() => setIsUpdateInfoOpen(true)}
+                            secondary
+                        />
+                    ) : (
+                        <CustomButton
+                            startIcon={<EmailIcon />}
+                            text="Enviar mensaje"
+                            onClick={() => window.alert('Proximamente')}
+                            secondary
+                        />
+                    )}
+                </div>
+            )}
             <CustomModal
                 isOpen={isUpdateInfoOpen}
                 handleClose={() => setIsUpdateInfoOpen(false)}

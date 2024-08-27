@@ -87,6 +87,44 @@ class PostService {
             method: 'DELETE',
         })
     }
+
+    getNewsAndEvents = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.newsAndEvents}`, {
+            method: 'GET',
+        })
+    }
+
+    getEventById = async (eventId: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.events}/${eventId}`, {
+            method: 'GET',
+        })
+    }
+
+    createEvent = async (post: SimplePostDTO) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.events}`, {
+            method: 'POST',
+            body: JSON.stringify(post),
+        })
+    }
+
+    editEvent = async (eventId: string, post: SimplePostDTO) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.events}/${eventId}`, {
+            method: 'PUT',
+            body: JSON.stringify({ ...post, dayOfEventNew: post.dayOfEvent }),
+        })
+    }
+
+    joinEvent = async (eventId: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.events}/${eventId}/addAttendees`, {
+            method: 'PUT',
+        })
+    }
+
+    leaveEvent = async (eventId: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.events}/${eventId}/removeAttendees`, {
+            method: 'PUT',
+        })
+    }
 }
 
 export default PostService

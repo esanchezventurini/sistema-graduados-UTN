@@ -7,6 +7,7 @@ import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.CommentResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.PostResponseDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
+import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Like;
@@ -324,7 +325,7 @@ public class PostServiceImpl implements PostService {
             throw new IllegalArgumentException("The date of the event cannot be before the current date");
         }
         var currentUser = userService.getCurrentUser();
-        var event = new Event(List.of(currentUser), eventDTO.getDayOfEvent(),
+        var event = new Event(new ArrayList<>(), eventDTO.getDayOfEvent(),
                 eventDTO.getTitle(),
                 eventDTO.getContent(),
                 eventDTO.getImage(),
@@ -336,13 +337,13 @@ public class PostServiceImpl implements PostService {
     }
     @Override
     public void editEvent(String eventId, EditPostDTO editEventDTO) {
-        if(editEventDTO.getDayOfEventNew().isBefore(LocalDateTime.now())){
+        if(editEventDTO.getDayOfEvent().isBefore(LocalDateTime.now())){
             throw new IllegalArgumentException("The date of the event cannot be before the current date");
         }
         var event = (Event)validatePostExistence(eventId);
         if(!event.getTitle().equals(editEventDTO.getTitle() )||
                 !event.getContent().equals(editEventDTO.getContent()) ||
-                !event.getDayOfTheEvent().equals(editEventDTO.getDayOfEventNew()))
+                !event.getDayOfTheEvent().equals(editEventDTO.getDayOfEvent()))
         {
             event.getAttendees().forEach(attendee->emailService.sendChangesOnEvent(attendee.getEmail(),
                     attendee.getFullName(),editEventDTO,event));
@@ -350,7 +351,7 @@ public class PostServiceImpl implements PostService {
         event.setTitle(editEventDTO.getTitle());
         event.setContent(editEventDTO.getContent());
         event.setImage(editEventDTO.getImage());
-        event.setDayOfTheEvent(editEventDTO.getDayOfEventNew());
+        event.setDayOfTheEvent(editEventDTO.getDayOfEvent());
         postRepository.save(event);
     }
 

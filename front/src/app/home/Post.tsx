@@ -1,8 +1,9 @@
 import { PostDTO } from '../../models/post'
 import AvatarEditor from 'react-avatar-editor'
-import { getDate, isAdmin, isCurrentUser } from '../../helpers/utils'
+import { dateTimeFormatter, getDate, isAdmin, isCurrentUser } from '../../helpers/utils'
 import ThumbUpAltIcon from '@mui/icons-material/ThumbUpAlt'
 import CommentIcon from '@mui/icons-material/Comment'
+import EmojiPeopleIcon from '@mui/icons-material/EmojiPeople'
 import { IconButton } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
@@ -19,6 +20,9 @@ import { Tooltip } from 'react-tooltip'
 import LikesModal from '../../components/Modal/LikesModal'
 import { FetchResponse } from '../../models/shared'
 import ClearIcon from '@mui/icons-material/Clear'
+import AtteendeesModal from '../../components/Modal/AttendeesModal'
+import { useNavigate } from 'react-router-dom'
+import { AppRoutes } from '../../helpers/routes'
 
 interface Props {
     info: PostDTO
@@ -34,11 +38,16 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
     const [isCommentPostOpen, setIsCommentPostOpen] = useState<boolean>(false)
+    const [isAttendeesPostOpen, setIsAttendeesPostOpen] = useState<boolean>(false)
     const [isLikesPostOpen, setIsLikesPostOpen] = useState<boolean>(false)
+    const navigate = useNavigate()
 
     const isLikedByCurrentUser = isAdmin()
         ? false
         : info.likes.some((like) => isCurrentUser(like.user))
+
+    const isCurrentUserAttending =
+        isAdmin() || !info.event ? false : info.attendees.some((user) => isCurrentUser(user))
 
     const handleActionPost = async (action: ActionPost, object?: {}) => {
         let response
@@ -118,6 +127,25 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
         }
     }
 
+    const handleAttendEvent = async (attending: boolean) => {
+        let response
+
+        if (attending) {
+            response = await new PostService().joinEvent(info.id)
+        } else {
+            response = await new PostService().leaveEvent(info.id)
+        }
+
+        if (response.status === 200) {
+            setMutate(!mutate)
+        } else {
+            enqueueSnackbar('Error inesperado', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        }
+    }
+
     return (
         <>
             <div className="flex flex-col gap-4">
@@ -133,46 +161,77 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                     </div>
                 )}
                 <div className="flex gap-4 justify-between">
-                    <span className={`block break-words max-w-full ${!isAdmin() && 'text-2xl'}`}>
-                        {info.title}
-                    </span>
-                    {isCurrentUser(info.author) && !isAdmin() && <MenuDropdown options={options} />}
-                </div>
-                {info.image && (
-                    <img
-                        alt="Post"
-                        src={info.image}
-                        className="overflow-y-auto"
-                    />
-                )}
-                <div className="flex gap-4 items-center">
-                    <div>
-                        <AvatarEditor
-                            image={info.author.picture}
-                            height={isAdmin() ? 30 : 40}
-                            width={isAdmin() ? 30 : 40}
-                            border={0}
-                            className="z-1 rounded-full pointer-events-none"
-                        />
+                    <div className="flex gap-4 items-center">
+                        <div
+                            onClick={() =>
+                                !info.createdByAdmin &&
+                                navigate(AppRoutes.user.replace(':userId', info.author.id))
+                            }
+                            className={!info.createdByAdmin ? 'cursor-pointer' : ''}
+                        >
+                            <AvatarEditor
+                                image={
+                                    info.createdByAdmin ? '/adminPhoto.png' : info.author.picture
+                                }
+                                height={isAdmin() && !info.createdByAdmin ? 30 : 40}
+                                width={isAdmin() && !info.createdByAdmin ? 30 : 40}
+                                border={0}
+                                className="z-1 rounded-full pointer-events-none"
+                            />
+                        </div>
+                        {info.createdByAdmin ? (
+                            <span className={'text-sm'}>{getDate(info.dateCreated)}</span>
+                        ) : (
+                            <div className="flex flex-col">
+                                <span
+                                    onClick={() =>
+                                        navigate(AppRoutes.user.replace(':userId', info.author.id))
+                                    }
+                                    className={`${isAdmin() && 'text-sm'} cursor-pointer hover:underline`}
+                                >
+                                    {info.author.firstName + ' ' + info.author.lastName}
+                                </span>
+                                <span className={`text-${isAdmin() ? '[10px]' : 'xs'}`}>
+                                    {getDate(info.dateCreated)}
+                                </span>
+                            </div>
+                        )}
                     </div>
-                    <div className="flex flex-col">
-                        <span className={`${isAdmin() && 'text-sm'}`}>
-                            {info.author.firstName + ' ' + info.author.lastName}
-                        </span>
-                        <span className={`text-${isAdmin() ? '[10px]' : 'xs'}`}>
-                            {getDate(info.dateCreated)}
-                        </span>
-                    </div>
+                    {((isCurrentUser(info.author) && !isAdmin()) ||
+                        (isAdmin() && info.createdByAdmin)) && <MenuDropdown options={options} />}
                 </div>
-                <span className={`block break-words max-w-full ${isAdmin() && 'text-xs'}`}>
+                <span
+                    className={`block break-words max-w-full ${(!isAdmin() || info.createdByAdmin) && 'text-2xl'}`}
+                >
+                    {info.title}
+                </span>
+                <span
+                    className={`block break-words max-w-full ${isAdmin() && !info.createdByAdmin && 'text-xs'}`}
+                >
                     {info.content}
                 </span>
-                {!isAdmin() && (
+                {info.image && (
+                    <div>
+                        <img
+                            alt="Post"
+                            src={info.image}
+                            className="overflow-y-auto max-h-[400px]"
+                        />
+                    </div>
+                )}
+                {info.event && (
+                    <div className="flex gap-2">
+                        <span className="font-semibold">Fecha y hora:</span>
+                        <span>{dateTimeFormatter(new Date(info.dayOfTheEvent))}</span>
+                    </div>
+                )}
+                {(!isAdmin() || info.createdByAdmin) && (
                     <div className="flex gap-4">
                         <div className="flex items-center">
                             <IconButton
                                 className={isLikedByCurrentUser ? 'text-primary' : ''}
                                 onClick={() => handleLike(!isLikedByCurrentUser)}
+                                disabled={isAdmin()}
                             >
                                 <ThumbUpAltIcon />
                             </IconButton>
@@ -190,11 +249,49 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                             </span>
                         </div>
                         <div className="flex items-center">
-                            <IconButton onClick={() => setIsCommentPostOpen(true)}>
+                            <IconButton
+                                onClick={() => setIsCommentPostOpen(true)}
+                                disabled={isAdmin() && info.comments.length === 0}
+                            >
                                 <CommentIcon />
                             </IconButton>
-                            <span>{info.comments.length} Comentarios</span>
+                            <span
+                                onClick={() =>
+                                    (!isAdmin() || info.comments.length > 0) &&
+                                    setIsCommentPostOpen(true)
+                                }
+                                className={
+                                    !isAdmin() || info.comments.length > 0
+                                        ? 'hover:underline cursor-pointer'
+                                        : ''
+                                }
+                            >
+                                {info.comments.length} Comentarios
+                            </span>
                         </div>
+                        {info.event && (
+                            <div className="flex items-center">
+                                <IconButton
+                                    className={isCurrentUserAttending ? 'text-primary' : ''}
+                                    onClick={() => handleAttendEvent(!isCurrentUserAttending)}
+                                    disabled={isAdmin()}
+                                >
+                                    <EmojiPeopleIcon />
+                                </IconButton>
+                                <span
+                                    onClick={() =>
+                                        info.attendees.length > 0 && setIsAttendeesPostOpen(true)
+                                    }
+                                    className={
+                                        info.attendees.length > 0
+                                            ? 'hover:underline cursor-pointer'
+                                            : ''
+                                    }
+                                >
+                                    {info.attendees.length} Asistentes
+                                </span>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>
@@ -207,6 +304,7 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                     mutate={mutate}
                     setMutate={setMutate}
                     handleClose={() => setIsNewPostOpen(false)}
+                    admin={info.createdByAdmin}
                 />
             </CustomModal>
             <CustomModal
@@ -239,6 +337,15 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                 <LikesModal
                     likes={info.likes}
                     onClose={() => setIsLikesPostOpen(false)}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isAttendeesPostOpen}
+                handleClose={() => setIsAttendeesPostOpen(false)}
+            >
+                <AtteendeesModal
+                    attendees={info.attendees}
+                    onClose={() => setIsAttendeesPostOpen(false)}
                 />
             </CustomModal>
             {info.likes.length > 0 && (

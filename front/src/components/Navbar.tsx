@@ -49,7 +49,9 @@ const Navbar = () => {
                         </div>
                         <div className="flex gap-1 items-center">
                             <img
-                                src={userData?.picture !== '' ? userData?.picture : '/user.jpg'}
+                                src={
+                                    userData?.picture !== '' ? userData?.picture : '/adminPhoto.png'
+                                }
                                 alt="user"
                                 className="h-10 w-10 py-3 rounded-[100%] mr-2"
                             />

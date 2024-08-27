@@ -9,7 +9,7 @@ import {
     UserEducationalExperienceCard,
     UserProfessionalExperienceCard,
 } from './UserExperienceCards'
-import { sortDates } from '../../helpers/utils'
+import { isCurrentUser, sortDates } from '../../helpers/utils'
 import PostService from '../../services/PostService'
 import { PostDTO } from '../../models/post'
 import Post from '../home/Post'
@@ -48,13 +48,15 @@ const UserPage = () => {
         <RegisterProvider>
             <div className="w-full">
                 {user && (
-                    <div className="flex flex-col gap-4 w-full text-primary">
+                    <div className="flex flex-col gap-4 w-full text-secondary">
                         <UserBasicInfo
                             user={user}
                             self={self}
                         />
                         <CustomPaper>
-                            <span className="text-2xl font-semibold">Experiencia laboral</span>
+                            <span className="text-2xl font-semibold text-primary">
+                                Experiencia laboral
+                            </span>
                             <div className="flex flex-col gap-5 mt-2">
                                 {user.workHistories
                                     .sort((x, y) => sortDates(x.endDate, y.endDate))
@@ -67,7 +69,7 @@ const UserPage = () => {
                             </div>
                         </CustomPaper>
                         <CustomPaper>
-                            <span className="text-2xl font-semibold">Educación</span>
+                            <span className="text-2xl font-semibold text-primary">Educación</span>
                             <div className="flex flex-col gap-5 mt-2">
                                 {user.educationalHistories
                                     .sort((x, y) => sortDates(x.endDate, y.endDate))
@@ -79,25 +81,29 @@ const UserPage = () => {
                                     ))}
                             </div>
                         </CustomPaper>
-                        <CustomPaper className="flex justify-between items-center">
-                            <span className="text-2xl font-semibold">Publicaciones</span>
-                            <CustomButton
-                                text={`Crear Publicación`}
-                                className="h-[36px]"
-                                onClick={() => setIsNewPostOpen(true)}
-                                startIcon={<AddCircleOutlineIcon />}
-                                secondary
-                            />
-                        </CustomPaper>
-                        {posts.map((post) => (
-                            <CustomPaper key={post.id}>
-                                <Post
-                                    info={post}
-                                    mutate={mutate}
-                                    setMutate={setMutate}
+                        <div className="flex gap-6 mt-2 items-center">
+                            <span className="text-3xl font-semibold">Publicaciones</span>
+                            {isCurrentUser(user) && (
+                                <CustomButton
+                                    text={`Crear Publicación`}
+                                    className="h-[36px]"
+                                    onClick={() => setIsNewPostOpen(true)}
+                                    startIcon={<AddCircleOutlineIcon />}
+                                    secondary
                                 />
-                            </CustomPaper>
-                        ))}
+                            )}
+                        </div>
+                        <div className="text-black">
+                            {posts.map((post) => (
+                                <CustomPaper key={post.id}>
+                                    <Post
+                                        info={post}
+                                        mutate={mutate}
+                                        setMutate={setMutate}
+                                    />
+                                </CustomPaper>
+                            ))}
+                        </div>
                     </div>
                 )}
                 <CustomModal

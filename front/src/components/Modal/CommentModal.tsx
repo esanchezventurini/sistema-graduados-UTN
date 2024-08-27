@@ -2,7 +2,7 @@ import { IconButton, InputAdornment } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
 import { CommentDTO } from '../../models/post'
 import AvatarEditor from 'react-avatar-editor'
-import { getDate } from '../../helpers/utils'
+import { getDate, isAdmin, isCurrentUser } from '../../helpers/utils'
 import CustomInput from '../TextInput'
 import { useState } from 'react'
 import SendIcon from '@mui/icons-material/Send'
@@ -13,6 +13,8 @@ import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import CustomModal from '../../containers/Modal'
 import TextModal from './TextModal'
+import { useNavigate } from 'react-router-dom'
+import { AppRoutes } from '../../helpers/routes'
 
 interface Props {
     handleClose: () => void
@@ -30,6 +32,7 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
     const [editableComment, setEditableComment] = useState<string>('')
     const [isDeleteCommentOpen, setIsDeleteCommentOpen] = useState<boolean>(false)
     const [selectedComment, setSelectedComment] = useState<string>('')
+    const navigate = useNavigate()
 
     const options: MenuOption[] = [
         {
@@ -144,7 +147,17 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
                             <div className="flex flex-col">
                                 <div className="flex justify-between">
                                     <div className="flex gap-4 items-center">
-                                        <div>
+                                        <div
+                                            onClick={() =>
+                                                navigate(
+                                                    AppRoutes.user.replace(
+                                                        ':userId',
+                                                        comment.user.id,
+                                                    ),
+                                                )
+                                            }
+                                            className="cursor-pointer"
+                                        >
                                             <AvatarEditor
                                                 image={comment.user.picture}
                                                 height={40}
@@ -154,7 +167,17 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
                                             />
                                         </div>
                                         <div className="flex flex-col">
-                                            <span className="text-sm">
+                                            <span
+                                                onClick={() =>
+                                                    navigate(
+                                                        AppRoutes.user.replace(
+                                                            ':userId',
+                                                            comment.user.id,
+                                                        ),
+                                                    )
+                                                }
+                                                className="text-sm cursor-pointer hover:underline"
+                                            >
                                                 {comment.user.firstName +
                                                     ' ' +
                                                     comment.user.lastName}
@@ -164,10 +187,12 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
                                             </span>
                                         </div>
                                     </div>
-                                    <MenuDropdown
-                                        options={options}
-                                        selectedItem={comment.id}
-                                    />
+                                    {isCurrentUser(comment.user) && (
+                                        <MenuDropdown
+                                            options={options}
+                                            selectedItem={comment.id}
+                                        />
+                                    )}
                                 </div>
                                 {editable && comment.id === selectedComment ? (
                                     <CustomInput
@@ -195,27 +220,29 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
                         </div>
                     ))}
                 </div>
-                <CustomInput
-                    type="text"
-                    placeholder="Deja un comentario"
-                    name="comment"
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                    errorText={error}
-                    InputProps={{
-                        endAdornment: (
-                            <InputAdornment position="end">
-                                <IconButton
-                                    onClick={handleCommentPost}
-                                    edge="end"
-                                    className="text-primary"
-                                >
-                                    <SendIcon />
-                                </IconButton>
-                            </InputAdornment>
-                        ),
-                    }}
-                />
+                {!isAdmin() && (
+                    <CustomInput
+                        type="text"
+                        placeholder="Deja un comentario"
+                        name="comment"
+                        value={comment}
+                        onChange={(e) => setComment(e.target.value)}
+                        errorText={error}
+                        InputProps={{
+                            endAdornment: (
+                                <InputAdornment position="end">
+                                    <IconButton
+                                        onClick={handleCommentPost}
+                                        edge="end"
+                                        className="text-primary"
+                                    >
+                                        <SendIcon />
+                                    </IconButton>
+                                </InputAdornment>
+                            ),
+                        }}
+                    />
+                )}
             </div>
             <CustomModal
                 isOpen={isDeleteCommentOpen}

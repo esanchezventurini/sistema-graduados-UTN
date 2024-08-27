@@ -8,26 +8,48 @@ import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
 import ClearIcon from '@mui/icons-material/Clear'
 import { PostDTO, SimplePostDTO } from '../../models/post'
+import CustomCheckbox from '../Checkbox'
+import dayjs from 'dayjs'
+import CustomDateTimePicker from '../DateTimePicker'
+import { useNavigate } from 'react-router-dom'
 
 interface Props {
     info?: PostDTO
     mutate?: boolean
     setMutate?: (arg: boolean) => void
     handleClose: () => void
+    admin?: boolean
 }
 
 const DEFAULT_POST: SimplePostDTO = {
     title: '',
     content: '',
     image: '',
+    dayOfEvent: '',
+    event: false,
 }
 
-const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props) => {
-    const [post, setPost] = useState<SimplePostDTO>(info ?? DEFAULT_POST)
+const DEFAULT_ERRORS = {
+    title: '',
+    content: '',
+    image: '',
+    dayOfEvent: '',
+    event: '',
+}
+
+const PostModal = ({
+    info,
+    mutate = false,
+    setMutate = () => {},
+    handleClose,
+    admin = false,
+}: Props) => {
+    const [post, setPost] = useState<SimplePostDTO>(info ? new SimplePostDTO(info) : DEFAULT_POST)
     const fileInputRef = useRef<HTMLInputElement>(null)
-    const [errors, setErrors] = useState<typeof DEFAULT_POST>(DEFAULT_POST)
+    const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
     const [inputKey, setInputKey] = useState(0)
+    const navigate = useNavigate()
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
@@ -52,6 +74,8 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
     const validateInfo = () => {
         const newErrors = {
             image: '',
+            event: '',
+            dayOfEvent: post.event && post.dayOfEvent === '' ? 'Complete este campo' : '',
             title: post.title === '' ? 'Complete este campo' : '',
             content: post.content === '' ? 'Complete este campo' : '',
         }
@@ -66,9 +90,11 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
 
         let response
         if (info) {
-            response = await new PostService().editPost(info.id, post)
+            if (post.event) response = await new PostService().editEvent(info.id, post)
+            else response = await new PostService().editPost(info.id, post)
         } else {
-            response = await new PostService().createPost(post)
+            if (post.event) response = await new PostService().createEvent(post)
+            else response = await new PostService().createPost(post)
         }
 
         if (response.status === 200) {
@@ -76,9 +102,9 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
             if (info) {
                 message = 'Publicación editada'
                 setMutate(!mutate)
-            } else {
-                message = 'Publicación creada. Espera a que un admin la apruebe para verla'
-            }
+            } else if (admin) {
+                message = 'Publicación creada'
+            } else message = 'Publicación creada. Espera a que un admin la apruebe para verla'
 
             enqueueSnackbar(message, {
                 variant: 'success',
@@ -91,6 +117,7 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
             })
         }
 
+        setTimeout(() => navigate(0), 1500)
         handleClose()
     }
 
@@ -99,14 +126,24 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
         setInputKey((prevKey) => prevKey + 1)
     }
 
+    const handleCheckbox = (value: boolean) => {
+        setPost((prevState) => ({ ...prevState, event: value }))
+    }
+
     return (
-        <div className="flex flex-col w-[35vw] gap-4 text-error">
-            <div className="flex h-8 justify-between items-center">
+        <div className="flex flex-col w-[35vw] overflow-auto max-h-[65vh] px-2 gap-4 text-error">
+            <div className="flex justify-between items-center">
                 <label
                     className="text-secondary font-semibold"
                     htmlFor="postInput"
                 >
-                    {info ? 'Editar Publicación' : 'Nueva Publicación'}
+                    {admin
+                        ? info
+                            ? 'Editar Novedad'
+                            : 'Nueva Novedad'
+                        : info
+                          ? 'Editar Publicación'
+                          : 'Nueva Publicación'}
                 </label>
                 <div className="flex items-center">
                     <CustomInput
@@ -157,20 +194,54 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
                 value={post.content}
                 errorText={errors.content}
                 error={errors.content !== ''}
-                className="w-full h-16 border mb-10"
+                className="w-full border"
                 multiline
-                rows={3}
+                minRows={3}
             />
+            {admin && !info && (
+                <div className="flex gap-4 h-[56px]">
+                    <div className="flex gap-2 ml-4 items-center text-[#777777] w-[20%]">
+                        Evento
+                        <CustomCheckbox
+                            checked={post.event}
+                            className="text-[#666666]"
+                            onChange={(e) => handleCheckbox(e.target.checked)}
+                        />
+                    </div>
+                    {post.event && (
+                        <CustomDateTimePicker
+                            label="Fecha del evento"
+                            name="dayOfEvent"
+                            value={post.dayOfEvent}
+                            onChange={handleOnChange}
+                            minValue={dayjs()}
+                            maxValue={dayjs().add(1, 'year')}
+                        />
+                    )}
+                </div>
+            )}
+            {admin && info && info.event && (
+                <CustomDateTimePicker
+                    label="Fecha del evento"
+                    name="dayOfEvent"
+                    value={post.dayOfEvent}
+                    onChange={handleOnChange}
+                    minValue={dayjs()}
+                    maxValue={dayjs().add(1, 'year')}
+                />
+            )}
             {post.image && (
-                <div className="relative mt-4 max-w-full max-h-32 overflow-y-auto">
-                    <img
-                        src={post.image}
-                        alt="Selected"
-                        className="max-w-full rounded-md"
-                    />
+                <div className="flex gap-2">
+                    <div>
+                        <img
+                            alt="post"
+                            src={post.image}
+                            className="overflow-y-auto max-h-[200px]"
+                        />
+                    </div>
                     <IconButton
                         onClick={handleImageRemove}
-                        className="absolute top-2 right-2 text-white bg-black p-0 rounded-full"
+                        className="text-white bg-black p-0 rounded-full h-6"
                     >
                         <HighlightOffIcon />
                     </IconButton>
@@ -180,6 +251,7 @@ const PostModal = ({ info, mutate = false, setMutate = () => {}, handleClose }: 
                 className={post.image ?? 'mt-4'}
                 text={info ? 'Editar' : 'Publicar'}
                 onClick={handleSubmit}
+                disabled={!post.title || !post.content || (post.event && !post.dayOfEvent)}
             />
         </div>
     )
