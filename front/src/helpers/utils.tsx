@@ -116,3 +116,5 @@ export const isCurrentUser = (user: UserDTO) => {
     const decodedToken: AuthToken = jwtDecode(token)
     return decodedToken.sub === user.email
 }
+
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
