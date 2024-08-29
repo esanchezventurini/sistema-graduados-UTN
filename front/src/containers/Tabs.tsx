@@ -3,23 +3,38 @@ import TabList from '@mui/lab/TabList'
 import TabPanel from '@mui/lab/TabPanel'
 import Tab from '@mui/material/Tab'
 import { ReactNode } from 'react'
+import CustomButton from '../components/Button'
 
-type CustomTab = {
+export interface CustomTab {
     value: string
-    label: string
+    label: string | ReactNode
     content: ReactNode
 }
 
-type Props = {
+interface Props {
     value: string
     tabs: Array<CustomTab>
     setValue: (value: string) => void
     className?: string
+    type?: 'text' | 'buttons'
+    gap?: number
+    fullWidth?: boolean
 }
-const CustomTabs = ({ className, setValue, tabs, value }: Props) => {
+const CustomTabs = ({
+    className,
+    setValue,
+    tabs,
+    value,
+    type = 'text',
+    gap = 0,
+    fullWidth = false,
+}: Props) => {
     const handleChange = (event: React.SyntheticEvent, newValue: string) => {
         setValue(newValue)
     }
+
+    const gapStyle = `gap-${gap}`
+    const gridCols = `grid-cols-${tabs.length}`
 
     return (
         <div className={`-:w-full ${className}`}>
@@ -30,21 +45,38 @@ const CustomTabs = ({ className, setValue, tabs, value }: Props) => {
                     }}
                     onChange={handleChange}
                     centered
+                    className="w-full"
                 >
-                    {tabs.map((tab) => (
-                        <Tab
-                            key={tab.value}
-                            className="text-gray hover:text-secondary [&.Mui-selected]:text-secondary"
-                            label={tab.label}
-                            value={tab.value}
-                            disableRipple
-                        />
-                    ))}
+                    <div
+                        className={`${fullWidth ? `w-full grid ${gridCols}` : 'flex'} ${gapStyle}`}
+                    >
+                        {tabs.map((tab) =>
+                            type === 'text' ? (
+                                <Tab
+                                    key={tab.value}
+                                    className="text-gray hover:text-secondary [&.Mui-selected]:text-secondary"
+                                    label={tab.label}
+                                    value={tab.value}
+                                    disableRipple
+                                />
+                            ) : (
+                                <CustomButton
+                                    key={tab.value}
+                                    onClick={(e) => handleChange(e, tab.value)}
+                                    secondary={tab.value !== value}
+                                    disableElevation
+                                >
+                                    {tab.label}
+                                </CustomButton>
+                            ),
+                        )}
+                    </div>
                 </TabList>
                 {tabs.map((tab) => (
                     <TabPanel
                         key={tab.value}
                         value={tab.value}
+                        className="px-0"
                     >
                         {tab.content}
                     </TabPanel>
