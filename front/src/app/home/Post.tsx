@@ -150,14 +150,16 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
         <>
             <div className="flex flex-col gap-4">
                 {handleClose && (
-                    <div className="flex gap-4 justify-between items-center">
+                    <div className="flex gap-4 justify-between items-center relative">
                         <label className="text-secondary font-semibold">{'Detalle'}</label>
-                        <IconButton
-                            className="text-primary"
-                            onClick={handleClose}
-                        >
-                            <ClearIcon />
-                        </IconButton>
+                        <div className="absolute right-0 top-0">
+                            <IconButton
+                                className="text-primary"
+                                onClick={handleClose}
+                            >
+                                <ClearIcon />
+                            </IconButton>
+                        </div>
                     </div>
                 )}
                 <div className="flex gap-4 justify-between">
@@ -173,8 +175,8 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                                 image={
                                     info.createdByAdmin ? '/adminPhoto.png' : info.author.picture
                                 }
-                                height={isAdmin() && !info.createdByAdmin ? 30 : 40}
-                                width={isAdmin() && !info.createdByAdmin ? 30 : 40}
+                                height={40}
+                                width={40}
                                 border={0}
                                 className="z-1 rounded-full pointer-events-none"
                             />
@@ -187,29 +189,19 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                                     onClick={() =>
                                         navigate(AppRoutes.user.replace(':userId', info.author.id))
                                     }
-                                    className={`${isAdmin() && 'text-sm'} cursor-pointer hover:underline`}
+                                    className={`cursor-pointer hover:underline`}
                                 >
                                     {info.author.firstName + ' ' + info.author.lastName}
                                 </span>
-                                <span className={`text-${isAdmin() ? '[10px]' : 'xs'}`}>
-                                    {getDate(info.dateCreated)}
-                                </span>
+                                <span className="text-xs">{getDate(info.dateCreated)}</span>
                             </div>
                         )}
                     </div>
                     {((isCurrentUser(info.author) && !isAdmin()) ||
                         (isAdmin() && info.createdByAdmin)) && <MenuDropdown options={options} />}
                 </div>
-                <span
-                    className={`block break-words max-w-full ${(!isAdmin() || info.createdByAdmin) && 'text-2xl'}`}
-                >
-                    {info.title}
-                </span>
-                <span
-                    className={`block break-words max-w-full ${isAdmin() && !info.createdByAdmin && 'text-xs'}`}
-                >
-                    {info.content}
-                </span>
+                <span className={`block break-words max-w-full text-2xl`}>{info.title}</span>
+                <span className={`block break-words max-w-full`}>{info.content}</span>
                 {info.image && (
                     <div>
                         <img

@@ -125,6 +125,7 @@ public class PostServiceImpl implements PostService {
         }
 
         post.setStatus(PostStatus.REJECTED.getValue());
+        post.setRejectionReason(rejectionReason);
 
         var author = post.getAuthor();
 

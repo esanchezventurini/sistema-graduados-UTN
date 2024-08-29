@@ -35,6 +35,7 @@ export const ApiRoutes = {
     posts: {
         published: '/published',
         pending: '/pending',
+        rejected: '/rejected',
         likes: '/likes',
         comments: '/comments',
         approve: '/approve',
