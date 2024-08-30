@@ -78,11 +78,6 @@ const EducationForm = ({ handleClose, id, dateRef }: Props) => {
                             name="startDate"
                             value={info.startDate}
                             onChange={handleOnChange}
-                            minValue={dayjs(
-                                dateParser(dateRef).setFullYear(
-                                    dateParser(dateRef).getFullYear() + 18,
-                                ),
-                            )}
                         />
                         <CustomDatePicker
                             label="Fecha de Fin"
