@@ -65,7 +65,8 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                         userProfile.getFamilyName(),
                         userProfile.getPicture(),
                         userProfile.getEmail(),
-                        userProfile.getUserId());
+                        userProfile.getUserId(),
+                        userProfile.getUrlUserLinkedIn());
                 user.setValidatedMail(true);
                 user = userRepository.insert(user);
             }
