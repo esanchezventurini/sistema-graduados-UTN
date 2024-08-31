@@ -79,6 +79,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                             onChange={handleOnChange}
                             disabled={present || info.startDate === ''}
                             minValue={dayjs(dateParser(info.startDate as string))}
+                            disableManualInput
                         />
                     </div>
                     <div className="flex justify-between items-center text-[#777777]">
