@@ -12,7 +12,7 @@ import PostService from '../../services/PostService'
 import { useSnackbar } from 'notistack'
 import CustomModal from '../../containers/Modal'
 import PostModal from '../../components/Modal/PostModal'
-import { useState } from 'react'
+import { Dispatch, SetStateAction, useState } from 'react'
 import TextModal from '../../components/Modal/TextModal'
 import CommentModal from '../../components/Modal/CommentModal'
 import { LikesTooltip } from '../../components/Tooltip'
@@ -23,17 +23,18 @@ import ClearIcon from '@mui/icons-material/Clear'
 import AtteendeesModal from '../../components/Modal/AttendeesModal'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
+import SinglePostComments from '../posts/SinglePostComments'
 
 interface Props {
     info: PostDTO
-    mutate?: boolean
-    setMutate?: (arg: boolean) => void
+    setMutate?: Dispatch<SetStateAction<boolean>>
     handleClose?: () => void
+    single?: boolean
 }
 
 type ActionPost = 'APPROVE' | 'REJECT' | 'DELETE'
 
-const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props) => {
+const Post = ({ info, setMutate = () => {}, handleClose, single = false }: Props) => {
     const { enqueueSnackbar } = useSnackbar()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
@@ -78,7 +79,7 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                 variant: 'success',
                 autoHideDuration: 6000,
             })
-            setMutate(!mutate)
+            setMutate((prev) => !prev)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
@@ -118,7 +119,7 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
         }
 
         if (response.status === 200) {
-            setMutate(!mutate)
+            setMutate((prev) => !prev)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
@@ -137,7 +138,7 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
         }
 
         if (response.status === 200) {
-            setMutate(!mutate)
+            setMutate((prev) => !prev)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
@@ -182,7 +183,14 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                             />
                         </div>
                         {info.createdByAdmin ? (
-                            <span className={'text-sm'}>{getDate(info.dateCreated)}</span>
+                            <span
+                                onClick={() =>
+                                    navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                }
+                                className={'text-sm cursor-pointer hover:underline'}
+                            >
+                                {getDate(info.dateCreated)}
+                            </span>
                         ) : (
                             <div className="flex flex-col">
                                 <span
@@ -193,7 +201,14 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                                 >
                                     {info.author.firstName + ' ' + info.author.lastName}
                                 </span>
-                                <span className="text-xs">{getDate(info.dateCreated)}</span>
+                                <span
+                                    onClick={() =>
+                                        navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                    }
+                                    className="text-xs cursor-pointer hover:underline"
+                                >
+                                    {getDate(info.dateCreated)}
+                                </span>
                             </div>
                         )}
                     </div>
@@ -240,7 +255,7 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                                 {info.likes.length} Me gusta
                             </span>
                         </div>
-                        <div className="flex items-center">
+                        <div className={`flex items-center ${single ? 'pointer-events-none' : ''}`}>
                             <IconButton
                                 onClick={() => setIsCommentPostOpen(true)}
                                 disabled={isAdmin() && info.comments.length === 0}
@@ -286,6 +301,13 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                         )}
                     </div>
                 )}
+                {single && (
+                    <SinglePostComments
+                        comments={info.comments}
+                        postId={info.id}
+                        setMutate={setMutate}
+                    />
+                )}
             </div>
             <CustomModal
                 isOpen={isNewPostOpen}
@@ -293,7 +315,6 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
             >
                 <PostModal
                     info={info}
-                    mutate={mutate}
                     setMutate={setMutate}
                     handleClose={() => setIsNewPostOpen(false)}
                     admin={info.createdByAdmin}
@@ -318,7 +339,6 @@ const Post = ({ info, mutate = false, setMutate = () => {}, handleClose }: Props
                     comments={info.comments}
                     postId={info.id}
                     handleClose={() => setIsCommentPostOpen(false)}
-                    mutate={mutate}
                     setMutate={setMutate}
                 />
             </CustomModal>

@@ -9,6 +9,7 @@ export const AppRoutes = {
     activateLikedinUser: '/activateLinkedinUser',
     admins: '/admins',
     posts: '/posts',
+    singlePost: '/posts/:postId',
     news: '/news',
 }
 

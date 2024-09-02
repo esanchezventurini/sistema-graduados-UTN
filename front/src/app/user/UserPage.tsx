@@ -98,7 +98,6 @@ const UserPage = () => {
                                 <CustomPaper key={post.id}>
                                     <Post
                                         info={post}
-                                        mutate={mutate}
                                         setMutate={setMutate}
                                     />
                                 </CustomPaper>
