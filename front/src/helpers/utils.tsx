@@ -21,12 +21,14 @@ export const dateFormatter = (input: Date) => {
 export const dateTimeFormatter = (input: Date) => {
     const inputDate = input.getUTCDate()
     const inputMonth = input.getUTCMonth() + 1
+    const inputHours = input.getHours()
+    const inputMinutes = input.getMinutes()
 
     const date = inputDate < 10 ? `0${inputDate}` : inputDate
     const month = inputMonth < 10 ? `0${inputMonth}` : inputMonth
     const year = input.getUTCFullYear()
-    const hours = input.getHours()
-    const minutes = input.getMinutes()
+    const hours = inputHours < 10 ? `0${inputHours}` : inputHours
+    const minutes = inputMinutes < 10 ? `0${inputMinutes}` : inputMinutes
 
     return `${date}/${month}/${year} ${hours}:${minutes}`
 }

@@ -8,7 +8,7 @@ import PostService from '../../services/PostService'
 import Post from './Post'
 import { useEffect, useState } from 'react'
 import { Tab } from '../../components/Sidebar'
-import { Navigate, useLocation } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import { isAdmin } from '../../helpers/utils'
 import { AppRoutes } from '../../helpers/routes'
 
@@ -24,29 +24,12 @@ const HomePage = () => {
     const [posts, setPosts] = useState<PostDTO[]>([])
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
-    const location = useLocation()
 
     useEffect(() => {
         new PostService().getPublishedPosts().then((response) => {
             setPosts(response.data)
         })
     }, [mutate])
-
-    /* useEffect(() => {
-        if (posts.length > 0) {
-            const params = new URLSearchParams(location.search)
-            const postId = params.get('post')
-
-            if (postId) {
-                setTimeout(() => {
-                    const element = document.getElementById(postId)
-                    if (element) {
-                        element.scrollIntoView({ behavior: 'smooth' })
-                    }
-                }, 2000)
-            }
-        }
-    }, [location, posts]) */
 
     return (
         <div className="flex flex-col gap-4 w-full">
@@ -73,7 +56,6 @@ const HomePage = () => {
                         >
                             <Post
                                 info={post}
-                                mutate={mutate}
                                 setMutate={setMutate}
                             />
                         </CustomPaper>

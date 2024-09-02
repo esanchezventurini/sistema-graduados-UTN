@@ -69,7 +69,6 @@ const NewsPage = () => {
                 >
                     <Post
                         info={post}
-                        mutate={mutate}
                         setMutate={setMutate}
                     />
                 </CustomPaper>

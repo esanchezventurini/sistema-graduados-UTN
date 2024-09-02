@@ -100,7 +100,7 @@ class PostService {
         })
     }
 
-    getEventById = async (eventId: string) => {
+    getPostById = async (eventId: string) => {
         return fetchApi(`${baseUrl}${ApiRoutes.posts.events}/${eventId}`, {
             method: 'GET',
         })

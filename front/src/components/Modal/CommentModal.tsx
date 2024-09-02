@@ -4,7 +4,7 @@ import { CommentDTO } from '../../models/post'
 import AvatarEditor from 'react-avatar-editor'
 import { getDate, isAdmin, isCurrentUser } from '../../helpers/utils'
 import CustomInput from '../TextInput'
-import { useState } from 'react'
+import { Dispatch, SetStateAction, useState } from 'react'
 import SendIcon from '@mui/icons-material/Send'
 import PostService from '../../services/PostService'
 import { useSnackbar } from 'notistack'
@@ -20,11 +20,10 @@ interface Props {
     handleClose: () => void
     comments: CommentDTO[]
     postId: string
-    mutate: boolean
-    setMutate: (arg: boolean) => void
+    setMutate: Dispatch<SetStateAction<boolean>>
 }
 
-const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Props) => {
+const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
     const [comment, setComment] = useState<string>('')
     const [error, setError] = useState<string>('')
     const { enqueueSnackbar } = useSnackbar()
@@ -76,7 +75,7 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
 
         const response = await new PostService().commentPost(postId, comment)
         if (response.status === 200) {
-            setMutate(!mutate)
+            setMutate((prev) => !prev)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
@@ -94,7 +93,7 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
             editableComment,
         )
         if (response.status === 200) {
-            setMutate(!mutate)
+            setMutate((prev) => !prev)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
@@ -109,7 +108,7 @@ const CommentModal = ({ handleClose, comments, postId, mutate, setMutate }: Prop
     const handleDeleteComment = async () => {
         const response = await new PostService().deleteCommentPost(postId, selectedComment)
         if (response.status === 200) {
-            setMutate(!mutate)
+            setMutate((prev) => !prev)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',

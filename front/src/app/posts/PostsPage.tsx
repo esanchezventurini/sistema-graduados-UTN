@@ -147,7 +147,7 @@ const PostsPage = () => {
                                 setIsAprovePostOpen(true)
                             }}
                             title="Aprobar"
-                            className="!text-success"
+                            className="text-success"
                         />
                     )}
                     {selectedTab !== 'Rechazadas' && (
@@ -158,7 +158,7 @@ const PostsPage = () => {
                                 setIsRejectPostOpen(true)
                             }}
                             title="Rechazar"
-                            className="!text-error"
+                            className="text-error"
                         />
                     )}
                 </div>
