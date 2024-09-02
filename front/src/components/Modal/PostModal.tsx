@@ -110,7 +110,7 @@ const PostModal = ({ info, setMutate = () => {}, handleClose, admin = false }: P
             })
         }
 
-        setTimeout(() => navigate(0), 1500)
+        if (admin) setTimeout(() => navigate(0), 1500)
         handleClose()
     }
 
