@@ -11,6 +11,7 @@ export const AppRoutes = {
     posts: '/posts',
     singlePost: '/posts/:postId',
     news: '/news',
+    messages: '/messages',
 }
 
 export const ApiRoutes = {
