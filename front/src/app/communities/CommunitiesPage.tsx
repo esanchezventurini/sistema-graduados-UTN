@@ -39,7 +39,15 @@ const CommunitiesPage = () => {
             community.members.some((user) => isCurrentUser(user))
 
         return (
-            <div>
+            <div className="flex flex-col w-full gap-4 -mt-4">
+                <CustomButton
+                    startIcon={<AddCircleOutlineIcon />}
+                    className="w-fit"
+                    secondary
+                    onClick={() => setIsCommunityFormOpen(true)}
+                >
+                    Crear comunidad
+                </CustomButton>
                 {communities.length > 0 ? (
                     <div className="flex flex-col gap-4">
                         {communities.map((x) => (
@@ -93,13 +101,6 @@ const CommunitiesPage = () => {
                         type="buttons"
                         fullWidth
                     />
-                    <CustomButton
-                        startIcon={<AddCircleOutlineIcon />}
-                        className="w-fit fixed bottom-8 right-8"
-                        onClick={() => setIsCommunityFormOpen(true)}
-                    >
-                        Crear comunidad
-                    </CustomButton>
                     <CustomModal
                         isOpen={isCommunityFormOpen}
                         handleClose={() => setIsCommunityFormOpen(false)}

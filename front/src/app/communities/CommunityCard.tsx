@@ -55,7 +55,7 @@ const CommunityCard = ({
                 <span>
                     Comunidad {community.isPrivate ? 'privada' : 'pública'} -{' '}
                     <span
-                        className="cursor-pointer hover:underline"
+                        className={singlePage ? 'cursor-pointer hover:underline' : ''}
                         onClick={() => setIsMembersModalOpen(true)}
                     >
                         {community.members.length}{' '}
@@ -80,6 +80,7 @@ const CommunityCard = ({
                         startIcon={<EditIcon />}
                         secondary
                         className="w-fit"
+                        onClick={() => setIsEditFormOpen(true)}
                     >
                         Editar
                     </CustomButton>
@@ -100,6 +101,7 @@ const CommunityCard = ({
             >
                 <MembersModal
                     handleClose={() => setIsMembersModalOpen(false)}
+                    isCommunityAdmin={userIsCommunityAdmin}
                     community={community}
                 />
             </CustomModal>
