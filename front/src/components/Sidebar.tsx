@@ -10,6 +10,7 @@ import CustomButton from '../components/Button'
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings'
 import BarChartIcon from '@mui/icons-material/BarChart'
 import PendingActionsIcon from '@mui/icons-material/PendingActions'
+import SchoolIcon from '@mui/icons-material/School'
 import { isAdmin, isRootAdmin } from '../helpers/utils'
 
 const userTabs: Tab[] = [
@@ -66,6 +67,11 @@ const adminTabs: Tab[] = [
         route: '/statistics',
         icon: <BarChartIcon />,
     },
+    {
+        label: 'Graduados',
+        route: '/graduates',
+        icon: <SchoolIcon />,
+    },
 ]
 
 export interface Tab {
@@ -86,6 +92,7 @@ const Sidebar = () => {
         'new-password',
         'activateUser',
         'activateLinkedinUser',
+        'pending-user',
     ]
 
     const showSidebar = () => {

@@ -10,6 +10,8 @@ export const AppRoutes = {
     admins: '/admins',
     posts: '/posts',
     news: '/news',
+    pendingUser: '/pending-user',
+    graduates: '/graduates',
 }
 
 export const ApiRoutes = {
@@ -18,6 +20,7 @@ export const ApiRoutes = {
         login: '/login',
         logout: '/logout',
         verifyExistence: '',
+        registerPendingUser: '/pendingApprove',
     },
     users: {
         me: '/me',
@@ -26,6 +29,10 @@ export const ApiRoutes = {
         update: '/update',
         activateUser: '/activateUser',
         validateDocumentIdentifier: '/validateDocumentIdentifier',
+        validatePendingUser: '/validatePendingUser',
+        getPendingUsers: '/pendingUsers',
+        approve: '/approve/:userId',
+        reject: '/reject/:userId',
     },
     recoverPassword: {
         forgot: '/forgotPassword',

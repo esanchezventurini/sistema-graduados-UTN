@@ -48,7 +48,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
     useEffect(() => {
         if (!loading || registerInfo.documentValue !== '') return
         saveInfo(RegisterFormInfoTypes.Register, {
-            dni: user.dni,
+            dni: user.documentValue,
             email: user.email,
             password: '',
             repeatPassword: '',

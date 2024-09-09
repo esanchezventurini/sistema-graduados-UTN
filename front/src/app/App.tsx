@@ -16,6 +16,9 @@ import AdminsPage from './admins/AdminsPage'
 import NewsPage from './news/NewsPage'
 import PostsPage from './posts/PostsPage'
 import ActivateLikedinUserPage from './login/ActivateLikedinUserPage'
+import path from 'path'
+import PendingUserPage from './register/PendingUserPage'
+import GraduatesPage from './pendingUsers/GraduatesPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -51,6 +54,10 @@ function App() {
             path: AppRoutes.activateLikedinUser,
             element: <ActivateLikedinUserPage />,
         },
+        {
+            path: AppRoutes.pendingUser,
+            element: <PendingUserPage />,
+        },
     ]
 
     const privateRoutes = [
@@ -73,6 +80,10 @@ function App() {
         {
             path: AppRoutes.news,
             element: <NewsPage />,
+        },
+        {
+            path: AppRoutes.graduates,
+            element: <GraduatesPage />,
         },
     ]
 

@@ -14,7 +14,7 @@ import { ColumnDef, createColumnHelper } from '@tanstack/react-table'
 import CustomIconButton from '../../components/IconButton'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import TextModal from '../../components/Modal/TextModal'
-import RejectPostModal from '../../components/Modal/RejectPostModal'
+import RejectModal from '../../components/Modal/RejectPostModal'
 import { UserDTO } from '../../models/users'
 import { CommunityDTO } from '../../models/community'
 import { FetchResponse } from '../../models/shared'
@@ -207,7 +207,7 @@ const PostsPage = () => {
                 isOpen={isRejectPostOpen}
                 handleClose={() => setIsRejectPostOpen(false)}
             >
-                <RejectPostModal
+                <RejectModal
                     title={'Rechazar Publicación'}
                     content={'¿Por qué motivo quieres rechazar esta publicación?'}
                     onAction={(object) => handleActionPost(false, object)}

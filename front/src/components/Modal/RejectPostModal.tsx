@@ -11,7 +11,7 @@ interface Props {
     onClose: () => void
 }
 
-const RejectPostModal = ({ title, content, onAction, onClose }: Props) => {
+const RejectModal = ({ title, content, onAction, onClose }: Props) => {
     const [reason, setReason] = useState<string>('')
     const [error, setError] = useState<string>('')
 
@@ -61,4 +61,4 @@ const RejectPostModal = ({ title, content, onAction, onClose }: Props) => {
     )
 }
 
-export default RejectPostModal
+export default RejectModal

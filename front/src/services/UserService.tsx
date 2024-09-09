@@ -50,6 +50,35 @@ class UserService {
         )
     }
 
+    validatePendingUser = async (info: TRegisterInfo) => {
+        const params = new URLSearchParams({
+            documentType: info.documentType,
+            documentValue: info.documentValue,
+        })
+        return fetchApi(`${baseUrl}${ApiRoutes.users.validatePendingUser}?${params.toString()}`, {
+            method: 'POST',
+        })
+    }
+
+    getPendingUsers = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.getPendingUsers}`, {
+            method: 'GET',
+        })
+    }
+
+    approveUser = async (userId: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.approve.replace(':userId', userId)}`, {
+            method: 'PATCH',
+        })
+    }
+
+    rejectUser = async (userId: string, object: { rejectionReason: string }) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.reject.replace(':userId', userId)}`, {
+            method: 'PATCH',
+            body: JSON.stringify(object),
+        })
+    }
+
     pruebaCSRF = async () => {
         return fetchApi(`${baseUrl}/prueba`, {
             method: 'POST',

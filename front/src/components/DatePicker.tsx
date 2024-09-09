@@ -6,10 +6,10 @@ import dayjs from 'dayjs'
 import 'dayjs/locale/en-gb'
 
 type DatePickerProps = {
-    name: string
+    name?: string
     label: string
     value?: string
-    onChange: (name: string, value: string) => void
+    onChange?: (name: string, value: string) => void
     errorText?: string
     size?: 'small' | 'medium'
     maxValue?: dayjs.Dayjs
@@ -81,7 +81,10 @@ function CustomDatePicker({
                     label={label}
                     value={value ? dayjs(value, 'DD-MM-YYYY') : null}
                     onChange={(newValue) => {
-                        newValue && onChange(name, newValue?.format('DD/MM/YYYY'))
+                        newValue &&
+                            onChange &&
+                            name &&
+                            onChange(name, newValue?.format('DD/MM/YYYY'))
                     }}
                     disabled={disabled}
                     className={disabled ? 'pointer-events-none' : ''}

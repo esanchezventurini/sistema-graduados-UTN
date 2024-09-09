@@ -6,6 +6,7 @@ export interface TRegisterFullInfo {
     personalInfo: TPersonalInfo
     professionalInfo: Array<TProfessionalInfo>
     educationalInfo: Array<TEducationalInfo>
+    pendingApprove: boolean
 }
 
 export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
