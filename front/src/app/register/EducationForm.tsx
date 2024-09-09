@@ -50,12 +50,12 @@ const EducationForm = ({ handleClose, id, dateRef }: Props) => {
         <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] py-6 text-primary">
             <span className="text-xl">Información Educacional</span>
             <div className="grid gap-4 mt-4">
-                <CustomInput
-                    type="text"
+                <CustomDropdown
                     label="Nivel"
                     name="degree"
-                    value={info.degree}
-                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    value={info.degree ?? ''}
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
+                    data={['Secundario', 'Universitario', 'Posgrado', 'Curso', 'Exámen', 'Otro']}
                 />
                 <CustomInput
                     type="text"
@@ -78,11 +78,6 @@ const EducationForm = ({ handleClose, id, dateRef }: Props) => {
                             name="startDate"
                             value={info.startDate}
                             onChange={handleOnChange}
-                            minValue={dayjs(
-                                dateParser(dateRef).setFullYear(
-                                    dateParser(dateRef).getFullYear() + 18,
-                                ),
-                            )}
                         />
                         <CustomDatePicker
                             label="Fecha de Fin"
@@ -91,6 +86,7 @@ const EducationForm = ({ handleClose, id, dateRef }: Props) => {
                             onChange={handleOnChange}
                             disabled={present || info.startDate === ''}
                             minValue={dayjs(dateParser(info.startDate as string))}
+                            disableManualInput
                         />
                     </div>
                     <div className="flex justify-between items-center text-[#777777]">

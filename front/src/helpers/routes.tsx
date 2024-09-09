@@ -9,6 +9,7 @@ export const AppRoutes = {
     activateLikedinUser: '/activateLinkedinUser',
     admins: '/admins',
     posts: '/posts',
+    singlePost: '/posts/:postId',
     news: '/news',
     pendingUser: '/pending-user',
     graduates: '/graduates',
@@ -42,6 +43,7 @@ export const ApiRoutes = {
     posts: {
         published: '/published',
         pending: '/pending',
+        rejected: '/rejected',
         likes: '/likes',
         comments: '/comments',
         approve: '/approve',

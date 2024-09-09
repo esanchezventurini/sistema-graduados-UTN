@@ -16,9 +16,9 @@ import AdminsPage from './admins/AdminsPage'
 import NewsPage from './news/NewsPage'
 import PostsPage from './posts/PostsPage'
 import ActivateLikedinUserPage from './login/ActivateLikedinUserPage'
-import path from 'path'
 import PendingUserPage from './register/PendingUserPage'
 import GraduatesPage from './pendingUsers/GraduatesPage'
+import SinglePostPage from './posts/SinglePostPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -84,6 +84,10 @@ function App() {
         {
             path: AppRoutes.graduates,
             element: <GraduatesPage />,
+        },
+        {
+            path: AppRoutes.singlePost,
+            element: <SinglePostPage />,
         },
     ]
 

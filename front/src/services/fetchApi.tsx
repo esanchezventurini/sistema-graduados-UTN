@@ -1,4 +1,5 @@
 import { ApiRoutes, AppRoutes } from '../helpers/routes'
+import { sleep } from '../helpers/utils'
 import { FetchResponse } from '../models/shared'
 
 const fetchApi = async (input: string | URL | globalThis.Request, init?: RequestInit) => {
@@ -36,8 +37,12 @@ const fetchApi = async (input: string | URL | globalThis.Request, init?: Request
             }
         }
 
-        if (response.status === 401 && !input.toString().includes(ApiRoutes.auth.login)) {
+        if (
+            (response.status === 401 || response.status === 403) &&
+            !input.toString().includes(ApiRoutes.auth.login)
+        ) {
             window.location.replace(AppRoutes.login)
+            await sleep(2000)
         }
 
         if (response.status === 401 && input.toString().includes(ApiRoutes.auth.login)) {

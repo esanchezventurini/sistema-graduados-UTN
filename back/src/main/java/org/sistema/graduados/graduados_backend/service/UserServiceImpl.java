@@ -121,6 +121,7 @@ public class UserServiceImpl implements UserService {
         user.setLivesAbroad(newInfo.getLivesAbroad());
         user.setWorkHistories(newInfo.getWorkHistories());
         user.setEducationalHistories(newInfo.getEducationalHistories());
+        user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
 
         var updatedUser = userRepository.save(user);
         return mapper.map(updatedUser, UserResponseDTO.class);
@@ -144,6 +145,7 @@ public class UserServiceImpl implements UserService {
                 true);
 
         user.setValidatedMail(true);
+        user.setValidatedDocumentIdentifier(true);
         user.setPicture("");
         var admin = userRepository.save(user);
 

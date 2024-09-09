@@ -15,6 +15,7 @@ type DatePickerProps = {
     maxValue?: dayjs.Dayjs
     minValue?: dayjs.Dayjs
     disabled?: boolean
+    disableManualInput?: boolean
 }
 
 function CustomDatePicker({
@@ -27,6 +28,7 @@ function CustomDatePicker({
     disabled = false,
     maxValue = dayjs(Date.now()),
     minValue,
+    disableManualInput = false,
 }: DatePickerProps) {
     return (
         <FormControl fullWidth>
@@ -52,7 +54,7 @@ function CustomDatePicker({
                                 },
                             },
                             inputProps: {
-                                readOnly: true,
+                                readOnly: disableManualInput,
                             },
                         },
                         inputAdornment: { sx: { marginRight: '1.5%' } },

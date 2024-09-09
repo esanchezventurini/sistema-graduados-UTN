@@ -47,6 +47,9 @@ public class UpdateUserDTO {
 
     private List<WorkHistory> workHistories;
 
+    private String urlUserLinkedIn;
+
+
     public @NotBlank String getFirstName() {
         return firstName;
     }
@@ -141,5 +144,13 @@ public class UpdateUserDTO {
 
     public void setPicture(String picture) {
         this.picture = picture;
+    }
+
+    public String getUrlUserLinkedIn() {
+        return urlUserLinkedIn;
+    }
+
+    public void setUrlUserLinkedIn(String urlUserLinkedIn) {
+        this.urlUserLinkedIn = urlUserLinkedIn;
     }
 }

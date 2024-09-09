@@ -12,7 +12,7 @@ import CustomIconButton from '../../components/IconButton'
 import CancelIcon from '@mui/icons-material/Cancel'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import VisibilityIcon from '@mui/icons-material/Visibility'
-import RejectModal from '../../components/Modal/RejectPostModal'
+import RejectModal from '../../components/Modal/RejectModal'
 import PendingUserForm from './PendingUserForm'
 
 interface TableType {

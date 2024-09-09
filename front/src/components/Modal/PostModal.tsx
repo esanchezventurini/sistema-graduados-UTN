@@ -1,5 +1,5 @@
 import { useSnackbar } from 'notistack'
-import { ChangeEvent, useRef, useState } from 'react'
+import { ChangeEvent, Dispatch, SetStateAction, useRef, useState } from 'react'
 import PostService from '../../services/PostService'
 import CustomInput from '../TextInput'
 import { IconButton } from '@mui/material'
@@ -15,8 +15,7 @@ import { useNavigate } from 'react-router-dom'
 
 interface Props {
     info?: PostDTO
-    mutate?: boolean
-    setMutate?: (arg: boolean) => void
+    setMutate?: Dispatch<SetStateAction<boolean>>
     handleClose: () => void
     admin?: boolean
 }
@@ -37,13 +36,7 @@ const DEFAULT_ERRORS = {
     event: '',
 }
 
-const PostModal = ({
-    info,
-    mutate = false,
-    setMutate = () => {},
-    handleClose,
-    admin = false,
-}: Props) => {
+const PostModal = ({ info, setMutate = () => {}, handleClose, admin = false }: Props) => {
     const [post, setPost] = useState<SimplePostDTO>(info ? new SimplePostDTO(info) : DEFAULT_POST)
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
@@ -101,7 +94,7 @@ const PostModal = ({
             let message
             if (info) {
                 message = 'Publicación editada'
-                setMutate(!mutate)
+                setMutate((prev) => !prev)
             } else if (admin) {
                 message = 'Publicación creada'
             } else message = 'Publicación creada. Espera a que un admin la apruebe para verla'
@@ -117,7 +110,7 @@ const PostModal = ({
             })
         }
 
-        setTimeout(() => navigate(0), 1500)
+        if (admin) setTimeout(() => navigate(0), 1500)
         handleClose()
     }
 

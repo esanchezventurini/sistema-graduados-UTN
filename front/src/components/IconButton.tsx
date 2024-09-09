@@ -8,7 +8,7 @@ interface Props extends IconButtonProps {
 const CustomIconButton = ({ icon, className, ...restOfProps }: Props) => {
     return (
         <IconButton
-            className={`text-primary ${className}`}
+            className={`-:text-primary ${className}`}
             {...restOfProps}
         >
             {icon}

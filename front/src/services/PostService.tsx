@@ -24,6 +24,12 @@ class PostService {
         })
     }
 
+    getRejectedPosts = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.rejected}`, {
+            method: 'GET',
+        })
+    }
+
     getPublishedPostsByUser = async (userId: string) => {
         return fetchApi(`${baseUrl}${ApiRoutes.posts.published}/${userId}`, {
             method: 'GET',
@@ -94,7 +100,7 @@ class PostService {
         })
     }
 
-    getEventById = async (eventId: string) => {
+    getPostById = async (eventId: string) => {
         return fetchApi(`${baseUrl}${ApiRoutes.posts.events}/${eventId}`, {
             method: 'GET',
         })

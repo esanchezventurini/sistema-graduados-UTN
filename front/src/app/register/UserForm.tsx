@@ -19,7 +19,6 @@ import CustomRadioButton from '../../components/RadioButton'
 import { UserDTO } from '../../models/users'
 import { FetchResponse } from '../../models/shared'
 import UserService from '../../services/UserService'
-import dayjs from 'dayjs'
 import 'react-phone-input-2/lib/style.css'
 import CustomPhoneInput from '../../components/PhoneInput'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
@@ -222,7 +221,6 @@ const UserForm = ({ linkedInUser }: Props) => {
                         name="birthdate"
                         value={personalInfo.birthdate}
                         onChange={handleOnChange}
-                        maxValue={dayjs().subtract(22, 'year')}
                     />
                     <CustomDropdown
                         label="Nacionalidad"
