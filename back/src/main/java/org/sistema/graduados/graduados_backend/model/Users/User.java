@@ -71,8 +71,7 @@ public class User implements UserDetails {
     public User(String firstName, String lastName, String picture, String email,DocumentType documentType,
                 String documentValue,String userLinkedInId,LocalDate dateOfBirth, String phone,
                 Country nationality, Boolean livesAbroad,List<EducationalHistory> educationalHistories,
-                List<WorkHistory> workHistories, Boolean pendingApprove,
-                ,String urlUserLinkedIn) {
+                List<WorkHistory> workHistories, Boolean pendingApprove, String urlUserLinkedIn) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
