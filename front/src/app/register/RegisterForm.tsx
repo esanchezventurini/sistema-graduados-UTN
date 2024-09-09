@@ -15,7 +15,6 @@ import { PasswordTooltip } from '../../components/Tooltip'
 import CustomDropdown from '../../components/Dropdown'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
-import UserService from '../../services/UserService'
 
 const DEFAULT_ERRORS = {
     email: '',
@@ -90,10 +89,9 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
 
         setPending(true)
         const authResponse = await new AuthService().verifyExistence(registerInfo)
-        const userResponse = await new UserService().validateDocumentIdentifier(registerInfo)
         setPending(false)
 
-        if (authResponse.status !== 200 || userResponse.status !== 200) {
+        if (authResponse.status !== 200) {
             enqueueSnackbar('Error en la solicitud.', {
                 variant: 'error',
                 autoHideDuration: 6000,

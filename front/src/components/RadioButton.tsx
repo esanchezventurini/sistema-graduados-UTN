@@ -4,11 +4,12 @@ import { ChangeEvent } from 'react'
 interface Props {
     label: string
     value: boolean
-    name: string
-    onChange: (event: ChangeEvent<HTMLInputElement>) => void
+    name?: string
+    onChange?: (event: ChangeEvent<HTMLInputElement>) => void
     className?: string
+    disabled?: boolean
 }
-const CustomRadioButton = ({ label, value, onChange, name, className }: Props) => {
+const CustomRadioButton = ({ label, value, onChange, name, className, disabled }: Props) => {
     return (
         <div className={`flex items-center gap-4 ${className}`}>
             <span>{label}</span>
@@ -24,11 +25,13 @@ const CustomRadioButton = ({ label, value, onChange, name, className }: Props) =
                             value={true}
                             control={<Radio className="text-primary" />}
                             label="Sí"
+                            disabled={disabled}
                         />
                         <FormControlLabel
                             value={false}
                             control={<Radio className="text-primary" />}
                             label="No"
+                            disabled={disabled}
                         />
                     </RadioGroup>
                 </FormControl>
