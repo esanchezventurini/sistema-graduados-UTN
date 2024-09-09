@@ -12,7 +12,7 @@ import { ColumnDef, createColumnHelper } from '@tanstack/react-table'
 import CustomIconButton from '../../components/IconButton'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import TextModal from '../../components/Modal/TextModal'
-import RejectPostModal from '../../components/Modal/RejectPostModal'
+import RejectModal from '../../components/Modal/RejectModal'
 import { FetchResponse } from '../../models/shared'
 import { useSnackbar } from 'notistack'
 import CustomTabs, { CustomTab } from '../../containers/Tabs'
@@ -254,7 +254,7 @@ const PostsPage = () => {
                 isOpen={isRejectPostOpen}
                 handleClose={() => setIsRejectPostOpen(false)}
             >
-                <RejectPostModal
+                <RejectModal
                     title={'Rechazar Publicación'}
                     content={'¿Por qué motivo quieres rechazar esta publicación?'}
                     onAction={(object) => handleActionPost(false, object)}

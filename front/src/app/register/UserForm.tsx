@@ -83,55 +83,87 @@ const UserForm = ({ linkedInUser }: Props) => {
     const handleSubmit = async () => {
         if (!validateInfo()) return
         let response: FetchResponse
+        let pendingApprove: boolean
 
         setPending(true)
-        if (!linkedInUser) {
-            response = await new AuthService().registerUser({
-                registerInfo,
-                personalInfo,
-                professionalInfo,
-                educationalInfo,
-            } as TRegisterFullInfo)
+        const userResponse = await new UserService().validateDocumentIdentifier(registerInfo)
+
+        if (!userResponse.data) {
+            pendingApprove = true
+            if (!linkedInUser) {
+                await new AuthService().registerUser({
+                    registerInfo,
+                    personalInfo,
+                    professionalInfo,
+                    educationalInfo,
+                    pendingApprove,
+                } as TRegisterFullInfo)
+            } else {
+                await new UserService().updateUser({
+                    registerInfo,
+                    personalInfo,
+                    professionalInfo,
+                    educationalInfo,
+                    pendingApprove,
+                } as TRegisterFullInfo)
+            }
+            navigate(AppRoutes.pendingUser)
         } else {
-            response = await new UserService().updateUser({
-                registerInfo,
-                personalInfo,
-                professionalInfo,
-                educationalInfo,
-            } as TRegisterFullInfo)
-        }
-        setPending(false)
-
-        const userData = response.data
-
-        if (response.status !== 200) {
-            enqueueSnackbar('Error en la solicitud.', {
-                variant: 'error',
-                autoHideDuration: 6000,
-            })
-        } else {
-            enqueueSnackbar(
-                `Usuario registrado correctamente.${!linkedInUser ? ' Verifique su correo para activarlo.' : ''}`,
-                {
-                    variant: 'success',
-                    autoHideDuration: 6000,
-                },
-            )
-
-            if (linkedInUser) {
-                signIn({
-                    auth: { token: localStorage.getItem('linkedinToken') ?? '', type: 'Bearer' },
-                    userState: {
-                        picture: userData.picture,
-                        fullName: userData.firstName + ' ' + userData.lastName,
-                    } as AuthenticatedUserData,
-                })
-                localStorage.removeItem('linkedinToken')
-                navigate(AppRoutes.home)
+            pendingApprove = false
+            if (!linkedInUser) {
+                response = await new AuthService().registerUser({
+                    registerInfo,
+                    personalInfo,
+                    professionalInfo,
+                    educationalInfo,
+                    pendingApprove,
+                } as TRegisterFullInfo)
+            } else {
+                response = await new UserService().updateUser({
+                    registerInfo,
+                    personalInfo,
+                    professionalInfo,
+                    educationalInfo,
+                    pendingApprove,
+                } as TRegisterFullInfo)
             }
 
-            navigate(AppRoutes.login)
+            const userData = response.data
+
+            if (response.status !== 200) {
+                enqueueSnackbar('Error en la solicitud.', {
+                    variant: 'error',
+                    autoHideDuration: 6000,
+                })
+            } else {
+                enqueueSnackbar(
+                    `Usuario registrado correctamente.${!linkedInUser ? ' Verifique su correo para activarlo.' : ''}`,
+                    {
+                        variant: 'success',
+                        autoHideDuration: 6000,
+                    },
+                )
+
+                if (linkedInUser) {
+                    signIn({
+                        auth: {
+                            token: localStorage.getItem('linkedinToken') ?? '',
+                            type: 'Bearer',
+                        },
+                        userState: {
+                            picture: userData.picture,
+                            fullName: userData.firstName + ' ' + userData.lastName,
+                        } as AuthenticatedUserData,
+                    })
+                    localStorage.removeItem('linkedinToken')
+                    navigate(AppRoutes.home)
+                }
+
+                navigate(AppRoutes.login)
+            }
         }
+
+        setPending(false)
     }
 
     return (

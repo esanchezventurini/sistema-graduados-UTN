@@ -2,7 +2,8 @@ import { Button } from '@mui/material'
 import { jwtDecode } from 'jwt-decode'
 import { SnackbarKey, useSnackbar } from 'notistack'
 import { AuthToken } from '../models/auth'
-import { UserDTO } from '../models/users'
+import { UserDTO, UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../models/users'
+import { TEducationalInfo, TProfessionalInfo } from '../hooks/useFormRegister'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
@@ -117,6 +118,38 @@ export const isCurrentUser = (user: UserDTO) => {
     if (!token) return false
     const decodedToken: AuthToken = jwtDecode(token)
     return decodedToken.sub === user.email
+}
+
+export const mapUserEducationDTOtoEducationInfo = (
+    info: UserEducationalHistoryDTO[],
+): TEducationalInfo[] => {
+    return info.map(
+        (obj): TEducationalInfo => ({
+            id: obj.school,
+            degree: obj.degree,
+            school: obj.school,
+            carrer: obj.areaOfStudy,
+            startDate: dateFormatter(new Date(obj.startDate)),
+            endingDate: obj.endDate ? dateFormatter(new Date(obj.endDate)) : 'Actualidad',
+            country: obj.country,
+        }),
+    )
+}
+
+export const mapUserWorkDTOtoProfessionalInfo = (
+    info: UserWorkHistoryDTO[],
+): TProfessionalInfo[] => {
+    return info.map(
+        (obj): TProfessionalInfo => ({
+            id: obj.employerName,
+            companyName: obj.employerName,
+            job: obj.jobTitle,
+            startDate: dateFormatter(new Date(obj.startDate)),
+            endingDate: obj.endDate ? dateFormatter(new Date(obj.endDate)) : 'Actualidad',
+            responsabilities: obj.description,
+            country: obj.employerCountry,
+        }),
+    )
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))

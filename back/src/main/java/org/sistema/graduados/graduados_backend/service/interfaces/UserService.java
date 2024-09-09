@@ -31,4 +31,8 @@ public interface UserService {
     AdminUserResponseDTO createAdminUser(CreateAdminUserDTO adminUserDTO);
     void deleteAdminUser(String userId);
     Boolean validateDocumentIdentifier(DocumentType type, String valueDoc);
+    Boolean validatePendingUser(DocumentType documentType, String documentValue);
+    List<UserResponseDTO> getPendingUsers();
+    UserResponseDTO approveUser(String userId);
+    void rejectUser(String userId, String rejectionReason);
 }

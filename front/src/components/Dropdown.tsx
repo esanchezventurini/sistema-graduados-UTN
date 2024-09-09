@@ -18,10 +18,10 @@ const theme = createTheme({
 
 type Props = {
     label: string
-    data: Array<string>
+    data?: Array<string>
     value: string | Array<string>
-    onChange: (value: SelectChangeEvent<string | Array<string>>) => void
-    name: string
+    onChange?: (value: SelectChangeEvent<string | Array<string>>) => void
+    name?: string
     className?: string
     multiple?: boolean
     disabled?: boolean
@@ -58,7 +58,7 @@ const CustomDropdown = ({ label, errorText, data, className, ...restOfProps }: P
                     labelId="demo-simple-select-label"
                     {...restOfProps}
                 >
-                    {data.map((valueData) => (
+                    {data?.map((valueData) => (
                         <MenuItem
                             key={valueData}
                             className="w-full"

@@ -16,6 +16,8 @@ import AdminsPage from './admins/AdminsPage'
 import NewsPage from './news/NewsPage'
 import PostsPage from './posts/PostsPage'
 import ActivateLikedinUserPage from './login/ActivateLikedinUserPage'
+import PendingUserPage from './register/PendingUserPage'
+import GraduatesPage from './pendingUsers/GraduatesPage'
 import SinglePostPage from './posts/SinglePostPage'
 import CommunitiesPage from './communities/CommunitiesPage'
 import CommunityPage from './communities/CommunityPage'
@@ -54,6 +56,10 @@ function App() {
             path: AppRoutes.activateLikedinUser,
             element: <ActivateLikedinUserPage />,
         },
+        {
+            path: AppRoutes.pendingUser,
+            element: <PendingUserPage />,
+        },
     ]
 
     const privateRoutes = [
@@ -84,6 +90,10 @@ function App() {
         {
             path: AppRoutes.community,
             element: <CommunityPage />,
+        },
+        {
+            path: AppRoutes.graduates,
+            element: <GraduatesPage />,
         },
         {
             path: AppRoutes.singlePost,
