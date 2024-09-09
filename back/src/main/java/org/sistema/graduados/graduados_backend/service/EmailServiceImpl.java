@@ -162,4 +162,22 @@ public class EmailServiceImpl implements EmailService {
             logger.log(java.util.logging.Level.SEVERE, "Error sending change event email: " + ex.getMessage());
         }
     }
+
+    @Override
+    public void sendUserRejectedEmail(String to, String fullName, String rejectionReason) {
+        try {
+            var valuesToReplace = List.of(
+                    Map.of("fullName", fullName),
+                    Map.of("rejectionReason", rejectionReason)
+            );
+
+            var htmlContent = createHtmlContent("templates/UserRejected.html", valuesToReplace);
+
+            var message = setMessageHelper(to, "Sistema de Graduados - Graduado rechazado", htmlContent);
+
+            mailSender.send(message);
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending user rejection email: " + ex.getMessage());
+        }
+    }
 }

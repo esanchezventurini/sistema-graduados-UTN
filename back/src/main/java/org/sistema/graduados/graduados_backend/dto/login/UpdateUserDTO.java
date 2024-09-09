@@ -47,6 +47,8 @@ public class UpdateUserDTO {
 
     private List<WorkHistory> workHistories;
 
+    private Boolean pendingApprove;
+
     public @NotBlank String getFirstName() {
         return firstName;
     }
@@ -141,5 +143,9 @@ public class UpdateUserDTO {
 
     public void setPicture(String picture) {
         this.picture = picture;
+    }
+
+    public Boolean getPendingApprove() {
+        return pendingApprove;
     }
 }

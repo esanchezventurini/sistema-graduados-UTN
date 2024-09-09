@@ -3,7 +3,7 @@ package org.sistema.graduados.graduados_backend.controller;
 import org.sistema.graduados.graduados_backend.dto.posts.CommentDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
-import org.sistema.graduados.graduados_backend.dto.posts.RejectPostDTO;
+import org.sistema.graduados.graduados_backend.dto.posts.RejectObjectDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.CommentResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.PostResponseDTO;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
@@ -106,8 +106,8 @@ public class PostController {
     }
 
     @PatchMapping("/{postId}/reject")
-    void rejectPost(@PathVariable String postId, @RequestBody RejectPostDTO rejectPostDTO) {
-        postService.rejectPost(postId, rejectPostDTO.getRejectionReason());
+    void rejectPost(@PathVariable String postId, @RequestBody RejectObjectDTO rejectObjectDTO) {
+        postService.rejectPost(postId, rejectObjectDTO.getRejectionReason());
     }
 
     @GetMapping("/newsAndEvents")

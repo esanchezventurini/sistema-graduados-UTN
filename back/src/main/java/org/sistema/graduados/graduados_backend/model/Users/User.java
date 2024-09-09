@@ -54,6 +54,8 @@ public class User implements UserDetails {
 
     private boolean validatedDocumentIdentifier;
 
+    private boolean pendingApprove;
+
     public User() {}
 
     public User(String firstName, String lastName, String email, String password, boolean admin) {
@@ -67,13 +69,13 @@ public class User implements UserDetails {
     public User(String firstName, String lastName, String picture, String email,DocumentType documentType,
                 String documentValue,String userLinkedInId,LocalDate dateOfBirth, String phone,
                 Country nationality, Boolean livesAbroad,List<EducationalHistory> educationalHistories,
-                List<WorkHistory> workHistories) {
+                List<WorkHistory> workHistories, Boolean pendingApprove) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
         this.email = email;
-        this.documentType=documentType;
-        this.documentValue=documentValue;
+        this.documentType = documentType;
+        this.documentValue = documentValue;
         this.userLinkedInId = userLinkedInId;
         this.dateOfBirth = dateOfBirth;
         this.phone = phone;
@@ -83,7 +85,8 @@ public class User implements UserDetails {
         this.workHistories = workHistories;
         this.admin= false;
         this.validatedMail = false;
-        this.validatedDocumentIdentifier=false;
+        this.validatedDocumentIdentifier = false;
+        this.pendingApprove = pendingApprove;
     }
 
     public User(String firstName, String lastName, String picture, String email, String userLinkedInId) {
@@ -157,6 +160,14 @@ public class User implements UserDetails {
 
     public void setId(ObjectId id) {
         this.id = id;
+    }
+
+    public void setPendingApprove(Boolean pendingApprove) {
+        this.pendingApprove = pendingApprove;
+    }
+
+    public Boolean getPendingApprove() {
+        return pendingApprove;
     }
 
     @Override

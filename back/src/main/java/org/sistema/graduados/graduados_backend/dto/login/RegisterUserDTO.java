@@ -51,6 +51,9 @@ public class RegisterUserDTO {
 
     private List<WorkHistory> workHistories;
 
+    @NotNull
+    private Boolean pendingApprove;
+
     public @NotBlank String getFirstName() {
         return firstName;
     }
@@ -153,5 +156,13 @@ public class RegisterUserDTO {
 
     public void setPicture(String picture) {
         this.picture = picture;
+    }
+
+    public void setPendingApprove(@NotNull Boolean pendingApprove) {
+        this.pendingApprove = pendingApprove;
+    }
+
+    public Boolean getPendingApprove() {
+        return pendingApprove;
     }
 }

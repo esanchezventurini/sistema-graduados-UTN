@@ -41,6 +41,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/api/linkedInUsers/**").permitAll()
                         .requestMatchers("/api/passwordRecover/**").permitAll()
                         .requestMatchers("/api/users/validateDocumentIdentifier").permitAll()
+                        .requestMatchers("/api/users/validatePendingUser").permitAll()
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())
