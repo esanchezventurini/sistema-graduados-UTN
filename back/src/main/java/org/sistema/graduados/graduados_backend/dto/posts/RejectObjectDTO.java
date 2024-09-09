@@ -1,12 +1,12 @@
 package org.sistema.graduados.graduados_backend.dto.posts;
 
-public class RejectPostDTO {
+public class RejectObjectDTO {
     private String rejectionReason;
 
-    public RejectPostDTO() {
+    public RejectObjectDTO() {
     }
 
-    public RejectPostDTO(String rejectionReason) {
+    public RejectObjectDTO(String rejectionReason) {
         this.rejectionReason = rejectionReason;
     }
 

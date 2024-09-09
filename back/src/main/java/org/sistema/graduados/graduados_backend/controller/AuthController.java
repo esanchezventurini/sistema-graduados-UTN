@@ -52,9 +52,10 @@ public class AuthController {
     @PostMapping()
     public ResponseEntity<UserResponseDTO> registerUser(@RequestBody @Valid RegisterUserDTO user) {
         UserResponseDTO userResponse = userService.createUser(user);
-        tokenService.createUserValidationToken(userResponse.getEmail());
+        if (!userResponse.getPendingApprove()) {
+            tokenService.createUserValidationToken(userResponse.getEmail());
+        }
         return ResponseEntity.ok(userResponse);
-
     }
 
     @PostMapping("/login")

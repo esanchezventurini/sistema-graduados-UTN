@@ -43,6 +43,8 @@ public class UserResponseDTO {
 
     private Boolean isValidated;
 
+    private Boolean pendingApprove;
+
     public String getId() { return this.id; }
 
     public void setId(ObjectId id) { this.id = id.toString(); }
@@ -181,5 +183,13 @@ public class UserResponseDTO {
 
     public void setUrlUserLinkedIn(String urlUserLinkedIn) {
         this.urlUserLinkedIn = urlUserLinkedIn;
+    }
+
+    public Boolean getPendingApprove() {
+        return pendingApprove;
+    }
+
+    public void setPendingApprove(Boolean pendingApprove) {
+        this.pendingApprove = pendingApprove;
     }
 }

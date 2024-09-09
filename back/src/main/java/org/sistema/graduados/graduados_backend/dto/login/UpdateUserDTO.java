@@ -50,6 +50,8 @@ public class UpdateUserDTO {
     private String urlUserLinkedIn;
 
 
+    private Boolean pendingApprove;
+
     public @NotBlank String getFirstName() {
         return firstName;
     }
@@ -152,5 +154,9 @@ public class UpdateUserDTO {
 
     public void setUrlUserLinkedIn(String urlUserLinkedIn) {
         this.urlUserLinkedIn = urlUserLinkedIn;
+    }
+
+    public Boolean getPendingApprove() {
+        return pendingApprove;
     }
 }
