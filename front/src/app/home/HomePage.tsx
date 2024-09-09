@@ -37,18 +37,16 @@ const HomePage = () => {
                 <Navigate to={AppRoutes.news} />
             ) : (
                 <>
-                    <CustomPaper className="flex mt-2 gap-4 text-error">
-                        {tabs.map((tab) => (
-                            <CustomButton
-                                key={tab.label}
-                                text={tab.label}
-                                onClick={() => setIsNewPostOpen(true)}
-                                className={`w-full h-[36px] bg-secondary text-white`}
-                                startIcon={tab.icon}
-                                secondary
-                            />
-                        ))}
-                    </CustomPaper>
+                    {tabs.map((tab) => (
+                        <CustomButton
+                            key={tab.label}
+                            text={tab.label}
+                            onClick={() => setIsNewPostOpen(true)}
+                            className={`w-full h-[36px] bg-secondary text-white`}
+                            startIcon={tab.icon}
+                            secondary
+                        />
+                    ))}
                     {posts.map((post) => (
                         <CustomPaper
                             id={post.id}
