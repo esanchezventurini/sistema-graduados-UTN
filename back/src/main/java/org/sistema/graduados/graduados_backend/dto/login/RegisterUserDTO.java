@@ -54,6 +54,8 @@ public class RegisterUserDTO {
     @NotNull
     private Boolean pendingApprove;
 
+    private String urlUserLinkedIn;
+
     public @NotBlank String getFirstName() {
         return firstName;
     }
@@ -156,6 +158,14 @@ public class RegisterUserDTO {
 
     public void setPicture(String picture) {
         this.picture = picture;
+    }
+
+    public String getUrlUserLinkedIn() {
+        return urlUserLinkedIn;
+    }
+
+    public void setUrlUserLinkedIn(String urlUserLinkedIn) {
+        this.urlUserLinkedIn = urlUserLinkedIn;
     }
 
     public void setPendingApprove(@NotNull Boolean pendingApprove) {

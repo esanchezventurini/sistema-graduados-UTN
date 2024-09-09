@@ -10,6 +10,7 @@ public class UserLinkedInProfile {
     private String Country;
     private String Email;
     private boolean EmailVerified;
+    private String UrlUserLinkedIn;
 
     public String getUserId() {
         return UserId;
@@ -81,5 +82,13 @@ public class UserLinkedInProfile {
 
     public void setEmailVerified(boolean emailVerified) {
         EmailVerified = emailVerified;
+    }
+
+    public String getUrlUserLinkedIn() {
+        return UrlUserLinkedIn;
+    }
+
+    public void setUrlUserLinkedIn(String urlUserLinkedIn) {
+        UrlUserLinkedIn = urlUserLinkedIn;
     }
 }

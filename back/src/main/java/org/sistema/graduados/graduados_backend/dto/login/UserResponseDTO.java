@@ -27,6 +27,8 @@ public class UserResponseDTO {
 
     private String userLinkedinId;
 
+    private String urlUserLinkedIn;
+
     private LocalDate dateOfBirth;
 
     private String phone;
@@ -173,6 +175,14 @@ public class UserResponseDTO {
 
     public void setAdmin(Boolean admin) {
         this.admin = admin;
+    }
+
+    public String getUrlUserLinkedIn() {
+        return urlUserLinkedIn;
+    }
+
+    public void setUrlUserLinkedIn(String urlUserLinkedIn) {
+        this.urlUserLinkedIn = urlUserLinkedIn;
     }
 
     public Boolean getPendingApprove() {

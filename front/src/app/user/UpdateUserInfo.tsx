@@ -48,7 +48,8 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
     useEffect(() => {
         if (!loading || registerInfo.documentValue !== '') return
         saveInfo(RegisterFormInfoTypes.Register, {
-            dni: user.dni,
+            documentValue: user.documentValue,
+            documentType: user.documentType,
             email: user.email,
             password: '',
             repeatPassword: '',
@@ -224,7 +225,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                     />
                     <CustomInput
                         type="text"
-                        label="DNI"
+                        label="Número de documento"
                         name="dni"
                         value={registerInfo.documentValue}
                         disabled

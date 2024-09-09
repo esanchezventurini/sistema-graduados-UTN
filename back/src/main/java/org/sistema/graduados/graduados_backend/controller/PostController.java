@@ -41,6 +41,13 @@ public class PostController {
         return ResponseEntity.ok(pendingPosts);
     }
 
+    @GetMapping("/rejected")
+    ResponseEntity<List<PostResponseDTO>> getRejectedPosts() {
+        var rejectedPosts = postService.getPostsByStatus(PostStatus.REJECTED);
+
+        return ResponseEntity.ok(rejectedPosts);
+    }
+
     @GetMapping("/published/{userId}")
     ResponseEntity<List<PostResponseDTO>> getPublishedByUserPosts(@PathVariable String userId) {
         var pendingPosts = postService.getPostsByStatusAndByUser(PostStatus.PUBLISHED, userId);

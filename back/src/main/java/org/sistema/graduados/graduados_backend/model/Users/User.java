@@ -38,6 +38,8 @@ public class User implements UserDetails {
 
     private String userLinkedInId;
 
+    private String urlUserLinkedIn;
+
     private LocalDate dateOfBirth;
 
     private String phone;
@@ -69,7 +71,8 @@ public class User implements UserDetails {
     public User(String firstName, String lastName, String picture, String email,DocumentType documentType,
                 String documentValue,String userLinkedInId,LocalDate dateOfBirth, String phone,
                 Country nationality, Boolean livesAbroad,List<EducationalHistory> educationalHistories,
-                List<WorkHistory> workHistories, Boolean pendingApprove) {
+                List<WorkHistory> workHistories, Boolean pendingApprove,
+                ,String urlUserLinkedIn) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
@@ -87,9 +90,10 @@ public class User implements UserDetails {
         this.validatedMail = false;
         this.validatedDocumentIdentifier = false;
         this.pendingApprove = pendingApprove;
+        this.urlUserLinkedIn=urlUserLinkedIn;
     }
 
-    public User(String firstName, String lastName, String picture, String email, String userLinkedInId) {
+    public User(String firstName, String lastName, String picture, String email, String userLinkedInId,String urlUserLinkedIn) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
@@ -101,6 +105,7 @@ public class User implements UserDetails {
         this.workHistories = new ArrayList<>();
         this.admin= false;
         this.validatedMail = false;
+        this.urlUserLinkedIn=urlUserLinkedIn;
     }
 
     public Boolean isRegisterComplete() {
@@ -111,7 +116,7 @@ public class User implements UserDetails {
         var phoneOk = phone != null && !phone.trim().isEmpty();
 
         return firstNameOk && lastNameOk && emailOk && dniOk && phoneOk && dateOfBirth != null && nationality != null
-             && livesAbroad != null && workHistories.size() > 0 && educationalHistories.size() > 0;
+             && livesAbroad != null && !workHistories.isEmpty() && !educationalHistories.isEmpty();
     }
 
     public String getFirstName() {
@@ -298,5 +303,13 @@ public class User implements UserDetails {
 
     public void setValidatedDocumentIdentifier(boolean validatedDocumentIdentifier) {
         this.validatedDocumentIdentifier = validatedDocumentIdentifier;
+    }
+
+    public String getUrlUserLinkedIn() {
+        return urlUserLinkedIn;
+    }
+
+    public void setUrlUserLinkedIn(String urlUserLinkedIn) {
+        this.urlUserLinkedIn = urlUserLinkedIn;
     }
 }
