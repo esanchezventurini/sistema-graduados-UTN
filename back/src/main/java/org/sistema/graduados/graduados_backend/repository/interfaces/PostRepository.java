@@ -11,7 +11,7 @@ import java.util.List;
 public interface PostRepository extends MongoRepository<Post,String> {
     List<Post> findByStatusAndCommunity_IdAndCreatedByAdminOrderByDateCreatedDesc(Integer status, String communityId, boolean createdByAdmin);
     List<Post> findByStatusAndAuthorAndCommunity_IdOrderByDateCreatedDesc(Integer status, User author, String communityId);
-    List<Post> findByCommunity_IdAndStatus(String communityId, Integer status);
+    List<Post> findByCommunity_IdAndStatusOrderByDateCreatedDesc(String communityId, Integer status);
     List<Post> findByCreatedByAdminAndAndEvent(boolean createdByAdmin, boolean isEvent);
     List<Post> findByCreatedByAdminAndCommunity_Id(boolean createdByAdmin, String communityId);
     List<Post> findByEvent(boolean isEvent);

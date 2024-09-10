@@ -78,7 +78,9 @@ const CommunityCard = ({
                     : {}
             }
         >
-            <div className="shadow-default h-[150px] aspect-square">
+            <div
+                className={`shadow-default ${singlePage ? 'h-[224px]' : 'h-[150px]'} aspect-square`}
+            >
                 <img
                     alt="community"
                     src={!!community.image ? community.image : '/communityDefaultPhoto.png'}
@@ -90,7 +92,7 @@ const CommunityCard = ({
                     {community.name}
                 </span>
                 <span
-                    className="break-words max-w-full line-clamp-2 overflow-ellipsis"
+                    className={`whitespace-pre-wrap break-words max-w-full ${singlePage ? 'line-clamp-5' : 'line-clamp-2'} overflow-ellipsis`}
                     title={community.description}
                 >
                     {community.description}
@@ -98,8 +100,12 @@ const CommunityCard = ({
                 <span className="break-words line-clamp-1">
                     Comunidad {community.isPrivate ? 'privada' : 'pública'} -{' '}
                     <span
-                        className={singlePage ? 'cursor-pointer hover:underline' : ''}
-                        onClick={() => setIsMembersModalOpen(true)}
+                        className={
+                            singlePage && userIsMember ? 'cursor-pointer hover:underline' : ''
+                        }
+                        onClick={() =>
+                            singlePage && userIsMember ? setIsMembersModalOpen(true) : undefined
+                        }
                     >
                         {community.members.length}{' '}
                         {community.members.length === 1 ? 'miembro' : 'miembros'}

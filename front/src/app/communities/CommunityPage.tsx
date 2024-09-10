@@ -7,10 +7,18 @@ import { AppRoutes } from '../../helpers/routes'
 import CommunityCard from './CommunityCard'
 import CustomButton from '../../components/Button'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import { PostDTO } from '../../models/post'
+import CustomPaper from '../../containers/Paper'
+import Post from '../home/Post'
+import CustomModal from '../../containers/Modal'
+import PostModal from '../../components/Modal/PostModal'
 
 const CommunityPage = () => {
     const { communityId } = useParams<{ communityId: string }>()
     const [community, setCommunity] = useState<CommunityDTO>()
+    const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
+    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [mutate, setMutate] = useState<boolean>(true)
     const userIsMember = () => community && community.members.some((user) => isCurrentUser(user))
     const userIsCommunityAdmin = () =>
         community && community.administrators.some((user) => isCurrentUser(user))
@@ -20,7 +28,14 @@ const CommunityPage = () => {
         new CommunitiesService().getCommunityById(communityId).then((response) => {
             if (response.status === 200) setCommunity(response.data)
         })
-    }, [communityId])
+    }, [communityId, mutate])
+
+    useEffect(() => {
+        if (!community || !community.members.some((user) => isCurrentUser(user))) return
+        new CommunitiesService().getCommunityPosts(community.id).then((response) => {
+            if (response.status === 200) setPosts(response.data)
+        })
+    }, [community, mutate])
 
     return (
         <>
@@ -33,28 +48,44 @@ const CommunityPage = () => {
                             userIsMember={!!userIsMember()}
                             singlePage
                         />
-                        {userIsMember() && (
+                        {mutate !== undefined && userIsMember() && (
                             <>
                                 <div className="flex gap-6 mt-2 items-center">
                                     <span className="text-2xl">Publicaciones</span>
                                     <CustomButton
-                                        text={`Crear Publicación`}
+                                        text="Crear Publicación"
                                         className="h-[36px]"
-                                        // onClick={() => setIsNewPostOpen(true)}
+                                        onClick={() => setIsNewPostOpen(true)}
                                         startIcon={<AddCircleOutlineIcon />}
                                         secondary
                                     />
                                 </div>
-                                {/* <div className="text-black flex flex-col gap-4">
-                            {posts.map((post) => (
-                                <CustomPaper key={post.id}>
-                                    <Post
-                                        info={post}
-                                        setMutate={setMutate}
+                                <div className="text-black flex flex-col gap-4">
+                                    {posts.map((post) => (
+                                        <CustomPaper key={post.id}>
+                                            <Post
+                                                info={post}
+                                                setMutate={setMutate}
+                                                canDelete={userIsCommunityAdmin()}
+                                            />
+                                        </CustomPaper>
+                                    ))}
+                                </div>
+                                <CustomModal
+                                    isOpen={isNewPostOpen}
+                                    handleClose={() => {
+                                        setIsNewPostOpen(false)
+                                        setMutate((prev) => !prev)
+                                    }}
+                                >
+                                    <PostModal
+                                        handleClose={() => {
+                                            setIsNewPostOpen(false)
+                                            setMutate((prev) => !prev)
+                                        }}
+                                        communityId={community.id}
                                     />
-                                </CustomPaper>
-                            ))}
-                        </div> */}
+                                </CustomModal>
                             </>
                         )}
                     </div>

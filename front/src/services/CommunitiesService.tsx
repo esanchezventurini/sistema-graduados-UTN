@@ -1,5 +1,6 @@
 import { ApiRoutes } from '../helpers/routes'
 import { CommunityDTO } from '../models/community'
+import { SimplePostDTO } from '../models/post'
 import fetchApi from './fetchApi'
 
 const baseUrl = `${process.env.REACT_APP_API_URL}/api/communities`
@@ -83,8 +84,18 @@ class CommunitiesService {
         )
     }
 
-    // getPosts: '/:id/posts',
-    // createPost: '/:id/posts',
+    getCommunityPosts = async (id: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.communities.getPosts.replace(':id', id)}`, {
+            method: 'GET',
+        })
+    }
+
+    createCommunityPost = async (id: string, post: SimplePostDTO) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.communities.createPost.replace(':id', id)}`, {
+            method: 'POST',
+            body: JSON.stringify(post),
+        })
+    }
 }
 
 export default CommunitiesService
