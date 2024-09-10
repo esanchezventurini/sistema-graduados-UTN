@@ -1,54 +1,118 @@
-interface Message {
-    id: string
-    text: string
-}
-
-const MyMessage = ({ message }: { message: Message }) => {
-    return (
-        <div className="w-fit ml-auto max-w-[47%] break-words bg-optional rounded-[20px] py-2 px-3">
-            {message.text}
-        </div>
-    )
-}
-
-const HisMessage = ({ message }: { message: Message }) => {
-    return (
-        <div className="w-fit max-w-[47%] break-words bg-disabled rounded-[20px] py-2 px-3">
-            {message.text}
-        </div>
-    )
-}
+import { useCallback, useEffect, useState } from 'react'
+import { useStompClient, useSubscription } from 'react-stomp-hooks'
+import { ChatMessage } from '../../models/chat'
+import ChatService from '../../services/ChatService'
+import CustomInput from '../../components/TextInput'
+import CustomIconButton from '../../components/IconButton'
+import SendIcon from '@mui/icons-material/Send'
+import dayjs from 'dayjs'
+import { scrollToChildInsideParent, sortDates } from '../../helpers/utils'
 
 interface ChatProps {
-    asdasd?: string
+    thisUserId: string
+    otherUserId: string
 }
-const Chat = ({ asdasd }: ChatProps) => {
-    const myMessages: Message[] = [
-        { id: '1', text: 'Hola' },
-        { id: '2', text: '¿Todo bien?' },
-    ]
+const Chat = ({ thisUserId, otherUserId }: ChatProps) => {
+    const [currentMessage, setCurrentMesage] = useState<string>('')
+    const [messages, setMessages] = useState<ChatMessage[]>([])
+    const client = useStompClient()
 
-    const hisMessages: Message[] = [
-        { id: '3', text: 'Bien bien' },
-        { id: '4', text: 'Mirá lo que me encontré, un lorem ipsum!' },
-        {
-            id: '5',
-            text: 'Lorem ipsum dolor sit amet consectetur adipiscing elit congue, in metus dis consequat tristique nisl laoreet pharetra, ad elementum eros mauris id vestibulum posuere. Fames accumsan taciti tristique nascetur pellentesque rutrum dis curabitur nulla sociis semper, purus tellus tortor volutpat non vel tempor libero lacus hac gravida, enim et in massa mollis sollicitudin himenaeos fusce a quam. Faucibus malesuada luctus pellentesque tincidunt imperdiet litora class quam vestibulum aenean potenti, leo vitae justo aliquam sapien urna eu sagittis torquent sollicitudin.',
+    useEffect(() => {
+        scrollToChildInsideParent('messageList', 'lastMessage')
+    }, [messages])
+
+    useEffect(() => {
+        new ChatService().getChat(thisUserId, otherUserId).then((response) => {
+            if (response.status !== 200) return
+            setMessages(response.data)
+        })
+    }, [otherUserId, thisUserId])
+
+    const onMessageReceived = (message: ChatMessage) => {
+        console.log('recibi mensaje')
+        if (message.senderId === otherUserId) {
+            setMessages((prev) => [...prev, message])
+        }
+    }
+    useSubscription(`/user/${thisUserId}/queue/messages`, (payload) =>
+        onMessageReceived(JSON.parse(payload.body)),
+    )
+
+    const sendMessage = useCallback(() => {
+        if (!currentMessage || currentMessage === '' || !client) return
+
+        const newMessage = {
+            senderId: thisUserId,
+            recipientId: otherUserId,
+            content: currentMessage.trim(),
+            timestamp: dayjs().format('YYYY-MM-DD[T]HH:mm:ss'),
+        } as ChatMessage
+        setCurrentMesage('')
+
+        new ChatService().sendMessage(newMessage).then((response) => {
+            client.publish({
+                destination: '/app/chat',
+                body: JSON.stringify(newMessage),
+            })
+            setMessages((prev) => [...prev, newMessage])
+        })
+    }, [client, currentMessage, otherUserId, thisUserId])
+
+    const enterPress = useCallback(
+        (event: KeyboardEvent) => {
+            if (event.key === 'Enter') {
+                event.preventDefault()
+                sendMessage()
+            }
         },
-    ]
+        [sendMessage],
+    )
+
+    useEffect(() => {
+        window.addEventListener('keydown', enterPress)
+        return () => window.removeEventListener('keydown', enterPress)
+    }, [enterPress])
+
+    const MessageBubble = ({ message }: { message: ChatMessage }) => {
+        const extraStyles = message.senderId === thisUserId ? 'bg-optional ml-auto' : 'bg-disabled'
+        return (
+            <div
+                className={`w-fit max-w-[47%] break-words ${extraStyles} rounded-[20px] py-2 px-3`}
+            >
+                {message.content}
+            </div>
+        )
+    }
 
     return (
-        <div className="flex flex-col gap-2">
-            {myMessages.map((x) => (
-                <div id={x.id}>
-                    <MyMessage message={x} />
-                </div>
-            ))}
-            {hisMessages.map((x) => (
-                <div id={x.id}>
-                    <HisMessage message={x} />
-                </div>
-            ))}
+        <div className="flex flex-col gap-4 h-full">
+            <div
+                className="flex flex-col gap-[6px] h-[66vh] overflow-y-auto px-4"
+                id="messageList"
+            >
+                {messages
+                    .sort((x, y) => sortDates(new Date(y.timestamp), new Date(x.timestamp)))
+                    .map((x, index) => (
+                        <div key={'message' + index.toString()}>
+                            <MessageBubble message={x} />
+                        </div>
+                    ))}
+                <div id="lastMessage" />
+            </div>
+            <div className="w-full flex gap-4">
+                <CustomInput
+                    placeholder="Ingrese un mensaje"
+                    className="w-full"
+                    value={currentMessage}
+                    onChange={(e) => setCurrentMesage(e.target.value)}
+                    multiline
+                />
+                <CustomIconButton
+                    icon={<SendIcon />}
+                    className="px-4"
+                    onClick={sendMessage}
+                />
+            </div>
         </div>
     )
 }

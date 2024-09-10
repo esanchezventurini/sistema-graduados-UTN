@@ -11,7 +11,7 @@ export const AppRoutes = {
     posts: '/posts',
     singlePost: '/posts/:postId',
     news: '/news',
-    messages: '/messages',
+    messages: '/messages/:userId',
 }
 
 export const ApiRoutes = {
@@ -33,6 +33,10 @@ export const ApiRoutes = {
         forgot: '/forgotPassword',
         check: '/checkResetPassword',
         activate: '/activateUser',
+    },
+    chat: {
+        sendMessage: '',
+        getChat: '/messages/:senderId/:recipientId',
     },
     posts: {
         published: '/published',

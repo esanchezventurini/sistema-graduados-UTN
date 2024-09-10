@@ -35,7 +35,8 @@ public class ChatController {
         ));
     }
 
-    public void processMessage(@Payload ChatMessage chatMessage){
+    @PostMapping()
+    public void processMessage(@RequestBody ChatMessage chatMessage){
         ChatMessage saveMsg=chatMessageService.save(chatMessage);
         messagingTemplate.convertAndSendToUser(
                 chatMessage.getRecipientId(),

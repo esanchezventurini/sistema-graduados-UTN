@@ -7,6 +7,8 @@ import { useState } from 'react'
 import CustomModal from '../../containers/Modal'
 import UpdateUserInfo from './UpdateUserInfo'
 import { isAdmin } from '../../helpers/utils'
+import { useNavigate } from 'react-router-dom'
+import { AppRoutes } from '../../helpers/routes'
 
 interface Props {
     user: UserDTO
@@ -14,6 +16,7 @@ interface Props {
 }
 const UserBasicInfo = ({ user, self }: Props) => {
     const [isUpdateInfoOpen, setIsUpdateInfoOpen] = useState<boolean>(false)
+    const navigate = useNavigate()
 
     const jobSummary = () => {
         const lastJob =
@@ -71,7 +74,7 @@ const UserBasicInfo = ({ user, self }: Props) => {
                         <CustomButton
                             startIcon={<EmailIcon />}
                             text="Enviar mensaje"
-                            onClick={() => window.alert('Proximamente')}
+                            onClick={() => navigate(AppRoutes.messages.replace(':userId', user.id))}
                             secondary
                         />
                     )}

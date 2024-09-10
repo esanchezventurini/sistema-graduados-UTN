@@ -1,30 +1,63 @@
 import { Divider } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
 import Chat from './Chat'
+import { StompSessionProvider } from 'react-stomp-hooks'
+import { useEffect, useState } from 'react'
+import { UserDTO } from '../../models/users'
+import UserService from '../../services/UserService'
+import { Navigate, useParams } from 'react-router-dom'
+import { AppRoutes } from '../../helpers/routes'
+import { isAdmin } from '../../helpers/utils'
 
 const MessagesPage = () => {
+    const { userId } = useParams<{ userId: string }>()
+    const [user, setUser] = useState<UserDTO>()
+    const [me, setMe] = useState<UserDTO>()
+
+    useEffect(() => {
+        if (!userId) return
+        new UserService().getUserById(userId).then((response) => {
+            if (response.status !== 200) return
+            setUser(response.data)
+        })
+        new UserService().getCurrentUser().then((response) => {
+            if (response.status !== 200) return
+            setMe(response.data)
+        })
+    }, [userId])
+
     return (
-        <CustomPaper className="flex h-[calc(100vh-132px)] w-full p-0 overflow-hidden">
-            <div className="h-full w-[30%] shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] p-5 flex flex-col gap-4">
-                <span>lista de usuarios con los que tuve mensajes</span>
-                <span>al seleccionar uno, aparece el chat con él a la derecha</span>
-                <span>todavia no está implementado, pongo un chat ejemplo</span>
-            </div>
-            <div className="h-full w-full flex flex-col">
-                <div className="flex gap-4 px-6 py-4 items-center">
-                    <img
-                        src="/user.jpg"
-                        alt="chatter"
-                        className="h-12 w-12 rounded-[100%]"
-                    />
-                    <span className="text-lg">Usuario seleccionado para chatear</span>
-                </div>
-                <Divider />
-                <div className="py-5 px-8">
-                    <Chat />
-                </div>
-            </div>
-        </CustomPaper>
+        <StompSessionProvider url={`${process.env.REACT_APP_API_URL}/ws`}>
+            {isAdmin() ? (
+                <Navigate to={AppRoutes.login} />
+            ) : (
+                <>
+                    {user && userId && me && (
+                        <CustomPaper className="flex w-full p-0">
+                            <div className="w-full h-full flex flex-col">
+                                <div className="flex gap-4 px-6 py-2 items-center">
+                                    <img
+                                        src={user.picture}
+                                        alt="chatter"
+                                        className="h-12 w-12 rounded-[100%] outline outline-primary outline-1"
+                                    />
+                                    <span className="text-lg">
+                                        {user.firstName + ' ' + user.lastName}
+                                    </span>
+                                </div>
+                                <Divider />
+                                <div className="p-4">
+                                    <Chat
+                                        otherUserId={userId}
+                                        thisUserId={me.id}
+                                    />
+                                </div>
+                            </div>
+                        </CustomPaper>
+                    )}
+                </>
+            )}
+        </StompSessionProvider>
     )
 }
 

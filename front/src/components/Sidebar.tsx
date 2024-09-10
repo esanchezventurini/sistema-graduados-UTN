@@ -4,7 +4,7 @@ import RedeemIcon from '@mui/icons-material/Redeem'
 import BadgeIcon from '@mui/icons-material/Badge'
 import NewspaperIcon from '@mui/icons-material/Newspaper'
 import WorkIcon from '@mui/icons-material/Work'
-import EmailIcon from '@mui/icons-material/Email'
+// import EmailIcon from '@mui/icons-material/Email'
 import PeopleIcon from '@mui/icons-material/People'
 import CustomButton from '../components/Button'
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings'
@@ -38,11 +38,11 @@ const userTabs: Tab[] = [
         route: '/jobs',
         icon: <WorkIcon />,
     },
-    {
-        label: 'Mensajes',
-        route: '/messages',
-        icon: <EmailIcon />,
-    },
+    // {
+    //     label: 'Mensajes',
+    //     route: '/messages',
+    //     icon: <EmailIcon />,
+    // },
     {
         label: 'Comunidades',
         route: '/communities',

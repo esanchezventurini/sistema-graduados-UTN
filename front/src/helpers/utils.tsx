@@ -120,3 +120,22 @@ export const isCurrentUser = (user: UserDTO) => {
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+export const scrollToChildInsideParent = (parentId: string, childId: string) => {
+    const parent = document.getElementById(parentId)
+    const child = document.getElementById(childId)
+    if (!parent || !child) return
+
+    const parentPosition = parent.getBoundingClientRect()
+    const childPosition = child.getBoundingClientRect()
+    const parentViewableArea = {
+        height: parent.clientHeight,
+        width: parent.clientWidth,
+    }
+
+    const isViewable =
+        childPosition.top >= parentPosition.top &&
+        childPosition.top <= parentPosition.top + parentViewableArea.height
+
+    if (!isViewable) parent.scrollTop = childPosition.top + parent.scrollTop - parentPosition.top
+}
