@@ -9,6 +9,9 @@ import MembersModal from './MembersModal'
 import CustomButton from '../../components/Button'
 import EditIcon from '@mui/icons-material/Edit'
 import GroupAddIcon from '@mui/icons-material/GroupAdd'
+import { isCurrentUser } from '../../helpers/utils'
+import CommunitiesService from '../../services/CommunitiesService'
+import RequestsModal from './RequestsModal'
 
 interface Props {
     community: CommunityDTO
@@ -25,6 +28,46 @@ const CommunityCard = ({
     const navigate = useNavigate()
     const [isEditFormOpen, setIsEditFormOpen] = useState<boolean>(false)
     const [isMembersModalOpen, setIsMembersModalOpen] = useState<boolean>(false)
+    const [isRequestsModalOpen, setIsRequestsModalOpen] = useState<boolean>(false)
+    const [requestSent, setRequestSent] = useState<boolean>(false)
+
+    const requestPending = () =>
+        !userIsMember && (community.pendingMembers.some((x) => isCurrentUser(x)) || requestSent)
+
+    const requestJoin = () => {
+        new CommunitiesService().requestJoin(community.id).then((response) => {
+            if (response.status !== 200) return
+            setRequestSent(true)
+        })
+    }
+
+    const getRequestsButton = () => {
+        if (!userIsMember) {
+            return (
+                <CustomButton
+                    startIcon={<GroupAddIcon />}
+                    secondary
+                    className={requestPending() ? 'w-[176px]' : 'w-[166px]'}
+                    disabled={requestPending()}
+                    onClick={requestJoin}
+                >
+                    {requestPending() ? 'Ingreso solicitado' : 'Solicitar ingreso'}
+                </CustomButton>
+            )
+        } else if (singlePage && userIsCommunityAdmin && community.pendingMembers.length > 0) {
+            return (
+                <CustomButton
+                    startIcon={<GroupAddIcon />}
+                    secondary
+                    className="w-[216px]"
+                    onClick={() => setIsRequestsModalOpen(true)}
+                >
+                    {community.pendingMembers.length}{' '}
+                    {community.pendingMembers.length === 1 ? 'solicitud' : 'solicitudes'} de ingreso
+                </CustomButton>
+            )
+        } else return null
+    }
 
     return (
         <CustomPaper
@@ -52,7 +95,7 @@ const CommunityCard = ({
                 >
                     {community.description}
                 </span>
-                <span>
+                <span className="break-words line-clamp-1">
                     Comunidad {community.isPrivate ? 'privada' : 'pública'} -{' '}
                     <span
                         className={singlePage ? 'cursor-pointer hover:underline' : ''}
@@ -63,19 +106,9 @@ const CommunityCard = ({
                     </span>
                 </span>
             </div>
-            {userIsCommunityAdmin && singlePage && (
-                <div className="w-fit flex flex-col items-end gap-2 p-5">
-                    {community.pendingMembers.length >= 0 && (
-                        <CustomButton
-                            startIcon={<GroupAddIcon />}
-                            secondary
-                            className="w-[216px]"
-                        >
-                            {community.pendingMembers.length}{' '}
-                            {community.pendingMembers.length === 1 ? 'solicitud' : 'solicitudes'} de
-                            ingreso
-                        </CustomButton>
-                    )}
+            <div className="w-fit flex flex-col items-end gap-2 p-5">
+                {getRequestsButton()}
+                {singlePage && userIsCommunityAdmin && (
                     <CustomButton
                         startIcon={<EditIcon />}
                         secondary
@@ -84,8 +117,8 @@ const CommunityCard = ({
                     >
                         Editar
                     </CustomButton>
-                </div>
-            )}
+                )}
+            </div>
             <CustomModal
                 isOpen={isEditFormOpen}
                 handleClose={() => setIsEditFormOpen(false)}
@@ -97,11 +130,20 @@ const CommunityCard = ({
             </CustomModal>
             <CustomModal
                 isOpen={isMembersModalOpen}
-                handleClose={() => setIsMembersModalOpen(false)}
+                handleClose={() => navigate(0)}
             >
                 <MembersModal
-                    handleClose={() => setIsMembersModalOpen(false)}
+                    handleClose={() => navigate(0)}
                     isCommunityAdmin={userIsCommunityAdmin}
+                    community={community}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isRequestsModalOpen}
+                handleClose={() => navigate(0)}
+            >
+                <RequestsModal
+                    handleClose={() => navigate(0)}
                     community={community}
                 />
             </CustomModal>

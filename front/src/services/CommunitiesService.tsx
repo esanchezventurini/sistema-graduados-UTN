@@ -58,11 +58,33 @@ class CommunitiesService {
         )
     }
 
+    requestJoin = async (id: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.communities.requestJoin.replace(':id', id)}`, {
+            method: 'POST',
+        })
+    }
+
+    addMember = async (userId: string, communityId: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.communities.addMember.replace(':id', communityId)}`,
+            {
+                method: 'POST',
+                body: JSON.stringify({ userId }),
+            },
+        )
+    }
+
+    rejectRequest = async (userId: string, communityId: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.communities.rejectRequest.replace(':userId', userId).replace(':communityId', communityId)}`,
+            {
+                method: 'DELETE',
+            },
+        )
+    }
+
     // getPosts: '/:id/posts',
     // createPost: '/:id/posts',
-    // requestJoin: '/:id/pendingMembers',
-    // addMember: '/:id/members',
-    // rejectRequest: '/:communityId/pendingMembers/:userId',
 }
 
 export default CommunitiesService

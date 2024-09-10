@@ -25,25 +25,27 @@ const CommunityPage = () => {
     return (
         <>
             {community &&
-                (!isAdmin() && userIsMember() ? (
+                (!isAdmin() ? (
                     <div className="flex flex-col gap-4 w-full">
                         <CommunityCard
                             community={community}
                             userIsCommunityAdmin={userIsCommunityAdmin()}
-                            userIsMember
+                            userIsMember={!!userIsMember()}
                             singlePage
                         />
-                        <div className="flex gap-6 mt-2 items-center">
-                            <span className="text-2xl">Publicaciones</span>
-                            <CustomButton
-                                text={`Crear Publicación`}
-                                className="h-[36px]"
-                                // onClick={() => setIsNewPostOpen(true)}
-                                startIcon={<AddCircleOutlineIcon />}
-                                secondary
-                            />
-                        </div>
-                        {/* <div className="text-black flex flex-col gap-4">
+                        {userIsMember() && (
+                            <>
+                                <div className="flex gap-6 mt-2 items-center">
+                                    <span className="text-2xl">Publicaciones</span>
+                                    <CustomButton
+                                        text={`Crear Publicación`}
+                                        className="h-[36px]"
+                                        // onClick={() => setIsNewPostOpen(true)}
+                                        startIcon={<AddCircleOutlineIcon />}
+                                        secondary
+                                    />
+                                </div>
+                                {/* <div className="text-black flex flex-col gap-4">
                             {posts.map((post) => (
                                 <CustomPaper key={post.id}>
                                     <Post
@@ -53,6 +55,8 @@ const CommunityPage = () => {
                                 </CustomPaper>
                             ))}
                         </div> */}
+                            </>
+                        )}
                     </div>
                 ) : (
                     <Navigate to={AppRoutes.login} />

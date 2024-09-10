@@ -11,6 +11,7 @@ import CommunitiesService from '../../services/CommunitiesService'
 import CustomModal from '../../containers/Modal'
 import ConfirmationModal from '../../components/Modal/ConfirmationModal'
 import { useState } from 'react'
+import { UserDTO } from '../../models/users'
 // import RemoveModeratorIcon from '@mui/icons-material/RemoveModerator'
 // import AddModeratorIcon from '@mui/icons-material/AddModerator'
 
@@ -22,13 +23,15 @@ interface Props {
 const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
     const [selectedMember, setSelectedMember] = useState<string>()
+    const [members, setMembers] = useState<UserDTO[]>(community.members)
     const navigate = useNavigate()
-    const getMembers = () => community.members
 
     const deleteMember = (id: string) => {
         new CommunitiesService().removeMember(id, community.id).then((response) => {
+            setIsModalOpen(false)
             if (response.status !== 200) return
-            navigate(0)
+            if (members.length === 1) handleClose()
+            setMembers((prev) => prev.filter((x) => x.id !== id))
         })
     }
 
@@ -44,7 +47,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
                 </IconButton>
             </div>
             <div className="flex flex-col gap-1 max-h-64 overflow-y-auto">
-                {getMembers().map((user) => (
+                {members.map((user) => (
                     <div
                         key={user.email}
                         className="flex mt-2 justify-between bg-light rounded-[20px] p-2 shadow box-border -:w-full"
