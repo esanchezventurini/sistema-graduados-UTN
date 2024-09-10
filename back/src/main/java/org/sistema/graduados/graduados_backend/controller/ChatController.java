@@ -1,10 +1,11 @@
 package org.sistema.graduados.graduados_backend.controller;
+import org.sistema.graduados.graduados_backend.dto.ChatRoomResponse;
 import org.sistema.graduados.graduados_backend.model.Chats.ChatMessage;
 import org.sistema.graduados.graduados_backend.model.Chats.ChatNotification;
 import org.sistema.graduados.graduados_backend.service.interfaces.ChatMessageService;
+import org.sistema.graduados.graduados_backend.service.interfaces.ChatRoomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,11 +19,13 @@ import java.util.List;
 public class ChatController {
     private final ChatMessageService chatMessageService;
     private final SimpMessagingTemplate messagingTemplate;
+    private final ChatRoomService chatRoomService;
 
     @Autowired
-    public ChatController(ChatMessageService chatMessageService, SimpMessagingTemplate messagingTemplate) {
+    public ChatController(ChatMessageService chatMessageService, SimpMessagingTemplate messagingTemplate, ChatRoomService chatRoomService) {
         this.chatMessageService = chatMessageService;
         this.messagingTemplate = messagingTemplate;
+        this.chatRoomService = chatRoomService;
     }
 
     @GetMapping("/messages/{senderId}/{recipientId}")
@@ -34,6 +37,13 @@ public class ChatController {
                 recipientId
         ));
     }
+
+    @GetMapping("/messages/{senderId}")
+    public ResponseEntity<List<ChatRoomResponse>> findChatMessages(
+            @PathVariable("senderId") String senderId) {
+        return ResponseEntity.ok(chatRoomService.getChatRooms(senderId));
+    }
+
 
     @PostMapping()
     public void processMessage(@RequestBody ChatMessage chatMessage){
