@@ -15,6 +15,7 @@ export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
     documentType: '',
     password: '',
     repeatPassword: '',
+    urlUserLinkedIn: '',
 }
 
 type DocumentType = 'DNI' | 'Cédula de Identidad' | 'Libreta Cívica' | ''
@@ -25,6 +26,7 @@ export interface TRegisterInfo extends TRegisterFormInfo {
     documentType: DocumentType
     password: string
     repeatPassword: string
+    urlUserLinkedIn?: string
 }
 
 export const DEFAULT_PERSONAL_INFO = {
