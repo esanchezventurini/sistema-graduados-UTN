@@ -24,6 +24,8 @@ public class CommunityResponseDTO {
 
     private List<UserResponseDTO> pendingMembers;
 
+    private UserResponseDTO founder;
+
     public String getId() {
         return id;
     }
@@ -86,5 +88,13 @@ public class CommunityResponseDTO {
 
     public void setPendingMembers(List<UserResponseDTO> pendingMembers) {
         this.pendingMembers = pendingMembers;
+    }
+
+    public UserResponseDTO getFounder() {
+        return founder;
+    }
+
+    public void setFounder(UserResponseDTO founder) {
+        this.founder = founder;
     }
 }

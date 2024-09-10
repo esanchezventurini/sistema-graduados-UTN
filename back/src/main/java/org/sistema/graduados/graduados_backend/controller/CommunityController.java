@@ -119,4 +119,18 @@ public class CommunityController {
 
         return ResponseEntity.ok(community);
     }
+
+    @PostMapping("/{communityId}/admins")
+    ResponseEntity<CommunityResponseDTO> addAdmin(@PathVariable String communityId, @RequestBody UserIdDTO dto) {
+        communityService.addAdmin(communityId, dto.getUserId());
+
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/{communityId}/admins/{userId}")
+    ResponseEntity<CommunityResponseDTO> removeAdmin(@PathVariable String communityId, @PathVariable String userId) {
+        communityService.removeAdmin(communityId, userId);
+
+        return ResponseEntity.ok().build();
+    }
 }
