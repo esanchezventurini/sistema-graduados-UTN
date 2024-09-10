@@ -12,12 +12,14 @@ import CustomCheckbox from '../Checkbox'
 import dayjs from 'dayjs'
 import CustomDateTimePicker from '../DateTimePicker'
 import { useNavigate } from 'react-router-dom'
+import CommunitiesService from '../../services/CommunitiesService'
 
 interface Props {
     info?: PostDTO
     setMutate?: Dispatch<SetStateAction<boolean>>
     handleClose: () => void
     admin?: boolean
+    communityId?: string
 }
 
 const DEFAULT_POST: SimplePostDTO = {
@@ -36,7 +38,13 @@ const DEFAULT_ERRORS = {
     event: '',
 }
 
-const PostModal = ({ info, setMutate = () => {}, handleClose, admin = false }: Props) => {
+const PostModal = ({
+    info,
+    setMutate = () => {},
+    handleClose,
+    admin = false,
+    communityId,
+}: Props) => {
     const [post, setPost] = useState<SimplePostDTO>(info ? new SimplePostDTO(info) : DEFAULT_POST)
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
@@ -82,7 +90,9 @@ const PostModal = ({ info, setMutate = () => {}, handleClose, admin = false }: P
         if (!validateInfo()) return
 
         let response
-        if (info) {
+        if (!!communityId) {
+            response = await new CommunitiesService().createCommunityPost(communityId, post)
+        } else if (info) {
             if (post.event) response = await new PostService().editEvent(info.id, post)
             else response = await new PostService().editPost(info.id, post)
         } else {
@@ -95,7 +105,7 @@ const PostModal = ({ info, setMutate = () => {}, handleClose, admin = false }: P
             if (info) {
                 message = 'Publicación editada'
                 setMutate((prev) => !prev)
-            } else if (admin) {
+            } else if (admin || !!communityId) {
                 message = 'Publicación creada'
             } else message = 'Publicación creada. Espera a que un admin la apruebe para verla'
 

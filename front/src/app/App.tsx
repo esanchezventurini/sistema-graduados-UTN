@@ -19,6 +19,8 @@ import ActivateLikedinUserPage from './login/ActivateLikedinUserPage'
 import PendingUserPage from './register/PendingUserPage'
 import GraduatesPage from './pendingUsers/GraduatesPage'
 import SinglePostPage from './posts/SinglePostPage'
+import CommunitiesPage from './communities/CommunitiesPage'
+import CommunityPage from './communities/CommunityPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -80,6 +82,14 @@ function App() {
         {
             path: AppRoutes.news,
             element: <NewsPage />,
+        },
+        {
+            path: AppRoutes.communities,
+            element: <CommunitiesPage />,
+        },
+        {
+            path: AppRoutes.community,
+            element: <CommunityPage />,
         },
         {
             path: AppRoutes.graduates,

@@ -22,7 +22,6 @@ const NewsPage = () => {
     const [posts, setPosts] = useState<PostDTO[]>([])
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
-    // const location = useLocation()
 
     useEffect(() => {
         new PostService().getNewsAndEvents().then((response) => {
@@ -30,26 +29,10 @@ const NewsPage = () => {
         })
     }, [mutate])
 
-    /* useEffect(() => {
-        if (posts.length > 0) {
-            const params = new URLSearchParams(location.search)
-            const postId = params.get('post')
-
-            if (postId) {
-                setTimeout(() => {
-                    const element = document.getElementById(postId)
-                    if (element) {
-                        element.scrollIntoView({ behavior: 'smooth' })
-                    }
-                }, 2000)
-            }
-        }
-    }, [location, posts]) */
-
     return (
         <div className="flex flex-col gap-4 w-full">
             {isAdmin() && (
-                <CustomPaper className="flex mt-2 gap-4 text-error">
+                <>
                     {tabs.map((tab) => (
                         <CustomButton
                             key={tab.label}
@@ -60,7 +43,7 @@ const NewsPage = () => {
                             secondary
                         />
                     ))}
-                </CustomPaper>
+                </>
             )}
             {posts.map((post) => (
                 <CustomPaper

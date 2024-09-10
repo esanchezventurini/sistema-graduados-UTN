@@ -30,11 +30,18 @@ interface Props {
     setMutate?: Dispatch<SetStateAction<boolean>>
     handleClose?: () => void
     single?: boolean
+    canDelete?: boolean
 }
 
 type ActionPost = 'APPROVE' | 'REJECT' | 'DELETE'
 
-const Post = ({ info, setMutate = () => {}, handleClose, single = false }: Props) => {
+const Post = ({
+    info,
+    setMutate = () => {},
+    handleClose,
+    single = false,
+    canDelete = false,
+}: Props) => {
     const { enqueueSnackbar } = useSnackbar()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
@@ -98,6 +105,18 @@ const Post = ({ info, setMutate = () => {}, handleClose, single = false }: Props
             ),
             action: () => setIsNewPostOpen(true),
         },
+        {
+            title: 'Eliminar',
+            icon: (
+                <IconButton className="pointer-events-none">
+                    <DeleteIcon />
+                </IconButton>
+            ),
+            action: () => setIsDeletePostOpen(true),
+        },
+    ]
+
+    const onlyDeleteOption: MenuOption[] = [
         {
             title: 'Eliminar',
             icon: (
@@ -214,6 +233,9 @@ const Post = ({ info, setMutate = () => {}, handleClose, single = false }: Props
                     </div>
                     {((isCurrentUser(info.author) && !isAdmin()) ||
                         (isAdmin() && info.createdByAdmin)) && <MenuDropdown options={options} />}
+                    {!isCurrentUser(info.author) && !isAdmin() && canDelete && (
+                        <MenuDropdown options={onlyDeleteOption} />
+                    )}
                 </div>
                 <span className={`block break-words max-w-full text-2xl`}>{info.title}</span>
                 <span className={`block break-words max-w-full`}>{info.content}</span>

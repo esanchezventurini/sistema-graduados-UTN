@@ -35,15 +35,24 @@ public class CommunityServiceImpl implements CommunityService {
                 communityDTO.getDescription(),
                 communityDTO.getImage(),
                 currentUser,
-                communityDTO.isPrivate());
+                communityDTO.getIsPrivate());
 
         var communityResponse=communityRepository.save(community);
         return mapper.map(communityResponse, CommunityResponseDTO.class);
     }
 
     @Override
-    public List<CommunityResponseDTO> getCommunities() {
+    public List<CommunityResponseDTO> getAllCommunities() {
         List<Community> communities=communityRepository.findAll();
+        if( !communities.isEmpty()){
+            return communities.stream().map(community -> mapper.map(community, CommunityResponseDTO.class)).toList();
+        }
+        return new ArrayList<>();
+    }
+
+    @Override
+    public List<CommunityResponseDTO> getPublicCommunities() {
+        List<Community> communities=communityRepository.findByIsPrivateFalse();
         if( !communities.isEmpty()){
             return communities.stream().map(community -> mapper.map(community, CommunityResponseDTO.class)).toList();
         }
@@ -53,6 +62,12 @@ public class CommunityServiceImpl implements CommunityService {
     @Override
     public Community getCommunityById(String communityId) {
         return communityRepository.findById(communityId).orElseThrow();
+    }
+
+    @Override
+    public CommunityResponseDTO getCommunityDTOById(String communityId) {
+        var community = getCommunityById(communityId);
+        return mapper.map(community, CommunityResponseDTO.class);
     }
 
     @Override
@@ -66,7 +81,7 @@ public class CommunityServiceImpl implements CommunityService {
         community.setName(communityDTO.getName());
         community.setDescription(communityDTO.getDescription());
         community.setImage(communityDTO.getImage());
-        community.setPrivate(communityDTO.isPrivate());
+        community.setIsPrivate(communityDTO.getIsPrivate());
 
         var communityResponse=communityRepository.save(community);
         return mapper.map(communityResponse, CommunityResponseDTO.class);
@@ -76,7 +91,7 @@ public class CommunityServiceImpl implements CommunityService {
     public CommunityResponseDTO addMember(String communityId, String userId) {
         var community = getCommunityById(communityId);
 
-        if(community.isPrivate()) {
+        if(community.getIsPrivate()) {
             validateUserIsCommunityAdmin(community, userService.getCurrentUser());
 
             removePendingMember(community, userId);
