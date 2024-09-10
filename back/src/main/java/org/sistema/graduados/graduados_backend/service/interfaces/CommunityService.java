@@ -21,4 +21,6 @@ public interface CommunityService {
     void requestMembership(String communityId);
     List<CommunityResponseDTO> getMyCommunities();
     List<CommunityResponseDTO> getMyPendingCommunities();
+    void addAdmin(String communityId, String userId);
+    void removeAdmin(String communityId, String userId);
 }

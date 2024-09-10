@@ -170,6 +170,38 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
+    public void addAdmin(String communityId, String userId) {
+        var community = getCommunityById(communityId);
+
+        this.validateUserIsCommunityFounder(community);
+
+        var user = userService.findById(userId);
+
+        this.validateUserIsCommunityMember(community, user);
+
+        community.addAdmin(user);
+
+        communityRepository.save(community);
+    }
+
+    @Override
+    public void removeAdmin(String communityId, String userId) {
+        var community = getCommunityById(communityId);
+
+        this.validateUserIsCommunityFounder(community);
+
+        var updatedAdmins = community
+                .getAdministrators()
+                .stream()
+                .filter(user -> !user.getId().toString().equals(userId))
+                .toList();
+
+        community.setAdministrators(updatedAdmins);
+
+        communityRepository.save(community);
+    }
+
+    @Override
     public void validateUserIsCommunityMember(Community community, User user) {
         if(!community.isMember(user.getId())) {
             throw new AccessDeniedException("The user is not a member of the community");
@@ -179,6 +211,14 @@ public class CommunityServiceImpl implements CommunityService {
     private void validateUserIsCommunityAdmin(Community community, User user) {
         if(!community.isAdmin(user.getId())) {
             throw new AccessDeniedException("The user is not an admin of the community");
+        }
+    }
+
+    private void validateUserIsCommunityFounder(Community community) {
+        var currentUser = userService.getCurrentUser();
+
+        if(!community.isFounder(currentUser.getId())) {
+            throw new AccessDeniedException("The user is not the founder of the community");
         }
     }
 
