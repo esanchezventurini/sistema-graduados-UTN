@@ -1,0 +1,140 @@
+import { Divider } from '@mui/material'
+import CustomPaper from '../../containers/Paper'
+import { useEffect, useState } from 'react'
+import { LastChatInfo } from '../../models/chat'
+import ChatService from '../../services/ChatService'
+import UserService from '../../services/UserService'
+import { UserDTO } from '../../models/users'
+import { dateFormatter, isAdmin, isDateToday, sortDates } from '../../helpers/utils'
+import { Navigate, useLocation } from 'react-router-dom'
+import { AppRoutes } from '../../helpers/routes'
+import DoneIcon from '@mui/icons-material/Done'
+import dayjs from 'dayjs'
+import Chat from './Chat'
+import { StompSessionProvider } from 'react-stomp-hooks'
+
+const MessagesPage = () => {
+    const [currentUser, setCurrentUser] = useState<UserDTO>()
+    const [chats, setChats] = useState<LastChatInfo[]>()
+    const [selectedChat, setSelectedChat] = useState<LastChatInfo>()
+    const [mutate, setMutate] = useState<boolean>(false)
+    const { state } = useLocation()
+
+    useEffect(() => {
+        new UserService().getCurrentUser().then((response) => {
+            if (response.status !== 200) return
+            setCurrentUser(response.data)
+        })
+    }, [])
+
+    useEffect(() => {
+        if (!currentUser) return
+        new ChatService().getAllChats(currentUser.id).then((response) => {
+            if (response.status !== 200) return
+            const chatsResponse: LastChatInfo[] = response.data
+            chatsResponse.sort((x, y) =>
+                sortDates(
+                    x.lastMessage?.timestamp ? new Date(x.lastMessage.timestamp) : new Date(),
+                    y.lastMessage?.timestamp ? new Date(y.lastMessage.timestamp) : new Date(),
+                ),
+            )
+            if (
+                state?.messageTo &&
+                !chatsResponse.some((x) => x.recipient.id === state.messageTo.id)
+            ) {
+                const newChat: LastChatInfo = {
+                    recipient: state.messageTo,
+                    lastMessage: undefined,
+                    sentByMe: false,
+                }
+                chatsResponse.unshift(newChat)
+            }
+            if (!selectedChat && chatsResponse.length > 0) setSelectedChat(chatsResponse.at(0))
+            setChats(chatsResponse)
+        })
+    }, [currentUser, mutate, state, selectedChat])
+
+    const LastChatBox = ({ chat }: { chat: LastChatInfo }) => {
+        return (
+            <div className="flex flex-col">
+                <div
+                    className={`relative flex gap-4 py-4 cursor-pointer px-5 items-center ${selectedChat && selectedChat.recipient.id === chat.recipient.id ? 'bg-optional' : ''}`}
+                    key={chat.recipient.id}
+                    onClick={() => setSelectedChat(chat)}
+                >
+                    <img
+                        src={chat.recipient.picture}
+                        alt="chatter"
+                        className="h-12 w-12 rounded-[100%] outline outline-primary outline-1"
+                    />
+                    <div className="flex flex-col justify-around text-secondary">
+                        <span className="text-lg font-semibold">
+                            {chat.recipient.firstName + ' ' + chat.recipient.lastName}
+                        </span>
+                        {chat.lastMessage && (
+                            <div className="flex gap-1 items-center">
+                                {chat.sentByMe && <DoneIcon className="text-lg text-primary" />}
+                                <span className="break-all line-clamp-1 overflow-ellipsis">
+                                    {chat.lastMessage.content}
+                                </span>
+                            </div>
+                        )}
+                    </div>
+                    {chat.lastMessage && (
+                        <span className="absolute top-[15%] right-[6%] text-sm text-gray">
+                            {isDateToday(new Date(chat.lastMessage.timestamp))
+                                ? dayjs(chat.lastMessage.timestamp).format('HH:mm')
+                                : dateFormatter(new Date(chat.lastMessage.timestamp))}
+                        </span>
+                    )}
+                </div>
+                <Divider className="p-0" />
+            </div>
+        )
+    }
+
+    return (
+        <StompSessionProvider url={`${process.env.REACT_APP_API_URL}/ws`}>
+            {!isAdmin() ? (
+                <>
+                    {currentUser && chats && (
+                        <CustomPaper className="relative flex h-[calc(100vh-132px)] w-full p-0 overflow-hidden">
+                            <div className="h-full w-[25%] shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col overflow-y-auto">
+                                {chats.length > 0 ? (
+                                    chats.map((x) => (
+                                        <LastChatBox
+                                            key={x.recipient.id}
+                                            chat={x}
+                                        />
+                                    ))
+                                ) : (
+                                    <>
+                                        <div className="flex flex-col gap-4 p-4">
+                                            <span>No tenés chats existentes aún.</span>
+                                            <span>
+                                                Podés comenzar a chatear con un usuario ingresando a
+                                                su perfil y seleccionando "Enviar mensaje".
+                                            </span>
+                                        </div>
+                                        <Divider />
+                                    </>
+                                )}
+                            </div>
+                            {currentUser && selectedChat && (
+                                <Chat
+                                    thisUserId={currentUser.id}
+                                    recipient={selectedChat.recipient}
+                                    updatePage={() => setMutate((prev) => !prev)}
+                                />
+                            )}
+                        </CustomPaper>
+                    )}
+                </>
+            ) : (
+                <Navigate to={AppRoutes.login} />
+            )}
+        </StompSessionProvider>
+    )
+}
+
+export default MessagesPage

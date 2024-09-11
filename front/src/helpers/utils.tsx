@@ -59,6 +59,10 @@ export const getDate = (stringDate: string) => {
     return `${day}/${month}/${year}`
 }
 
+export const isDateToday = (date: Date) => {
+    return date.setHours(0, 0, 0, 0) === new Date().setHours(0, 0, 0, 0)
+}
+
 export const validateEmail = (email: string) =>
     email
         .toLowerCase()
@@ -153,3 +157,22 @@ export const mapUserWorkDTOtoProfessionalInfo = (
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+export const scrollToChildInsideParent = (parentId: string, childId: string) => {
+    const parent = document.getElementById(parentId)
+    const child = document.getElementById(childId)
+    if (!parent || !child) return
+
+    const parentPosition = parent.getBoundingClientRect()
+    const childPosition = child.getBoundingClientRect()
+    const parentViewableArea = {
+        height: parent.clientHeight,
+        width: parent.clientWidth,
+    }
+
+    const isViewable =
+        childPosition.top >= parentPosition.top &&
+        childPosition.top <= parentPosition.top + parentViewableArea.height
+
+    if (!isViewable) parent.scrollTop = childPosition.top + parent.scrollTop - parentPosition.top
+}

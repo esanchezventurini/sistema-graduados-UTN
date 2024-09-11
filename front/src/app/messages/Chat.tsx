@@ -1,0 +1,141 @@
+import { useCallback, useEffect, useState } from 'react'
+import { useStompClient, useSubscription } from 'react-stomp-hooks'
+import { ChatMessage } from '../../models/chat'
+import ChatService from '../../services/ChatService'
+import CustomInput from '../../components/TextInput'
+import CustomIconButton from '../../components/IconButton'
+import SendIcon from '@mui/icons-material/Send'
+import dayjs from 'dayjs'
+import { scrollToChildInsideParent, sortDates } from '../../helpers/utils'
+import { UserDTO } from '../../models/users'
+import { Divider } from '@mui/material'
+
+interface ChatProps {
+    thisUserId: string
+    recipient: UserDTO
+    updatePage: () => void
+}
+const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
+    const [currentMessage, setCurrentMesage] = useState<string>('')
+    const [messages, setMessages] = useState<ChatMessage[]>([])
+    const client = useStompClient()
+
+    useEffect(() => {
+        scrollToChildInsideParent('messageList', 'lastMessage')
+    }, [messages, updatePage])
+
+    useEffect(() => {
+        new ChatService().getChat(thisUserId, recipient.id).then((response) => {
+            if (response.status !== 200) return
+            setMessages(response.data)
+        })
+    }, [recipient.id, thisUserId])
+
+    const onMessageReceived = (message: ChatMessage) => {
+        if (message.senderId === recipient.id) {
+            setMessages((prev) => [...prev, message])
+        }
+        updatePage()
+    }
+    useSubscription(`/user/${thisUserId}/queue/messages`, (payload) =>
+        onMessageReceived(JSON.parse(payload.body)),
+    )
+
+    const sendMessage = useCallback(() => {
+        if (!currentMessage || currentMessage === '' || !client) return
+
+        const newMessage = {
+            senderId: thisUserId,
+            recipientId: recipient.id,
+            content: currentMessage.trim(),
+            timestamp: dayjs().format('YYYY-MM-DD[T]HH:mm:ss'),
+        } as ChatMessage
+        setCurrentMesage('')
+
+        new ChatService().sendMessage(newMessage).then((response) => {
+            client.publish({
+                destination: '/app/chat',
+                body: JSON.stringify(newMessage),
+            })
+            setMessages((prev) => [...prev, newMessage])
+            updatePage()
+        })
+    }, [client, currentMessage, recipient.id, thisUserId, updatePage])
+
+    const enterPress = useCallback(
+        (event: KeyboardEvent) => {
+            if (event.key === 'Enter') {
+                event.preventDefault()
+                sendMessage()
+            }
+        },
+        [sendMessage],
+    )
+
+    useEffect(() => {
+        window.addEventListener('keydown', enterPress)
+        return () => window.removeEventListener('keydown', enterPress)
+    }, [enterPress])
+
+    const MessageBubble = ({ message }: { message: ChatMessage }) => {
+        const extraStyles = message.senderId === thisUserId ? 'bg-optional ml-auto' : 'bg-disabled'
+        return (
+            <div
+                className={`w-fit max-w-[47%] break-words ${extraStyles} rounded-[20px] py-2 px-3`}
+            >
+                {message.content}
+            </div>
+        )
+    }
+
+    return (
+        <div className="h-full w-[75%] flex flex-col">
+            <div className="w-full">
+                <div className="flex gap-4 px-6 py-4 items-center">
+                    <img
+                        src={recipient.picture}
+                        alt="chatter"
+                        className="h-12 w-12 rounded-[100%] outline outline-primary outline-1"
+                    />
+                    <span className="text-lg">
+                        {recipient.firstName + ' ' + recipient.lastName}
+                    </span>
+                </div>
+                <Divider />
+            </div>
+            <div
+                className="h-full pt-3 px-4 pr-1 overflow-y-auto"
+                id="messageList"
+            >
+                <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-[6px] overflow-y-auto px-4">
+                        {messages
+                            .sort((x, y) => sortDates(new Date(y.timestamp), new Date(x.timestamp)))
+                            .map((x, index) => (
+                                <div key={'message' + index.toString()}>
+                                    <MessageBubble message={x} />
+                                </div>
+                            ))}
+                    </div>
+                </div>
+                <div id="lastMessage" />
+            </div>
+            <div className="flex p-4 pl-5 pr-2 gap-2">
+                <CustomInput
+                    placeholder="Ingrese un mensaje"
+                    className="w-full"
+                    value={currentMessage}
+                    onChange={(e) => setCurrentMesage(e.target.value)}
+                    multiline
+                />
+                <CustomIconButton
+                    icon={<SendIcon />}
+                    className="px-4"
+                    onClick={sendMessage}
+                />
+            </div>
+        </div>
+    )
+}
+
+export default Chat

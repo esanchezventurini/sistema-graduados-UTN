@@ -13,6 +13,7 @@ export const AppRoutes = {
     communities: '/communities',
     community: '/communities/:communityId',
     news: '/news',
+    messages: '/messages',
     pendingUser: '/pending-user',
     graduates: '/graduates',
 }
@@ -41,6 +42,11 @@ export const ApiRoutes = {
         forgot: '/forgotPassword',
         check: '/checkResetPassword',
         activate: '/activateUser',
+    },
+    chat: {
+        sendMessage: '',
+        getChat: '/messages/:senderId/:recipientId',
+        getAllChats: '/messages/:senderId',
     },
     posts: {
         published: '/published',
