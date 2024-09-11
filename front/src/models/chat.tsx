@@ -1,3 +1,5 @@
+import { UserDTO } from './users'
+
 export interface ChatMessage {
     id?: string
     chatId?: string
@@ -5,4 +7,10 @@ export interface ChatMessage {
     recipientId: string
     content: string
     timestamp: string
+}
+
+export interface LastChatInfo {
+    recipient: UserDTO
+    lastMessage?: ChatMessage
+    sentByMe: boolean
 }

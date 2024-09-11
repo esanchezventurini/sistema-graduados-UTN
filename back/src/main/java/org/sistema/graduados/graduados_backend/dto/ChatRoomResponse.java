@@ -1,23 +1,26 @@
 package org.sistema.graduados.graduados_backend.dto;
 
+import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.model.Chats.ChatMessage;
+
 public class ChatRoomResponse {
-    private String recipientId;
-    private String lastMessage;
+    private UserResponseDTO recipient;
+    private ChatMessage lastMessage;
     private Boolean sentByMe;
 
-    public String getRecipientId() {
-        return recipientId;
+    public UserResponseDTO getRecipient() {
+        return recipient;
     }
 
-    public void setRecipientId(String recipientId) {
-        this.recipientId = recipientId;
+    public void setRecipient(UserResponseDTO recipient) {
+        this.recipient = recipient;
     }
 
-    public String getLastMessage() {
+    public ChatMessage getLastMessage() {
         return lastMessage;
     }
 
-    public void setLastMessage(String lastMessage) {
+    public void setLastMessage(ChatMessage lastMessage) {
         this.lastMessage = lastMessage;
     }
 

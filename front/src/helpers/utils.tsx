@@ -58,6 +58,10 @@ export const getDate = (stringDate: string) => {
     return `${day}/${month}/${year}`
 }
 
+export const isDateToday = (date: Date) => {
+    return date.setHours(0, 0, 0, 0) === new Date().setHours(0, 0, 0, 0)
+}
+
 export const validateEmail = (email: string) =>
     email
         .toLowerCase()

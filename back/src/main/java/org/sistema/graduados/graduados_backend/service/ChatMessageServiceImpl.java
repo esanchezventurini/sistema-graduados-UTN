@@ -33,7 +33,7 @@ public class ChatMessageServiceImpl implements ChatMessageService {
     @Override
     public List<ChatMessage> findChatMessages(String senderId, String recipientId){
         var chatId = chatRoomService.getChatRoomId(senderId,recipientId,false);
-        return chatId.map(chatMessageRepository::findByChatId).orElse(new ArrayList<>());
+        return chatId.map(chatMessageRepository::findByChatIdOrderByTimestampDesc).orElse(new ArrayList<>());
     }
 
 }

@@ -20,6 +20,12 @@ class ChatService {
             },
         )
     }
+
+    getAllChats = async (senderId: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.chat.getAllChats.replace(':senderId', senderId)}`, {
+            method: 'GET',
+        })
+    }
 }
 
 export default ChatService

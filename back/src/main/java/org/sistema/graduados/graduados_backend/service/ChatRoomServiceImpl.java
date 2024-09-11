@@ -6,6 +6,8 @@ import org.sistema.graduados.graduados_backend.model.Chats.ChatRoom;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ChatRoomRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.ChatMessageService;
 import org.sistema.graduados.graduados_backend.service.interfaces.ChatRoomService;
+import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -17,10 +19,12 @@ public class ChatRoomServiceImpl implements ChatRoomService {
 
     public final ChatRoomRepository chatRoomRepository;
     public final ChatMessageService chatMessageService;
+    public final UserService userService;
 
-    public ChatRoomServiceImpl(ChatRoomRepository chatRoomRepository, ChatMessageService chatMessageService) {
+    public ChatRoomServiceImpl(ChatRoomRepository chatRoomRepository, @Lazy ChatMessageService chatMessageService, UserService userService) {
         this.chatRoomRepository = chatRoomRepository;
         this.chatMessageService = chatMessageService;
+        this.userService = userService;
     }
 
     public Optional<String> getChatRoomId(
@@ -52,14 +56,17 @@ public class ChatRoomServiceImpl implements ChatRoomService {
 
     public void createChatRoom(ChatRoom chatRoom,List<ChatRoomResponse> chatRoomResponses) {
         ChatRoomResponse chatRoomResponse= new ChatRoomResponse();
-        chatRoomResponse.setRecipientId(chatRoom.getRecipientId());
+
+        var user = userService.getUserById(chatRoom.getRecipientId());
+        chatRoomResponse.setRecipient(user);
+
         List<ChatMessage> chatMessages = chatMessageService.findChatMessages(chatRoom.getSenderId(),chatRoom.getRecipientId());
         if (chatMessages.isEmpty()) {
-            chatRoomResponse.setLastMessage("");
+            chatRoomResponse.setLastMessage(null);
             chatRoomResponse.setSentByMe(false);
         }
         else {
-            chatRoomResponse.setLastMessage(chatMessages.getFirst().getContent());
+            chatRoomResponse.setLastMessage(chatMessages.getFirst());
             chatRoomResponse.setSentByMe(chatMessages.getFirst().getSenderId().equals(chatRoom.getSenderId()));
         }
         chatRoomResponses.add(chatRoomResponse);
