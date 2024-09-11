@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.controller;
 
 import jakarta.validation.Valid;
+import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.RejectObjectDTO;
@@ -88,5 +89,12 @@ public class UserController {
     @PatchMapping("/reject/{userId}")
     void rejectUser(@PathVariable String userId, @RequestBody RejectObjectDTO rejectObjectDTO) {
         userService.rejectUser(userId, rejectObjectDTO.getRejectionReason());
+    }
+
+    @GetMapping("/graduates")
+    ResponseEntity<List<UserResponseDTO>> getAllGraduates() {
+        var users = userService.getAllGraduates();
+
+        return ResponseEntity.ok(users);
     }
 }

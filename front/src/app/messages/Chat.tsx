@@ -9,6 +9,8 @@ import dayjs from 'dayjs'
 import { scrollToChildInsideParent, sortDates } from '../../helpers/utils'
 import { UserDTO } from '../../models/users'
 import { Divider } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
+import { AppRoutes } from '../../helpers/routes'
 
 interface ChatProps {
     thisUserId: string
@@ -19,6 +21,7 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
     const [currentMessage, setCurrentMesage] = useState<string>('')
     const [messages, setMessages] = useState<ChatMessage[]>([])
     const client = useStompClient()
+    const navigate = useNavigate()
 
     useEffect(() => {
         scrollToChildInsideParent('messageList', 'lastMessage')
@@ -97,7 +100,10 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
                         alt="chatter"
                         className="h-12 w-12 rounded-[100%] outline outline-primary outline-1"
                     />
-                    <span className="text-lg">
+                    <span
+                        className="text-lg cursor-pointer hover:underline"
+                        onClick={() => navigate(AppRoutes.user.replace(':userId', recipient.id))}
+                    >
                         {recipient.firstName + ' ' + recipient.lastName}
                     </span>
                 </div>
