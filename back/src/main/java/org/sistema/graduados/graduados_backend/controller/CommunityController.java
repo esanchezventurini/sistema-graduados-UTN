@@ -37,8 +37,15 @@ public class CommunityController {
     }
 
     @GetMapping()
-    ResponseEntity<List<CommunityResponseDTO>> getCommunities() {
-        var communities = communityService.getCommunities();
+    ResponseEntity<List<CommunityResponseDTO>> getAllCommunities() {
+        var communities = communityService.getAllCommunities();
+
+        return ResponseEntity.ok(communities);
+    }
+
+    @GetMapping("/public")
+    ResponseEntity<List<CommunityResponseDTO>> getPublicCommunities() {
+        var communities = communityService.getPublicCommunities();
 
         return ResponseEntity.ok(communities);
     }
@@ -104,5 +111,26 @@ public class CommunityController {
         var communities = communityService.getMyPendingCommunities();
 
         return ResponseEntity.ok(communities);
+    }
+
+    @GetMapping("/{communityId}")
+    ResponseEntity<CommunityResponseDTO> getCommunityById(@PathVariable String communityId) {
+        var community = communityService.getCommunityDTOById(communityId);
+
+        return ResponseEntity.ok(community);
+    }
+
+    @PostMapping("/{communityId}/admins")
+    ResponseEntity<CommunityResponseDTO> addAdmin(@PathVariable String communityId, @RequestBody UserIdDTO dto) {
+        communityService.addAdmin(communityId, dto.getUserId());
+
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/{communityId}/admins/{userId}")
+    ResponseEntity<CommunityResponseDTO> removeAdmin(@PathVariable String communityId, @PathVariable String userId) {
+        communityService.removeAdmin(communityId, userId);
+
+        return ResponseEntity.ok().build();
     }
 }

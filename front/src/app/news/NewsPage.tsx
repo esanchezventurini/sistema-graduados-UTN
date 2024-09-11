@@ -32,7 +32,7 @@ const NewsPage = () => {
     return (
         <div className="flex flex-col gap-4 w-full">
             {isAdmin() && (
-                <CustomPaper className="flex mt-2 gap-4 text-error">
+                <>
                     {tabs.map((tab) => (
                         <CustomButton
                             key={tab.label}
@@ -43,7 +43,7 @@ const NewsPage = () => {
                             secondary
                         />
                     ))}
-                </CustomPaper>
+                </>
             )}
             {posts.map((post) => (
                 <CustomPaper

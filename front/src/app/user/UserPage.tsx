@@ -93,7 +93,7 @@ const UserPage = () => {
                                 />
                             )}
                         </div>
-                        <div className="text-black">
+                        <div className="text-black flex flex-col gap-4">
                             {posts.map((post) => (
                                 <CustomPaper key={post.id}>
                                     <Post

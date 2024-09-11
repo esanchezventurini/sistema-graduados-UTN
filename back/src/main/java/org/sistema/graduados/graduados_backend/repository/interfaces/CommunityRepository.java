@@ -10,5 +10,6 @@ public interface CommunityRepository extends MongoRepository<Community,String> {
 
     List<Community> findByMembersContaining(User user);
     List<Community> findByPendingMembersContaining(User user);
+    List<Community> findByIsPrivateFalse();
 }
 

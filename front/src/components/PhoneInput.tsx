@@ -3,15 +3,18 @@ import PhoneInput from 'react-phone-input-2'
 interface Props {
     country?: string
     value: string
-    onChange: (value: string) => void
+    onChange?: (value: string) => void
+    disabled?: boolean
 }
 
-const CustomPhoneInput = ({ country = 'ar', value, onChange }: Props) => {
+const CustomPhoneInput = ({ country = 'ar', value, onChange, disabled }: Props) => {
     return (
         <PhoneInput
             country={country}
             value={value}
-            onChange={(e) => onChange(e)}
+            onChange={(e) => {
+                if (onChange) onChange(e)
+            }}
             inputStyle={{
                 height: '56.7px',
                 paddingLeft: '55px',
@@ -20,6 +23,7 @@ const CustomPhoneInput = ({ country = 'ar', value, onChange }: Props) => {
             buttonStyle={{
                 height: '56.7px',
             }}
+            disabled={disabled}
         />
     )
 }

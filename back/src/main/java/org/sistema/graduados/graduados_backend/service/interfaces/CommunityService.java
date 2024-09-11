@@ -9,8 +9,10 @@ import java.util.List;
 
 public interface CommunityService {
     CommunityResponseDTO createCommunity(CommunityDTO community);
-    List<CommunityResponseDTO> getCommunities();
+    List<CommunityResponseDTO> getAllCommunities();
+    List<CommunityResponseDTO> getPublicCommunities();
     Community getCommunityById(String communityId);
+    CommunityResponseDTO getCommunityDTOById(String communityId);
     void validateUserIsCommunityMember(Community community, User user);
     CommunityResponseDTO editCommunity(String communityId, CommunityDTO communityDTO);
     CommunityResponseDTO addMember(String communityId, String userId);
@@ -19,4 +21,6 @@ public interface CommunityService {
     void requestMembership(String communityId);
     List<CommunityResponseDTO> getMyCommunities();
     List<CommunityResponseDTO> getMyPendingCommunities();
+    void addAdmin(String communityId, String userId);
+    void removeAdmin(String communityId, String userId);
 }

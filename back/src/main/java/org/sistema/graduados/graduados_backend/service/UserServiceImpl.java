@@ -11,8 +11,10 @@ import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.Verify
 import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
 import org.sistema.graduados.graduados_backend.model.Users.User;
+import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
+import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +24,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -32,16 +35,19 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final LoginResponseFactory loginResponseFactory;
     private final ValidatedIDRepository validatedIDRepository;
+    private final EmailService emailService;
     @Autowired
     public UserServiceImpl(UserRepository userRepository,
                            PasswordEncoder passwordEncoder,
                            LoginResponseFactory loginResponseFactory,
-                           ValidatedIDRepository validatedIDRepository) {
+                           ValidatedIDRepository validatedIDRepository,
+                           EmailService emailService) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
         this.passwordEncoder = passwordEncoder;
         this.validatedIDRepository = validatedIDRepository;
+        this.emailService = emailService;
     }
 
     @Override
@@ -121,6 +127,8 @@ public class UserServiceImpl implements UserService {
         user.setLivesAbroad(newInfo.getLivesAbroad());
         user.setWorkHistories(newInfo.getWorkHistories());
         user.setEducationalHistories(newInfo.getEducationalHistories());
+        user.setPendingApprove(newInfo.getPendingApprove());
+        user.setValidatedMail(!user.getPendingApprove());
         user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
 
         var updatedUser = userRepository.save(user);
@@ -198,15 +206,44 @@ public class UserServiceImpl implements UserService {
     }
 
     public Boolean validateDocumentIdentifier(DocumentType type,String valueDoc){
-        if(!validatedIDRepository.existsByTypeAndNumber(type,valueDoc)){
-            validatedIDRepository.save(new DocumentIdentifier(type,valueDoc));
-            var user= userRepository.findByDocumentTypeAndDocumentValue(type,valueDoc);
-            if(user.isPresent()) {
-                user.get().setValidatedDocumentIdentifier(true);
-                userRepository.save(user.get());
-            }
-            return true;
+        return validatedIDRepository.existsByTypeAndNumber(type, valueDoc);
+    }
+
+    public Boolean validatePendingUser(DocumentType documentType, String documentValue) {
+        return userRepository.findAllByPendingApprove(true)
+                .stream()
+                .noneMatch(user -> documentType.equals(user.getDocumentType()) && documentValue.equals(user.getDocumentValue()));
+    }
+
+    @Override
+    public List<UserResponseDTO> getPendingUsers() {
+        var users = userRepository.findAllByPendingApprove(true);
+        return users.stream()
+                .map(user -> mapper.map(user, UserResponseDTO.class))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public UserResponseDTO approveUser(String userId) {
+        var user = userRepository.findById(userId).orElseThrow();
+
+        if(!user.getPendingApprove()) {
+            throw new IllegalArgumentException("User is already approved");
         }
-        return false;
+
+        user.setPendingApprove(false);
+        user.setValidatedMail(true);
+
+        var userCreated = userRepository.save(user);
+        return mapper.map(userCreated, UserResponseDTO.class);
+    }
+
+    @Override
+    public void rejectUser(String userId, String rejectionReason) {
+        var user = userRepository.findById(userId).orElseThrow();
+
+        emailService.sendUserRejectedEmail(user.getEmail(), user.getFullName(), rejectionReason);
+
+        userRepository.delete(user);
     }
 }

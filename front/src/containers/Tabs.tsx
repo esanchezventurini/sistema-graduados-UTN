@@ -47,19 +47,21 @@ const CustomTabs = ({
                     centered
                     className="w-full"
                 >
-                    <div
-                        className={`${fullWidth ? `w-full grid ${gridCols}` : 'flex'} ${gapStyle}`}
-                    >
-                        {tabs.map((tab) =>
-                            type === 'text' ? (
-                                <Tab
-                                    key={tab.value}
-                                    className="text-gray hover:text-secondary [&.Mui-selected]:text-secondary"
-                                    label={tab.label}
-                                    value={tab.value}
-                                    disableRipple
-                                />
-                            ) : (
+                    {type === 'text' ? (
+                        tabs.map((tab) => (
+                            <Tab
+                                key={tab.value}
+                                className="text-gray hover:text-secondary [&.Mui-selected]:text-secondary w-full"
+                                label={tab.label}
+                                value={tab.value}
+                                disableRipple
+                            />
+                        ))
+                    ) : (
+                        <div
+                            className={`${fullWidth ? `w-full grid ${gridCols}` : 'flex'} ${gapStyle}`}
+                        >
+                            {tabs.map((tab) => (
                                 <CustomButton
                                     key={tab.value}
                                     onClick={(e) => handleChange(e, tab.value)}
@@ -68,9 +70,9 @@ const CustomTabs = ({
                                 >
                                     {tab.label}
                                 </CustomButton>
-                            ),
-                        )}
-                    </div>
+                            ))}
+                        </div>
+                    )}
                 </TabList>
                 {tabs.map((tab) => (
                     <TabPanel

@@ -1,0 +1,160 @@
+import { useNavigate } from 'react-router-dom'
+import CustomPaper from '../../containers/Paper'
+import { CommunityDTO } from '../../models/community'
+import { AppRoutes } from '../../helpers/routes'
+import { useState } from 'react'
+import CustomModal from '../../containers/Modal'
+import CommunityForm from './CommunityForm'
+import MembersModal from './MembersModal'
+import CustomButton from '../../components/Button'
+import EditIcon from '@mui/icons-material/Edit'
+import GroupAddIcon from '@mui/icons-material/GroupAdd'
+import { isCurrentUser } from '../../helpers/utils'
+import CommunitiesService from '../../services/CommunitiesService'
+import RequestsModal from './RequestsModal'
+
+interface Props {
+    community: CommunityDTO
+    userIsMember: boolean
+    singlePage?: boolean
+    userIsCommunityAdmin?: boolean
+}
+const CommunityCard = ({
+    community,
+    userIsMember,
+    singlePage = false,
+    userIsCommunityAdmin = false,
+}: Props) => {
+    const navigate = useNavigate()
+    const [isEditFormOpen, setIsEditFormOpen] = useState<boolean>(false)
+    const [isMembersModalOpen, setIsMembersModalOpen] = useState<boolean>(false)
+    const [isRequestsModalOpen, setIsRequestsModalOpen] = useState<boolean>(false)
+    const [requestSent, setRequestSent] = useState<boolean>(false)
+
+    const requestPending = () =>
+        !userIsMember && (community.pendingMembers.some((x) => isCurrentUser(x)) || requestSent)
+
+    const requestJoin = () => {
+        new CommunitiesService().requestJoin(community.id).then((response) => {
+            if (response.status !== 200) return
+            setRequestSent(true)
+        })
+    }
+
+    const getRequestsButton = () => {
+        if (!userIsMember) {
+            return (
+                <CustomButton
+                    startIcon={<GroupAddIcon />}
+                    secondary
+                    className={requestPending() ? 'w-[176px]' : 'w-[166px]'}
+                    disabled={requestPending()}
+                    onClick={requestJoin}
+                >
+                    {requestPending() ? 'Ingreso solicitado' : 'Solicitar ingreso'}
+                </CustomButton>
+            )
+        } else if (singlePage && userIsCommunityAdmin && community.pendingMembers.length > 0) {
+            return (
+                <CustomButton
+                    startIcon={<GroupAddIcon />}
+                    secondary
+                    className="w-[216px]"
+                    onClick={() => setIsRequestsModalOpen(true)}
+                >
+                    {community.pendingMembers.length}{' '}
+                    {community.pendingMembers.length === 1 ? 'solicitud' : 'solicitudes'} de ingreso
+                </CustomButton>
+            )
+        } else return null
+    }
+
+    return (
+        <CustomPaper
+            className={`flex gap-4 overflow-hidden p-0 ${userIsMember && !singlePage ? 'cursor-pointer' : ''}`}
+            onClick={() =>
+                userIsMember && !singlePage
+                    ? navigate(AppRoutes.community.replace(':communityId', community.id))
+                    : {}
+            }
+        >
+            <div
+                className={`shadow-default ${singlePage ? 'h-[224px]' : 'h-[150px]'} aspect-square`}
+            >
+                <img
+                    alt="community"
+                    src={!!community.image ? community.image : '/communityDefaultPhoto.png'}
+                    className="h-full w-full object-cover"
+                />
+            </div>
+            <div className="p-5 flex flex-col justify-between w-full">
+                <span className="break-words max-w-full line-clamp-1 overflow-ellipsis text-2xl">
+                    {community.name}
+                </span>
+                <span
+                    className={`whitespace-pre-wrap break-words max-w-full ${singlePage ? 'line-clamp-5' : 'line-clamp-2'} overflow-ellipsis`}
+                    title={community.description}
+                >
+                    {community.description}
+                </span>
+                <span className="break-words line-clamp-1">
+                    Comunidad {community.isPrivate ? 'privada' : 'pública'} -{' '}
+                    <span
+                        className={
+                            singlePage && userIsMember ? 'cursor-pointer hover:underline' : ''
+                        }
+                        onClick={() =>
+                            singlePage && userIsMember ? setIsMembersModalOpen(true) : undefined
+                        }
+                    >
+                        {community.members.length}{' '}
+                        {community.members.length === 1 ? 'miembro' : 'miembros'}
+                    </span>
+                </span>
+            </div>
+            <div className="w-fit flex flex-col items-end gap-2 p-5">
+                {getRequestsButton()}
+                {singlePage && userIsCommunityAdmin && (
+                    <CustomButton
+                        startIcon={<EditIcon />}
+                        secondary
+                        className="w-fit"
+                        onClick={() => setIsEditFormOpen(true)}
+                    >
+                        Editar
+                    </CustomButton>
+                )}
+            </div>
+            <CustomModal
+                isOpen={isEditFormOpen}
+                handleClose={() => setIsEditFormOpen(false)}
+            >
+                <CommunityForm
+                    info={community}
+                    handleClose={() => setIsEditFormOpen(false)}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isMembersModalOpen}
+                handleClose={() => navigate(0)}
+            >
+                <MembersModal
+                    handleClose={() => navigate(0)}
+                    isCommunityAdmin={userIsCommunityAdmin}
+                    community={community}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isRequestsModalOpen}
+                handleClose={() => navigate(0)}
+            >
+                <RequestsModal
+                    handleClose={() => navigate(0)}
+                    community={community}
+                />
+            </CustomModal>
+        </CustomPaper>
+    )
+}
+
+export default CommunityCard

@@ -51,6 +51,9 @@ public class RegisterUserDTO {
 
     private List<WorkHistory> workHistories;
 
+    @NotNull
+    private Boolean pendingApprove;
+
     private String urlUserLinkedIn;
 
     public @NotBlank String getFirstName() {
@@ -163,5 +166,13 @@ public class RegisterUserDTO {
 
     public void setUrlUserLinkedIn(String urlUserLinkedIn) {
         this.urlUserLinkedIn = urlUserLinkedIn;
+    }
+
+    public void setPendingApprove(@NotNull Boolean pendingApprove) {
+        this.pendingApprove = pendingApprove;
+    }
+
+    public Boolean getPendingApprove() {
+        return pendingApprove;
     }
 }

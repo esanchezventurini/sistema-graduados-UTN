@@ -24,6 +24,8 @@ public class CommunityResponseDTO {
 
     private List<UserResponseDTO> pendingMembers;
 
+    private UserResponseDTO founder;
+
     public String getId() {
         return id;
     }
@@ -56,12 +58,12 @@ public class CommunityResponseDTO {
         this.image = image;
     }
 
-    public boolean isPrivate() {
+    public boolean getIsPrivate() {
         return isPrivate;
     }
 
-    public void setPrivate(boolean aPrivate) {
-        isPrivate = aPrivate;
+    public void setIsPrivate(boolean isPrivate) {
+        this.isPrivate = isPrivate;
     }
 
     public List<UserResponseDTO> getMembers() {
@@ -86,5 +88,13 @@ public class CommunityResponseDTO {
 
     public void setPendingMembers(List<UserResponseDTO> pendingMembers) {
         this.pendingMembers = pendingMembers;
+    }
+
+    public UserResponseDTO getFounder() {
+        return founder;
+    }
+
+    public void setFounder(UserResponseDTO founder) {
+        this.founder = founder;
     }
 }

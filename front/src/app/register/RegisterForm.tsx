@@ -15,7 +15,7 @@ import { PasswordTooltip } from '../../components/Tooltip'
 import CustomDropdown from '../../components/Dropdown'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
-import UserService from '../../services/UserService'
+import { TRegisterInfo } from '../../hooks/useFormRegister'
 
 const DEFAULT_ERRORS = {
     email: '',
@@ -23,6 +23,7 @@ const DEFAULT_ERRORS = {
     repeatPassword: '',
     dni: '',
     documentType: '',
+    urlUserLinkedIn: '',
 }
 
 interface Props {
@@ -47,9 +48,13 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
     }
 
     const handleButtonDisabled = () => {
-        if (linkedInUser)
-            return registerInfo.email === '' || registerInfo.documentValue === '' || pending
-        return Object.values(registerInfo).some((x) => x === '') || pending
+        const requiredFields: (keyof TRegisterInfo)[] = linkedInUser
+            ? ['email', 'documentValue', 'documentType', 'urlUserLinkedIn']
+            : ['email', 'documentValue', 'documentType', 'password', 'repeatPassword']
+
+        const emptyField = requiredFields.some((field) => registerInfo[field] === '')
+
+        return emptyField || pending
     }
 
     useEffect(() => {
@@ -79,6 +84,10 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     : '',
             documentType:
                 registerInfo.documentType === '' ? 'Falta seleccionar el tipo de documento' : '',
+            urlUserLinkedIn:
+                registerInfo.urlUserLinkedIn === '' && linkedInUser
+                    ? 'Falta completar el link de LinkedIn'
+                    : '',
         }
 
         setErrors(newErrors)
@@ -90,10 +99,9 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
 
         setPending(true)
         const authResponse = await new AuthService().verifyExistence(registerInfo)
-        const userResponse = await new UserService().validateDocumentIdentifier(registerInfo)
         setPending(false)
 
-        if (authResponse.status !== 200 || userResponse.status !== 200) {
+        if (authResponse.status !== 200) {
             enqueueSnackbar('Error en la solicitud.', {
                 variant: 'error',
                 autoHideDuration: 6000,
@@ -109,6 +117,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     !data.emailAvailable && !linkedInUser
                         ? 'Ya existe una cuenta asociada al email ingresado'
                         : '',
+                urlUserLinkedIn: '',
             }
             setErrors(newErrors)
             if (Object.values(newErrors).every((x) => x === '')) {
@@ -159,54 +168,67 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                         onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                         errorText={errors.dni}
                     />
-                    {!linkedInUser && (
+                    {linkedInUser ? (
                         <CustomInput
-                            type={show.password ? 'text' : 'password'}
-                            label="Contraseña"
-                            placeholder="Ingrese su contraseña"
-                            name="password"
-                            value={registerInfo.password}
+                            type={'text'}
+                            label="LinkedIn"
+                            placeholder="Ingrese su link de LinkedIn"
+                            name="urlUserLinkedIn"
+                            value={registerInfo.urlUserLinkedIn}
                             onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
-                            errorText={errors.password}
-                            className="tooltip"
-                            iconButtons={[
-                                {
-                                    icon: show.password ? (
-                                        <VisibilityIcon />
-                                    ) : (
-                                        <VisibilityOffIcon />
-                                    ),
-                                    action: () =>
-                                        setShow((prev) => ({ ...prev, password: !prev.password })),
-                                },
-                            ]}
+                            errorText={errors.urlUserLinkedIn}
                         />
-                    )}
-                    {!linkedInUser && (
-                        <CustomInput
-                            type={show.repeteadPassword ? 'text' : 'password'}
-                            label="Repetir contraseña"
-                            placeholder="Repita su contraseña"
-                            name="repeatPassword"
-                            value={registerInfo.repeatPassword}
-                            onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
-                            errorText={errors.repeatPassword}
-                            className="tooltip"
-                            iconButtons={[
-                                {
-                                    icon: show.repeteadPassword ? (
-                                        <VisibilityIcon />
-                                    ) : (
-                                        <VisibilityOffIcon />
-                                    ),
-                                    action: () =>
-                                        setShow((prev) => ({
-                                            ...prev,
-                                            repeteadPassword: !prev.repeteadPassword,
-                                        })),
-                                },
-                            ]}
-                        />
+                    ) : (
+                        <>
+                            <CustomInput
+                                type={show.password ? 'text' : 'password'}
+                                label="Contraseña"
+                                placeholder="Ingrese su contraseña"
+                                name="password"
+                                value={registerInfo.password}
+                                onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
+                                errorText={errors.password}
+                                className="tooltip"
+                                iconButtons={[
+                                    {
+                                        icon: show.password ? (
+                                            <VisibilityIcon />
+                                        ) : (
+                                            <VisibilityOffIcon />
+                                        ),
+                                        action: () =>
+                                            setShow((prev) => ({
+                                                ...prev,
+                                                password: !prev.password,
+                                            })),
+                                    },
+                                ]}
+                            />
+                            <CustomInput
+                                type={show.repeteadPassword ? 'text' : 'password'}
+                                label="Repetir contraseña"
+                                placeholder="Repita su contraseña"
+                                name="repeatPassword"
+                                value={registerInfo.repeatPassword}
+                                onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
+                                errorText={errors.repeatPassword}
+                                className="tooltip"
+                                iconButtons={[
+                                    {
+                                        icon: show.repeteadPassword ? (
+                                            <VisibilityIcon />
+                                        ) : (
+                                            <VisibilityOffIcon />
+                                        ),
+                                        action: () =>
+                                            setShow((prev) => ({
+                                                ...prev,
+                                                repeteadPassword: !prev.repeteadPassword,
+                                            })),
+                                    },
+                                ]}
+                            />
+                        </>
                     )}
                 </div>
                 <CustomButton

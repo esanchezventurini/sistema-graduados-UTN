@@ -74,13 +74,15 @@ export class RegisterInfoDTO {
     educationalHistories: Array<EducationalInfoDTO>
     workHistories: Array<ProfessionalInfoDTO>
     picture: string
+    pendingApprove: boolean
+    urlUserLinkedIn: string
 
     constructor(info: TRegisterFullInfo) {
         this.firstName = info.personalInfo.firstName
         this.lastName = info.personalInfo.lastName
         this.email = info.registerInfo.email
         this.password = info.registerInfo.password
-        this.documentType= info.registerInfo.documentType
+        this.documentType = info.registerInfo.documentType
         this.documentValue = info.registerInfo.documentValue
         this.picture = info.personalInfo.image
         this.dateOfBirth = formatDateStringToLocalDate(info.personalInfo.birthdate)
@@ -89,6 +91,8 @@ export class RegisterInfoDTO {
         this.livesAbroad = info.personalInfo.livesAbroad
         this.educationalHistories = info.educationalInfo.map((item) => new EducationalInfoDTO(item))
         this.workHistories = info.professionalInfo.map((item) => new ProfessionalInfoDTO(item))
+        this.pendingApprove = info.pendingApprove
+        this.urlUserLinkedIn = info.registerInfo.urlUserLinkedIn as string
     }
 }
 

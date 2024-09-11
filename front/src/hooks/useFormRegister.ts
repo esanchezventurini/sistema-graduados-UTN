@@ -6,6 +6,7 @@ export interface TRegisterFullInfo {
     personalInfo: TPersonalInfo
     professionalInfo: Array<TProfessionalInfo>
     educationalInfo: Array<TEducationalInfo>
+    pendingApprove: boolean
 }
 
 export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
@@ -14,6 +15,7 @@ export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
     documentType: '',
     password: '',
     repeatPassword: '',
+    urlUserLinkedIn: '',
 }
 
 type DocumentType = 'DNI' | 'Cédula de Identidad' | 'Libreta Cívica' | ''
@@ -24,6 +26,7 @@ export interface TRegisterInfo extends TRegisterFormInfo {
     documentType: DocumentType
     password: string
     repeatPassword: string
+    urlUserLinkedIn?: string
 }
 
 export const DEFAULT_PERSONAL_INFO = {

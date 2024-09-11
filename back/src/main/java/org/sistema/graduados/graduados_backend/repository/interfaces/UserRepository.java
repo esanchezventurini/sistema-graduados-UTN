@@ -18,7 +18,7 @@ public interface UserRepository extends MongoRepository<User,String> {
     Optional<User> findByEmail(String email);
     Optional<User> findByDocumentTypeAndDocumentValue(DocumentType documentType,String documentValue);
     List<User> findAllByAdmin(boolean admin);
-
+    List<User> findAllByPendingApprove(boolean pendingApprove);
     @NonNull
     Optional<User> findById(@NonNull String id);
 }

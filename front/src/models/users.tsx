@@ -8,6 +8,7 @@ export interface UserDTO {
     documentValue: string
     admin: boolean
     userLinkedinId: string
+    urlUserLinkedIn?: string
     dateOfBirth: Date
     phone: string
     nationality: string

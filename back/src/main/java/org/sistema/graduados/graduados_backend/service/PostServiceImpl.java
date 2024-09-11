@@ -147,7 +147,7 @@ public class PostServiceImpl implements PostService {
 
         PostStatus postStatus;
 
-        if(currentUser.getAdmin()) {
+        if(currentUser.getAdmin() || communityId != null) {
             postStatus = PostStatus.PUBLISHED;
         }
         else {
@@ -293,7 +293,7 @@ public class PostServiceImpl implements PostService {
 
         communityService.validateUserIsCommunityMember(community, currentUser);
 
-        List<Post> posts=postRepository.findByCommunity_IdAndStatus(communityId, status.getValue());
+        List<Post> posts=postRepository.findByCommunity_IdAndStatusOrderByDateCreatedDesc(communityId, status.getValue());
         if (!posts.isEmpty()) {
             return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
         }
@@ -422,11 +422,14 @@ public class PostServiceImpl implements PostService {
 
     private Post validatePostExistenceAndAuthor(String postId) {
         var post = validatePostExistence(postId);
-
         var currentUser = userService.getCurrentUser();
 
-        if(!post.getAuthor().getId().equals(currentUser.getId())) {
-            throw new AccessDeniedException("The user is not the author of the post");
+        var community = post.getCommunity();
+        var userIsCommunityAdmin = community != null && community.isAdmin(currentUser.getId());
+        var userIsAuthor = post.getAuthor().getId().equals(currentUser.getId());
+
+        if(!userIsAuthor && !userIsCommunityAdmin) {
+            throw new AccessDeniedException("This user has no permission to delete this post");
         }
 
         return post;

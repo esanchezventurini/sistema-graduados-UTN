@@ -10,8 +10,12 @@ export const AppRoutes = {
     admins: '/admins',
     posts: '/posts',
     singlePost: '/posts/:postId',
+    communities: '/communities',
+    community: '/communities/:communityId',
     news: '/news',
     messages: '/messages',
+    pendingUser: '/pending-user',
+    graduates: '/graduates',
 }
 
 export const ApiRoutes = {
@@ -20,6 +24,7 @@ export const ApiRoutes = {
         login: '/login',
         logout: '/logout',
         verifyExistence: '',
+        registerPendingUser: '/pendingApprove',
     },
     users: {
         me: '/me',
@@ -28,6 +33,10 @@ export const ApiRoutes = {
         update: '/update',
         activateUser: '/activateUser',
         validateDocumentIdentifier: '/validateDocumentIdentifier',
+        validatePendingUser: '/validatePendingUser',
+        getPendingUsers: '/pendingUsers',
+        approve: '/approve/:userId',
+        reject: '/reject/:userId',
     },
     recoverPassword: {
         forgot: '/forgotPassword',
@@ -54,5 +63,20 @@ export const ApiRoutes = {
         getAll: '',
         create: '',
         delete: '/:id',
+    },
+    communities: {
+        getAll: '',
+        getById: '/:id',
+        getPublic: '/public',
+        getMine: '/communities/me',
+        getMyPendingRequests: '/communities/pending/me',
+        create: '',
+        getPosts: '/:id/posts',
+        createPost: '/:id/posts',
+        edit: '/:id',
+        requestJoin: '/:id/pendingMembers',
+        addMember: '/:id/members',
+        rejectRequest: '/:communityId/pendingMembers/:userId',
+        removeMember: '/:communityId/members/:userId',
     },
 }

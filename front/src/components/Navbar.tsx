@@ -23,6 +23,7 @@ const Navbar = () => {
         'new-password',
         'activateUser',
         'activateLinkedinUser',
+        'pending-user',
     ]
     const userData: AuthenticatedUserData | null = useAuthUser()
 

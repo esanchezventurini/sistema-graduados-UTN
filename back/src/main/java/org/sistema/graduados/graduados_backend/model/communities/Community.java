@@ -19,6 +19,9 @@ public class Community {
     private boolean isPrivate;
 
     @DBRef
+    private User founder;
+
+    @DBRef
     private List<User> members;
 
     @DBRef
@@ -38,6 +41,7 @@ public class Community {
         this.members = new ArrayList<>();
         this.administrators = new ArrayList<>();
         this.pendingMembers = new ArrayList<>();
+        this.founder = creator;
         members.add(creator);
         administrators.add(creator);
     }
@@ -48,6 +52,10 @@ public class Community {
 
     public boolean isAdmin(ObjectId userId) {
         return administrators.stream().anyMatch(user -> user.getId().equals(userId));
+    }
+
+    public boolean isFounder(ObjectId userId) {
+        return founder.getId().equals(userId);
     }
 
     public String getId() {
@@ -102,11 +110,11 @@ public class Community {
         return administrators;
     }
 
-    public boolean isPrivate() {
+    public boolean getIsPrivate() {
         return isPrivate;
     }
 
-    public void setPrivate(boolean isPrivate) {
+    public void setIsPrivate(boolean isPrivate) {
         this.isPrivate = isPrivate;
     }
 
@@ -120,5 +128,17 @@ public class Community {
 
     public void addPendingMember(User user) {
         pendingMembers.add(user);
+    }
+
+    public User getFounder() {
+        return founder;
+    }
+
+    public void setAdministrators(List<User> updatedAdmins) {
+        this.administrators = updatedAdmins;
+    }
+
+    public void addAdmin(User user) {
+        administrators.add(user);
     }
 }
