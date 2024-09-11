@@ -96,6 +96,25 @@ class CommunitiesService {
             body: JSON.stringify(post),
         })
     }
+
+    addAdmin = async (userId: string, communityId: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.communities.addAdmin.replace(':communityId', communityId)}`,
+            {
+                method: 'POST',
+                body: JSON.stringify({ userId }),
+            },
+        )
+    }
+
+    removeAdmin = async (userId: string, communityId: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.communities.removeAdmin.replace(':userId', userId).replace(':communityId', communityId)}`,
+            {
+                method: 'DELETE',
+            },
+        )
+    }
 }
 
 export default CommunitiesService

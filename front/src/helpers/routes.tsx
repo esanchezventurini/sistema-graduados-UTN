@@ -78,5 +78,7 @@ export const ApiRoutes = {
         addMember: '/:id/members',
         rejectRequest: '/:communityId/pendingMembers/:userId',
         removeMember: '/:communityId/members/:userId',
+        addAdmin: '/:communityId/admins',
+        removeAdmin: '/:communityId/admins/:userId',
     },
 }

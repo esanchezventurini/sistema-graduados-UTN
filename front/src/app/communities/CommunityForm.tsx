@@ -20,6 +20,7 @@ const DEFAULT_COMMUNITY: CommunityDTO = {
     members: [],
     administrators: [],
     pendingMembers: [],
+    founder: undefined,
 }
 
 const DEFAULT_ERRORS = {

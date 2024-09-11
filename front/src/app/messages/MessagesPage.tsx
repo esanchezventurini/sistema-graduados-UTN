@@ -49,7 +49,13 @@ const MessagesPage = () => {
                 }
                 chatsResponse.unshift(newChat)
             }
-            if (!selectedChat && chatsResponse.length > 0) setSelectedChat(chatsResponse.at(0))
+            if (!selectedChat && chatsResponse.length > 0) {
+                if (state?.messageTo) {
+                    setSelectedChat(
+                        chatsResponse.find((x) => x.recipient.id === state.messageTo.id),
+                    )
+                } else setSelectedChat(chatsResponse.at(0))
+            }
             setChats(chatsResponse)
         })
     }, [currentUser, mutate, state, selectedChat])
