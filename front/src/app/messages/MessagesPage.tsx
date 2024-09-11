@@ -5,19 +5,29 @@ import { LastChatInfo } from '../../models/chat'
 import ChatService from '../../services/ChatService'
 import UserService from '../../services/UserService'
 import { UserDTO } from '../../models/users'
-import { dateFormatter, isAdmin, isDateToday, sortDates } from '../../helpers/utils'
+import {
+    dateFormatter,
+    isAdmin,
+    isDateToday,
+    scrollToChildInsideParent,
+    sortDates,
+} from '../../helpers/utils'
 import { Navigate, useLocation } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import DoneIcon from '@mui/icons-material/Done'
 import dayjs from 'dayjs'
 import Chat from './Chat'
 import { StompSessionProvider } from 'react-stomp-hooks'
+import ChatIcon from '@mui/icons-material/Chat'
+import CustomModal from '../../containers/Modal'
+import SearchGraduatesModal from '../../components/Modal/SearchGraduatesModal'
 
 const MessagesPage = () => {
     const [currentUser, setCurrentUser] = useState<UserDTO>()
     const [chats, setChats] = useState<LastChatInfo[]>()
     const [selectedChat, setSelectedChat] = useState<LastChatInfo>()
     const [mutate, setMutate] = useState<boolean>(false)
+    const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
     const { state } = useLocation()
 
     useEffect(() => {
@@ -56,9 +66,32 @@ const MessagesPage = () => {
                     )
                 } else setSelectedChat(chatsResponse.at(0))
             }
-            setChats(chatsResponse)
+            if (
+                selectedChat &&
+                !selectedChat.lastMessage &&
+                !chatsResponse.some((x) => x.recipient.id === selectedChat.recipient.id)
+            )
+                setChats([selectedChat, ...chatsResponse])
+            else setChats(chatsResponse)
         })
     }, [currentUser, mutate, state, selectedChat])
+
+    const handleNewMessage = (user: UserDTO) => {
+        if (!chats) return
+        const existingChat = chats.find((chat) => chat.recipient.id === user.id)
+        if (existingChat) {
+            setSelectedChat(existingChat)
+            scrollToChildInsideParent('chatList', `chat${user.id}`)
+        } else {
+            const newChat: LastChatInfo = {
+                recipient: user,
+                lastMessage: undefined,
+                sentByMe: false,
+            }
+            setSelectedChat(newChat)
+            setChats((prev) => [newChat, ...prev!])
+        }
+    }
 
     const LastChatBox = ({ chat }: { chat: LastChatInfo }) => {
         return (
@@ -105,26 +138,30 @@ const MessagesPage = () => {
                 <>
                     {currentUser && chats && (
                         <CustomPaper className="relative flex h-[calc(100vh-132px)] w-full p-0 overflow-hidden">
-                            <div className="h-full w-[25%] shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col overflow-y-auto">
-                                {chats.length > 0 ? (
-                                    chats.map((x) => (
-                                        <LastChatBox
+                            <div className="h-full w-[25%] shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col">
+                                <>
+                                    <div
+                                        className="flex gap-4 p-[26px] text-secondary font-semibold text-lg items-center cursor-pointer"
+                                        onClick={() => setIsModalOpen(true)}
+                                    >
+                                        <ChatIcon />
+                                        <span>Crear nuevo chat</span>
+                                    </div>
+                                    <Divider />
+                                </>
+                                <div
+                                    className="flex flex-col overflow-y-auto"
+                                    id="chatList"
+                                >
+                                    {chats.map((x) => (
+                                        <div
+                                            id={`chat${x.recipient.id}`}
                                             key={x.recipient.id}
-                                            chat={x}
-                                        />
-                                    ))
-                                ) : (
-                                    <>
-                                        <div className="flex flex-col gap-4 p-4">
-                                            <span>No tenés chats existentes aún.</span>
-                                            <span>
-                                                Podés comenzar a chatear con un usuario ingresando a
-                                                su perfil y seleccionando "Enviar mensaje".
-                                            </span>
+                                        >
+                                            <LastChatBox chat={x} />
                                         </div>
-                                        <Divider />
-                                    </>
-                                )}
+                                    ))}
+                                </div>
                             </div>
                             {currentUser && selectedChat && (
                                 <Chat
@@ -135,6 +172,16 @@ const MessagesPage = () => {
                             )}
                         </CustomPaper>
                     )}
+                    <CustomModal
+                        isOpen={isModalOpen}
+                        handleClose={() => setIsModalOpen(false)}
+                    >
+                        <SearchGraduatesModal
+                            text="Busque y seleccione un graduado para chatear"
+                            handleClose={() => setIsModalOpen(false)}
+                            handleSelectGraduate={handleNewMessage}
+                        />
+                    </CustomModal>
                 </>
             ) : (
                 <Navigate to={AppRoutes.login} />

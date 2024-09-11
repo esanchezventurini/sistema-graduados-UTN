@@ -117,7 +117,7 @@ const Sidebar = () => {
     return (
         <div>
             {showSidebar() && (
-                <aside className="sticky top-16 left-0 px-4 pt-8 pb-4 w-fit h-full bg-light shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col justify-between">
+                <aside className="sticky top-16 left-0 px-4 pt-6 pb-4 w-fit h-full bg-light shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col justify-between">
                     <div className="flex flex-col">
                         {isRootAdmin() && (
                             <TabButton
