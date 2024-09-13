@@ -47,6 +47,8 @@ const CommunityPage = () => {
                             userIsCommunityAdmin={userIsCommunityAdmin()}
                             userIsMember={!!userIsMember()}
                             singlePage
+                            mutate={mutate}
+                            setMutate={setMutate}
                         />
                         {mutate !== undefined && userIsMember() && (
                             <>

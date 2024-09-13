@@ -91,15 +91,12 @@ public class CommunityServiceImpl implements CommunityService {
     public CommunityResponseDTO addMember(String communityId, String userId) {
         var community = getCommunityById(communityId);
 
-        if(community.getIsPrivate()) {
-            validateUserIsCommunityAdmin(community, userService.getCurrentUser());
-
-            removePendingMember(community, userId);
-        }
+        validateUserIsCommunityAdmin(community, userService.getCurrentUser());
 
         var user = userService.findById(userId);
 
         community.addMember(user);
+        removePendingMember(community, userId);
 
         var communityResponse= communityRepository.save(community);
 

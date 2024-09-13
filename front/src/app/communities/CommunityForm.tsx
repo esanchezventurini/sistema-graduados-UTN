@@ -31,14 +31,15 @@ const DEFAULT_ERRORS = {
 interface Props {
     info?: CommunityDTO
     handleClose: () => void
+    mutate?: boolean
+    setMutate?: (arg: boolean) => void
 }
-const CommunityForm = ({ info, handleClose }: Props) => {
+const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {} }: Props) => {
     const [community, setCommunity] = useState<CommunityDTO>(info ?? DEFAULT_COMMUNITY)
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
     const [inputKey, setInputKey] = useState(0)
-    const navigate = useNavigate()
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
@@ -83,6 +84,7 @@ const CommunityForm = ({ info, handleClose }: Props) => {
                 variant: 'success',
                 autoHideDuration: 6000,
             })
+            setMutate(!mutate)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
@@ -90,7 +92,6 @@ const CommunityForm = ({ info, handleClose }: Props) => {
             })
         }
 
-        setTimeout(() => navigate(0), 1500)
         handleClose()
     }
 
@@ -176,20 +177,21 @@ const CommunityForm = ({ info, handleClose }: Props) => {
                 </div>
             </div>
             {community.image && (
-                <div className="flex gap-2">
-                    <div>
+                <div className="relative mt-4 max-w-full max-h-32 overflow-y-auto">
+                    <div className="relative inline-block max-w-full max-h-[200px]">
                         <img
                             alt="community"
                             src={community.image}
-                            className="overflow-y-auto max-h-[200px]"
+                            className="max-w-full"
                         />
+
+                        <IconButton
+                            onClick={handleImageRemove}
+                            className="absolute top-2 right-2 text-white bg-black p-0 rounded-full"
+                        >
+                            <HighlightOffIcon />
+                        </IconButton>
                     </div>
-                    <IconButton
-                        onClick={handleImageRemove}
-                        className="text-white bg-black p-0 rounded-full h-6"
-                    >
-                        <HighlightOffIcon />
-                    </IconButton>
                 </div>
             )}
             <CustomButton
