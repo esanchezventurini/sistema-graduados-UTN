@@ -21,8 +21,10 @@ interface Props {
     community: CommunityDTO
     handleClose: () => void
     isCommunityAdmin: boolean
+    mutate: boolean
+    setMutate: (arg: boolean) => void
 }
-const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
+const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMutate }: Props) => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
     const [selectedMember, setSelectedMember] = useState<string>()
     const [communityAux, setCommunityAux] = useState<CommunityDTO>(community)
@@ -35,6 +37,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
             if (response.status !== 200) return
             if (members.length === 1) handleClose()
             setMembers((prev) => prev.filter((x) => x.id !== id))
+            setMutate(!mutate)
         })
     }
 
@@ -42,6 +45,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
         new CommunitiesService().addAdmin(user.id, community.id).then((response) => {
             if (response.status !== 200) return
             setCommunityAux((prev) => ({ ...prev, administrators: [...prev.administrators, user] }))
+            setMutate(!mutate)
         })
     }
 
@@ -52,6 +56,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
                 ...prev,
                 administrators: prev.administrators.filter((x) => x.id !== id),
             }))
+            setMutate(!mutate)
         })
     }
 

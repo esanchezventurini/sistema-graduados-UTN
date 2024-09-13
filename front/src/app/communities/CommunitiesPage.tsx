@@ -17,6 +17,7 @@ const CommunitiesPage = () => {
     const [myPendingRequests, setMyPendingRequests] = useState<CommunityDTO[]>([])
     const [publicCommunities, setPublicCommunities] = useState<CommunityDTO[]>([])
     const [isCommunityFormOpen, setIsCommunityFormOpen] = useState<boolean>(false)
+    const [mutate, setMutate] = useState<boolean>(false)
 
     useEffect(() => {
         const communitiesService = new CommunitiesService()
@@ -32,7 +33,7 @@ const CommunitiesPage = () => {
             if (response.status !== 200) return
             setPublicCommunities(response.data)
         })
-    }, [])
+    }, [mutate])
 
     const communitiesList = (communities: CommunityDTO[], emptyMessage: string) => {
         const userIsMember = (community: CommunityDTO) =>
@@ -51,10 +52,12 @@ const CommunitiesPage = () => {
                 {communities.length > 0 ? (
                     <div className="flex flex-col gap-4">
                         {communities.map((x) => (
-                            <div id={x.id}>
+                            <div key={x.id}>
                                 <CommunityCard
                                     community={x}
                                     userIsMember={userIsMember(x)}
+                                    mutate={mutate}
+                                    setMutate={setMutate}
                                 />
                             </div>
                         ))}
@@ -105,7 +108,11 @@ const CommunitiesPage = () => {
                         isOpen={isCommunityFormOpen}
                         handleClose={() => setIsCommunityFormOpen(false)}
                     >
-                        <CommunityForm handleClose={() => setIsCommunityFormOpen(false)} />
+                        <CommunityForm
+                            handleClose={() => setIsCommunityFormOpen(false)}
+                            mutate={mutate}
+                            setMutate={setMutate}
+                        />
                     </CustomModal>
                 </>
             )}

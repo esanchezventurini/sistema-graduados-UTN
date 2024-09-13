@@ -14,8 +14,10 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 interface Props {
     community: CommunityDTO
     handleClose: () => void
+    mutate: boolean
+    setMutate: (arg: boolean) => void
 }
-const RequestsModal = ({ community, handleClose }: Props) => {
+const RequestsModal = ({ community, handleClose, mutate, setMutate }: Props) => {
     const navigate = useNavigate()
     const [requests, setRequests] = useState<UserDTO[]>(community.pendingMembers)
 
@@ -24,14 +26,18 @@ const RequestsModal = ({ community, handleClose }: Props) => {
             if (response.status !== 200) return
             if (requests.length === 1) handleClose()
             setRequests((prev) => prev.filter((x) => x.id !== id))
+            setMutate(!mutate)
+            handleClose()
         })
     }
 
     const approveRequest = (id: string) => {
         new CommunitiesService().addMember(id, community.id).then((response) => {
             if (response.status !== 200) return
-            if (requests.length === 1) handleClose()
+            if (requests.length === 0) handleClose()
             setRequests((prev) => prev.filter((x) => x.id !== id))
+            setMutate(!mutate)
+            handleClose()
         })
     }
 
