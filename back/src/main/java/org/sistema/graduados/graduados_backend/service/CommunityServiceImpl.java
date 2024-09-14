@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
+
 @Service
 public class CommunityServiceImpl implements CommunityService {
     private final CommunityRepository communityRepository;
@@ -81,7 +82,7 @@ public class CommunityServiceImpl implements CommunityService {
         community.setName(communityDTO.getName());
         community.setDescription(communityDTO.getDescription());
         community.setImage(communityDTO.getImage());
-        community.setIsPrivate(communityDTO.getIsPrivate());
+        community.setPrivate(communityDTO.getIsPrivate());
 
         var communityResponse=communityRepository.save(community);
         return mapper.map(communityResponse, CommunityResponseDTO.class);

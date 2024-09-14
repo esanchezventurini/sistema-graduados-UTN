@@ -7,7 +7,6 @@ import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.CommentResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.PostResponseDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
-import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
 import org.sistema.graduados.graduados_backend.model.posts.Like;

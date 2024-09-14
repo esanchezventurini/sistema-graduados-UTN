@@ -11,7 +11,6 @@ import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.Verify
 import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
 import org.sistema.graduados.graduados_backend.model.Users.User;
-import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
@@ -24,7 +23,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 

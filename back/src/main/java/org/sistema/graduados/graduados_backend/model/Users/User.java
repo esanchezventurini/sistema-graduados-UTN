@@ -1,6 +1,9 @@
 package org.sistema.graduados.graduados_backend.model.Users;
 
 import jakarta.validation.constraints.Email;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.bson.types.ObjectId;
 import org.sistema.graduados.graduados_backend.model.Country;
 import org.springframework.data.annotation.Id;
@@ -15,6 +18,9 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
+@Getter
+@Setter
+@NoArgsConstructor
 @Document(collection = "users")
 public class User implements UserDetails {
     @Id
@@ -57,8 +63,6 @@ public class User implements UserDetails {
     private boolean validatedDocumentIdentifier;
 
     private boolean pendingApprove;
-
-    public User() {}
 
     public User(String firstName, String lastName, String email, String password, boolean admin) {
         this.firstName = firstName;
@@ -118,52 +122,12 @@ public class User implements UserDetails {
              && livesAbroad != null && !workHistories.isEmpty() && !educationalHistories.isEmpty();
     }
 
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getPicture() {
-        return picture;
-    }
-
-    public void setPicture(String picture) {
-        this.picture = picture;
-    }
-
     public @Email String getEmail() {
         return email;
     }
 
     public void setEmail(@Email String email) {
         this.email = email;
-    }
-
-    public String getUserLinkedInId() {
-        return userLinkedInId;
-    }
-
-    public void setUserLinkedInId(String userLinkedInId) {
-        this.userLinkedInId = userLinkedInId;
-    }
-
-    public ObjectId getId() {
-        return id;
-    }
-
-    public void setId(ObjectId id) {
-        this.id = id;
     }
 
     public void setPendingApprove(Boolean pendingApprove) {
@@ -181,10 +145,6 @@ public class User implements UserDetails {
         } else {
             return Collections.emptyList();
         }
-    }
-
-    public String getPassword() {
-        return password;
     }
 
     @Override
@@ -212,103 +172,8 @@ public class User implements UserDetails {
         return UserDetails.super.isEnabled();
     }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public LocalDate getDateOfBirth() {
-        return dateOfBirth;
-    }
-
-    public void setDateOfBirth(LocalDate dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public Country getNationality() {
-        return nationality;
-    }
-
-    public void setNationality(Country nationality) {
-        this.nationality = nationality;
-    }
-
-    public Boolean getLivesAbroad() { return livesAbroad; }
-
-    public void setLivesAbroad(Boolean livesAbroad) { this.livesAbroad = livesAbroad; }
-
-    public List<EducationalHistory> getEducationalHistories() {
-        return educationalHistories;
-    }
-
-    public void setEducationalHistories(List<EducationalHistory> educationalHistories) {
-        this.educationalHistories = educationalHistories;
-    }
-
-    public List<WorkHistory> getWorkHistories() {
-        return workHistories;
-    }
-
-    public void setWorkHistories(List<WorkHistory> workHistories) {
-        this.workHistories = workHistories;
-    }
-
     public String getFullName() {
         return firstName + " " + lastName;
     }
 
-    public DocumentType getDocumentType() {
-        return documentType;
-    }
-
-    public void setDocumentType(DocumentType documentType) {
-        this.documentType = documentType;
-    }
-
-    public String getDocumentValue() {
-        return documentValue;
-    }
-
-    public void setDocumentValue(String documentValue) {
-        this.documentValue = documentValue;
-    }
-
-    public Boolean getAdmin() {
-        return admin;
-    }
-
-    public void setAdmin(Boolean admin) {
-        this.admin = admin;
-    }
-
-    public boolean isValidatedMail() {
-        return validatedMail;
-    }
-
-    public void setValidatedMail(boolean validatedMail) {
-        this.validatedMail = validatedMail;
-    }
-
-    public boolean isValidatedDocumentIdentifier() {
-        return validatedDocumentIdentifier;
-    }
-
-    public void setValidatedDocumentIdentifier(boolean validatedDocumentIdentifier) {
-        this.validatedDocumentIdentifier = validatedDocumentIdentifier;
-    }
-
-    public String getUrlUserLinkedIn() {
-        return urlUserLinkedIn;
-    }
-
-    public void setUrlUserLinkedIn(String urlUserLinkedIn) {
-        this.urlUserLinkedIn = urlUserLinkedIn;
-    }
 }

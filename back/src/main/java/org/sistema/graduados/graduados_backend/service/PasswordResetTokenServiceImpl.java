@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import lombok.AllArgsConstructor;
 import org.sistema.graduados.graduados_backend.model.Tokens.PasswordResetToken;
 import org.sistema.graduados.graduados_backend.repository.interfaces.PasswordResetTokenRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
@@ -11,20 +12,12 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+@AllArgsConstructor
 @Service
 public class PasswordResetTokenServiceImpl implements PasswordResetTokenService {
     private final PasswordResetTokenRepository tokenRepository;
     private final UserRepository userRepository;
     private final EmailService emailService;
-
-    public PasswordResetTokenServiceImpl(PasswordResetTokenRepository tokenRepository,
-                                         UserRepository userRepository,
-                                         EmailService emailService) {
-        this.tokenRepository = tokenRepository;
-        this.userRepository = userRepository;
-        this.emailService = emailService;
-    }
-
     private static final int CODE_LENGTH = 6;
     private static final SecureRandom random = new SecureRandom();
 
@@ -43,7 +36,7 @@ public class PasswordResetTokenServiceImpl implements PasswordResetTokenService 
         Optional<PasswordResetToken> resetToken = tokenRepository.findFirstByOrderByExpiryDateDesc(email);
         return resetToken.isPresent()
                 && resetToken.get().getToken().equals(token)
-                && !resetToken.get().wasAlreadyUsed()
+                && !resetToken.get().isAlreadyUsed()
                 && resetToken.get().getExpiryDate().isAfter(LocalDateTime.now());
     }
 

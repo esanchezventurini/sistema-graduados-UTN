@@ -1,18 +1,15 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import lombok.AllArgsConstructor;
 import org.sistema.graduados.graduados_backend.service.interfaces.BlacklistService;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
-
+@AllArgsConstructor
 @Service
 public class BlacklistServiceImpl implements BlacklistService {
     private final RedisTemplate<String, String> redisTemplate;
-
-    public BlacklistServiceImpl(RedisTemplate<String, String> redisTemplate) {
-        this.redisTemplate = redisTemplate;
-    }
 
     @Override
     public void addToBlacklist(String token) {

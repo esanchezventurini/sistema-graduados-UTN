@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import lombok.AllArgsConstructor;
 import org.sistema.graduados.graduados_backend.model.Chats.ChatMessage;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ChatMessageRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.ChatMessageService;
@@ -9,15 +10,11 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
+@AllArgsConstructor
 @Service
 public class ChatMessageServiceImpl implements ChatMessageService {
     private final ChatMessageRepository chatMessageRepository;
     private final ChatRoomService chatRoomService;
-
-    public ChatMessageServiceImpl(ChatMessageRepository chatMessageRepository, ChatRoomService chatRoomService) {
-        this.chatMessageRepository = chatMessageRepository;
-        this.chatRoomService = chatRoomService;
-    }
 
     @Override
     public ChatMessage save(ChatMessage chatMessage){
