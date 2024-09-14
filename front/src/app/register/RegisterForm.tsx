@@ -85,8 +85,9 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
             documentType:
                 registerInfo.documentType === '' ? 'Falta seleccionar el tipo de documento' : '',
             urlUserLinkedIn:
-                registerInfo.urlUserLinkedIn === '' && linkedInUser
-                    ? 'Falta completar el link de LinkedIn'
+                !!registerInfo.urlUserLinkedIn &&
+                !registerInfo.urlUserLinkedIn.includes('linkedin.com')
+                    ? 'El link no pertenece a LinkedIn'
                     : '',
         }
 
@@ -168,17 +169,16 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                         onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
                         errorText={errors.dni}
                     />
-                    {linkedInUser ? (
-                        <CustomInput
-                            type={'text'}
-                            label="LinkedIn"
-                            placeholder="Ingrese su link de LinkedIn"
-                            name="urlUserLinkedIn"
-                            value={registerInfo.urlUserLinkedIn}
-                            onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
-                            errorText={errors.urlUserLinkedIn}
-                        />
-                    ) : (
+                    <CustomInput
+                        type={'text'}
+                        label="LinkedIn"
+                        placeholder="Ingrese el link a su perfil de LinkedIn"
+                        name="urlUserLinkedIn"
+                        value={registerInfo.urlUserLinkedIn}
+                        onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
+                        errorText={errors.urlUserLinkedIn}
+                    />
+                    {!linkedInUser && (
                         <>
                             <CustomInput
                                 type={show.password ? 'text' : 'password'}
