@@ -125,7 +125,7 @@ public class UserServiceImpl implements UserService {
         user.setLivesAbroad(newInfo.getLivesAbroad());
         user.setWorkHistories(newInfo.getWorkHistories());
         user.setEducationalHistories(newInfo.getEducationalHistories());
-        user.setPendingApprove(newInfo.getPendingApprove());
+        if (newInfo.getPendingApprove() != null) user.setPendingApprove(newInfo.getPendingApprove());
         user.setValidatedMail(!user.getPendingApprove());
         user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
 
