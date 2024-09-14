@@ -28,6 +28,7 @@ const DEFAULT_ERRORS = {
     phone: '',
     image: '',
     email: '',
+    linkedin: '',
 }
 
 interface Props {
@@ -53,6 +54,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             email: user.email,
             password: '',
             repeatPassword: '',
+            urlUserLinkedIn: user.urlUserLinkedIn,
         })
         saveInfo(RegisterFormInfoTypes.Personal, {
             firstName: user.firstName,
@@ -94,6 +96,11 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                     ? 'El teléfono debe tener entre 6 y 20 caracteres'
                     : '',
             email: validateEmail(registerInfo.email) ? '' : 'El email ingresado no es válido.',
+            linkedin:
+                !!registerInfo.urlUserLinkedIn &&
+                !registerInfo.urlUserLinkedIn.includes('linkedin.com')
+                    ? 'El link no pertenece a LinkedIn'
+                    : '',
         }
 
         setErrors(newErrors)
@@ -111,7 +118,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
         saveInfo(RegisterFormInfoTypes.Personal, newInfo)
     }
 
-    const handleEmailChange = (name: string, value: string) => {
+    const handleRegisterInfoChange = (name: string, value: string) => {
         const newInfo = { ...registerInfo, [name]: value }
         saveInfo(RegisterFormInfoTypes.Register, newInfo)
     }
@@ -155,6 +162,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
         } as TRegisterFullInfo)
         setPending(false)
 
+        console.log(response)
         if (response.status === 200) {
             enqueueSnackbar('Información actualizada correctamente', {
                 variant: 'success',
@@ -221,14 +229,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                         name="email"
                         errorText={errors.email}
                         value={registerInfo.email}
-                        onChange={(e) => handleEmailChange(e.target.name, e.target.value)}
-                    />
-                    <CustomInput
-                        type="text"
-                        label="Número de documento"
-                        name="dni"
-                        value={registerInfo.documentValue}
-                        disabled
+                        onChange={(e) => handleRegisterInfoChange(e.target.name, e.target.value)}
                     />
                     <CustomInput
                         type="text"
@@ -243,6 +244,15 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                         name="birthdate"
                         value={personalInfo.birthdate}
                         onChange={handleOnChange}
+                    />
+                    <CustomInput
+                        type="text"
+                        label="Link a su perfil de LinkedIn"
+                        placeholder="Link a su perfil de LinkedIn"
+                        name="urlUserLinkedIn"
+                        value={registerInfo.urlUserLinkedIn}
+                        onChange={(e) => handleRegisterInfoChange(e.target.name, e.target.value)}
+                        errorText={errors.linkedin}
                     />
                     <CustomDropdown
                         label="Nacionalidad"
