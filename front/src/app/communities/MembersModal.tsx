@@ -12,17 +12,22 @@ import CustomModal from '../../containers/Modal'
 import ConfirmationModal from '../../components/Modal/ConfirmationModal'
 import { useState } from 'react'
 import { UserDTO } from '../../models/users'
-// import RemoveModeratorIcon from '@mui/icons-material/RemoveModerator'
-// import AddModeratorIcon from '@mui/icons-material/AddModerator'
+import RemoveModeratorIcon from '@mui/icons-material/RemoveModerator'
+import AddModeratorIcon from '@mui/icons-material/AddModerator'
+import StarIcon from '@mui/icons-material/Star'
+import ShieldIcon from '@mui/icons-material/Shield'
 
 interface Props {
     community: CommunityDTO
     handleClose: () => void
     isCommunityAdmin: boolean
+    mutate: boolean
+    setMutate: (arg: boolean) => void
 }
-const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
+const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMutate }: Props) => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
     const [selectedMember, setSelectedMember] = useState<string>()
+    const [communityAux, setCommunityAux] = useState<CommunityDTO>(community)
     const [members, setMembers] = useState<UserDTO[]>(community.members)
     const navigate = useNavigate()
 
@@ -32,13 +37,40 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
             if (response.status !== 200) return
             if (members.length === 1) handleClose()
             setMembers((prev) => prev.filter((x) => x.id !== id))
+            setMutate(!mutate)
         })
     }
+
+    const addAdmin = (user: UserDTO) => {
+        new CommunitiesService().addAdmin(user.id, community.id).then((response) => {
+            if (response.status !== 200) return
+            setCommunityAux((prev) => ({ ...prev, administrators: [...prev.administrators, user] }))
+            setMutate(!mutate)
+        })
+    }
+
+    const removeAdmin = (id: string) => {
+        new CommunitiesService().removeAdmin(id, community.id).then((response) => {
+            if (response.status !== 200) return
+            setCommunityAux((prev) => ({
+                ...prev,
+                administrators: prev.administrators.filter((x) => x.id !== id),
+            }))
+            setMutate(!mutate)
+        })
+    }
+
+    const isThisUserAdmin = (user: UserDTO) =>
+        communityAux.administrators.some((x) => x.id === user.id)
+
+    const isThisUserFounder = (user: UserDTO) => communityAux.founder!.id === user.id
 
     return (
         <div className="flex flex-col w-[25vw] gap-2">
             <div className="flex items-center">
-                <label className="text-secondary font-semibold">Miembros de {community.name}</label>
+                <label className="text-secondary font-semibold">
+                    Miembros de "{community.name}"
+                </label>
                 <IconButton
                     onClick={handleClose}
                     className="ml-auto p-0 text-primary"
@@ -72,28 +104,57 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin }: Props) => {
                                 {user.firstName + ' ' + user.lastName}
                             </span>
                         </div>
-                        <div className="flex gap-4">
-                            {!isCurrentUser(user) && isCommunityAdmin && (
+                        <div className="flex">
+                            {isCommunityAdmin &&
+                                !isCurrentUser(user) &&
+                                !isThisUserFounder(user) &&
+                                !isThisUserAdmin(user) && (
+                                    <CustomIconButton
+                                        icon={<DeleteIcon />}
+                                        title="Eliminar miembro"
+                                        onClick={() => {
+                                            setSelectedMember(user.id)
+                                            setIsModalOpen(true)
+                                        }}
+                                        className="px-[10px]"
+                                    />
+                                )}
+                            {isThisUserFounder(user) && (
                                 <CustomIconButton
-                                    icon={<DeleteIcon />}
-                                    title="Eliminar miembro"
-                                    onClick={() => {
-                                        setSelectedMember(user.id)
-                                        setIsModalOpen(true)
-                                    }}
+                                    icon={<StarIcon />}
+                                    title="Fundador"
+                                    className="px-[10px]"
                                 />
                             )}
-                            {/* {community.administrators.some((x) => x.id === user.id) ? (
-                                <CustomIconButton
-                                    icon={<RemoveModeratorIcon />}
-                                    title="Quitar administrador"
-                                />
-                            ) : (
-                                <CustomIconButton
-                                    icon={<AddModeratorIcon />}
-                                    title="Hacer administrador"
-                                />
-                            )} */}
+                            {isCurrentUser(community.founder!) &&
+                                isThisUserAdmin(user) &&
+                                !isThisUserFounder(user) && (
+                                    <CustomIconButton
+                                        icon={<RemoveModeratorIcon />}
+                                        title="Quitar administrador"
+                                        className="px-[10px]"
+                                        onClick={() => removeAdmin(user.id)}
+                                    />
+                                )}
+                            {isCurrentUser(community.founder!) &&
+                                !isThisUserAdmin(user) &&
+                                !isThisUserFounder(user) && (
+                                    <CustomIconButton
+                                        icon={<AddModeratorIcon />}
+                                        title="Hacer administrador"
+                                        className="px-[10px]"
+                                        onClick={() => addAdmin(user)}
+                                    />
+                                )}
+                            {!isCurrentUser(community.founder!) &&
+                                isThisUserAdmin(user) &&
+                                !isThisUserFounder(user) && (
+                                    <CustomIconButton
+                                        icon={<ShieldIcon />}
+                                        title="Administrador"
+                                        className="px-[10px]"
+                                    />
+                                )}
                         </div>
                     </div>
                 ))}

@@ -12,6 +12,9 @@ import { AppRoutes } from '../helpers/routes'
 import UserService from '../services/UserService'
 import { UserDTO } from '../models/users'
 import { isAdmin } from '../helpers/utils'
+import SearchIcon from '@mui/icons-material/Search'
+import CustomModal from '../containers/Modal'
+import SearchGraduatesModal from './Modal/SearchGraduatesModal'
 
 const Navbar = () => {
     const { pathname } = useLocation()
@@ -26,6 +29,8 @@ const Navbar = () => {
         'pending-user',
     ]
     const userData: AuthenticatedUserData | null = useAuthUser()
+    const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
+    const navigate = useNavigate()
 
     const showNavbar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))
@@ -48,18 +53,40 @@ const Navbar = () => {
                             />
                             <span className="text-xl">Sistema de Seguimiento de Graduados</span>
                         </div>
-                        <div className="flex gap-1 items-center">
-                            <img
-                                src={
-                                    userData?.picture !== '' ? userData?.picture : '/adminPhoto.png'
-                                }
-                                alt="user"
-                                className="h-10 w-10 py-3 rounded-[100%] mr-2"
+                        <div className="flex gap-6 items-center">
+                            <CustomIconButton
+                                icon={<SearchIcon />}
+                                className="text-white"
+                                title="Buscar graduados"
+                                onClick={() => setIsModalOpen(true)}
                             />
-                            <span className="text-lg">{userData?.fullName ?? 'Usuario'}</span>
-                            <AccountMenu />
+                            <div className="flex gap-1 items-center">
+                                <img
+                                    src={
+                                        userData?.picture !== ''
+                                            ? userData?.picture
+                                            : '/adminPhoto.png'
+                                    }
+                                    alt="user"
+                                    className="h-10 w-10 py-3 rounded-[100%] mr-2"
+                                />
+                                <span className="text-lg">{userData?.fullName ?? 'Usuario'}</span>
+                                <AccountMenu />
+                            </div>
                         </div>
                     </Toolbar>
+                    <CustomModal
+                        isOpen={isModalOpen}
+                        handleClose={() => setIsModalOpen(false)}
+                    >
+                        <SearchGraduatesModal
+                            text="Buscar graduados"
+                            handleClose={() => setIsModalOpen(false)}
+                            handleSelectGraduate={(user) =>
+                                navigate(AppRoutes.user.replace(':userId', user.id))
+                            }
+                        />
+                    </CustomModal>
                 </AppBar>
             )}
         </div>

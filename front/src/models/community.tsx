@@ -9,4 +9,5 @@ export interface CommunityDTO {
     members: UserDTO[]
     administrators: UserDTO[]
     pendingMembers: UserDTO[]
+    founder?: UserDTO
 }

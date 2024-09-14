@@ -18,6 +18,12 @@ class UserService {
         })
     }
 
+    getAllGraduates = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.getAllGraduates}`, {
+            method: 'GET',
+        })
+    }
+
     getUserById = async (userId: string) => {
         return fetchApi(`${baseUrl}${ApiRoutes.users.getById.replace(':userId', userId)}`, {
             method: 'GET',

@@ -1,0 +1,90 @@
+import { IconButton } from '@mui/material'
+import ClearIcon from '@mui/icons-material/Clear'
+import AvatarEditor from 'react-avatar-editor'
+import { useEffect, useState } from 'react'
+import { UserDTO } from '../../models/users'
+import UserService from '../../services/UserService'
+import { isCurrentUser } from '../../helpers/utils'
+import CustomInput from '../TextInput'
+
+interface Props {
+    text: string
+    handleClose: () => void
+    handleSelectGraduate: (user: UserDTO) => void
+}
+const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props) => {
+    const [graduates, setGraduates] = useState<UserDTO[]>()
+    const [filteredGraduates, setFilteredGraduates] = useState<UserDTO[]>([])
+    const [filter, setFilter] = useState<string>('')
+
+    useEffect(() => {
+        new UserService().getAllGraduates().then((response) => {
+            if (response.status !== 200) return
+            const users: UserDTO[] = response.data
+            setGraduates(users.filter((user) => !isCurrentUser(user)))
+        })
+    }, [])
+
+    useEffect(() => {
+        if (!graduates || filter.trim() === '') return
+        setFilteredGraduates(
+            graduates.filter((user) =>
+                `${user.firstName} ${user.lastName}`.toLowerCase().includes(filter.toLowerCase()),
+            ),
+        )
+    }, [graduates, filter])
+
+    return (
+        <>
+            {graduates && (
+                <div className="flex flex-col w-[35vw] gap-2">
+                    <div className="flex items-center">
+                        <label className="text-secondary font-semibold">{text}</label>
+                        <IconButton
+                            onClick={handleClose}
+                            className="ml-auto p-0 text-primary"
+                        >
+                            <ClearIcon />
+                        </IconButton>
+                    </div>
+                    <CustomInput
+                        type="text"
+                        name="filter"
+                        value={filter}
+                        className="mt-2"
+                        label="Buscar por nombre"
+                        onChange={(event) => setFilter(event.target.value)}
+                    />
+                    <div className="flex flex-col max-h-[60vh] overflow-y-auto px-5">
+                        {filter !== '' &&
+                            filteredGraduates.map((user) => (
+                                <div
+                                    key={user.id}
+                                    className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full cursor-pointer"
+                                    onClick={() => {
+                                        handleSelectGraduate(user)
+                                        handleClose()
+                                    }}
+                                >
+                                    <div className="flex gap-4 items-center">
+                                        <div>
+                                            <AvatarEditor
+                                                image={user.picture}
+                                                height={40}
+                                                width={40}
+                                                border={0}
+                                                className="z-1 rounded-full pointer-events-none"
+                                            />
+                                        </div>
+                                        <span>{user.firstName + ' ' + user.lastName}</span>
+                                    </div>
+                                </div>
+                            ))}
+                    </div>
+                </div>
+            )}
+        </>
+    )
+}
+
+export default SearchGraduatesModal

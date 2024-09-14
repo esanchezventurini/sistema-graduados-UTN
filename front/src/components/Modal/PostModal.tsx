@@ -120,7 +120,6 @@ const PostModal = ({
             })
         }
 
-        if (admin) setTimeout(() => navigate(0), 1500)
         handleClose()
     }
 
@@ -234,20 +233,20 @@ const PostModal = ({
                 />
             )}
             {post.image && (
-                <div className="flex gap-2">
-                    <div>
+                <div className="relative mt-4 max-w-full max-h-32 overflow-y-auto">
+                    <div className="relative inline-block max-w-full max-h-[200px]">
                         <img
                             alt="post"
                             src={post.image}
-                            className="overflow-y-auto max-h-[200px]"
+                            className="max-w-full"
                         />
+                        <IconButton
+                            onClick={handleImageRemove}
+                            className="absolute top-2 right-2 text-white bg-black p-0 rounded-full"
+                        >
+                            <HighlightOffIcon />
+                        </IconButton>
                     </div>
-                    <IconButton
-                        onClick={handleImageRemove}
-                        className="text-white bg-black p-0 rounded-full h-6"
-                    >
-                        <HighlightOffIcon />
-                    </IconButton>
                 </div>
             )}
             <CustomButton

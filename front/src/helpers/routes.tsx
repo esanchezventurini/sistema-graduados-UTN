@@ -13,6 +13,7 @@ export const AppRoutes = {
     communities: '/communities',
     community: '/communities/:communityId',
     news: '/news',
+    messages: '/messages',
     pendingUser: '/pending-user',
     graduates: '/graduates',
 }
@@ -28,6 +29,7 @@ export const ApiRoutes = {
     users: {
         me: '/me',
         getAll: '',
+        getAllGraduates: '/graduates',
         getById: '/:userId',
         update: '/update',
         activateUser: '/activateUser',
@@ -41,6 +43,11 @@ export const ApiRoutes = {
         forgot: '/forgotPassword',
         check: '/checkResetPassword',
         activate: '/activateUser',
+    },
+    chat: {
+        sendMessage: '',
+        getChat: '/messages/:senderId/:recipientId',
+        getAllChats: '/messages/:senderId',
     },
     posts: {
         published: '/published',
@@ -72,5 +79,7 @@ export const ApiRoutes = {
         addMember: '/:id/members',
         rejectRequest: '/:communityId/pendingMembers/:userId',
         removeMember: '/:communityId/members/:userId',
+        addAdmin: '/:communityId/admins',
+        removeAdmin: '/:communityId/admins/:userId',
     },
 }

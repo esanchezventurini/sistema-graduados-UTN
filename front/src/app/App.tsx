@@ -19,6 +19,7 @@ import ActivateLikedinUserPage from './login/ActivateLikedinUserPage'
 import PendingUserPage from './register/PendingUserPage'
 import GraduatesPage from './pendingUsers/GraduatesPage'
 import SinglePostPage from './posts/SinglePostPage'
+import MessagesPage from './messages/MessagesPage'
 import CommunitiesPage from './communities/CommunitiesPage'
 import CommunityPage from './communities/CommunityPage'
 
@@ -98,6 +99,10 @@ function App() {
         {
             path: AppRoutes.singlePost,
             element: <SinglePostPage />,
+        },
+        {
+            path: AppRoutes.messages,
+            element: <MessagesPage />,
         },
     ]
 

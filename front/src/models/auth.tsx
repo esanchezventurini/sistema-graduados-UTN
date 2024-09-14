@@ -75,6 +75,7 @@ export class RegisterInfoDTO {
     workHistories: Array<ProfessionalInfoDTO>
     picture: string
     pendingApprove: boolean
+    urlUserLinkedIn: string
 
     constructor(info: TRegisterFullInfo) {
         this.firstName = info.personalInfo.firstName
@@ -91,6 +92,7 @@ export class RegisterInfoDTO {
         this.educationalHistories = info.educationalInfo.map((item) => new EducationalInfoDTO(item))
         this.workHistories = info.professionalInfo.map((item) => new ProfessionalInfoDTO(item))
         this.pendingApprove = info.pendingApprove
+        this.urlUserLinkedIn = info.registerInfo.urlUserLinkedIn as string
     }
 }
 

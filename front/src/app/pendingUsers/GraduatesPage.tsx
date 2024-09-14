@@ -3,7 +3,7 @@ import CustomPaper from '../../containers/Paper'
 import CustomTable from '../../containers/Table'
 import CustomModal from '../../containers/Modal'
 import TextModal from '../../components/Modal/TextModal'
-import { UserDTO, UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../../models/users'
+import { UserDTO } from '../../models/users'
 import { useSnackbar } from 'notistack'
 import UserService from '../../services/UserService'
 import { FetchResponse } from '../../models/shared'
@@ -14,26 +14,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import RejectModal from '../../components/Modal/RejectModal'
 import PendingUserForm from './PendingUserForm'
-
-interface TableType {
-    id: string
-    firstName: string
-    lastName: string
-    picture: string
-    email: string
-    documentType: string
-    documentValue: string
-    admin: boolean
-    userLinkedinId: string
-    dateOfBirth: Date
-    phone: string
-    nationality: string
-    livesAbroad: boolean
-    educationalHistories: Array<UserEducationalHistoryDTO>
-    workHistories: Array<UserWorkHistoryDTO>
-    validated: boolean
-    options: ''
-}
+import { dateFormatter } from '../../helpers/utils'
 
 const GraduatesPage = () => {
     const [users, setUsers] = useState<UserDTO[]>([])
@@ -49,15 +30,6 @@ const GraduatesPage = () => {
             setUsers(response.data)
         })
     }, [mutate])
-    console.log(users)
-    const tableData: Array<TableType> = users.map((user) => {
-        return {
-            id: user.id,
-            email: user.email,
-            documentType: user.documentType,
-            documentValue: user.documentValue,
-        } as TableType
-    })
 
     const handleAction = async (approve: boolean, object?: { rejectionReason: string }) => {
         let response
@@ -89,12 +61,32 @@ const GraduatesPage = () => {
         }
     }
 
-    const columnHelper = createColumnHelper<TableType>()
-    const columns: ColumnDef<TableType, any>[] = [
+    const columnHelper = createColumnHelper<UserDTO>()
+    const columns: ColumnDef<UserDTO, any>[] = [
+        columnHelper.accessor('firstName', {
+            header: 'Nombre',
+            cell: ({ getValue }) => (
+                <div className="text-sm text-secondary">{getValue<string>()}</div>
+            ),
+        }),
+        columnHelper.accessor('lastName', {
+            header: 'Apellido',
+            cell: ({ getValue }) => (
+                <div className="text-sm text-secondary">{getValue<string>()}</div>
+            ),
+        }),
         columnHelper.accessor('email', {
             header: 'Email',
             cell: ({ getValue }) => (
                 <div className="text-sm text-secondary">{getValue<string>()}</div>
+            ),
+        }),
+        columnHelper.accessor('dateOfBirth', {
+            header: 'Fecha de nacimiento',
+            cell: ({ getValue }) => (
+                <div className="text-sm text-secondary">
+                    {dateFormatter(new Date(getValue<string>()))}
+                </div>
             ),
         }),
         columnHelper.accessor('documentType', {
@@ -109,7 +101,7 @@ const GraduatesPage = () => {
                 <div className="text-sm text-secondary">{getValue<string>()}</div>
             ),
         }),
-        columnHelper.accessor('options', {
+        columnHelper.accessor('id', {
             header: 'Acciones',
             cell: ({ row }) => (
                 <div className="flex justify-center w-[100px]">
@@ -131,6 +123,7 @@ const GraduatesPage = () => {
                             setIsApproveUserOpen(true)
                         }}
                         title="Aprobar"
+                        className="text-success"
                     />
                     <CustomIconButton
                         icon={<CancelIcon />}
@@ -140,6 +133,7 @@ const GraduatesPage = () => {
                             setIsRejectUserOpen(true)
                         }}
                         title="Rechazar"
+                        className="text-error"
                     />
                 </div>
             ),
@@ -150,7 +144,7 @@ const GraduatesPage = () => {
         <div className="flex flex-col gap-4 w-full">
             <CustomPaper>
                 <CustomTable
-                    data={tableData}
+                    data={users}
                     columns={columns}
                 />
             </CustomPaper>

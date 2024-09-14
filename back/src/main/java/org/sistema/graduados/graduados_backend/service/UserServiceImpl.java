@@ -201,6 +201,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public List<UserResponseDTO> getAllGraduates() {
+        var users = userRepository.findAllByAdmin(false);
+        return users.stream()
+                .map(user -> mapper.map(user, UserResponseDTO.class))
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public User findById(String userId) {
         return userRepository.findById(userId).orElseThrow();
     }

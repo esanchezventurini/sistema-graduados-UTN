@@ -18,12 +18,16 @@ interface Props {
     userIsMember: boolean
     singlePage?: boolean
     userIsCommunityAdmin?: boolean
+    mutate?: boolean
+    setMutate?: (arg: boolean) => void
 }
 const CommunityCard = ({
     community,
     userIsMember,
     singlePage = false,
     userIsCommunityAdmin = false,
+    mutate = false,
+    setMutate = () => {},
 }: Props) => {
     const navigate = useNavigate()
     const [isEditFormOpen, setIsEditFormOpen] = useState<boolean>(false)
@@ -38,6 +42,7 @@ const CommunityCard = ({
         new CommunitiesService().requestJoin(community.id).then((response) => {
             if (response.status !== 200) return
             setRequestSent(true)
+            setMutate(!mutate)
         })
     }
 
@@ -83,7 +88,7 @@ const CommunityCard = ({
             >
                 <img
                     alt="community"
-                    src={!!community.image ? community.image : '/communityDefaultPhoto.png'}
+                    src={community.image ? community.image : '/communityDefaultPhoto.png'}
                     className="h-full w-full object-cover"
                 />
             </div>
@@ -132,25 +137,31 @@ const CommunityCard = ({
                 <CommunityForm
                     info={community}
                     handleClose={() => setIsEditFormOpen(false)}
+                    mutate={mutate}
+                    setMutate={setMutate}
                 />
             </CustomModal>
             <CustomModal
                 isOpen={isMembersModalOpen}
-                handleClose={() => navigate(0)}
+                handleClose={() => setIsMembersModalOpen(false)}
             >
                 <MembersModal
-                    handleClose={() => navigate(0)}
+                    handleClose={() => setIsMembersModalOpen(false)}
                     isCommunityAdmin={userIsCommunityAdmin}
                     community={community}
+                    mutate={mutate}
+                    setMutate={setMutate}
                 />
             </CustomModal>
             <CustomModal
                 isOpen={isRequestsModalOpen}
-                handleClose={() => navigate(0)}
+                handleClose={() => setIsRequestsModalOpen(false)}
             >
                 <RequestsModal
-                    handleClose={() => navigate(0)}
+                    handleClose={() => setIsRequestsModalOpen(false)}
                     community={community}
+                    mutate={mutate}
+                    setMutate={setMutate}
                 />
             </CustomModal>
         </CustomPaper>

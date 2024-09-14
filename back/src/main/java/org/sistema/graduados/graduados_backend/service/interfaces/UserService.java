@@ -28,6 +28,7 @@ public interface UserService {
     UserResponseDTO updateUser(UpdateUserDTO userDTO);
     LoginResponseDTO updateValidation(String email);
     List<AdminUserResponseDTO> getAdminUsers();
+    List<UserResponseDTO> getAllGraduates();
     AdminUserResponseDTO createAdminUser(CreateAdminUserDTO adminUserDTO);
     void deleteAdminUser(String userId);
     Boolean validateDocumentIdentifier(DocumentType type, String valueDoc);
