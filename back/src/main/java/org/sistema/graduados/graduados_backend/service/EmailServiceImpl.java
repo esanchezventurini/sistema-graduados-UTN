@@ -144,11 +144,11 @@ public class EmailServiceImpl implements EmailService {
             var valuesToReplace = List.of(
                     Map.of("fullName", fullName),
                     Map.of("titleNew", eventNew.getTitle()),
-                    Map.of("dayOfEventNew", eventNew.getDayOfEvent().getYear() + "-" + eventNew.getDayOfEvent().getMonth().getValue() + "-" + eventNew.getDayOfEvent().getDayOfMonth()),
+                    Map.of("dayOfEventNew", eventNew.getDayOfEvent().getDayOfMonth() + "-" + eventNew.getDayOfEvent().getMonth().getValue() + "-" +eventNew.getDayOfEvent().getYear()),
                     Map.of("timeOfEventNew", eventNew.getDayOfEvent().getHour() + ":" + String.format("%02d", eventNew.getDayOfEvent().getMinute())),
                     Map.of("contentNew", eventNew.getContent()),
                     Map.of("titlePre", eventPre.getTitle()),
-                    Map.of("dayOfEventPre", eventPre.getDayOfTheEvent().getYear() + "-" + eventPre.getDayOfTheEvent().getMonth().getValue() + "-" + eventPre.getDayOfTheEvent().getDayOfMonth()),
+                    Map.of("dayOfEventPre", eventPre.getDayOfTheEvent().getDayOfMonth() + "-" + eventPre.getDayOfTheEvent().getMonth().getValue() + "-" + eventPre.getDayOfTheEvent().getYear() ),
                     Map.of("timeOfEventPre", eventPre.getDayOfTheEvent().getHour() + ":" + String.format("%02d", eventPre.getDayOfTheEvent().getMinute())),
                     Map.of("contentPre", eventPre.getContent())
             );
