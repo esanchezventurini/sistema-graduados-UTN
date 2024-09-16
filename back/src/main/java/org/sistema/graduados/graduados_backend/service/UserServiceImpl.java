@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
+import org.sistema.graduados.graduados_backend.dto.CredentialResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
@@ -10,6 +11,7 @@ import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
+import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
@@ -251,5 +253,25 @@ public class UserServiceImpl implements UserService {
         emailService.sendUserRejectedEmail(user.getEmail(), user.getFullName(), rejectionReason);
 
         userRepository.delete(user);
+    }
+
+    @Override
+    public CredentialResponseDTO getCredential(String userId,String university) {
+        var user = userRepository.findById(userId).orElseThrow();
+        CredentialResponseDTO credentialResponseDTO = new CredentialResponseDTO();
+        credentialResponseDTO.setFirstName(user.getFirstName());
+        credentialResponseDTO.setLastName(user.getLastName());
+        credentialResponseDTO.setDocumentType(user.getDocumentType().toString());
+        credentialResponseDTO.setDocumentValue(user.getDocumentValue());
+        credentialResponseDTO.setImage(user.getPicture());
+        credentialResponseDTO.setUniversity(university);
+        EducationalHistory educationalHistory = user.getEducationalHistories().stream()
+                .filter(educationalHistory1 -> educationalHistory1.getSchool().equals(university))
+                .findFirst().orElseThrow();
+        credentialResponseDTO.setCareer(educationalHistory.getDegree());
+        credentialResponseDTO.setDayOfGraduated(educationalHistory.getEndDate());
+
+        return credentialResponseDTO;
+
     }
 }
