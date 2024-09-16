@@ -4,7 +4,6 @@ import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.CommentResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.PostResponseDTO;
-import org.sistema.graduados.graduados_backend.model.posts.Post;
 import org.sistema.graduados.graduados_backend.model.posts.PostStatus;
 
 import java.util.List;
@@ -32,4 +31,7 @@ public interface PostService {
     void addAttendee(String eventId);
     void removeAttendee(String eventId);
     PostResponseDTO getEvent(String eventId);
+    PostResponseDTO createBenefit(CreatePostDTO postDTO);
+    List<PostResponseDTO> getBenefits();
+    PostResponseDTO getBenefit(String benefitId);
 }

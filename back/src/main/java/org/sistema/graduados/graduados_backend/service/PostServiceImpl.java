@@ -59,7 +59,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponseDTO> getPostsByStatus(PostStatus status) {
-        List<Post> posts=postRepository.findByStatusAndCommunity_IdAndCreatedByAdminOrderByDateCreatedDesc(status.getValue(), null, false);
+        List<Post> posts=postRepository.findByStatusAndBenefitAndCommunity_IdAndCreatedByAdminOrderByDateCreatedDesc(status.getValue(), false,null, false);
         if(!posts.isEmpty()) {
             return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
         }
@@ -70,7 +70,7 @@ public class PostServiceImpl implements PostService {
     public List<PostResponseDTO> getPostsByStatusAndByUser(PostStatus status, String userId) {
         var user = userRepository.findById(userId);
         if(user.isPresent()) {
-            List<Post> posts = user.map(value -> postRepository.findByStatusAndAuthorAndCommunity_IdOrderByDateCreatedDesc(status.getValue(), value, null)).orElse(null);
+            List<Post> posts = user.map(value -> postRepository.findByStatusAndAuthorAndBenefitAndCommunity_IdOrderByDateCreatedDescAndCommunity_IdOrderByDateCreatedDesc(status.getValue(),value,false, null)).orElse(null);
             if (!posts.isEmpty()) {
                 return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
             }
@@ -161,6 +161,7 @@ public class PostServiceImpl implements PostService {
                 postStatus.getValue(),
                 community,
                 currentUser.getAdmin(),
+                false,
                 false);
 
         var postResponse = postRepository.save(post);
@@ -292,7 +293,7 @@ public class PostServiceImpl implements PostService {
 
         communityService.validateUserIsCommunityMember(community, currentUser);
 
-        List<Post> posts=postRepository.findByCommunity_IdAndStatusOrderByDateCreatedDesc(communityId, status.getValue());
+        List<Post> posts=postRepository.findByCommunity_IdAndBenefitAndStatusOrderByDateCreatedDesc(communityId, false,status.getValue());
         if (!posts.isEmpty()) {
             return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
         }
@@ -302,7 +303,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponseDTO> getAdminPosts() {
-        List<Post> news= postRepository.findByCreatedByAdminAndAndEvent(true,false);
+        List<Post> news= postRepository.findByCreatedByAdminAndEventAndBenefit(true,false,false);
         List<PostResponseDTO> posts= news.stream().map(post -> mapper.map(post, PostResponseDTO.class)).toList();
         List<PostResponseDTO> events= this.getEventsNotHappenedYet();// hacer el map individual antes
         List<PostResponseDTO> newsAndEvents= new ArrayList<>();
@@ -459,4 +460,41 @@ public class PostServiceImpl implements PostService {
         return comment;
     }
 
-   }
+    @Override
+    public PostResponseDTO createBenefit(CreatePostDTO postDTO) {
+        var currentUser = userService.getCurrentUser();
+
+
+        var post = new Post(postDTO.getTitle(),
+                postDTO.getContent(),
+                postDTO.getImage(),
+                currentUser,
+                LocalDateTime.now(),
+                PostStatus.PUBLISHED.getValue(),
+                null,
+                currentUser.getAdmin(),
+                false,
+                true);
+
+        var postResponse = postRepository.save(post);
+        return mapper.map(postResponse, PostResponseDTO.class);
+    }
+
+    @Override
+    public List<PostResponseDTO> getBenefits() {
+    List<Post> benefits= postRepository.findByBenefit(true);
+    if (!benefits.isEmpty()) {
+        return benefits.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
+    }
+    return new ArrayList<>();
+    }
+
+    @Override
+    public PostResponseDTO getBenefit(String benefitId) {
+        var benefit = postRepository.findById(benefitId);
+        if(benefit.isEmpty())
+            throw new NoSuchElementException("Benefit not found");
+        return mapper.map(benefit, PostResponseDTO.class);
+    }
+
+}
