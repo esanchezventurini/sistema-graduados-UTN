@@ -64,6 +64,7 @@ public class User implements UserDetails {
 
     private boolean pendingApprove;
 
+
     public User(String firstName, String lastName, String email, String password, boolean admin) {
         this.firstName = firstName;
         this.lastName = lastName;

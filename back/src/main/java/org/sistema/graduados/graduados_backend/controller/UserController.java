@@ -96,8 +96,8 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
-    @GetMapping("/credential/{userId}")
-    ResponseEntity<CredentialResponseDTO> getCredential(@PathVariable String userId, @RequestBody String university) {
+    @GetMapping("/credential/{userId}/{university}")
+    ResponseEntity<CredentialResponseDTO> getCredential(@PathVariable String userId, @PathVariable String university) {
         return ResponseEntity.ok(userService.getCredential(userId,university));
     }
 }

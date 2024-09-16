@@ -16,4 +16,6 @@ public class CredentialResponseDTO {
     private String university;
     private String career;
     private LocalDate dayOfGraduated;
+    private String qrCodeImage;
+    private String token;
 }
