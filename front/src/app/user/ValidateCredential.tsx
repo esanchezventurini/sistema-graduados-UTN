@@ -9,6 +9,8 @@ import CancelIcon from '@mui/icons-material/Cancel'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import useLogout from '../../hooks/useLogout'
 import { AppRoutes } from '../../helpers/routes'
+import CustomIconButton from '../../components/IconButton'
+import ClearIcon from '@mui/icons-material/Clear'
 
 const ValidateCredential = () => {
     const params = useParams<{ token: string }>()
@@ -34,7 +36,7 @@ const ValidateCredential = () => {
 
     return (
         <div className="w-full h-[calc(100vh-132px)] flex justify-center items-center">
-            <CustomPaper className="relative flex flex-col gap-8 w-[40vw] text-secondary">
+            <CustomPaper className="relative flex flex-col gap-8 w-[32vw] text-secondary">
                 <span className="text-4xl font-bold">Validador de credenciales</span>
                 <div className="flex flex-col gap-4">
                     <span>Ingrese el código de validación presente en la credencial</span>
@@ -74,13 +76,12 @@ const ValidateCredential = () => {
                         ))
                     )}
                 </div>
-                <div className="absolute right-5 bottom-5">
-                    <CustomButton
+                <div className="absolute right-5 top-5">
+                    <CustomIconButton
+                        icon={<ClearIcon />}
                         onClick={() => navigate(AppRoutes.login)}
-                        secondary
-                    >
-                        Volver
-                    </CustomButton>
+                        title="Volver"
+                    ></CustomIconButton>
                 </div>
             </CustomPaper>
         </div>
