@@ -151,4 +151,24 @@ public class PostController {
         postService.removeAttendee(eventId);
     }
 
+    @PostMapping("/benefits")
+    ResponseEntity<PostResponseDTO> createBenefit(@RequestBody CreatePostDTO benefit) {
+        var createdBenefit = postService.createBenefit(benefit);
+
+        return ResponseEntity.ok(createdBenefit);
+    }
+
+    @GetMapping("/benefits")
+    ResponseEntity<List<PostResponseDTO>> getBenefits() {
+        var benefits = postService.getBenefits();
+
+        return ResponseEntity.ok(benefits);
+    }
+
+    @GetMapping("/benefits/{benefitId}")
+    ResponseEntity<PostResponseDTO> getBenefit(@PathVariable String benefitId) {
+        var benefit = postService.getBenefit(benefitId);
+
+        return ResponseEntity.ok(benefit);
+    }
 }

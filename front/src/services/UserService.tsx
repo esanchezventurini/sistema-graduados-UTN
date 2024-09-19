@@ -85,10 +85,13 @@ class UserService {
         })
     }
 
-    pruebaCSRF = async () => {
-        return fetchApi(`${baseUrl}/prueba`, {
-            method: 'POST',
-        })
+    getCredential = async (userId: string, university: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.users.credential.replace(':userId', userId).replace(':university', university)}`,
+            {
+                method: 'GET',
+            },
+        )
     }
 }
 

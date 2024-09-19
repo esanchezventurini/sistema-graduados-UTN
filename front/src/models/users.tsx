@@ -36,3 +36,16 @@ export interface UserEducationalHistoryDTO {
     country: string
     areaOfStudy: string
 }
+
+export interface UserCredential {
+    career: string
+    dayOfGraduated: string
+    documentType: string
+    documentValue: string
+    firstName: string
+    image: string
+    lastName: string
+    qrCodeImage: string
+    token: string
+    university: string
+}

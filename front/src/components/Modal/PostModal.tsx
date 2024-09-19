@@ -11,7 +11,6 @@ import { PostDTO, SimplePostDTO } from '../../models/post'
 import CustomCheckbox from '../Checkbox'
 import dayjs from 'dayjs'
 import CustomDateTimePicker from '../DateTimePicker'
-import { useNavigate } from 'react-router-dom'
 import CommunitiesService from '../../services/CommunitiesService'
 
 interface Props {
@@ -20,6 +19,7 @@ interface Props {
     handleClose: () => void
     admin?: boolean
     communityId?: string
+    isBenefit?: boolean
 }
 
 const DEFAULT_POST: SimplePostDTO = {
@@ -28,6 +28,7 @@ const DEFAULT_POST: SimplePostDTO = {
     image: '',
     dayOfEvent: '',
     event: false,
+    link: '',
 }
 
 const DEFAULT_ERRORS = {
@@ -36,6 +37,7 @@ const DEFAULT_ERRORS = {
     image: '',
     dayOfEvent: '',
     event: '',
+    link: '',
 }
 
 const PostModal = ({
@@ -44,13 +46,13 @@ const PostModal = ({
     handleClose,
     admin = false,
     communityId,
+    isBenefit = false,
 }: Props) => {
     const [post, setPost] = useState<SimplePostDTO>(info ? new SimplePostDTO(info) : DEFAULT_POST)
     const fileInputRef = useRef<HTMLInputElement>(null)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
     const [inputKey, setInputKey] = useState(0)
-    const navigate = useNavigate()
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
@@ -76,9 +78,10 @@ const PostModal = ({
         const newErrors = {
             image: '',
             event: '',
-            dayOfEvent: post.event && post.dayOfEvent === '' ? 'Complete este campo' : '',
-            title: post.title === '' ? 'Complete este campo' : '',
-            content: post.content === '' ? 'Complete este campo' : '',
+            link: '',
+            dayOfEvent: post.event && post.dayOfEvent.trim() === '' ? 'Complete este campo' : '',
+            title: post.title.trim() === '' ? 'Complete este campo' : '',
+            content: post.content.trim() === '' ? 'Complete este campo' : '',
         }
 
         setErrors(newErrors)
@@ -97,22 +100,28 @@ const PostModal = ({
             else response = await new PostService().editPost(info.id, post)
         } else {
             if (post.event) response = await new PostService().createEvent(post)
+            else if (isBenefit) response = await new PostService().createBenefit(post)
             else response = await new PostService().createPost(post)
         }
 
         if (response.status === 200) {
             let message
             if (info) {
-                message = 'Publicación editada'
-                setMutate((prev) => !prev)
-            } else if (admin || !!communityId) {
-                message = 'Publicación creada'
-            } else message = 'Publicación creada. Espera a que un admin la apruebe para verla'
+                message = isBenefit
+                    ? 'Beneficio editado'
+                    : admin
+                      ? 'Novedad editada'
+                      : 'Publicación editada'
+            } else if (isBenefit || admin || !!communityId) {
+                message = isBenefit ? 'Beneficio creado' : 'Novedad creada'
+            } else
+                message = 'Publicación creada. Espera a que un administrador la apruebe para verla'
 
             enqueueSnackbar(message, {
                 variant: 'success',
                 autoHideDuration: 6000,
             })
+            setMutate((prev) => !prev)
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
@@ -132,6 +141,12 @@ const PostModal = ({
         setPost((prevState) => ({ ...prevState, event: value }))
     }
 
+    const getModalTitle = () => {
+        if (isBenefit) return info ? 'Editar Beneficio' : 'Crear Beneficio'
+        if (admin) return info ? 'Editar Novedad' : 'Crear Novedad'
+        return info ? 'Editar Publicación' : 'Crear Publicación'
+    }
+
     return (
         <div className="flex flex-col w-[35vw] overflow-auto max-h-[65vh] px-2 gap-4 text-error">
             <div className="flex justify-between items-center">
@@ -139,13 +154,7 @@ const PostModal = ({
                     className="text-secondary font-semibold"
                     htmlFor="postInput"
                 >
-                    {admin
-                        ? info
-                            ? 'Editar Novedad'
-                            : 'Nueva Novedad'
-                        : info
-                          ? 'Editar Publicación'
-                          : 'Nueva Publicación'}
+                    {getModalTitle()}
                 </label>
                 <div className="flex items-center">
                     <CustomInput
@@ -190,7 +199,7 @@ const PostModal = ({
                 multiline
             />
             <CustomInput
-                label="Descripción"
+                label={isBenefit ? 'Detalles' : 'Descripción'}
                 name="content"
                 onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 value={post.content}
@@ -230,6 +239,16 @@ const PostModal = ({
                     onChange={handleOnChange}
                     minValue={dayjs()}
                     maxValue={dayjs().add(1, 'year')}
+                />
+            )}
+            {isBenefit && (
+                <CustomInput
+                    label="Enlace externo (opcional)"
+                    name="link"
+                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    value={post.link}
+                    errorText={errors.link}
+                    error={errors.link !== ''}
                 />
             )}
             {post.image && (

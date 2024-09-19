@@ -28,8 +28,10 @@ export interface PostDTO {
     createdByAdmin: boolean
     community: CommunityDTO
     event: boolean
+    benefit: boolean
     dayOfTheEvent: string
     attendees: UserDTO[]
+    link: string
 }
 
 export class SimplePostDTO {
@@ -38,6 +40,7 @@ export class SimplePostDTO {
     image: null | string
     dayOfEvent: string = ''
     event: boolean = false
+    link: string = ''
 
     constructor(info: PostDTO) {
         this.title = info.title
@@ -45,5 +48,6 @@ export class SimplePostDTO {
         this.image = info.image
         this.dayOfEvent = info.dayOfTheEvent
         this.event = info.event
+        this.link = info.link
     }
 }
