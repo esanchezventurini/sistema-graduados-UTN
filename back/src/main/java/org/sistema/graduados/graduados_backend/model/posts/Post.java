@@ -51,8 +51,10 @@ public class Post {
 
     private boolean benefit;
 
+    private String link;
+
     public Post(String title, String content, String image, User author, LocalDateTime dateCreated, Integer status,
-                Community community, boolean createdByAdmin, boolean event,boolean benefit) {
+                Community community, boolean createdByAdmin, boolean event,boolean benefit, String link) {
         this.title = title;
         this.content = content;
         this.image = image;
@@ -67,5 +69,6 @@ public class Post {
         this.community = community;
         this.event = event;
         this.benefit = benefit;
+        this.link = link;
     }
 }

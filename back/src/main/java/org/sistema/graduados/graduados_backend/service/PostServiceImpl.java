@@ -70,7 +70,7 @@ public class PostServiceImpl implements PostService {
     public List<PostResponseDTO> getPostsByStatusAndByUser(PostStatus status, String userId) {
         var user = userRepository.findById(userId);
         if(user.isPresent()) {
-            List<Post> posts = user.map(value -> postRepository.findByStatusAndAuthorAndBenefitAndCommunity_IdOrderByDateCreatedDescAndCommunity_IdOrderByDateCreatedDesc(status.getValue(),value,false, null)).orElse(null);
+            List<Post> posts = user.map(value -> postRepository.findByStatusAndAuthorAndBenefitAndCommunity_IdOrderByDateCreatedDesc(status.getValue(),value,false, null)).orElse(null);
             if (!posts.isEmpty()) {
                 return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
             }
@@ -92,6 +92,7 @@ public class PostServiceImpl implements PostService {
         post.setTitle(editPost.getTitle());
         post.setContent(editPost.getContent());
         post.setImage(editPost.getImage());
+        post.setLink(editPost.getLink());
         post.setEdited(true);
 
         postRepository.save(post);
@@ -162,7 +163,8 @@ public class PostServiceImpl implements PostService {
                 community,
                 currentUser.getAdmin(),
                 false,
-                false);
+                false,
+                postDTO.getLink());
 
         var postResponse = postRepository.save(post);
         return mapper.map(postResponse, PostResponseDTO.class);
@@ -332,7 +334,8 @@ public class PostServiceImpl implements PostService {
                 eventDTO.getImage(),
                 currentUser,
                 LocalDateTime.now(),
-                PostStatus.PUBLISHED.getValue());
+                PostStatus.PUBLISHED.getValue(),
+                eventDTO.getLink());
         var post =postRepository.save(event);
         return mapper.map(post, PostResponseDTO.class);
     }
@@ -352,6 +355,7 @@ public class PostServiceImpl implements PostService {
         event.setTitle(editEventDTO.getTitle());
         event.setContent(editEventDTO.getContent());
         event.setImage(editEventDTO.getImage());
+        event.setLink(editEventDTO.getLink());
         event.setDayOfTheEvent(editEventDTO.getDayOfEvent());
         postRepository.save(event);
     }
@@ -474,7 +478,8 @@ public class PostServiceImpl implements PostService {
                 null,
                 currentUser.getAdmin(),
                 false,
-                true);
+                true,
+                postDTO.getLink());
 
         var postResponse = postRepository.save(post);
         return mapper.map(postResponse, PostResponseDTO.class);
@@ -482,7 +487,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponseDTO> getBenefits() {
-    List<Post> benefits= postRepository.findByBenefit(true);
+    List<Post> benefits= postRepository.findByBenefitOrderByDateCreatedDesc(true);
     if (!benefits.isEmpty()) {
         return benefits.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
     }

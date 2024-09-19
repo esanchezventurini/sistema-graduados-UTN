@@ -27,6 +27,7 @@ const Navbar = () => {
         'activateUser',
         'activateLinkedinUser',
         'pending-user',
+        'validate',
     ]
     const userData: AuthenticatedUserData | null = useAuthUser()
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)

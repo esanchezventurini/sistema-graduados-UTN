@@ -9,7 +9,6 @@ import UpdateUserInfo from './UpdateUserInfo'
 import { isAdmin } from '../../helpers/utils'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
-import { IconButton } from '@mui/material'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 
 interface Props {
@@ -61,17 +60,16 @@ const UserBasicInfo = ({ user, self }: Props) => {
                         <div className="flex flex-col gap-1 text-xl">
                             <span>Email: {user.email}</span>
                             {user.urlUserLinkedIn && (
-                                <div className="flex gap-1 items-center">
+                                <div className="flex gap-2 items-center">
                                     <span>Contacto:</span>
-                                    <IconButton
-                                        className="hover:bg-transparent p-0 text-linkedin"
-                                        onClick={() => {
-                                            window.location.href = user.urlUserLinkedIn as string
-                                        }}
-                                        title="LinkedIn"
+                                    <a
+                                        href={`${user.urlUserLinkedIn.startsWith('http') ? '' : '///'}${user.urlUserLinkedIn}`}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="hover:bg-transparent p-0 -mb-1 text-linkedin"
                                     >
                                         <LinkedInIcon fontSize="large" />
-                                    </IconButton>
+                                    </a>
                                 </div>
                             )}
                         </div>

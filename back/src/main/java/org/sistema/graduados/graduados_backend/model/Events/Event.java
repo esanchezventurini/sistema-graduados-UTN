@@ -19,8 +19,8 @@ public class Event extends Post{
     private LocalDateTime dayOfTheEvent;
 
     public Event(List<User> attendees, LocalDateTime dayOfTheEvent,
-                 String title, String content, String image, User author, LocalDateTime dateCreated, Integer status) {
-        super(title, content, image, author, dateCreated, status,null, true,true,false);
+                 String title, String content, String image, User author, LocalDateTime dateCreated, Integer status, String link) {
+        super(title, content, image, author, dateCreated, status,null, true,true,false, link);
         this.attendees = attendees;
         this.dayOfTheEvent= dayOfTheEvent;
     }

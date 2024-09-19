@@ -20,6 +20,21 @@ const userTabs: Tab[] = [
         icon: <HomeIcon />,
     },
     {
+        label: 'Novedades',
+        route: '/news',
+        icon: <NewspaperIcon />,
+    },
+    {
+        label: 'Comunidades',
+        route: '/communities',
+        icon: <PeopleIcon />,
+    },
+    {
+        label: 'Mensajes',
+        route: '/messages',
+        icon: <EmailIcon />,
+    },
+    {
         label: 'Beneficios',
         route: '/benefits',
         icon: <RedeemIcon />,
@@ -30,24 +45,9 @@ const userTabs: Tab[] = [
         icon: <BadgeIcon />,
     },
     {
-        label: 'Novedades',
-        route: '/news',
-        icon: <NewspaperIcon />,
-    },
-    {
         label: 'Bolsa de trabajo',
         route: '/jobs',
         icon: <WorkIcon />,
-    },
-    {
-        label: 'Mensajes',
-        route: '/messages',
-        icon: <EmailIcon />,
-    },
-    {
-        label: 'Comunidades',
-        route: '/communities',
-        icon: <PeopleIcon />,
     },
 ]
 
@@ -58,19 +58,25 @@ const adminTabs: Tab[] = [
         icon: <NewspaperIcon />,
     },
     {
+        label: 'Beneficios',
+        route: '/benefits',
+        icon: <RedeemIcon />,
+    },
+    {
         label: 'Publicaciones',
         route: '/posts',
         icon: <PendingActionsIcon />,
     },
     {
-        label: 'Estadísticas',
-        route: '/statistics',
-        icon: <BarChartIcon />,
-    },
-    {
         label: 'Graduados',
         route: '/graduates',
         icon: <SchoolIcon />,
+    },
+
+    {
+        label: 'Estadísticas',
+        route: '/statistics',
+        icon: <BarChartIcon />,
     },
 ]
 
@@ -93,6 +99,7 @@ const Sidebar = () => {
         'activateUser',
         'activateLinkedinUser',
         'pending-user',
+        'validate',
     ]
 
     const showSidebar = () => {

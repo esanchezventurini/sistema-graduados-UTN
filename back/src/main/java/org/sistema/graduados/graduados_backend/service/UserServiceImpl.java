@@ -278,7 +278,7 @@ public class UserServiceImpl implements UserService {
         EducationalHistory educationalHistory = user.getEducationalHistories().stream()
                 .filter(educationalHistory1 -> educationalHistory1.getSchool().equals(university))
                 .findFirst().orElseThrow();
-        credentialResponseDTO.setCareer(educationalHistory.getDegree());
+        credentialResponseDTO.setCareer(educationalHistory.getAreaOfStudy());
         credentialResponseDTO.setDayOfGraduated(educationalHistory.getEndDate());
         Optional<CredentialToken> credentialToken = validatedCredentialRepository.findByUserId(userId);
         if(credentialToken.isPresent()) {
@@ -289,7 +289,7 @@ public class UserServiceImpl implements UserService {
             credentialResponseDTO.setToken(token);
         }
         // Generate QR code
-        String qrCodeText = "https://guarani.frba.utn.edu.ar/autogestion/grado/validar_certificado/"+credentialResponseDTO.getToken();
+        String qrCodeText = "http:localhost:3000/validate/credential/"+credentialResponseDTO.getToken();
         try {
             String qrCodeImage = QRCodeGenerator.generateQRCodeImage(qrCodeText, 200, 200);
             credentialResponseDTO.setQrCodeImage(qrCodeImage);
