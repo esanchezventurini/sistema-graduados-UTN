@@ -1,7 +1,7 @@
 package org.sistema.graduados.graduados_backend.controller;
 
 import jakarta.validation.Valid;
-import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.CredentialResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.RejectObjectDTO;
@@ -10,7 +10,6 @@ import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.sistema.graduados.graduados_backend.service.interfaces.ValidateUserTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.token.TokenService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -94,7 +93,11 @@ public class UserController {
     @GetMapping("/graduates")
     ResponseEntity<List<UserResponseDTO>> getAllGraduates() {
         var users = userService.getAllGraduates();
-
         return ResponseEntity.ok(users);
+    }
+
+    @GetMapping("/credential/{userId}/{university}")
+    ResponseEntity<CredentialResponseDTO> getCredential(@PathVariable String userId, @PathVariable String university) {
+        return ResponseEntity.ok(userService.getCredential(userId,university));
     }
 }

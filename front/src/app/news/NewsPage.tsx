@@ -45,23 +45,28 @@ const NewsPage = () => {
                     ))}
                 </>
             )}
-            {posts.map((post) => (
-                <CustomPaper
-                    id={post.id}
-                    key={post.id}
-                >
-                    <Post
-                        info={post}
-                        setMutate={setMutate}
-                    />
-                </CustomPaper>
-            ))}
+            {posts.length > 0 ? (
+                posts.map((post) => (
+                    <CustomPaper
+                        id={post.id}
+                        key={post.id}
+                    >
+                        <Post
+                            info={post}
+                            setMutate={setMutate}
+                        />
+                    </CustomPaper>
+                ))
+            ) : (
+                <span>No hay novedades aún</span>
+            )}
             <CustomModal
                 isOpen={isNewPostOpen}
                 handleClose={() => setIsNewPostOpen(false)}
             >
                 <PostModal
                     handleClose={() => setIsNewPostOpen(false)}
+                    setMutate={() => setMutate((prev) => !prev)}
                     admin
                 />
             </CustomModal>

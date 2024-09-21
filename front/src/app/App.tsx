@@ -22,6 +22,9 @@ import SinglePostPage from './posts/SinglePostPage'
 import MessagesPage from './messages/MessagesPage'
 import CommunitiesPage from './communities/CommunitiesPage'
 import CommunityPage from './communities/CommunityPage'
+import BenefitsPage from './benefits/BenefitsPage'
+import CredentialPage from './credential/CredentialPage'
+import ValidateCredential from './user/ValidateCredential'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -61,6 +64,14 @@ function App() {
             path: AppRoutes.pendingUser,
             element: <PendingUserPage />,
         },
+        {
+            path: AppRoutes.validateCredential,
+            element: <ValidateCredential />,
+        },
+        {
+            path: `${AppRoutes.validateCredential}/:token`,
+            element: <ValidateCredential />,
+        },
     ]
 
     const privateRoutes = [
@@ -99,6 +110,14 @@ function App() {
         {
             path: AppRoutes.singlePost,
             element: <SinglePostPage />,
+        },
+        {
+            path: AppRoutes.benefits,
+            element: <BenefitsPage />,
+        },
+        {
+            path: AppRoutes.credential,
+            element: <CredentialPage />,
         },
         {
             path: AppRoutes.messages,

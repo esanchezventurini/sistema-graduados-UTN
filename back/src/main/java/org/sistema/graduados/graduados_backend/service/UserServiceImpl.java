@@ -1,6 +1,8 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import com.google.zxing.WriterException;
 import org.modelmapper.ModelMapper;
+import org.sistema.graduados.graduados_backend.dto.CredentialResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
@@ -8,10 +10,13 @@ import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
+import org.sistema.graduados.graduados_backend.model.Tokens.CredentialToken;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
+import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedCredentialRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
@@ -23,7 +28,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,19 +40,24 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final LoginResponseFactory loginResponseFactory;
     private final ValidatedIDRepository validatedIDRepository;
+    private final ValidatedCredentialRepository validatedCredentialRepository;
+    private final ValidateCredentialTokenServiceImpl validateCredentialTokenService;
     private final EmailService emailService;
     @Autowired
     public UserServiceImpl(UserRepository userRepository,
                            PasswordEncoder passwordEncoder,
                            LoginResponseFactory loginResponseFactory,
                            ValidatedIDRepository validatedIDRepository,
-                           EmailService emailService) {
+                           EmailService emailService, ValidatedCredentialRepository validatedCredentialRepository,
+                           ValidateCredentialTokenServiceImpl validateCredentialTokenService) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
         this.passwordEncoder = passwordEncoder;
         this.validatedIDRepository = validatedIDRepository;
         this.emailService = emailService;
+        this.validatedCredentialRepository = validatedCredentialRepository;
+        this.validateCredentialTokenService = validateCredentialTokenService;
     }
 
     @Override
@@ -251,5 +263,41 @@ public class UserServiceImpl implements UserService {
         emailService.sendUserRejectedEmail(user.getEmail(), user.getFullName(), rejectionReason);
 
         userRepository.delete(user);
+    }
+
+    @Override
+    public CredentialResponseDTO getCredential(String userId,String university) {
+        var user = userRepository.findById(userId).orElseThrow();
+        CredentialResponseDTO credentialResponseDTO = new CredentialResponseDTO();
+        credentialResponseDTO.setFirstName(user.getFirstName());
+        credentialResponseDTO.setLastName(user.getLastName());
+        credentialResponseDTO.setDocumentType(user.getDocumentType().toString());
+        credentialResponseDTO.setDocumentValue(user.getDocumentValue());
+        credentialResponseDTO.setImage(user.getPicture());
+        credentialResponseDTO.setUniversity(university);
+        EducationalHistory educationalHistory = user.getEducationalHistories().stream()
+                .filter(educationalHistory1 -> educationalHistory1.getSchool().equals(university))
+                .findFirst().orElseThrow();
+        credentialResponseDTO.setCareer(educationalHistory.getAreaOfStudy());
+        credentialResponseDTO.setDayOfGraduated(educationalHistory.getEndDate());
+        Optional<CredentialToken> credentialToken = validatedCredentialRepository.findByUserId(userId);
+        if(credentialToken.isPresent()) {
+            credentialResponseDTO.setToken(credentialToken.get().getToken());
+        }
+        else {
+            String token = validateCredentialTokenService.createTokenCredential(userId);
+            credentialResponseDTO.setToken(token);
+        }
+        // Generate QR code
+        String qrCodeText = "http:localhost:3000/validate/credential/"+credentialResponseDTO.getToken();
+        try {
+            String qrCodeImage = QRCodeGenerator.generateQRCodeImage(qrCodeText, 200, 200);
+            credentialResponseDTO.setQrCodeImage(qrCodeImage);
+        } catch (WriterException | IOException e) {
+            throw new RuntimeException("Error generating QR code");
+        }
+
+        return credentialResponseDTO;
+
     }
 }

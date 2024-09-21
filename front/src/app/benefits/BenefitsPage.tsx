@@ -1,0 +1,77 @@
+import CustomPaper from '../../containers/Paper'
+import CustomButton from '../../components/Button'
+import CustomModal from '../../containers/Modal'
+import PostModal from '../../components/Modal/PostModal'
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import { PostDTO } from '../../models/post'
+import PostService from '../../services/PostService'
+import { useEffect, useState } from 'react'
+import { Tab } from '../../components/Sidebar'
+import { isAdmin } from '../../helpers/utils'
+import Post from '../home/Post'
+
+const tabs: Tab[] = [
+    {
+        label: 'Crear beneficio',
+        icon: <AddCircleOutlineIcon />,
+        id: 1,
+    },
+]
+
+const BenefitsPage = () => {
+    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
+    const [mutate, setMutate] = useState<boolean>(false)
+
+    useEffect(() => {
+        new PostService().getBenefits().then((response) => {
+            setPosts(response.data)
+        })
+    }, [mutate])
+
+    return (
+        <div className="flex flex-col gap-4 w-full">
+            {isAdmin() && (
+                <>
+                    {tabs.map((tab) => (
+                        <CustomButton
+                            key={tab.label}
+                            text={tab.label}
+                            onClick={() => setIsNewPostOpen(true)}
+                            className={`w-full h-[36px] bg-secondary text-white`}
+                            startIcon={tab.icon}
+                            secondary
+                        />
+                    ))}
+                </>
+            )}
+            {posts.length > 0 ? (
+                posts.map((post) => (
+                    <CustomPaper
+                        id={post.id}
+                        key={post.id}
+                    >
+                        <Post
+                            info={post}
+                            setMutate={setMutate}
+                        />
+                    </CustomPaper>
+                ))
+            ) : (
+                <span>No hay beneficios activos</span>
+            )}
+            <CustomModal
+                isOpen={isNewPostOpen}
+                handleClose={() => setIsNewPostOpen(false)}
+            >
+                <PostModal
+                    handleClose={() => setIsNewPostOpen(false)}
+                    setMutate={() => setMutate((prev) => !prev)}
+                    isBenefit
+                />
+            </CustomModal>
+        </div>
+    )
+}
+
+export default BenefitsPage

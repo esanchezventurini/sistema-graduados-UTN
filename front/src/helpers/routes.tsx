@@ -15,7 +15,10 @@ export const AppRoutes = {
     news: '/news',
     messages: '/messages',
     pendingUser: '/pending-user',
+    benefits: '/benefits',
+    credential: '/credential',
     graduates: '/graduates',
+    validateCredential: '/validate/credential',
 }
 
 export const ApiRoutes = {
@@ -38,6 +41,7 @@ export const ApiRoutes = {
         getPendingUsers: '/pendingUsers',
         approve: '/approve/:userId',
         reject: '/reject/:userId',
+        credential: '/credential/:userId/:university',
     },
     recoverPassword: {
         forgot: '/forgotPassword',
@@ -59,6 +63,7 @@ export const ApiRoutes = {
         reject: '/reject',
         newsAndEvents: '/newsAndEvents',
         events: '/events',
+        benefits: '/benefits',
     },
     admin: {
         getAll: '',
@@ -81,5 +86,8 @@ export const ApiRoutes = {
         removeMember: '/:communityId/members/:userId',
         addAdmin: '/:communityId/admins',
         removeAdmin: '/:communityId/admins/:userId',
+    },
+    utilities: {
+        validateCredential: '/validators/graduate/validateCredential/:token',
     },
 }

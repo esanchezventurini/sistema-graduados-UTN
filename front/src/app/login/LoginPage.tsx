@@ -83,7 +83,7 @@ const LoginPage = () => {
                 variant: 'warning',
                 autoHideDuration: 6000,
             })
-        }else if (response.status === 403) {
+        } else if (response.status === 403) {
             enqueueSnackbar(`Problema de sesión: ${response.statusText}`, {
                 variant: 'error',
                 autoHideDuration: 6000,
@@ -109,11 +109,14 @@ const LoginPage = () => {
 
         var error = localStorage.getItem('error')
 
-        if(error === '1') {
-            enqueueSnackbar('El link de activación ha expirado. Se ha enviado uno nuevo a su correo.', {
-                variant: 'warning',
-                autoHideDuration: 6000,
-            })
+        if (error === '1') {
+            enqueueSnackbar(
+                'El link de activación ha expirado. Se ha enviado uno nuevo a su correo.',
+                {
+                    variant: 'warning',
+                    autoHideDuration: 6000,
+                },
+            )
             //localStorage.removeItem('error')
         }
 
