@@ -28,28 +28,17 @@ public class JobPost {
     @Getter
     private String location;
     @Getter
-    private boolean isRemote;
+    private boolean remote;
     @Getter
     private Salary salary;
     @Getter
     private Date finishDate;
     @Getter
     private Set<String> abilities;
-
+    @Getter
+    @Setter
+    private boolean active = true;
     @Getter
     @Email
     private String contact;
-
-    public JobPost(String title, String description, String companyLogo, String company, String location, boolean isRemote, Salary salary, Date finishDate, Set<String> abilities, String contact) {
-        this.title = title;
-        this.description = description;
-        this.companyLogo = companyLogo;
-        this.company = company;
-        this.location = location;
-        this.isRemote = isRemote;
-        this.salary = salary;
-        this.finishDate = finishDate;
-        this.abilities = abilities;
-        this.contact = contact;
-    }
 }

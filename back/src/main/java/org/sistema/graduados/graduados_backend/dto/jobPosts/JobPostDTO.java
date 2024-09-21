@@ -19,7 +19,7 @@ public class JobPostDTO {
     @Getter
     private String location;
     @Getter
-    private boolean isRemote;
+    private boolean remote;
     @Getter
     private Salary salary;
     @Getter
@@ -40,7 +40,7 @@ public class JobPostDTO {
         this.companyLogo = companyLogo;
         this.company = company;
         this.location = location;
-        this.isRemote = isRemote;
+        this.remote = isRemote;
         this.salary = salary;
         this.finishDate = finishDate;
         this.abilities = abilities;

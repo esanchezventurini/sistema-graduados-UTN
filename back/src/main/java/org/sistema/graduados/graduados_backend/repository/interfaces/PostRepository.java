@@ -13,7 +13,6 @@ public interface PostRepository extends MongoRepository<Post,String> {
     List<Post> findByStatusAndAuthorAndBenefitAndCommunity_IdOrderByDateCreatedDesc(Integer status, User author, Boolean isBenefit, String communityId);
     List<Post> findByCommunity_IdAndBenefitAndStatusOrderByDateCreatedDesc(String communityId,Boolean isBenefit, Integer status);
     List<Post> findByCreatedByAdminAndEventAndBenefit(boolean createdByAdmin, boolean isEvent,boolean isBenefit);
-    List<Post> findByCreatedByAdminAndCommunity_Id(boolean createdByAdmin, String communityId);
     List<Post> findByEvent(boolean isEvent);
     List<Post> findByBenefitOrderByDateCreatedDesc(boolean isBenefit);
 
