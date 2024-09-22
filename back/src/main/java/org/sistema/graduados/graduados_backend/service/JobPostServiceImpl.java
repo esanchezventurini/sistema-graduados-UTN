@@ -8,6 +8,7 @@ import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
 import org.sistema.graduados.graduados_backend.model.jobPosts.UserJobPost;
 import org.sistema.graduados.graduados_backend.repository.interfaces.JobPostRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.stereotype.Service;
@@ -22,12 +23,17 @@ public class JobPostServiceImpl implements JobPostService {
     private final JobPostRepository jobPostRepository;
     private final UserRepository userRepository;
     private final UserService userService;
+    private final EmailService emailService;
     private final ModelMapper mapper;
 
-    public JobPostServiceImpl(JobPostRepository jobPostRepository, UserRepository userRepository, UserService userService) {
+    public JobPostServiceImpl(JobPostRepository jobPostRepository,
+                              UserRepository userRepository,
+                              UserService userService,
+                              EmailService emailService) {
         this.jobPostRepository = jobPostRepository;
         this.userRepository = userRepository;
         this.userService = userService;
+        this.emailService = emailService;
         this.mapper = new ModelMapper();
     }
 
@@ -86,16 +92,24 @@ public class JobPostServiceImpl implements JobPostService {
 
         var user = userService.getCurrentUser();
 
-        user.addJobsApplied(jobPost);
+        if(!user.containsJobApplied(jobPost)) {
+            user.addJobsApplied(jobPost);
 
-        userService.updateUser(user);
+            emailService.sendJobPostAppliedEmail(jobPost.getContact(), jobApplication.getResume(), user.getFullName(), jobPost.getTitle());
+
+            userService.updateUser(user);
+        }
     }
 
     @Override
     public void cancelApplication(String jobPostId) {
         var user = userService.getCurrentUser();
 
+        var jobTitle = getJobPost(jobPostId).getTitle();
+
         user.removeJobApplied(jobPostId);
+
+        emailService.sendJobPostApplicationCanceledEmail(user.getEmail(), user.getFullName(), jobTitle);
 
         userService.updateUser(user);
     }

@@ -186,4 +186,8 @@ public class User implements UserDetails {
     public void removeJobApplied(String jobPostId) {
         this.jobsApplied.removeIf(jobPost -> jobPost.getId().equals(jobPostId));
     }
+
+    public boolean containsJobApplied(JobPost jobPost) {
+        return this.jobsApplied.stream().anyMatch(jobApplied -> jobApplied.getId().equals(jobPost.getId()));
+    }
 }
