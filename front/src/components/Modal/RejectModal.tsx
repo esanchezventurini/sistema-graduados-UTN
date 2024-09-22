@@ -1,4 +1,4 @@
-import { IconButton } from '@mui/material'
+import { CircularProgress, IconButton } from '@mui/material'
 import CustomButton from '../Button'
 import ClearIcon from '@mui/icons-material/Clear'
 import CustomInput from '../TextInput'
@@ -9,9 +9,10 @@ interface Props {
     content: string
     onAction: (params: { rejectionReason: string }) => void
     onClose: () => void
+    loading?: boolean
 }
 
-const RejectModal = ({ title, content, onAction, onClose }: Props) => {
+const RejectModal = ({ title, content, onAction, onClose, loading = false }: Props) => {
     const [reason, setReason] = useState<string>('')
     const [error, setError] = useState<string>('')
 
@@ -52,11 +53,19 @@ const RejectModal = ({ title, content, onAction, onClose }: Props) => {
                 errorText={error}
             />
             <CustomButton
-                text="Aceptar"
                 onClick={handleReject}
                 className="h-[36px]"
-                disabled={reason === ''}
-            />
+                disabled={reason === '' || loading}
+            >
+                {loading ? (
+                    <CircularProgress
+                        size={24}
+                        className="text-secondary"
+                    />
+                ) : (
+                    'Aceptar'
+                )}
+            </CustomButton>
         </div>
     )
 }

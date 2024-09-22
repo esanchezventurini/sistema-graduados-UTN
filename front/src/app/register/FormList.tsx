@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { IconButton } from '@mui/material'
 import CustomOutput from '../../components/TextOutput'
 import CustomButton from '../../components/Button'
@@ -11,6 +11,8 @@ import WorkForm from './WorkForm'
 import { TEducationalInfo, TProfessionalInfo } from '../../hooks/useFormRegister'
 import { RegisterContext } from '../../context/RegisterContext'
 import { RegisterFormInfoTypes } from '../../helpers/enums'
+import { AppConfig } from '../../models/shared'
+import UtilitiesService from '../../services/UtilitiesService'
 
 interface Props<T> {
     title: string
@@ -27,7 +29,16 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
 }: Props<T>) {
     const [isFormOpen, setIsFormOpen] = useState<boolean>(false)
     const [selectedId, setSelectedId] = useState<string>()
+    const [config, setConfig] = useState<AppConfig>()
     const { deleteInfo } = useContext(RegisterContext)
+
+    useEffect(() => {
+        if (infoArray.length > 0) return
+        new UtilitiesService().getAppConfig().then((response) => {
+            if (response.status !== 200) return
+            setConfig(response.data)
+        })
+    }, [infoArray])
 
     const handleAddItem = () => {
         setSelectedId(undefined)
@@ -44,10 +55,10 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
             <span className="mt-4 text-xl">{title}</span>
             {infoArray.length > 0 && (
                 <>
-                    {infoArray.map((info) => (
+                    {infoArray.map((info, index) => (
                         <div
                             key={`${type}${info.id}`}
-                            className="grid grid-cols-[auto_100px] gap-6 mt-3 items-center"
+                            className={`grid ${type !== RegisterFormInfoTypes.Educational || index > 0 ? 'grid-cols-[auto_100px]' : 'grid-cols-[auto_50px]'} gap-6 mt-3 items-center`}
                         >
                             <CustomOutput
                                 key={info.id}
@@ -65,12 +76,14 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                                 >
                                     <EditIcon />
                                 </IconButton>
-                                <IconButton
-                                    className="p-2"
-                                    onClick={() => deleteInfo(type, info.id)}
-                                >
-                                    <DeleteIcon />
-                                </IconButton>
+                                {(type !== RegisterFormInfoTypes.Educational || index > 0) && (
+                                    <IconButton
+                                        className="p-2"
+                                        onClick={() => deleteInfo(type, info.id)}
+                                    >
+                                        <DeleteIcon />
+                                    </IconButton>
+                                )}
                             </div>
                         </div>
                     ))}
@@ -93,6 +106,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                         handleClose={() => setIsFormOpen(false)}
                         id={selectedId}
                         dateRef={dateRef as string}
+                        config={infoArray.length === 0 || selectedId === '1' ? config : undefined}
                     />
                 ) : (
                     <WorkForm

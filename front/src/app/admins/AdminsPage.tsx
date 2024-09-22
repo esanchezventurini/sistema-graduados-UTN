@@ -8,9 +8,12 @@ import CustomModal from '../../containers/Modal'
 import { useState } from 'react'
 import NewAdminForm from './NewAdminForm'
 import AdminsTable from './AdminsTable'
+import SettingsIcon from '@mui/icons-material/Settings'
+import ConfigurationForm from './ConfigurationForm'
 
 const AdminsPage = () => {
     const [isNewAdminModalOpen, setIsNewAdminModalOpen] = useState<boolean>(false)
+    const [isConfigModalOpen, setIsConfigModalOpen] = useState<boolean>(false)
 
     return (
         <div className="w-full">
@@ -21,12 +24,20 @@ const AdminsPage = () => {
                             <span className="text-2xl text-primary font-semibold">
                                 Administradores
                             </span>
-                            <CustomButton
-                                text="Crear administrador"
-                                onClick={() => setIsNewAdminModalOpen(true)}
-                                startIcon={<AddCircleOutlineIcon />}
-                                secondary
-                            />
+                            <div className="flex gap-4">
+                                <CustomButton
+                                    text="Crear administrador"
+                                    onClick={() => setIsNewAdminModalOpen(true)}
+                                    startIcon={<AddCircleOutlineIcon />}
+                                    secondary
+                                />
+                                <CustomButton
+                                    text="Configurar universidad"
+                                    onClick={() => setIsConfigModalOpen(true)}
+                                    startIcon={<SettingsIcon />}
+                                    secondary
+                                />
+                            </div>
                         </div>
                         <AdminsTable />
                     </CustomPaper>
@@ -39,6 +50,12 @@ const AdminsPage = () => {
                 handleClose={() => setIsNewAdminModalOpen(false)}
             >
                 <NewAdminForm handleClose={() => setIsNewAdminModalOpen(false)} />
+            </CustomModal>
+            <CustomModal
+                isOpen={isConfigModalOpen}
+                handleClose={() => setIsConfigModalOpen(false)}
+            >
+                <ConfigurationForm handleClose={() => setIsConfigModalOpen(false)} />
             </CustomModal>
         </div>
     )
