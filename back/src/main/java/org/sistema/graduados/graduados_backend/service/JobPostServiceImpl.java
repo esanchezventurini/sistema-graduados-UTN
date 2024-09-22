@@ -2,22 +2,29 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.jobPosts.JobPostDTO;
+import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
+import org.sistema.graduados.graduados_backend.model.jobPosts.UserJobPost;
 import org.sistema.graduados.graduados_backend.repository.interfaces.JobPostRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
+import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 
 @Service
 public class JobPostServiceImpl implements JobPostService {
     private final JobPostRepository jobPostRepository;
+    private final UserService userService;
     private final ModelMapper mapper;
 
-    public JobPostServiceImpl(JobPostRepository jobPostRepository) {
+    public JobPostServiceImpl(JobPostRepository jobPostRepository, UserService userService) {
         this.jobPostRepository = jobPostRepository;
+        this.userService = userService;
         this.mapper = new ModelMapper();
     }
 
@@ -35,8 +42,25 @@ public class JobPostServiceImpl implements JobPostService {
     }
 
     @Override
-    public List<JobPost> getJobPosts() {
-        return jobPostRepository.findAll();
+    public List<UserJobPost> getJobPosts() {
+        var currentUser = userService.getCurrentUser();
+
+        var jobPosts = jobPostRepository.findAll();
+
+        var userJobPosts = jobPosts.stream()
+                .map(jobPost -> mapper.map(jobPost, UserJobPost.class))
+                .collect(Collectors.toList());
+
+        userJobPosts.forEach(userJobPost -> userJobPost.setUserAppliedIfApplied(currentUser));
+
+        return userJobPosts;
+    }
+
+    @Override
+    public List<JobPost> getMyJobPosts() {
+        var currentUser = userService.getCurrentUser();
+
+        return currentUser.getJobsApplied();
     }
 
     @Override
@@ -51,6 +75,17 @@ public class JobPostServiceImpl implements JobPostService {
             jobPost.setActive(false);
             jobPostRepository.save(jobPost);
         });
+    }
+
+    @Override
+    public void applyToJob(String jobPostId, JobApplication jobApplication) {
+        var jobPost = findJobPostById(jobPostId);
+
+        var user = userService.getCurrentUser();
+
+        user.addJobsApplied(jobPost);
+
+        userService.updateUser(user);
     }
 
     private JobPost findJobPostById(String id) {

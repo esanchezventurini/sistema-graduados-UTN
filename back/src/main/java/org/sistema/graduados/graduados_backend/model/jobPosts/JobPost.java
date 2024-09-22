@@ -17,27 +17,38 @@ import java.util.Set;
 public class JobPost {
     @Id
     private String id;
+
     @Getter
     private String title;
+
     @Getter
     private String description;
+
     @Getter
     private String companyLogo;
+
     @Getter
     private String company;
+
     @Getter
     private String location;
+
     @Getter
     private boolean remote;
+
     @Getter
     private Salary salary;
+
     @Getter
     private Date finishDate;
+
     @Getter
     private Set<String> abilities;
+
     @Getter
     @Setter
     private boolean active = true;
+
     @Getter
     @Email
     private String contact;

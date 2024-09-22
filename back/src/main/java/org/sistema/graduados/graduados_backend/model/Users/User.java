@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.bson.types.ObjectId;
 import org.sistema.graduados.graduados_backend.model.Country;
+import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.security.core.GrantedAuthority;
@@ -64,6 +65,7 @@ public class User implements UserDetails {
 
     private boolean pendingApprove;
 
+    private List<JobPost> jobsApplied = new ArrayList<>();
 
     public User(String firstName, String lastName, String email, String password, boolean admin) {
         this.firstName = firstName;
@@ -177,4 +179,7 @@ public class User implements UserDetails {
         return firstName + " " + lastName;
     }
 
+    public void addJobsApplied(JobPost jobPost) {
+        this.jobsApplied.add(jobPost);
+    }
 }

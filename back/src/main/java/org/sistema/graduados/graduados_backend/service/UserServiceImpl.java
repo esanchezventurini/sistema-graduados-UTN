@@ -300,4 +300,9 @@ public class UserServiceImpl implements UserService {
         return credentialResponseDTO;
 
     }
+
+    @Override
+    public void updateUser(User user) {
+        userRepository.save(user);
+    }
 }
