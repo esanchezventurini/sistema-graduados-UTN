@@ -7,6 +7,7 @@ import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
 import org.sistema.graduados.graduados_backend.model.jobPosts.UserJobPost;
 import org.sistema.graduados.graduados_backend.repository.interfaces.JobPostRepository;
+import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.stereotype.Service;
@@ -19,11 +20,13 @@ import java.util.stream.Collectors;
 @Service
 public class JobPostServiceImpl implements JobPostService {
     private final JobPostRepository jobPostRepository;
+    private final UserRepository userRepository;
     private final UserService userService;
     private final ModelMapper mapper;
 
-    public JobPostServiceImpl(JobPostRepository jobPostRepository, UserService userService) {
+    public JobPostServiceImpl(JobPostRepository jobPostRepository, UserRepository userRepository, UserService userService) {
         this.jobPostRepository = jobPostRepository;
+        this.userRepository = userRepository;
         this.userService = userService;
         this.mapper = new ModelMapper();
     }
@@ -86,6 +89,31 @@ public class JobPostServiceImpl implements JobPostService {
         user.addJobsApplied(jobPost);
 
         userService.updateUser(user);
+    }
+
+    @Override
+    public void cancelApplication(String jobPostId) {
+        var user = userService.getCurrentUser();
+
+        user.removeJobApplied(jobPostId);
+
+        userService.updateUser(user);
+    }
+
+    @Override
+    public JobPost updateJobPost(String id, JobPost jobPost) {
+        var jobPostFromDb = findJobPostById(id);
+
+        var jobAppliedUsers = userRepository.findAllByJobsAppliedContaining(jobPostFromDb);
+
+        jobAppliedUsers.forEach(user -> {
+            user.removeJobApplied(id);
+            user.addJobsApplied(jobPost);
+            userRepository.save(user);
+        });
+
+        jobPost.setId(id);
+        return jobPostRepository.save(jobPost);
     }
 
     private JobPost findJobPostById(String id) {

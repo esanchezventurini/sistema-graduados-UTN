@@ -60,4 +60,14 @@ public class JobPostsController {
 
         jobPostService.applyToJob(id, jobApplication);
     }
+
+    @DeleteMapping("/{id}/candidates/me")
+    void removeCandidateFromJobPost(@PathVariable String id) {
+        jobPostService.cancelApplication(id);
+    }
+
+    @PutMapping("/{id}")
+    ResponseEntity<JobPost> updateJobPostsState(@PathVariable String id, @RequestBody JobPost jobPost) {
+        return ResponseEntity.ok(jobPostService.updateJobPost(id, jobPost));
+    }
 }

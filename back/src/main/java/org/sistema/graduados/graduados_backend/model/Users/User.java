@@ -182,4 +182,8 @@ public class User implements UserDetails {
     public void addJobsApplied(JobPost jobPost) {
         this.jobsApplied.add(jobPost);
     }
+
+    public void removeJobApplied(String jobPostId) {
+        this.jobsApplied.removeIf(jobPost -> jobPost.getId().equals(jobPostId));
+    }
 }
