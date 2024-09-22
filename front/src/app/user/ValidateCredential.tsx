@@ -81,7 +81,7 @@ const ValidateCredential = () => {
                         icon={<ClearIcon />}
                         onClick={() => navigate(AppRoutes.login)}
                         title="Volver"
-                    ></CustomIconButton>
+                    />
                 </div>
             </CustomPaper>
         </div>

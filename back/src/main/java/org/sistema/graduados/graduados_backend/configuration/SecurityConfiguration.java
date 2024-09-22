@@ -43,6 +43,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/v3/api-docs/**").permitAll()
                         .requestMatchers("api/chat/**").permitAll()
                         .requestMatchers("/chat").permitAll()
+                        .requestMatchers("/api/appConfig/**").permitAll()
                         .requestMatchers("/validators/graduate/**").permitAll()
                         .requestMatchers("/ws/**").permitAll()
                         .anyRequest().authenticated())

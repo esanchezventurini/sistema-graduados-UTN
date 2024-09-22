@@ -1,5 +1,5 @@
 import CustomButton from '../Button'
-import { IconButton } from '@mui/material'
+import { CircularProgress, IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
 
 interface Props {
@@ -7,9 +7,10 @@ interface Props {
     content: string
     onAction: () => void
     onClose: () => void
+    loading?: boolean
 }
 
-const TextModal = ({ title, content, onAction, onClose }: Props) => {
+const TextModal = ({ title, content, onAction, onClose, loading = false }: Props) => {
     return (
         <div className="flex flex-col gap-2">
             <div className="flex items-center">
@@ -23,10 +24,19 @@ const TextModal = ({ title, content, onAction, onClose }: Props) => {
             </div>
             <p>{content}</p>
             <CustomButton
-                text="Aceptar"
                 onClick={onAction}
                 className="h-[36px]"
-            />
+                disabled={loading}
+            >
+                {loading ? (
+                    <CircularProgress
+                        size={24}
+                        className="text-secondary"
+                    />
+                ) : (
+                    'Aceptar'
+                )}
+            </CustomButton>
         </div>
     )
 }

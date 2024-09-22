@@ -1,4 +1,5 @@
 import { ApiRoutes } from '../helpers/routes'
+import { AppConfig } from '../models/shared'
 import fetchApi from './fetchApi'
 
 const baseUrl = `${process.env.REACT_APP_API_URL}`
@@ -11,6 +12,19 @@ class UtilitiesService {
                 method: 'GET',
             },
         )
+    }
+
+    getAppConfig = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.utilities.getAppConfig}`, {
+            method: 'GET',
+        })
+    }
+
+    createNewConfig = async (body: AppConfig) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.utilities.createNewConfig}`, {
+            method: 'POST',
+            body: JSON.stringify(body),
+        })
     }
 }
 
