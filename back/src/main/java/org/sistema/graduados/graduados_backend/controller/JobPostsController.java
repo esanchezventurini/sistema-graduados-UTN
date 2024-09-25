@@ -31,7 +31,7 @@ public class JobPostsController {
 
         return ResponseEntity.ok(createdJobPost);
     }
-
+    
     @PostMapping("/{id}/expiration")
     void finishJobPost(@PathVariable String id) {
         jobPostService.finishJobPost(id);
@@ -69,5 +69,10 @@ public class JobPostsController {
     @PutMapping("/{id}")
     ResponseEntity<JobPost> updateJobPostsState(@PathVariable String id, @RequestBody JobPost jobPost) {
         return ResponseEntity.ok(jobPostService.updateJobPost(id, jobPost));
+    }
+
+    @DeleteMapping("/{id}")
+    void deleteJobPost(@PathVariable String id) {
+        jobPostService.deleteJobPost(id);
     }
 }

@@ -17,4 +17,5 @@ public interface JobPostService {
     void applyToJob(String jobPostId, JobApplication jobApplicationDTO);
     void cancelApplication(String jobPostId);
     JobPost updateJobPost(String id, JobPost jobPost);
+    void deleteJobPost(String id);
 }

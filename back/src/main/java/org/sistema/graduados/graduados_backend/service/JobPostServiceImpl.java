@@ -130,6 +130,20 @@ public class JobPostServiceImpl implements JobPostService {
         return jobPostRepository.save(jobPost);
     }
 
+    @Override
+    public void deleteJobPost(String id) {
+        var jobPost = findJobPostById(id);
+
+        var jobAppliedUsers = userRepository.findAllByJobsAppliedContaining(jobPost);
+
+        jobAppliedUsers.forEach(user -> {
+            user.removeJobApplied(id);
+            userRepository.save(user);
+        });
+
+        jobPostRepository.deleteById(id);
+    }
+
     private JobPost findJobPostById(String id) {
         return jobPostRepository.findById(id).orElseThrow(() -> new NoSuchElementException("Job post not found"));
     }
