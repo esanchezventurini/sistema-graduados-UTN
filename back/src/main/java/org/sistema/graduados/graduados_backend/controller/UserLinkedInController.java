@@ -14,7 +14,6 @@ import static org.springframework.util.MimeTypeUtils.APPLICATION_JSON_VALUE;
 @RequestMapping(
         path = "/api/linkedInUsers"
 )
-@CrossOrigin(origins = "http://localhost:3000")
 public class UserLinkedInController {
     private final UserLinkedInService userLinkedInService;
 

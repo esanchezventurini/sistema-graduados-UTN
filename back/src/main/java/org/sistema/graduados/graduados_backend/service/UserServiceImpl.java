@@ -22,6 +22,7 @@ import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -43,6 +44,10 @@ public class UserServiceImpl implements UserService {
     private final ValidatedCredentialRepository validatedCredentialRepository;
     private final ValidateCredentialTokenServiceImpl validateCredentialTokenService;
     private final EmailService emailService;
+
+    @Value("${front.app.uri}")
+    private String frontAppUri;
+
     @Autowired
     public UserServiceImpl(UserRepository userRepository,
                            PasswordEncoder passwordEncoder,
@@ -289,7 +294,7 @@ public class UserServiceImpl implements UserService {
             credentialResponseDTO.setToken(token);
         }
         // Generate QR code
-        String qrCodeText = "http:localhost:3000/validate/credential/"+credentialResponseDTO.getToken();
+        String qrCodeText = frontAppUri + "/validate/credential/"+credentialResponseDTO.getToken();
         try {
             String qrCodeImage = QRCodeGenerator.generateQRCodeImage(qrCodeText, 200, 200);
             credentialResponseDTO.setQrCodeImage(qrCodeImage);

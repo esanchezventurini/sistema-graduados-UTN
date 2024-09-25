@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(
         path = "/api/passwordRecover"
 )
-@CrossOrigin(origins = "http://localhost:3000")
 public class PasswordRecoverController {
     private final UserService userService;
     private final PasswordResetTokenService tokenService;

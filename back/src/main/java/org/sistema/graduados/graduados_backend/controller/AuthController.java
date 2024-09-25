@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(
         path = "/api/auth"
 )
-@CrossOrigin(origins = "http://localhost:3000")
 public class AuthController {
     private final UserService userService;
     private final AuthenticationService authenticationService;

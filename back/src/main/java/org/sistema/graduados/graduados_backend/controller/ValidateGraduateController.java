@@ -9,8 +9,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(
         path = "/validators/graduate"
 )
-@CrossOrigin(origins = "http://localhost:3000")
-
 public class ValidateGraduateController {
     private final ValidateCredentialService validateCredentialService;
 

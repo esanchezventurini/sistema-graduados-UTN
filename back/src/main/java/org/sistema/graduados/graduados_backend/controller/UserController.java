@@ -20,7 +20,6 @@ import static org.springframework.util.MimeTypeUtils.APPLICATION_JSON_VALUE;
 @RequestMapping(
         path = "/api/users"
 )
-@CrossOrigin(origins = "http://localhost:3000")
 public class UserController {
     private final UserService userService;
 

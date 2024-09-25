@@ -20,6 +20,7 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.UserReposit
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -28,6 +29,9 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
     private final ModelMapper mapper;
     private final Logger logger;
     private final LoginResponseFactory loginResponseFactory;
+
+    @Value("${front.app.uri}")
+    private String frontAppUri;
 
     @Autowired
     public UserLinkedInServiceImpl(UserRepository userRepository, LoginResponseFactory loginResponseFactory) {
@@ -38,7 +42,7 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
     }
 
     public UserLinkedInResponseDTO getLinkedInUser(String code) {
-        String redirectUri = "http://localhost:3000/activateLinkedinUser";
+        String redirectUri =frontAppUri + "/activateLinkedinUser";
         String clientId = System.getenv("LINKEDIN_CLIENT_ID");
         String clientSecret = System.getenv("LINKEDIN_CLIENT_SECRET");
 

@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(
         path = "/api/appConfig"
 )
-@CrossOrigin(origins = "http://localhost:3000")
 public class AppConfigController {
     private final AppConfigService appConfigService;
     private final UserService userService;

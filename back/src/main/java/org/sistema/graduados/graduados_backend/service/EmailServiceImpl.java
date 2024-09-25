@@ -5,6 +5,7 @@ import jakarta.mail.internet.MimeMessage;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -21,6 +22,9 @@ import java.util.logging.Logger;
 public class EmailServiceImpl implements EmailService {
     private final JavaMailSender mailSender;
     private final Logger logger;
+
+    @Value("${front.app.uri}")
+    private String frontAppUri;
 
     public EmailServiceImpl(JavaMailSender mailSender) {
         this.mailSender = mailSender;
@@ -47,7 +51,7 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public void sendPostApprovedEmail(String to, String fullName, String postTitle, String postId) {
         try {
-            var redirectUrl = "http://localhost:3000/posts/" + postId;
+            var redirectUrl = frontAppUri + "/posts/" + postId;
 
             var valuesToReplace = List.of(
                     Map.of("postTitle", postTitle),
@@ -120,7 +124,7 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public void sendUserValidationEmail(String to, String fullName, String token) {
         try {
-            String redirectUrl = "http://localhost:3000/activateUser/" + token;
+            String redirectUrl = frontAppUri + "/activateUser/" + token;
 
             var valuesToReplace = List.of(
                     Map.of("fullName", fullName),

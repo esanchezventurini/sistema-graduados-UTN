@@ -17,7 +17,6 @@ import static org.springframework.util.MimeTypeUtils.APPLICATION_JSON_VALUE;
 @RequestMapping(
         path = "/api/admin"
 )
-@CrossOrigin(origins = "http://localhost:3000")
 public class AdminController {
     private final UserService userService;
 
