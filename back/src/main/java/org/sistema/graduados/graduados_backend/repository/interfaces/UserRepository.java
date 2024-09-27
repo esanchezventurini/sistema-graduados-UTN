@@ -1,6 +1,5 @@
 package org.sistema.graduados.graduados_backend.repository.interfaces;
 
-import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -13,7 +12,6 @@ import java.util.Optional;
 @Repository
 public interface UserRepository extends MongoRepository<User,String> {
 
-    //TODO: cambiar por Optional«Usuer»
     User findByUserLinkedInId(String userLinkedinId);
     Optional<User> findByEmail(String email);
     Optional<User> findByDocumentTypeAndDocumentValue(DocumentType documentType,String documentValue);

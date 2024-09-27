@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import lombok.AllArgsConstructor;
+import org.sistema.graduados.graduados_backend.exception.User.UserNotFoundException;
 import org.sistema.graduados.graduados_backend.model.Tokens.CredentialToken;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedCredentialRepository;
@@ -24,7 +25,7 @@ public class ValidateCredentialTokenServiceImpl implements ValidateCredentialSer
         var user = userRepository.findById(userId);
 
         if (user.isEmpty()) {
-            throw new IllegalArgumentException("User not found");
+            throw new UserNotFoundException("User not found");
         }
 
         String token = this.generateRandomCode();

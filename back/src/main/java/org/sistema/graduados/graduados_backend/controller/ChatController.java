@@ -1,4 +1,5 @@
 package org.sistema.graduados.graduados_backend.controller;
+import lombok.extern.slf4j.Slf4j;
 import org.sistema.graduados.graduados_backend.dto.ChatRoomResponse;
 import org.sistema.graduados.graduados_backend.model.Chats.ChatMessage;
 import org.sistema.graduados.graduados_backend.model.Chats.ChatNotification;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping(
         path = "/api/chat"
@@ -31,21 +33,25 @@ public class ChatController {
     public ResponseEntity<List<ChatMessage>> findChatMessages(
             @PathVariable("senderId") String senderId,
             @PathVariable("recipientId") String recipientId) {
-        return ResponseEntity.ok(chatMessageService.findChatMessages(
-                senderId,
-                recipientId
-        ));
+        log.info("Request to get chat messages between sender {} and recipient {}", senderId, recipientId);
+        List<ChatMessage> chatMessages = chatMessageService.findChatMessages(senderId, recipientId);
+        log.info("Chat messages of sender {} and recipient {} obtained successfully",senderId,recipientId);
+        return ResponseEntity.ok(chatMessages);
     }
 
     @GetMapping("/messages/{senderId}")
     public ResponseEntity<List<ChatRoomResponse>> findChatMessages(
             @PathVariable("senderId") String senderId) {
-        return ResponseEntity.ok(chatRoomService.getChatRooms(senderId));
+        log.info("Request to get chat messages for sender {}", senderId);
+        List<ChatRoomResponse> chatRoomResponses = chatRoomService.getChatRooms(senderId);
+        log.info("Chat messages of sender {} obtained successfully",senderId);
+        return ResponseEntity.ok(chatRoomResponses);
     }
 
 
     @PostMapping()
     public void processMessage(@RequestBody ChatMessage chatMessage){
+        log.info("Request to process chat message");
         ChatMessage saveMsg=chatMessageService.save(chatMessage);
         messagingTemplate.convertAndSendToUser(
                 chatMessage.getRecipientId(),
@@ -57,5 +63,6 @@ public class ChatController {
                         saveMsg.getContent()
                 )
         );
+        log.info("Chat message processed successfully");
     }
 }

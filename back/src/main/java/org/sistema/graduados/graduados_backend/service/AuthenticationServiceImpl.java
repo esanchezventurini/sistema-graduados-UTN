@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.service;
 
 import lombok.AllArgsConstructor;
 import org.sistema.graduados.graduados_backend.dto.login.LoginUserDTO;
+import org.sistema.graduados.graduados_backend.exception.User.UserNotFoundException;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.CreateUserTokenRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
@@ -28,7 +29,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
                 )
         );
         var user = userRepository.findByEmail(loginUserDTO.getEmail())
-                .orElseThrow();
+                .orElseThrow(() -> new UserNotFoundException("User with email " + loginUserDTO.getEmail() + " not found"));
         if(!user.isValidatedMail()){
             var resetToken = tokenRepository.findFirstByEmailOrderByExpiryDateDesc(user.getEmail());
             validateUserTokenService.resendMailIfTokenExpired(resetToken);

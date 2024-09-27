@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.controller;
 
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.sistema.graduados.graduados_backend.dto.linkedIn.LinkedInLoginDTO;
 import org.sistema.graduados.graduados_backend.dto.linkedIn.UserLinkedInResponseDTO;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.util.MimeTypeUtils.APPLICATION_JSON_VALUE;
 
+@Slf4j
 @RestController
 @RequestMapping(
         path = "/api/linkedInUsers"
@@ -28,11 +30,9 @@ public class UserLinkedInController {
             produces = APPLICATION_JSON_VALUE
     )
     ResponseEntity<UserLinkedInResponseDTO> addLinkedInUser(@RequestBody @Valid LinkedInLoginDTO linkedInLoginDTO) {
+        log.info("Request to add linkedIn user");
         var userProfile = userLinkedInService.getLinkedInUser(linkedInLoginDTO.getCode());
-        if(userProfile == null) {
-            return ResponseEntity.internalServerError().build();
-        }
-
+        log.info("LinkedIn user added successfully");
         return ResponseEntity.ok(userProfile);
     }
 }

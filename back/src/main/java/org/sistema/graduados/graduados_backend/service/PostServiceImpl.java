@@ -6,6 +6,16 @@ import org.sistema.graduados.graduados_backend.dto.posts.CreatePostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.CommentResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.posts.responses.PostResponseDTO;
+import org.sistema.graduados.graduados_backend.exception.Benefit.BenefitNotFoundException;
+import org.sistema.graduados.graduados_backend.exception.Comment.CommentNotFoundException;
+import org.sistema.graduados.graduados_backend.exception.Post.*;
+import org.sistema.graduados.graduados_backend.exception.Comment.ErrorAddingCommentException;
+import org.sistema.graduados.graduados_backend.exception.Comment.ErrorDeletingCommentException;
+import org.sistema.graduados.graduados_backend.exception.Comment.ErrorEditingCommentException;
+import org.sistema.graduados.graduados_backend.exception.Event.DateOfEventIncorrectException;
+import org.sistema.graduados.graduados_backend.exception.Like.ErrorLikingException;
+import org.sistema.graduados.graduados_backend.exception.Like.ErrorUnlikingException;
+import org.sistema.graduados.graduados_backend.exception.User.UserNotFoundException;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.model.posts.Comment;
@@ -19,14 +29,11 @@ import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.PostService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.dao.OptimisticLockingFailureException;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Service
@@ -35,7 +42,6 @@ public class PostServiceImpl implements PostService {
     private final UserService userService;
     private final EmailService emailService;
     private final CommunityService communityService;
-    private final Logger logger;
     private final UserRepository userRepository;
     private final ModelMapper mapper;
 
@@ -49,7 +55,6 @@ public class PostServiceImpl implements PostService {
         this.userService = userService;
         this.emailService = emailService;
         this.communityService = communityService;
-        this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
         this.userRepository = userRepository;
         this.mapper = new ModelMapper();
         this.mapper.getConfiguration()
@@ -74,8 +79,11 @@ public class PostServiceImpl implements PostService {
             if (!posts.isEmpty()) {
                 return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
             }
+            else {
+                throw new NoPostFindByUserException("No posts found for the user with id: " + userId);
+            }
         }
-        return new ArrayList<>();
+        throw new UserNotFoundException("User not found with id: " + userId);
     }
 
     @Override
@@ -103,7 +111,7 @@ public class PostServiceImpl implements PostService {
         var post = validatePostExistence(postId);
 
         if(post.getStatus() == PostStatus.PUBLISHED.getValue()) {
-            throw new IllegalArgumentException("Post is already approved");
+            throw new PostAlreadyApproveException("Post " + postId +" is already approved");
         }
 
         post.setStatus(PostStatus.PUBLISHED.getValue());
@@ -121,7 +129,7 @@ public class PostServiceImpl implements PostService {
         var post = validatePostExistence(postId);
 
         if(post.getStatus() == PostStatus.REJECTED.getValue()) {
-            throw new IllegalArgumentException("Post is already rejected");
+            throw new PostAlreadyRejectException("Post " + postId +" is already rejected");
         }
 
         post.setStatus(PostStatus.REJECTED.getValue());
@@ -189,8 +197,7 @@ public class PostServiceImpl implements PostService {
 
             postRepository.save(post);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error liking : " + ex.getMessage());
-            throw ex;
+           throw new ErrorLikingException("Error liking post " + postId + " : " + ex.getMessage());
         }
     }
 
@@ -211,8 +218,7 @@ public class PostServiceImpl implements PostService {
 
             postRepository.save(post);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error unliking : " + ex.getMessage());
-            throw ex;
+            throw new ErrorUnlikingException("Error unliking post " + postId + " : " + ex.getMessage());
         }
     }
 
@@ -231,8 +237,7 @@ public class PostServiceImpl implements PostService {
 
             return mapper.map(comment, CommentResponseDTO.class);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error adding comment: " + ex.getMessage());
-            throw ex;
+           throw new ErrorAddingCommentException("Error adding comment to post " + postId + " : " + ex.getMessage());
         }
     }
 
@@ -258,8 +263,7 @@ public class PostServiceImpl implements PostService {
 
             return mapper.map(comment, CommentResponseDTO.class);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error editing comment: " + ex.getMessage());
-            throw ex;
+            throw new ErrorEditingCommentException("Error editing comment to post " + postId + " : " + ex.getMessage());
         }
     }
 
@@ -282,8 +286,7 @@ public class PostServiceImpl implements PostService {
 
             postRepository.save(post);
         } catch (OptimisticLockingFailureException ex) {
-            logger.log(java.util.logging.Level.SEVERE, "Error deleting comment: " + ex.getMessage());
-            throw ex;
+            throw new ErrorDeletingCommentException("Error deleting comment to post " + postId + " : " + ex.getMessage());
         }
     }
 
@@ -307,12 +310,12 @@ public class PostServiceImpl implements PostService {
     public List<PostResponseDTO> getAdminPosts() {
         List<Post> news= postRepository.findByCreatedByAdminAndEventAndBenefit(true,false,false);
         List<PostResponseDTO> posts= news.stream().map(post -> mapper.map(post, PostResponseDTO.class)).toList();
-        List<PostResponseDTO> events= this.getEventsNotHappenedYet();// hacer el map individual antes
+        List<PostResponseDTO> events= this.getEventsNotHappenedYet();
         List<PostResponseDTO> newsAndEvents= new ArrayList<>();
         newsAndEvents.addAll(posts);
         newsAndEvents.addAll(events);
         if(newsAndEvents.size()>1) {
-            newsAndEvents.sort((x, y) -> y.getDateCreated().compareTo(x.getDateCreated())); //Revisar si ordena bien
+            newsAndEvents.sort((x, y) -> y.getDateCreated().compareTo(x.getDateCreated()));
         }
         if (!newsAndEvents.isEmpty()) {
             return newsAndEvents;
@@ -325,7 +328,7 @@ public class PostServiceImpl implements PostService {
     @Override
     public PostResponseDTO createEvent(CreatePostDTO eventDTO) {
         if(eventDTO.getDayOfEvent().isBefore(LocalDateTime.now())){
-            throw new IllegalArgumentException("The date of the event cannot be before the current date");
+            throw new DateOfEventIncorrectException("The date of the event cannot be before the current date");
         }
         var currentUser = userService.getCurrentUser();
         var event = new Event(new ArrayList<>(), eventDTO.getDayOfEvent(),
@@ -342,7 +345,7 @@ public class PostServiceImpl implements PostService {
     @Override
     public void editEvent(String eventId, EditPostDTO editEventDTO) {
         if(editEventDTO.getDayOfEvent().isBefore(LocalDateTime.now())){
-            throw new IllegalArgumentException("The date of the event cannot be before the current date");
+            throw new DateOfEventIncorrectException("The date of the event cannot be before the current date");
         }
         var event = (Event)validatePostExistence(eventId);
         if(!event.getTitle().equals(editEventDTO.getTitle() )||
@@ -387,7 +390,7 @@ public class PostServiceImpl implements PostService {
 
         if(event.getAttendees().stream().noneMatch(x -> x.getId().equals(currentUser.getId()))) {
             event.getAttendees().add(currentUser);
-            postRepository.save(event); //Revisar si se guarda en la misma instancia
+            postRepository.save(event);
         }
     }
 
@@ -419,7 +422,7 @@ public class PostServiceImpl implements PostService {
                 .findById(postId);
 
         if(post.isEmpty())
-            throw new NoSuchElementException("Post not found");
+            throw new PostNotFoundException("Post not found");
 
         return post.get();
     }
@@ -433,7 +436,7 @@ public class PostServiceImpl implements PostService {
         var userIsAuthor = post.getAuthor().getId().equals(currentUser.getId());
 
         if(!userIsAuthor && !userIsCommunityAdmin) {
-            throw new AccessDeniedException("This user has no permission to delete this post");
+            throw new UserUnauthorizedException("This user has no permission to delete this post");
         }
 
         return post;
@@ -447,7 +450,7 @@ public class PostServiceImpl implements PostService {
                 .findFirst();
 
         if(comment.isEmpty())
-            throw new NoSuchElementException("Comment not found");
+            throw new CommentNotFoundException("Comment not found");
 
         return comment.get();
     }
@@ -458,7 +461,7 @@ public class PostServiceImpl implements PostService {
         var currentUser = userService.getCurrentUser();
 
         if(!comment.getUser().getId().equals(currentUser.getId())) {
-            throw new AccessDeniedException("The user is not the author of the comment");
+            throw new UserUnauthorizedException("The user is not the author of the comment");
         }
 
         return comment;
@@ -467,7 +470,6 @@ public class PostServiceImpl implements PostService {
     @Override
     public PostResponseDTO createBenefit(CreatePostDTO postDTO) {
         var currentUser = userService.getCurrentUser();
-
 
         var post = new Post(postDTO.getTitle(),
                 postDTO.getContent(),
@@ -498,7 +500,7 @@ public class PostServiceImpl implements PostService {
     public PostResponseDTO getBenefit(String benefitId) {
         var benefit = postRepository.findById(benefitId);
         if(benefit.isEmpty())
-            throw new NoSuchElementException("Benefit not found");
+            throw new BenefitNotFoundException("Benefit not found");
         return mapper.map(benefit, PostResponseDTO.class);
     }
 

@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import lombok.AllArgsConstructor;
+import org.sistema.graduados.graduados_backend.exception.Chat.ChatRoomNotFoundException;
 import org.sistema.graduados.graduados_backend.model.Chats.ChatMessage;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ChatMessageRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.ChatMessageService;
@@ -21,7 +22,7 @@ public class ChatMessageServiceImpl implements ChatMessageService {
         var chatId=  chatRoomService.getChatRoomId(chatMessage.getSenderId(),
                 chatMessage.getRecipientId(),
                 true)
-                .orElseThrow();// create exception
+                .orElseThrow(()-> new ChatRoomNotFoundException("Chat Room not found"));
         chatMessage.setChatId(chatId);
         chatMessageRepository.save(chatMessage);
         return chatMessage;

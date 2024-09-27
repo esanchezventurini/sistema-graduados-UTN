@@ -1,12 +1,16 @@
 package org.sistema.graduados.graduados_backend.dto.appConfig;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class NewConfigDTO {
     private String university;
 
@@ -14,12 +18,4 @@ public class NewConfigDTO {
 
     private String logo;
 
-    public NewConfigDTO() {
-    }
-
-    public NewConfigDTO(String university, List<String> careers, String logo) {
-        this.university = university;
-        this.careers = careers;
-        this.logo = logo;
-    }
 }

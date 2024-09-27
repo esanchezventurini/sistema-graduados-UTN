@@ -1,12 +1,16 @@
 package org.sistema.graduados.graduados_backend.dto.posts;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Setter
 @Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class CreatePostDTO {
     private String title;
 
@@ -20,16 +24,5 @@ public class CreatePostDTO {
 
     private String link;
 
-    public CreatePostDTO() {
-    }
-
-    public CreatePostDTO(String title, String content, String image, Boolean event, LocalDateTime dayOfEvent, String link) {
-        this.title = title;
-        this.content = content;
-        this.image = image;
-        this.event = event;
-        this.dayOfEvent = dayOfEvent;
-        this.link = link;
-    }
 
 }
