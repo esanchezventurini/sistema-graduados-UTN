@@ -10,6 +10,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.List;
 import java.util.Set;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Service
@@ -18,9 +19,11 @@ public class AbilitiesServiceImpl implements AbilitiesService {
     int limit = Integer.parseInt(System.getenv("ABILITIES_REDIS_SEARCH_LIMIT"));
 
     private final RedisTemplate<String, String> redisTemplate;
+    private final Logger logger;
 
     public AbilitiesServiceImpl(RedisTemplate<String, String> redisTemplate) {
         this.redisTemplate = redisTemplate;
+        this.logger = Logger.getLogger(AbilitiesServiceImpl.class.getName());
     }
 
     @PostConstruct
@@ -32,9 +35,9 @@ public class AbilitiesServiceImpl implements AbilitiesService {
             while ((line = br.readLine()) != null) {
                 redisTemplate.opsForZSet().add(ABILITIES_SET_NAME, line, 0);
             }
-
         } catch (IOException e) {
-            //TODO logear error y lanzar excepción
+            logger.log(java.util.logging.Level.SEVERE, "Error reading abilities file.");
+            throw new RuntimeException("Error reading abilities file.");
         }
     }
 

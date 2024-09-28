@@ -16,7 +16,6 @@ import java.util.List;
 @RequestMapping(
         path = "/api/jobPosts"
 )
-@CrossOrigin(origins = "http://localhost:3000")
 public class JobPostsController {
     private final JobPostService jobPostService;
 
@@ -55,7 +54,7 @@ public class JobPostsController {
     }
 
     @GetMapping("/me")
-    ResponseEntity<List<JobPost>> getMyJobPosts() {
+    ResponseEntity<List<UserJobPost>> getMyJobPosts() {
         return ResponseEntity.ok(jobPostService.getMyJobPosts());
     }
 

@@ -56,20 +56,22 @@ public class JobPostServiceImpl implements JobPostService {
 
         var jobPosts = jobPostRepository.findAll();
 
-        var userJobPosts = jobPosts.stream()
-                .map(jobPost -> mapper.map(jobPost, UserJobPost.class))
-                .collect(Collectors.toList());
+        var userJobPosts = mapToUserJobPosts(jobPosts);
 
-        userJobPosts.forEach(userJobPost -> userJobPost.setUserAppliedIfApplied(currentUser));
+        userJobPosts.forEach(userJobPost -> userJobPost.calculateUserProperties(currentUser));
 
         return userJobPosts;
     }
 
     @Override
-    public List<JobPost> getMyJobPosts() {
+    public List<UserJobPost> getMyJobPosts() {
         var currentUser = userService.getCurrentUser();
 
-        return currentUser.getJobsApplied();
+        var userJobPosts = mapToUserJobPosts(currentUser.getJobsApplied());
+
+        userJobPosts.forEach(userJobPost -> userJobPost.calculateMatchedAbilities(currentUser.getAbilities()));
+
+        return userJobPosts;
     }
 
     @Override
@@ -142,6 +144,12 @@ public class JobPostServiceImpl implements JobPostService {
         });
 
         jobPostRepository.deleteById(id);
+    }
+
+    private List<UserJobPost> mapToUserJobPosts(List<JobPost> jobPosts) {
+        return jobPosts.stream()
+                .map(jobPost -> mapper.map(jobPost, UserJobPost.class))
+                .collect(Collectors.toList());
     }
 
     private JobPost findJobPostById(String id) {

@@ -14,10 +14,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 @Getter
 @Setter
@@ -64,6 +61,8 @@ public class User implements UserDetails {
     private boolean validatedDocumentIdentifier;
 
     private boolean pendingApprove;
+
+    private Set<String> abilities;
 
     private List<JobPost> jobsApplied = new ArrayList<>();
 

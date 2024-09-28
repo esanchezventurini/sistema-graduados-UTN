@@ -10,8 +10,6 @@ import java.util.List;
 @RequestMapping(
         path = "/api/abilities"
 )
-//TODO: sacar hardcodeado de la URL
-@CrossOrigin(origins = "http://localhost:3000")
 public class AbilitiesController {
     private final AbilitiesService abilitiesService;
 

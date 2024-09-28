@@ -12,6 +12,7 @@ import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -41,4 +42,5 @@ public class UpdateUserDTO {
     private List<WorkHistory> workHistories;
     private String urlUserLinkedIn;
     private Boolean pendingApprove;
+    private Set<String> abilities;
 }

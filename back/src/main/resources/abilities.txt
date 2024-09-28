@@ -1,7 +1,5 @@
 Java
 Javascript
-Hongo
-Hongoporhongo
 Java Nuevo
 Java 89
 Java 92

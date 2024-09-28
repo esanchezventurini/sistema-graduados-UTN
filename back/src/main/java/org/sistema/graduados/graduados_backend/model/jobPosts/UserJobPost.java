@@ -7,7 +7,9 @@ import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.annotation.Id;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class UserJobPost {
     @Id
@@ -63,8 +65,26 @@ public class UserJobPost {
     @Setter
     private boolean userApplied;
 
-    public void setUserAppliedIfApplied(User user){
-        if(user.getJobsApplied().stream().anyMatch(x -> x.getId().equals(this.id))){
+    @Getter
+    @Setter
+    private Set<String> matchedAbilities;
+
+    @Getter
+    @Setter
+    private double matchedAbilitiesPercentage;
+
+    public void calculateUserProperties(User user) {
+        this.setUserAppliedIfApplied(user.getJobsApplied());
+        this.calculateMatchedAbilities(user.getAbilities());
+    }
+
+    public void calculateMatchedAbilities(Set<String> userAbilities) {
+        this.matchedAbilities = this.abilities.stream().filter(x -> userAbilities.contains(x)).collect(Collectors.toSet());
+        this.matchedAbilitiesPercentage = (double) this.matchedAbilities.size() / this.abilities.size();
+    }
+
+    private void setUserAppliedIfApplied(List<JobPost> jobsApplied){
+        if(jobsApplied.stream().anyMatch(x -> x.getId().equals(this.id))) {
             this.userApplied = true;
         }
     }
