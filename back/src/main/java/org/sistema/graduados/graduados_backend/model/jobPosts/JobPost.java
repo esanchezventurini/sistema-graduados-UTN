@@ -34,7 +34,7 @@ public class JobPost {
     private String location;
 
     @Getter
-    private boolean remote;
+    private Modality modality;
 
     @Getter
     private Salary salary;

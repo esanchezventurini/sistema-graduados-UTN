@@ -1,0 +1,51 @@
+package org.sistema.graduados.graduados_backend.service;
+
+import jakarta.annotation.PostConstruct;
+import org.sistema.graduados.graduados_backend.service.interfaces.AbilitiesService;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.stereotype.Service;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@Service
+public class AbilitiesServiceImpl implements AbilitiesService {
+    String ABILITIES_SET_NAME = System.getenv("ABILITIES_REDIS_SET_NAME");
+    int limit = Integer.parseInt(System.getenv("ABILITIES_REDIS_SEARCH_LIMIT"));
+
+    private final RedisTemplate<String, String> redisTemplate;
+
+    public AbilitiesServiceImpl(RedisTemplate<String, String> redisTemplate) {
+        this.redisTemplate = redisTemplate;
+    }
+
+    @PostConstruct
+    public void uploadRedisAbilities() {
+        String filePath = System.getenv("ABILITIES_FILE_PATH");
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+
+            while ((line = br.readLine()) != null) {
+                redisTemplate.opsForZSet().add(ABILITIES_SET_NAME, line, 0);
+            }
+
+        } catch (IOException e) {
+            //TODO logear error y lanzar excepción
+        }
+    }
+    
+    public List<String> search(String prefix) {
+        Set<String> abilities = redisTemplate.opsForZSet().range(ABILITIES_SET_NAME, 0, -1);
+
+        assert abilities != null;
+
+        return abilities.stream()
+                .filter(ability -> ability.toLowerCase().startsWith(prefix.toLowerCase()))
+                .limit(limit)
+                .collect(Collectors.toList());
+    }
+}

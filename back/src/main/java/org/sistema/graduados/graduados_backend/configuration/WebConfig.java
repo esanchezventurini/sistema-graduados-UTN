@@ -18,8 +18,6 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/api/posts/pending")
                 .addPathPatterns("/api/posts/{postId}/approve")
                 .addPathPatterns("/api/posts/{postId}/reject")
-                .addPathPatterns("/api/jobPosts")
-                .excludePathPatterns("/api/jobPosts/me")
                 .addPathPatterns("/api/admin/**");
     }
 }
