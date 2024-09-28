@@ -1,0 +1,50 @@
+package org.sistema.graduados.graduados_backend.dto.jobPosts;
+
+import jakarta.validation.constraints.Email;
+import lombok.Getter;
+import org.sistema.graduados.graduados_backend.model.jobPosts.Modality;
+import org.sistema.graduados.graduados_backend.model.jobPosts.Salary;
+
+import java.util.Date;
+import java.util.Set;
+
+@Getter
+public class JobPostDTO {
+    private String title;
+    private String description;
+    private String companyLogo;
+    private String company;
+    private String location;
+    private Modality modality;
+    private Salary salary;
+    private Date finishDate;
+    private Set<String> abilities;
+
+    @Email
+    private String contact;
+
+    public JobPostDTO() {
+    }
+
+    public JobPostDTO(String title,
+                      String description,
+                      String companyLogo,
+                      String company,
+                      String location,
+                      Modality modality,
+                      Salary salary,
+                      Date finishDate,
+                      Set<String> abilities,
+                      String contact) {
+        this.title = title;
+        this.description = description;
+        this.companyLogo = companyLogo;
+        this.company = company;
+        this.location = location;
+        this.modality = modality;
+        this.salary = salary;
+        this.finishDate = finishDate;
+        this.abilities = abilities;
+        this.contact = contact;
+    }
+}
