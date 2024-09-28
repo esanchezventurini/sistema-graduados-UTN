@@ -59,7 +59,7 @@ public class JobPostsController {
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<JobPost> getJobPost(@PathVariable String id) {
+    ResponseEntity<UserJobPost> getJobPost(@PathVariable String id) {
         return ResponseEntity.ok(jobPostService.getJobPost(id));
     }
 

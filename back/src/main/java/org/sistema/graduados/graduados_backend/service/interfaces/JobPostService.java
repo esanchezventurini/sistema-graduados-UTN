@@ -12,7 +12,7 @@ public interface JobPostService {
     void finishJobPost(String id);
     List<UserJobPost> getJobPosts();
     List<UserJobPost> getMyJobPosts();
-    JobPost getJobPost(String id);
+    UserJobPost getJobPost(String id);
     void updateJobPostsState();
     void applyToJob(String jobPostId, JobApplication jobApplicationDTO);
     void cancelApplication(String jobPostId);

@@ -75,8 +75,11 @@ public class JobPostServiceImpl implements JobPostService {
     }
 
     @Override
-    public JobPost getJobPost(String id) {
-        return findJobPostById(id);
+    public UserJobPost getJobPost(String id) {
+        var jobPost = findJobPostById(id);
+        var mappedJobPost = mapper.map(jobPost, UserJobPost.class);
+        mappedJobPost.calculateUserProperties(userService.getCurrentUser());
+        return mappedJobPost;
     }
 
     @Override
