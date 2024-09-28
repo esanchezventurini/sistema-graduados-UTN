@@ -11,18 +11,20 @@ import useLogout from '../../hooks/useLogout'
 import { AppRoutes } from '../../helpers/routes'
 import CustomIconButton from '../../components/IconButton'
 import ClearIcon from '@mui/icons-material/Clear'
+import useIsAuthenticated from 'react-auth-kit/hooks/useIsAuthenticated'
 
 const ValidateCredential = () => {
     const params = useParams<{ token: string }>()
     const [token, setToken] = useState<string>(params?.token ?? '')
     const [isValid, setIsValid] = useState<boolean>()
     const [loading, setLoading] = useState<boolean>(false)
+    const isAuthenticated = useIsAuthenticated()
     const logout = useLogout()
     const navigate = useNavigate()
 
     useEffect(() => {
-        logout()
-    }, [logout])
+        if (isAuthenticated) logout()
+    }, [logout, isAuthenticated])
 
     const submitToken = () => {
         if (token.trim() === '') return
@@ -81,7 +83,7 @@ const ValidateCredential = () => {
                         icon={<ClearIcon />}
                         onClick={() => navigate(AppRoutes.login)}
                         title="Volver"
-                    ></CustomIconButton>
+                    />
                 </div>
             </CustomPaper>
         </div>

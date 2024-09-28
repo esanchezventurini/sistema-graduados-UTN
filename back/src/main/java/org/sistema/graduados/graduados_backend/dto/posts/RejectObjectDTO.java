@@ -1,20 +1,14 @@
 package org.sistema.graduados.graduados_backend.dto.posts;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Setter
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
 public class RejectObjectDTO {
     private String rejectionReason;
-
-    public RejectObjectDTO() {
-    }
-
-    public RejectObjectDTO(String rejectionReason) {
-        this.rejectionReason = rejectionReason;
-    }
-
-    public String getRejectionReason() {
-        return rejectionReason;
-    }
-
-    public void setRejectionReason(String rejectionReason) {
-        this.rejectionReason = rejectionReason;
-    }
 }

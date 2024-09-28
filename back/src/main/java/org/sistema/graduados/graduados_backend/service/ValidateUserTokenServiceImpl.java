@@ -1,17 +1,18 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import lombok.AllArgsConstructor;
+import org.sistema.graduados.graduados_backend.exception.Token.TokenInvalidOrExpiredException;
+import org.sistema.graduados.graduados_backend.exception.Token.TokenNoFoundException;
+import org.sistema.graduados.graduados_backend.exception.User.UserNotFoundException;
 import org.sistema.graduados.graduados_backend.model.Tokens.ValidateUserToken;
 import org.sistema.graduados.graduados_backend.repository.interfaces.CreateUserTokenRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.ValidateUserTokenService;
-import org.springframework.security.authentication.CredentialsExpiredException;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @AllArgsConstructor
@@ -27,7 +28,7 @@ public class ValidateUserTokenServiceImpl implements ValidateUserTokenService {
         var user = userRepository.findByEmail(email);
 
         if (user.isEmpty()) {
-            return;
+            throw new UserNotFoundException("User not found");
         }
         String token = generateRandomCode(); // Solve duplicated code smell
         ValidateUserToken validateToken = new ValidateUserToken();
@@ -73,12 +74,12 @@ public class ValidateUserTokenServiceImpl implements ValidateUserTokenService {
     @Override
     public ValidateUserToken resendMailIfTokenExpired(Optional<ValidateUserToken> resetToken) {
         if(resetToken.isEmpty()){
-            throw new NoSuchElementException("Token not found");
+            throw new TokenNoFoundException("Token not found");
         }
 
         if(!resetToken.get().getExpiryDate().isAfter(LocalDateTime.now())) {
             createUserValidationToken(resetToken.get().getEmail());
-            throw new CredentialsExpiredException("Token expired");
+            throw new TokenInvalidOrExpiredException("Token expired");
         }
 
         return resetToken.get();

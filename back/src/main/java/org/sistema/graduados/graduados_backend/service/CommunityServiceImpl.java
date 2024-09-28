@@ -3,12 +3,12 @@ package org.sistema.graduados.graduados_backend.service;
 import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.communities.CommunityDTO;
 import org.sistema.graduados.graduados_backend.dto.communities.CommunityResponseDTO;
+import org.sistema.graduados.graduados_backend.exception.Community.*;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.communities.Community;
 import org.sistema.graduados.graduados_backend.repository.interfaces.CommunityRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.CommunityService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -62,7 +62,9 @@ public class CommunityServiceImpl implements CommunityService {
 
     @Override
     public Community getCommunityById(String communityId) {
-        return communityRepository.findById(communityId).orElseThrow();
+        return communityRepository.findById(communityId).orElseThrow(()->
+                new CommunityNotFoundException("Community with id "+ communityId +" not found")
+        );
     }
 
     @Override
@@ -136,7 +138,7 @@ public class CommunityServiceImpl implements CommunityService {
         var currentUser = userService.getCurrentUser();
 
         if(community.isMember(currentUser.getId())) {
-            throw new AccessDeniedException("The user is already a member of the community");
+            throw new UserAlreadyCommunityMemberException("The user is already a member of the community");
         }
 
         community.addPendingMember(currentUser);
@@ -202,13 +204,13 @@ public class CommunityServiceImpl implements CommunityService {
     @Override
     public void validateUserIsCommunityMember(Community community, User user) {
         if(!community.isMember(user.getId())) {
-            throw new AccessDeniedException("The user is not a member of the community");
+            throw new NotACommunityMemberException("The user is not a member of the community");
         }
     }
 
     private void validateUserIsCommunityAdmin(Community community, User user) {
         if(!community.isAdmin(user.getId())) {
-            throw new AccessDeniedException("The user is not an admin of the community");
+            throw new NotACommunityAdminException("The user is not an admin of the community");
         }
     }
 
@@ -216,7 +218,7 @@ public class CommunityServiceImpl implements CommunityService {
         var currentUser = userService.getCurrentUser();
 
         if(!community.isFounder(currentUser.getId())) {
-            throw new AccessDeniedException("The user is not the founder of the community");
+            throw new NotTheCommunityFounderException("The user is not the founder of the community");
         }
     }
 

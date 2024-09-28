@@ -89,5 +89,7 @@ export const ApiRoutes = {
     },
     utilities: {
         validateCredential: '/validators/graduate/validateCredential/:token',
+        createNewConfig: '/api/appConfig',
+        getAppConfig: '/api/appConfig',
     },
 }

@@ -10,20 +10,34 @@ import CustomCheckbox from '../../components/Checkbox'
 import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
 import CustomDropdown from '../../components/Dropdown'
 import dayjs from 'dayjs'
+import { AppConfig } from '../../models/shared'
 
 interface Props {
     handleClose: () => void
     id?: string
     dateRef: string
+    config?: AppConfig
 }
-const EducationForm = ({ handleClose, id, dateRef }: Props) => {
+const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
     const index = parseInt(id as string) - 1
     const { educationalInfo, saveInfo } = useContext(RegisterContext)
     const [present, setPresent] = useState<boolean>(
         id ? educationalInfo[index].endingDate === '' : false,
     )
     const [info, setInfo] = useState<TEducationalInfo>(
-        id ? educationalInfo[index] : DEFAULT_EDUCATIONAL_INFO,
+        id
+            ? educationalInfo[index]
+            : config
+              ? {
+                    id: '',
+                    degree: 'Universitario',
+                    school: config.university,
+                    carrer: '',
+                    startDate: '',
+                    endingDate: '',
+                    country: 'Argentina',
+                }
+              : DEFAULT_EDUCATIONAL_INFO,
     )
 
     const handleOnChange = (name: string, value: string) => {
@@ -56,6 +70,7 @@ const EducationForm = ({ handleClose, id, dateRef }: Props) => {
                     value={info.degree ?? ''}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                     data={['Secundario', 'Universitario', 'Posgrado', 'Curso', 'Exámen', 'Otro']}
+                    disabled={Boolean(config)}
                 />
                 <CustomInput
                     type="text"
@@ -63,15 +78,28 @@ const EducationForm = ({ handleClose, id, dateRef }: Props) => {
                     name="school"
                     value={info.school}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    disabled={Boolean(config)}
                 />
-                <CustomInput
-                    type="text"
-                    label="Carrera"
-                    name="carrer"
-                    value={info.carrer}
-                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
-                />
-                <div className="grid grid-cols-[auto_120px] gap-4">
+                {config ? (
+                    <CustomDropdown
+                        label="Carrera"
+                        name="carrer"
+                        value={info.carrer ?? ''}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
+                        data={config.careers}
+                    />
+                ) : (
+                    <CustomInput
+                        type="text"
+                        label="Carrera"
+                        name="carrer"
+                        value={info.carrer}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                    />
+                )}
+                <div
+                    className={`${config ? 'flex flex-col' : 'grid grid-cols-[auto_120px]'} gap-4`}
+                >
                     <div className="grid grid-cols-2 gap-4">
                         <CustomDatePicker
                             label="Fecha de Inicio"
@@ -89,14 +117,16 @@ const EducationForm = ({ handleClose, id, dateRef }: Props) => {
                             disableManualInput
                         />
                     </div>
-                    <div className="flex justify-between items-center text-[#777777]">
-                        Actualidad
-                        <CustomCheckbox
-                            checked={present}
-                            className="text-[#666666]"
-                            onChange={(e) => handlePresentCheckbox(e.target.checked)}
-                        />
-                    </div>
+                    {!config && (
+                        <div className="flex justify-between items-center text-[#777777]">
+                            Actualidad
+                            <CustomCheckbox
+                                checked={present}
+                                className="text-[#666666]"
+                                onChange={(e) => handlePresentCheckbox(e.target.checked)}
+                            />
+                        </div>
+                    )}
                 </div>
                 <CustomDropdown
                     label="País"
@@ -104,6 +134,7 @@ const EducationForm = ({ handleClose, id, dateRef }: Props) => {
                     data={Object.keys(Country)}
                     value={info.country ?? ''}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
+                    disabled={Boolean(config)}
                 />
             </div>
             <div className="grid grid-cols-2 gap-4">

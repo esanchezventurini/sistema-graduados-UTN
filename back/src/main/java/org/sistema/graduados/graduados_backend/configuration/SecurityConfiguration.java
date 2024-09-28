@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.configuration;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -19,6 +20,9 @@ import java.util.List;
 @EnableWebSecurity
 public class SecurityConfiguration {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Value("${front.app.uri}")
+    private String frontAppUri;
 
     public SecurityConfiguration(
             JwtAuthenticationFilter jwtAuthenticationFilter
@@ -43,6 +47,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/v3/api-docs/**").permitAll()
                         .requestMatchers("api/chat/**").permitAll()
                         .requestMatchers("/chat").permitAll()
+                        .requestMatchers("/api/appConfig/**").permitAll()
                         .requestMatchers("/validators/graduate/**").permitAll()
                         .requestMatchers("/ws/**").permitAll()
                         .anyRequest().authenticated())
@@ -56,7 +61,7 @@ public class SecurityConfiguration {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.applyPermitDefaultValues();
-        configuration.setAllowedOrigins(List.of("http://localhost:3000"));
+        configuration.setAllowedOrigins(List.of(frontAppUri));
         configuration.setAllowCredentials(true);
         configuration.addAllowedMethod("*");
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

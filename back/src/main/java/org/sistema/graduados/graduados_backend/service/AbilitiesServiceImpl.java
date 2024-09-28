@@ -37,7 +37,7 @@ public class AbilitiesServiceImpl implements AbilitiesService {
             //TODO logear error y lanzar excepción
         }
     }
-    
+
     public List<String> search(String prefix) {
         Set<String> abilities = redisTemplate.opsForZSet().range(ABILITIES_SET_NAME, 0, -1);
 
