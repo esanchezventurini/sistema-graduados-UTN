@@ -124,7 +124,9 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public void sendUserValidationEmail(String to, String fullName, String token) {
         try {
-            String redirectUrl = frontAppUri + "/activateUser/" + token;
+            //String redirectUrl = frontAppUri + "/validateMailUser/" + token;
+            String redirectUrl = frontAppUri;
+
 
             var valuesToReplace = List.of(
                     Map.of("fullName", fullName),
@@ -142,6 +144,28 @@ public class EmailServiceImpl implements EmailService {
             logger.log(java.util.logging.Level.SEVERE, "Error sending user creation email: " + ex.getMessage());
         }
     }
+
+    @Override
+    public void sendUserValidationDocumentEmail(String to, String fullName,String id) {
+        try {
+            String redirectUrl = frontAppUri + "/validateDocument/" + id ;
+
+            var valuesToReplace = List.of(
+                    Map.of("fullName", fullName),
+                    Map.of("redirectUrl", redirectUrl),
+                    Map.of("email", to)
+            );
+
+            var htmlContent = createHtmlContent("templates/ValidateDocumentUser.html", valuesToReplace);
+
+            var message = setMessageHelper(to, "Sistema de Graduados - Activar Usuario", htmlContent);
+
+            mailSender.send(message);
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending user creation email: " + ex.getMessage());
+        }
+    }
+
 
     public void sendChangesOnEvent(String email, String fullName, EditPostDTO eventNew, Event eventPre) {
         try {

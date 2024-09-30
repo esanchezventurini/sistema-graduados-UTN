@@ -56,9 +56,9 @@ public class AuthController {
     public ResponseEntity<UserResponseDTO> registerUser(@RequestBody @Valid RegisterUserDTO user) {
         log.info("Request to register a new user");
         UserResponseDTO userResponse = userService.createUser(user);
-        if (!userResponse.getPendingApprove()) {
+        //if (!userResponse.getPendingApprove()) {
             tokenService.createUserValidationToken(userResponse.getEmail());
-        }
+        //}
         log.info("User registered successfully");
         return ResponseEntity.ok(userResponse);
     }

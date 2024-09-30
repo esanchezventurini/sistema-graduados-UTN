@@ -267,6 +267,8 @@ public class UserServiceImpl implements UserService {
         user.setValidatedMail(true);
 
         var userCreated = userRepository.save(user);
+        emailService.sendUserValidationDocumentEmail(user.getEmail(), user.getFullName(),user.getId().toString());
+
         return mapper.map(userCreated, UserResponseDTO.class);
     }
 

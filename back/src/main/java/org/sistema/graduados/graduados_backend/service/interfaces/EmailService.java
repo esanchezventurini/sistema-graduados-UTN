@@ -8,6 +8,7 @@ public interface EmailService {
     void sendPostApprovedEmail(String to, String fullName, String postTitle, String postId);
     void sendPostRejectedEmail(String to, String fullName, String postTitle, String rejectionReason);
     void sendUserValidationEmail(String to, String fullName, String token);
+    void sendUserValidationDocumentEmail(String to, String fullName,String id);
     void sendChangesOnEvent(String email, String fullName, EditPostDTO eventNew, Event eventPrev);
     void sendUserRejectedEmail(String to, String fullName, String rejectionReason);
 }

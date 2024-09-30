@@ -30,7 +30,7 @@ public class ValidateUserTokenServiceImpl implements ValidateUserTokenService {
         if (user.isEmpty()) {
             throw new UserNotFoundException("User not found");
         }
-        String token = generateRandomCode(); // Solve duplicated code smell
+        String token = generateRandomCode();
         ValidateUserToken validateToken = new ValidateUserToken();
         validateToken.setEmail(email);
         validateToken.setToken(token);
