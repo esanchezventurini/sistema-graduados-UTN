@@ -114,7 +114,7 @@ const CredentialPage = () => {
                                             {userCredential.token}
                                         </span>
                                         <span className="text-sm">
-                                            {`Esta credencial puede ser validada ingresando a ${process.env.REACT_APP_BASE_URL}${AppRoutes.validateCredential} y completando el código de validación, o bien escaneando el código QR, que ya tiene al código precargado.`}
+                                            {`Esta credencial puede ser validada ingresando a ${process.env.REACT_APP_BASE_URL}${AppRoutes.validateCredential} y completando el código de validación, o bien escaneando el QR, que ya tiene al código precargado.`}
                                         </span>
                                     </div>
                                 </div>

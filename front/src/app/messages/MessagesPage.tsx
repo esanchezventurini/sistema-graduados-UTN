@@ -21,6 +21,7 @@ import { StompSessionProvider } from 'react-stomp-hooks'
 import ChatIcon from '@mui/icons-material/Chat'
 import CustomModal from '../../containers/Modal'
 import SearchGraduatesModal from '../../components/Modal/SearchGraduatesModal'
+import NoResults from '../../containers/NoResults'
 
 const MessagesPage = () => {
     const [currentUser, setCurrentUser] = useState<UserDTO>()
@@ -163,13 +164,21 @@ const MessagesPage = () => {
                                     ))}
                                 </div>
                             </div>
-                            {currentUser && selectedChat && (
-                                <Chat
-                                    thisUserId={currentUser.id}
-                                    recipient={selectedChat.recipient}
-                                    updatePage={() => setMutate((prev) => !prev)}
-                                />
-                            )}
+                            {currentUser &&
+                                (selectedChat ? (
+                                    <Chat
+                                        thisUserId={currentUser.id}
+                                        recipient={selectedChat.recipient}
+                                        updatePage={() => setMutate((prev) => !prev)}
+                                    />
+                                ) : (
+                                    <div className="w-fit h-fit px-10 py-5">
+                                        <NoResults
+                                            title="No tienes conversaciones aún"
+                                            subtitle="Puedes pulsar el botón para comenzar a chatear con cualquier graduado"
+                                        />
+                                    </div>
+                                ))}
                         </CustomPaper>
                     )}
                     <CustomModal

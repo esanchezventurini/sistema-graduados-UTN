@@ -11,6 +11,7 @@ import { Tab } from '../../components/Sidebar'
 import { Navigate } from 'react-router-dom'
 import { isAdmin } from '../../helpers/utils'
 import { AppRoutes } from '../../helpers/routes'
+import NoResults from '../../containers/NoResults'
 
 const tabs: Tab[] = [
     {
@@ -21,7 +22,7 @@ const tabs: Tab[] = [
 ]
 
 const HomePage = () => {
-    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [posts, setPosts] = useState<PostDTO[]>()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
 
@@ -47,17 +48,27 @@ const HomePage = () => {
                             secondary
                         />
                     ))}
-                    {posts.map((post) => (
-                        <CustomPaper
-                            id={post.id}
-                            key={post.id}
-                        >
-                            <Post
-                                info={post}
-                                setMutate={setMutate}
-                            />
-                        </CustomPaper>
-                    ))}
+                    {posts &&
+                        (posts.length > 0 ? (
+                            posts.map((post) => (
+                                <CustomPaper
+                                    id={post.id}
+                                    key={post.id}
+                                >
+                                    <Post
+                                        info={post}
+                                        setMutate={setMutate}
+                                    />
+                                </CustomPaper>
+                            ))
+                        ) : (
+                            <CustomPaper>
+                                <NoResults
+                                    title="No se encontraron publicaciones"
+                                    subtitle="¡Sé el primero en crear una!"
+                                />
+                            </CustomPaper>
+                        ))}
                     <CustomModal
                         isOpen={isNewPostOpen}
                         handleClose={() => setIsNewPostOpen(false)}

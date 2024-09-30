@@ -6,6 +6,7 @@ import { UserDTO } from '../../models/users'
 import UserService from '../../services/UserService'
 import { isCurrentUser } from '../../helpers/utils'
 import CustomInput from '../TextInput'
+import NoResults from '../../containers/NoResults'
 
 interface Props {
     text: string
@@ -57,28 +58,32 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
                     />
                     <div className="flex flex-col max-h-[60vh] overflow-y-auto px-5">
                         {filter !== '' &&
-                            filteredGraduates.map((user) => (
-                                <div
-                                    key={user.id}
-                                    className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full cursor-pointer"
-                                    onClick={() => {
-                                        handleSelectGraduate(user)
-                                        handleClose()
-                                    }}
-                                >
-                                    <div className="flex gap-4 items-center">
-                                        <div>
-                                            <AvatarEditor
-                                                image={user.picture}
-                                                height={40}
-                                                width={40}
-                                                border={0}
-                                                className="z-1 rounded-full pointer-events-none"
-                                            />
+                            (filteredGraduates.length > 0 ? (
+                                filteredGraduates.map((user) => (
+                                    <div
+                                        key={user.id}
+                                        className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full cursor-pointer"
+                                        onClick={() => {
+                                            handleSelectGraduate(user)
+                                            handleClose()
+                                        }}
+                                    >
+                                        <div className="flex gap-4 items-center">
+                                            <div>
+                                                <AvatarEditor
+                                                    image={user.picture}
+                                                    height={40}
+                                                    width={40}
+                                                    border={0}
+                                                    className="z-1 rounded-full pointer-events-none"
+                                                />
+                                            </div>
+                                            <span>{user.firstName + ' ' + user.lastName}</span>
                                         </div>
-                                        <span>{user.firstName + ' ' + user.lastName}</span>
                                     </div>
-                                </div>
+                                ))
+                            ) : (
+                                <NoResults />
                             ))}
                     </div>
                 </div>
