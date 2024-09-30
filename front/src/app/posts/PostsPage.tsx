@@ -18,11 +18,12 @@ import { useSnackbar } from 'notistack'
 import CustomTabs, { CustomTab } from '../../containers/Tabs'
 import { dateFormatter } from '../../helpers/utils'
 import { Tooltip } from '@mui/material'
+import NoResults from '../../containers/NoResults'
 
 const PostsPage = () => {
-    const [pendingPosts, setPendingPosts] = useState<PostDTO[]>([])
-    const [publishedPosts, setPublishedPosts] = useState<PostDTO[]>([])
-    const [rejectedPosts, setRejectedPosts] = useState<PostDTO[]>([])
+    const [pendingPosts, setPendingPosts] = useState<PostDTO[]>()
+    const [publishedPosts, setPublishedPosts] = useState<PostDTO[]>()
+    const [rejectedPosts, setRejectedPosts] = useState<PostDTO[]>()
     const [isPostOpen, setIsPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
     const [selectedTab, setSelectedTab] = useState<string>('Pendientes')
@@ -175,12 +176,19 @@ const PostsPage = () => {
                     Pendientes
                 </div>
             ),
-            content: (
-                <CustomTable
-                    data={pendingPosts}
-                    columns={columns}
-                />
-            ),
+            content:
+                pendingPosts &&
+                (pendingPosts.length > 0 ? (
+                    <CustomTable
+                        data={pendingPosts}
+                        columns={columns}
+                    />
+                ) : (
+                    <NoResults
+                        title="No hay publicaciones pendientes de aprobación"
+                        subtitle="Aquí aparecerán las publicaciones de los graduados luego de ser creadas"
+                    />
+                )),
         },
         {
             value: 'Aprobadas',
@@ -190,12 +198,19 @@ const PostsPage = () => {
                     Aprobadas
                 </div>
             ),
-            content: (
-                <CustomTable
-                    data={publishedPosts}
-                    columns={columns}
-                />
-            ),
+            content:
+                publishedPosts &&
+                (publishedPosts.length > 0 ? (
+                    <CustomTable
+                        data={publishedPosts}
+                        columns={columns}
+                    />
+                ) : (
+                    <NoResults
+                        title="No hay publicaciones aprobadas"
+                        subtitle="Aquí aparecerán las publicaciones de los graduados ya visibles"
+                    />
+                )),
         },
         {
             value: 'Rechazadas',
@@ -205,12 +220,19 @@ const PostsPage = () => {
                     Rechazadas
                 </div>
             ),
-            content: (
-                <CustomTable
-                    data={rejectedPosts}
-                    columns={columns}
-                />
-            ),
+            content:
+                rejectedPosts &&
+                (rejectedPosts.length > 0 ? (
+                    <CustomTable
+                        data={rejectedPosts}
+                        columns={columns}
+                    />
+                ) : (
+                    <NoResults
+                        title="No hay publicaciones rechazadas"
+                        subtitle="Aquí aparecerán las publicaciones que hayan sido descartadas y sus motivos"
+                    />
+                )),
         },
     ]
 

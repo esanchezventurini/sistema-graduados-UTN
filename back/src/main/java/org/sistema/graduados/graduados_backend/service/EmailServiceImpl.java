@@ -2,18 +2,25 @@ package org.sistema.graduados.graduados_backend.service;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.internet.MimePart;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.InputStreamSource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StreamUtils;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
@@ -85,6 +92,58 @@ public class EmailServiceImpl implements EmailService {
             mailSender.send(message);
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending post rejection email: " + ex.getMessage());
+        }
+    }
+
+
+    @Override
+    public void sendJobPostAppliedEmail(String to, MultipartFile resume, String fullName, String jobTitle) {
+        try {
+            List<Map<String, String>> valuesToReplace = new ArrayList<>();
+            valuesToReplace.add(Map.of("fullName", fullName));
+            valuesToReplace.add(Map.of("jobTitle", jobTitle));
+
+            MimeMessage message = mailSender.createMimeMessage();
+
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+            if (resume != null) {
+                InputStream resumeInputStream = resume.getInputStream();
+                InputStreamSource attachmentSource = new ByteArrayResource(resumeInputStream.readAllBytes());
+
+                valuesToReplace.add(Map.of("resumeMessage", " Se adjunta en este e-mail el CV del postulante."));
+
+                helper.addAttachment(fullName + " - CV.pdf", attachmentSource, "application/pdf");
+            }
+
+            var htmlContent = createHtmlContent("templates/JobApplication.html", valuesToReplace);
+
+            helper.setTo(to);
+            helper.setSubject("Sistema de Graduados - Aplicación de trabajo");
+            helper.setText(htmlContent, true);
+
+            mailSender.send(message);
+
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending job application email: " + ex.getMessage());
+        }
+    }
+
+    @Override
+    public void sendJobPostApplicationCanceledEmail(String to, String fullName, String jobTitle) {
+        try {
+            var valuesToReplace = List.of(
+                    Map.of("fullName", fullName),
+                    Map.of("jobTitle", jobTitle)
+            );
+
+            var htmlContent = createHtmlContent("templates/CancelJobApply.html", valuesToReplace);
+
+            var message = setMessageHelper(to, "Sistema de Graduados - Cancelación aplicación de trabajo", htmlContent);
+
+            mailSender.send(message);
+        } catch (Exception ex) {
+            logger.log(java.util.logging.Level.SEVERE, "Error sending job application cancellation email: " + ex.getMessage());
         }
     }
 

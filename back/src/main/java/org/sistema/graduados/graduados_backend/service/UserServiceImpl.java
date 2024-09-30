@@ -151,6 +151,7 @@ public class UserServiceImpl implements UserService {
         user.setLivesAbroad(newInfo.getLivesAbroad());
         user.setWorkHistories(newInfo.getWorkHistories());
         user.setEducationalHistories(newInfo.getEducationalHistories());
+        user.setAbilities(newInfo.getAbilities());
         if (newInfo.getPendingApprove() != null) user.setPendingApprove(newInfo.getPendingApprove());
         user.setValidatedMail(!user.getPendingApprove());
         user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
@@ -315,5 +316,10 @@ public class UserServiceImpl implements UserService {
 
         return credentialResponseDTO;
 
+    }
+
+    @Override
+    public void updateUser(User user) {
+        userRepository.save(user);
     }
 }

@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.bson.types.ObjectId;
 import org.sistema.graduados.graduados_backend.model.Country;
+import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.security.core.GrantedAuthority;
@@ -13,10 +14,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 @Getter
 @Setter
@@ -64,6 +62,9 @@ public class User implements UserDetails {
 
     private boolean pendingApprove;
 
+    private Set<String> abilities;
+
+    private List<JobPost> jobsApplied = new ArrayList<>();
 
     public User(String firstName, String lastName, String email, String password, boolean admin) {
         this.firstName = firstName;
@@ -177,4 +178,15 @@ public class User implements UserDetails {
         return firstName + " " + lastName;
     }
 
+    public void addJobsApplied(JobPost jobPost) {
+        this.jobsApplied.add(jobPost);
+    }
+
+    public void removeJobApplied(String jobPostId) {
+        this.jobsApplied.removeIf(jobPost -> jobPost.getId().equals(jobPostId));
+    }
+
+    public boolean containsJobApplied(JobPost jobPost) {
+        return this.jobsApplied.stream().anyMatch(jobApplied -> jobApplied.getId().equals(jobPost.getId()));
+    }
 }

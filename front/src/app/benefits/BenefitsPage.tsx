@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react'
 import { Tab } from '../../components/Sidebar'
 import { isAdmin } from '../../helpers/utils'
 import Post from '../home/Post'
+import NoResults from '../../containers/NoResults'
 
 const tabs: Tab[] = [
     {
@@ -19,13 +20,13 @@ const tabs: Tab[] = [
 ]
 
 const BenefitsPage = () => {
-    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [posts, setPosts] = useState<PostDTO[]>()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
 
     useEffect(() => {
         new PostService().getBenefits().then((response) => {
-            setPosts(response.data)
+            setPosts([])
         })
     }, [mutate])
 
@@ -45,21 +46,27 @@ const BenefitsPage = () => {
                     ))}
                 </>
             )}
-            {posts.length > 0 ? (
-                posts.map((post) => (
-                    <CustomPaper
-                        id={post.id}
-                        key={post.id}
-                    >
-                        <Post
-                            info={post}
-                            setMutate={setMutate}
+            {posts &&
+                (posts.length > 0 ? (
+                    posts.map((post) => (
+                        <CustomPaper
+                            id={post.id}
+                            key={post.id}
+                        >
+                            <Post
+                                info={post}
+                                setMutate={setMutate}
+                            />
+                        </CustomPaper>
+                    ))
+                ) : (
+                    <CustomPaper>
+                        <NoResults
+                            title="No se encontraron beneficios"
+                            subtitle="Aquí aparecerán los beneficios y promociones provistos por la universidad"
                         />
                     </CustomPaper>
-                ))
-            ) : (
-                <span>No hay beneficios activos</span>
-            )}
+                ))}
             <CustomModal
                 isOpen={isNewPostOpen}
                 handleClose={() => setIsNewPostOpen(false)}
