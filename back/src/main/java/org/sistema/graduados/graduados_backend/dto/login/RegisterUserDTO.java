@@ -42,8 +42,5 @@ public class RegisterUserDTO {
     private Boolean livesAbroad;
     private List<EducationalHistory> educationalHistories;
     private List<WorkHistory> workHistories;
-    @NotNull
-    private Boolean pendingApprove;
     private String urlUserLinkedIn;
-
 }

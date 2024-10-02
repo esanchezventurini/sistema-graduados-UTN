@@ -40,7 +40,7 @@ class AuthService {
     registerPendingUser = async (info: TRegisterFullInfo) => {
         return fetchApi(`${baseUrl}${ApiRoutes.auth.registerPendingUser}`, {
             method: 'POST',
-            body: JSON.stringify(new RegisterInfoDTO({ ...info, pendingApprove: true })),
+            body: JSON.stringify(info),
         })
     }
 }

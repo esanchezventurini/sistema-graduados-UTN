@@ -20,6 +20,7 @@ public class LoginResponseFactoryImpl implements LoginResponseFactory {
                 authenticatedUser.getPicture(),
                 authenticatedUser.getFullName(),
                 jwtService.getExpirationTime(),
-                authenticatedUser.isValidatedMail());
+                authenticatedUser.isValidatedMail(),
+                !authenticatedUser.getPendingApprove());
     }
 }

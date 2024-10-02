@@ -166,7 +166,6 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
         } as TRegisterFullInfo)
         setPending(false)
 
-        console.log(response)
         if (response.status === 200) {
             enqueueSnackbar('Información actualizada correctamente', {
                 variant: 'success',

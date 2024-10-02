@@ -12,6 +12,13 @@ class UserService {
         })
     }
 
+    getUserUsingToken = async (token: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.me}`, {
+            method: 'GET',
+            headers: { Authorization: `Bearer ${token}` },
+        })
+    }
+
     getAllUsers = async () => {
         return fetchApi(`${baseUrl}${ApiRoutes.users.getAll}`, {
             method: 'GET',

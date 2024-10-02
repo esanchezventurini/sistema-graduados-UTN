@@ -183,9 +183,7 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public void sendUserValidationEmail(String to, String fullName, String token) {
         try {
-            //String redirectUrl = frontAppUri + "/validateMailUser/" + token;
-            String redirectUrl = frontAppUri;
-
+            String redirectUrl = frontAppUri + "/validateMailUser/" + token;
 
             var valuesToReplace = List.of(
                     Map.of("fullName", fullName),
@@ -196,7 +194,7 @@ public class EmailServiceImpl implements EmailService {
 
             var htmlContent = createHtmlContent("templates/ValidateUser.html", valuesToReplace);
 
-            var message = setMessageHelper(to, "Sistema de Graduados - Activar Usuario", htmlContent);
+            var message = setMessageHelper(to, "Sistema de Graduados - Validar Email", htmlContent);
 
             mailSender.send(message);
         } catch (Exception ex) {
@@ -205,9 +203,9 @@ public class EmailServiceImpl implements EmailService {
     }
 
     @Override
-    public void sendUserValidationDocumentEmail(String to, String fullName,String id) {
+    public void sendUserValidationDocumentEmail(String to, String fullName,String token) {
         try {
-            String redirectUrl = frontAppUri + "/validateDocument/" + id ;
+            String redirectUrl = frontAppUri + "/validateDocument/" + token ;
 
             var valuesToReplace = List.of(
                     Map.of("fullName", fullName),
@@ -217,7 +215,7 @@ public class EmailServiceImpl implements EmailService {
 
             var htmlContent = createHtmlContent("templates/ValidateDocumentUser.html", valuesToReplace);
 
-            var message = setMessageHelper(to, "Sistema de Graduados - Activar Usuario", htmlContent);
+            var message = setMessageHelper(to, "Sistema de Graduados - Usuario Activado", htmlContent);
 
             mailSender.send(message);
         } catch (Exception ex) {

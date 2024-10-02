@@ -116,6 +116,7 @@ public class UserServiceImpl implements UserService {
 
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         user.setAdmin(false);
+        user.setPendingApprove(false);
         if(validatedIDRepository.existsByTypeAndNumber(user.getDocumentType(),user.getDocumentValue())){
             user.setValidatedDocumentIdentifier(true);
         }
@@ -139,8 +140,14 @@ public class UserServiceImpl implements UserService {
             throw new UserAlreadyExistsException("There's already an user with that Document Identifier");
         }
 
+        if (user.getDocumentValue().isEmpty()) {
+            Boolean isDocumentValid = validateDocumentIdentifier(DocumentType.valueOf(newInfo.getDocumentType()), newInfo.getDocumentValue());
+            user.setPendingApprove(!isDocumentValid);
+        }
+
         user.setFirstName(newInfo.getFirstName());
         user.setLastName(newInfo.getLastName());
+        user.setValidatedMail((user.getEmail().equals(newInfo.getEmail())));
         user.setEmail(newInfo.getEmail());
         user.setDocumentType(DocumentType.valueOf(newInfo.getDocumentType()));
         user.setDocumentValue(newInfo.getDocumentValue());
@@ -152,8 +159,6 @@ public class UserServiceImpl implements UserService {
         user.setWorkHistories(newInfo.getWorkHistories());
         user.setEducationalHistories(newInfo.getEducationalHistories());
         user.setAbilities(newInfo.getAbilities());
-        if (newInfo.getPendingApprove() != null) user.setPendingApprove(newInfo.getPendingApprove());
-        user.setValidatedMail(!user.getPendingApprove());
         user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
 
         var updatedUser = userRepository.save(user);
@@ -213,6 +218,10 @@ public class UserServiceImpl implements UserService {
     public LoginResponseDTO updateValidation(String email) {
         var user = userRepository.findByEmail(email).orElseThrow(() -> new UserNotFoundException("User not found"));
         user.setValidatedMail(true);
+
+        Boolean isDocumentValid = validateDocumentIdentifier(user.getDocumentType(), user.getDocumentValue());
+        user.setPendingApprove(!isDocumentValid);
+
         userRepository.save(user);
         return loginResponseFactory.createLoginResponse(user);
     }
@@ -265,10 +274,10 @@ public class UserServiceImpl implements UserService {
         }
 
         user.setPendingApprove(false);
-        user.setValidatedMail(true);
-
         var userCreated = userRepository.save(user);
-        emailService.sendUserValidationDocumentEmail(user.getEmail(), user.getFullName(),user.getId().toString());
+
+        var loginResponse = loginResponseFactory.createLoginResponse(user);
+        emailService.sendUserValidationDocumentEmail(user.getEmail(), user.getFullName(), loginResponse.getToken());
 
         return mapper.map(userCreated, UserResponseDTO.class);
     }

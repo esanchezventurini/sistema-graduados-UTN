@@ -23,6 +23,8 @@ import 'react-phone-input-2/lib/style.css'
 import CustomPhoneInput from '../../components/PhoneInput'
 import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import { AuthenticatedUserData } from '../../models/auth'
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
+import VerifiedUserIcon from '@mui/icons-material/VerifiedUser'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -41,6 +43,8 @@ const UserForm = ({ linkedInUser }: Props) => {
     const [pending, setPending] = useState<boolean>(false)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
+    const [isSuccessModalOpen, setIsSuccessModalOpen] = useState<boolean>(false)
+    const [isPendingModalOpen, setIsPendingModalOpen] = useState<boolean>(false)
     const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
         useContext(RegisterContext)
     const signIn = useSignIn()
@@ -83,68 +87,35 @@ const UserForm = ({ linkedInUser }: Props) => {
     const handleSubmit = async () => {
         if (!validateInfo()) return
         let response: FetchResponse
-        let pendingApprove: boolean
-
         setPending(true)
-        const userResponse = await new UserService().validateDocumentIdentifier(registerInfo)
 
-        if (!userResponse.data) {
-            pendingApprove = true
-            if (!linkedInUser) {
-                await new AuthService().registerUser({
-                    registerInfo,
-                    personalInfo,
-                    professionalInfo,
-                    educationalInfo,
-                    pendingApprove,
-                } as TRegisterFullInfo)
-            } else {
-                await new UserService().updateUser({
-                    registerInfo,
-                    personalInfo,
-                    professionalInfo,
-                    educationalInfo,
-                    pendingApprove,
-                } as TRegisterFullInfo)
-            }
-            navigate(AppRoutes.pendingUser)
+        if (!linkedInUser) {
+            response = await new AuthService().registerUser({
+                registerInfo,
+                personalInfo,
+                professionalInfo,
+                educationalInfo,
+            } as TRegisterFullInfo)
         } else {
-            pendingApprove = false
-            if (!linkedInUser) {
-                response = await new AuthService().registerUser({
-                    registerInfo,
-                    personalInfo,
-                    professionalInfo,
-                    educationalInfo,
-                    pendingApprove,
-                } as TRegisterFullInfo)
-            } else {
-                response = await new UserService().updateUser({
-                    registerInfo,
-                    personalInfo,
-                    professionalInfo,
-                    educationalInfo,
-                    pendingApprove,
-                } as TRegisterFullInfo)
-            }
+            response = await new UserService().updateUser({
+                registerInfo,
+                personalInfo,
+                professionalInfo,
+                educationalInfo,
+            } as TRegisterFullInfo)
+        }
 
-            const userData = response.data
-
-            if (response.status !== 200) {
-                enqueueSnackbar('Error en la solicitud.', {
-                    variant: 'error',
-                    autoHideDuration: 6000,
-                })
-            } else {
-                enqueueSnackbar(
-                    `Usuario registrado correctamente.${!linkedInUser ? ' Verifique su correo para activarlo.' : ''}`,
-                    {
-                        variant: 'success',
-                        autoHideDuration: 6000,
-                    },
-                )
-
-                if (linkedInUser) {
+        setPending(false)
+        if (response.status !== 200) {
+            enqueueSnackbar('Error en la solicitud.', {
+                variant: 'error',
+                autoHideDuration: 6000,
+            })
+        } else {
+            if (!linkedInUser) setIsSuccessModalOpen(true)
+            else {
+                const userData: UserDTO = response.data
+                if (!userData.pendingApprove) {
                     signIn({
                         auth: {
                             token: localStorage.getItem('linkedinToken') ?? '',
@@ -157,13 +128,9 @@ const UserForm = ({ linkedInUser }: Props) => {
                     })
                     localStorage.removeItem('linkedinToken')
                     navigate(AppRoutes.home)
-                }
-
-                navigate(AppRoutes.login)
+                } else setIsPendingModalOpen(true)
             }
         }
-
-        setPending(false)
     }
 
     return (
@@ -277,6 +244,58 @@ const UserForm = ({ linkedInUser }: Props) => {
                     handleClose={() => setIsAvatarUploadOpen(false)}
                     setAvatarImage={(image?: string) => handleOnChange('image', image!)}
                 />
+            </CustomModal>
+            <CustomModal
+                isOpen={isSuccessModalOpen}
+                handleClose={() => setIsSuccessModalOpen(false)}
+                onBackdropClick={() => navigate(AppRoutes.login)}
+            >
+                <div className="w-[35vw] text-primary flex flex-col gap-8">
+                    <span className="w-full text-center text-4xl font-bold">
+                        ¡Usuario creado correctamente!
+                    </span>
+                    <div className="flex gap-6 mx-2 items-center justify-center">
+                        <div className="flex gap-6 flex-col">
+                            <span className="text-2xl font-semibold">
+                                El usuario se creó correctamente y el siguiente paso es validar tu
+                                email.
+                            </span>
+                            <span className="text-xl">Revisa tu correo para continuar.</span>
+                        </div>
+                        <CheckCircleOutlineIcon className="text-[200px] text-success" />
+                    </div>
+                    <CustomButton
+                        text="Volver al inicio"
+                        onClick={() => navigate(AppRoutes.login)}
+                    />
+                </div>
+            </CustomModal>
+            <CustomModal
+                isOpen={isPendingModalOpen}
+                handleClose={() => setIsPendingModalOpen(false)}
+                onBackdropClick={() => navigate(AppRoutes.login)}
+            >
+                <div className="w-[40vw] text-primary flex flex-col gap-8">
+                    <span className="w-full text-center text-4xl font-bold">
+                        Usuario pendiente de aprobación
+                    </span>
+                    <div className="flex gap-6 mx-2 items-center justify-center">
+                        <div className="flex gap-6 flex-col">
+                            <span className="text-2xl font-semibold">
+                                El usuario se creó correctamente y ahora necesita ser aprobado por
+                                un administrador.
+                            </span>
+                            <span className="text-xl">
+                                Se te informará por correo cuando esto suceda.
+                            </span>
+                        </div>
+                        <VerifiedUserIcon className="text-[200px] text-alert" />
+                    </div>
+                    <CustomButton
+                        text="Volver al inicio"
+                        onClick={() => navigate(AppRoutes.login)}
+                    />
+                </div>
             </CustomModal>
         </div>
     )

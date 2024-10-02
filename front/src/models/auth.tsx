@@ -14,6 +14,7 @@ export interface LoginResponse {
     picture: string
     fullName: string
     validated: boolean
+    approved: boolean
 }
 
 export interface LinkedInLoginResponse {
@@ -74,7 +75,6 @@ export class RegisterInfoDTO {
     educationalHistories: Array<EducationalInfoDTO>
     workHistories: Array<ProfessionalInfoDTO>
     picture: string
-    pendingApprove: boolean
     urlUserLinkedIn: string
 
     constructor(info: TRegisterFullInfo) {
@@ -91,7 +91,6 @@ export class RegisterInfoDTO {
         this.livesAbroad = info.personalInfo.livesAbroad
         this.educationalHistories = info.educationalInfo.map((item) => new EducationalInfoDTO(item))
         this.workHistories = info.professionalInfo.map((item) => new ProfessionalInfoDTO(item))
-        this.pendingApprove = info.pendingApprove
         this.urlUserLinkedIn = info.registerInfo.urlUserLinkedIn as string
     }
 }

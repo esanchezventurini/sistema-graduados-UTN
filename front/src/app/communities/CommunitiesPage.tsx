@@ -28,7 +28,6 @@ const CommunitiesPage = () => {
             setMyCommunities(response.data ?? [])
         })
         communitiesService.getMyPendingRequests().then((response) => {
-            console.log(response)
             if (response.status !== 200) return
             setMyPendingRequests(response.data ?? [])
         })

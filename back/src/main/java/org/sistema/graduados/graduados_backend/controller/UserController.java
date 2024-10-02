@@ -93,7 +93,6 @@ public class UserController {
     void approveUser(@PathVariable String userId) {
         log.info("Request to approve user with id {}", userId);
         var userResponse = userService.approveUser(userId);
-        //tokenService.createUserValidationToken(userResponse.getEmail());
         log.info("User with id {} approved successfully", userId);
     }
 

@@ -122,7 +122,6 @@ const GraduatesPage = () => {
                         icon={<CheckCircleIcon />}
                         onClick={() => {
                             const selected = users?.find((user) => user.id === row.original.id)
-                            console.log(selected)
                             setSelectedUser(selected)
                             setIsApproveUserOpen(true)
                         }}

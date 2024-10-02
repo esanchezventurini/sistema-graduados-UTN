@@ -19,4 +19,6 @@ public class LoginResponseDTO {
     private Long expiresIn;
 
     private Boolean validated;
+
+    private Boolean approved;
 }

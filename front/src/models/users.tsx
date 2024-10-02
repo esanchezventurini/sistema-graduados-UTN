@@ -16,6 +16,7 @@ export interface UserDTO {
     educationalHistories: Array<UserEducationalHistoryDTO>
     workHistories: Array<UserWorkHistoryDTO>
     validated: boolean
+    pendingApprove: boolean
 }
 
 export interface UserWorkHistoryDTO {
