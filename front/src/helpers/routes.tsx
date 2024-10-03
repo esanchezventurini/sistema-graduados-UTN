@@ -16,6 +16,7 @@ export const AppRoutes = {
     messages: '/messages',
     pendingUser: '/pending-user',
     graduates: '/graduates',
+    jobs: '/jobs',
 }
 
 export const ApiRoutes = {
@@ -81,5 +82,11 @@ export const ApiRoutes = {
         removeMember: '/:communityId/members/:userId',
         addAdmin: '/:communityId/admins',
         removeAdmin: '/:communityId/admins/:userId',
+    },
+    jobPosts: {
+        getAll: '',
+        me: '/me',
+        create: '',
+        candidates: '/candidates',
     },
 }

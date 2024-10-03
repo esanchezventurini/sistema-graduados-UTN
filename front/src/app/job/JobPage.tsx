@@ -1,0 +1,120 @@
+import { useEffect, useState } from 'react'
+import { Tab } from '../../components/Sidebar'
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import JobService from '../../services/JobService'
+import { isAdmin } from '../../helpers/utils'
+import CustomButton from '../../components/Button'
+import CustomModal from '../../containers/Modal'
+import { JobPostDTO } from '../../models/post'
+import JobPost from './JobPost'
+import JobPostModal from '../../components/Modal/JobPostModal'
+import CustomTabs, { CustomTab } from '../../containers/Tabs'
+import CustomPaper from '../../containers/Paper'
+
+const buttons: Tab[] = [
+    {
+        label: 'Crear Oferta Laboral',
+        icon: <AddCircleOutlineIcon />,
+        id: 1,
+    },
+]
+
+const JobPage = () => {
+    const [activePosts, setActivePosts] = useState<JobPostDTO[]>([])
+    const [pendingPosts, setPendingPosts] = useState<JobPostDTO[]>([])
+    const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
+    const [mutate, setMutate] = useState<boolean>(false)
+    const [selectedTab, setSelectedTab] = useState<string>('Ofertas laborales activas')
+
+    useEffect(() => {
+        const jobService = new JobService()
+        jobService.getJobPosts().then((response) => {
+            if (response.status !== 200) return
+            setActivePosts(response.data)
+            console.log(response.data)
+        })
+        jobService.getMyJobPosts().then((response) => {
+            if (response.status !== 200) return
+            setPendingPosts(response.data)
+        })
+    }, [mutate])
+
+    const jobPostsList = (jobPosts: JobPostDTO[], emptyMessage: string) => {
+        return (
+            <div className="flex flex-col w-full gap-4 -mt-4">
+                {jobPosts.length > 0 ? (
+                    <div className="flex flex-col gap-4">
+                        {jobPosts.map((x) => (
+                            <CustomPaper key={x.id}>
+                                <JobPost
+                                    info={x}
+                                    mutate={mutate}
+                                    setMutate={setMutate}
+                                />
+                            </CustomPaper>
+                        ))}
+                    </div>
+                ) : (
+                    emptyMessage
+                )}
+            </div>
+        )
+    }
+
+    const tabs: CustomTab[] = [
+        {
+            value: 'Ofertas laborales activas',
+            label: <div className="flex gap-1 items-center">Ofertas laborales activas</div>,
+            content: jobPostsList(activePosts, 'No hay ninguna oferta laboral activa aún'),
+        },
+        {
+            value: 'Solicitudes pendientes',
+            label: <div className="flex gap-1 items-center">Solicitudes pendientes</div>,
+            content: jobPostsList(
+                pendingPosts,
+                'No tienes ninguna solicitud de postulación pendiente',
+            ),
+        },
+    ]
+
+    return (
+        <div className="flex flex-col gap-4 w-full">
+            {isAdmin() ? (
+                <div className="flex flex-col gap-8">
+                    {buttons.map((tab) => (
+                        <CustomButton
+                            key={tab.label}
+                            text={tab.label}
+                            onClick={() => setIsNewPostOpen(true)}
+                            className={`w-full h-[36px] bg-secondary text-white`}
+                            startIcon={tab.icon}
+                            secondary
+                        />
+                    ))}
+                    {jobPostsList(activePosts, '')}
+                </div>
+            ) : (
+                <CustomTabs
+                    tabs={tabs}
+                    value={selectedTab}
+                    setValue={setSelectedTab}
+                    gap={4}
+                    type="buttons"
+                    fullWidth
+                />
+            )}
+            <CustomModal
+                isOpen={isNewPostOpen}
+                handleClose={() => setIsNewPostOpen(false)}
+            >
+                <JobPostModal
+                    handleClose={() => setIsNewPostOpen(false)}
+                    mutate={mutate}
+                    setMutate={setMutate}
+                />
+            </CustomModal>
+        </div>
+    )
+}
+
+export default JobPage

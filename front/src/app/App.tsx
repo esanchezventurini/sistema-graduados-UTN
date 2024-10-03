@@ -22,6 +22,7 @@ import SinglePostPage from './posts/SinglePostPage'
 import MessagesPage from './messages/MessagesPage'
 import CommunitiesPage from './communities/CommunitiesPage'
 import CommunityPage from './communities/CommunityPage'
+import JobPage from './job/JobPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -83,6 +84,10 @@ function App() {
         {
             path: AppRoutes.news,
             element: <NewsPage />,
+        },
+        {
+            path: AppRoutes.jobs,
+            element: <JobPage />,
         },
         {
             path: AppRoutes.communities,

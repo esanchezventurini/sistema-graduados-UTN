@@ -59,7 +59,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
         saveInfo(RegisterFormInfoTypes.Personal, {
             firstName: user.firstName,
             lastName: user.lastName,
-            birthdate: dateFormatter(new Date(user.dateOfBirth)),
+            birthdate: user.dateOfBirth,
             phone: user.phone,
             nationality: user.nationality,
             livesAbroad: user.livesAbroad,
@@ -162,7 +162,6 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
         } as TRegisterFullInfo)
         setPending(false)
 
-        console.log(response)
         if (response.status === 200) {
             enqueueSnackbar('Información actualizada correctamente', {
                 variant: 'success',
@@ -178,7 +177,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             handleClose()
         }
     }
-
+    console.log(personalInfo)
     return (
         <div className="w-full min-h-full flex justify-center items-center">
             <div className="flex flex-col w-[50vw] max-h-[75vh] px-3 pb-2 text-primary overflow-auto">

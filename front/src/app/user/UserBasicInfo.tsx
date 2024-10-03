@@ -3,7 +3,7 @@ import { UserDTO } from '../../models/users'
 import CustomButton from '../../components/Button'
 import EditIcon from '@mui/icons-material/Edit'
 import EmailIcon from '@mui/icons-material/Email'
-import { useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import CustomModal from '../../containers/Modal'
 import UpdateUserInfo from './UpdateUserInfo'
 import { isAdmin } from '../../helpers/utils'
@@ -11,6 +11,11 @@ import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { IconButton } from '@mui/material'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
+import FileDownloadIcon from '@mui/icons-material/FileDownload'
+import { RegisterContext } from '../../context/RegisterContext'
+import UserService from '../../services/UserService'
+import { PDFDownloadLink } from '@react-pdf/renderer'
+import PDF from '../job/PDF'
 
 interface Props {
     user: UserDTO
@@ -19,6 +24,8 @@ interface Props {
 const UserBasicInfo = ({ user, self }: Props) => {
     const [isUpdateInfoOpen, setIsUpdateInfoOpen] = useState<boolean>(false)
     const navigate = useNavigate()
+    const { registerInfo, personalInfo, professionalInfo, educationalInfo } =
+        useContext(RegisterContext)
 
     const jobSummary = () => {
         const lastJob =
@@ -81,12 +88,24 @@ const UserBasicInfo = ({ user, self }: Props) => {
             {!isAdmin() && (
                 <div className="absolute right-0 p-5">
                     {self ? (
-                        <CustomButton
-                            startIcon={<EditIcon />}
-                            text="Actualizar perfil"
-                            onClick={() => setIsUpdateInfoOpen(true)}
-                            secondary
-                        />
+                        <div className="flex flex-col gap-2">
+                            <CustomButton
+                                startIcon={<EditIcon />}
+                                text="Actualizar"
+                                onClick={() => setIsUpdateInfoOpen(true)}
+                                secondary
+                            />
+                            <PDFDownloadLink
+                                document={<PDF user={user} />}
+                                fileName="profile.pdf"
+                            >
+                                <CustomButton
+                                    startIcon={<FileDownloadIcon />}
+                                    text="Descargar"
+                                    secondary
+                                />
+                            </PDFDownloadLink>
+                        </div>
                     ) : (
                         <CustomButton
                             startIcon={<EmailIcon />}

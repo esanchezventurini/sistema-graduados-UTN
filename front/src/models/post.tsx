@@ -1,3 +1,4 @@
+import { formatDateStringToLocalDate, withoutCommasOrDots } from '../helpers/utils'
 import { CommunityDTO } from './community'
 import { UserDTO } from './users'
 
@@ -45,5 +46,131 @@ export class SimplePostDTO {
         this.image = info.image
         this.dayOfEvent = info.dayOfTheEvent
         this.event = info.event
+    }
+}
+
+export enum Currency {
+    ARS = 'ARS',
+    USD = 'USD',
+    EUR = 'EUR',
+    BRL = 'BRL',
+    MXN = 'MXN',
+}
+
+export enum JobPeriod {
+    INTERNSHIP = 'INTERNSHIP',
+    PART_TIME = 'PART_TIME',
+    FULL_TIME = 'FULL_TIME',
+}
+
+interface Salary {
+    currency: Currency
+    amount: number
+    period: JobPeriod
+}
+
+export interface JobPostDTO {
+    id: string
+    title: string
+    description: string
+    companyLogo: string
+    company: string
+    location: string
+    remote: boolean
+    salary: Salary
+    finishDate: string
+    abilities: string[]
+    contact: string
+    active: boolean
+    userApplied: boolean
+}
+
+export class SimpleJobPostDTO {
+    title: string
+    description: string
+    companyLogo: string
+    company: string
+    location: string
+    remote: boolean
+    currency: Currency
+    amount: string
+    jobPeriod: JobPeriod
+    finishDate: string
+    abilities: string[]
+    contact: string
+
+    constructor(info: JobPostDTO) {
+        this.title = info.title
+        this.description = info.description
+        this.companyLogo = info.companyLogo
+        this.company = info.company
+        this.location = info.location
+        this.remote = info.remote
+        this.currency = info.salary.currency
+        this.amount = info.salary.amount.toString()
+        this.jobPeriod = info.salary.period
+        this.finishDate = info.finishDate
+        this.abilities = info.abilities
+        this.contact = info.contact
+    }
+}
+
+export class RequestJobPostDTO {
+    title: string
+    description: string
+    companyLogo: string
+    company: string
+    location: string
+    remote: boolean
+    salary: Salary
+    finishDate: string
+    abilities: string[]
+    contact: string
+
+    constructor(info: SimpleJobPostDTO) {
+        this.title = info.title
+        this.description = info.description
+        this.companyLogo = info.companyLogo
+        this.company = info.company
+        this.location = info.location
+        this.remote = info.remote
+        this.salary = {
+            currency: info.currency,
+            amount: withoutCommasOrDots(info.amount as string),
+            period: info.jobPeriod,
+        }
+        this.finishDate = formatDateStringToLocalDate(info.finishDate)
+        this.abilities = info.abilities
+        this.contact = info.contact
+    }
+}
+
+export class RequestEditJobPostDTO {
+    title: string
+    description: string
+    companyLogo: string
+    company: string
+    location: string
+    remote: boolean
+    salary: Salary
+    finishDate: string
+    abilities: string[]
+    contact: string
+
+    constructor(info: SimpleJobPostDTO) {
+        this.title = info.title
+        this.description = info.description
+        this.companyLogo = info.companyLogo
+        this.company = info.company
+        this.location = info.location
+        this.remote = info.remote
+        this.salary = {
+            currency: info.currency,
+            amount: withoutCommasOrDots(info.amount as string),
+            period: info.jobPeriod,
+        }
+        this.finishDate = info.finishDate
+        this.abilities = info.abilities
+        this.contact = info.contact
     }
 }

@@ -66,7 +66,7 @@ const PendingUserForm = ({ info, handleClose }: Props) => {
                 />
                 <CustomInput
                     label="Fecha de nacimiento"
-                    value={dateFormatter(new Date(info.dateOfBirth))}
+                    value={info.dateOfBirth}
                     disabled
                 />
                 <CustomInput
