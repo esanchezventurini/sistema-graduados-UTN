@@ -131,6 +131,25 @@ class PostService {
             method: 'PUT',
         })
     }
+
+    createBenefit = async (post: SimplePostDTO) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.benefits}`, {
+            method: 'POST',
+            body: JSON.stringify(post),
+        })
+    }
+
+    getBenefits = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.benefits}`, {
+            method: 'GET',
+        })
+    }
+
+    getBenefitById = async (id: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.benefits}/${id}`, {
+            method: 'GET',
+        })
+    }
 }
 
 export default PostService

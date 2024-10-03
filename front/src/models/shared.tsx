@@ -5,3 +5,9 @@ export interface FetchResponse {
     data: any
     errorCode?: number
 }
+
+export interface AppConfig {
+    university: string
+    careers: string[]
+    logo: string
+}

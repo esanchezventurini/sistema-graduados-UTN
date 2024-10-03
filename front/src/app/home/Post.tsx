@@ -239,6 +239,25 @@ const Post = ({
                 </div>
                 <span className={`block break-words max-w-full text-2xl`}>{info.title}</span>
                 <span className={`block break-words max-w-full`}>{info.content}</span>
+                {info.benefit && !!info.link && (
+                    <div className="flex gap-2">
+                        <span className="font-semibold">Enlace al beneficio: </span>
+                        <a
+                            href={`${info.link.startsWith('http') ? '' : '///'}${info.link}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-primary cursor-pointer underline"
+                        >
+                            Click acá
+                        </a>
+                    </div>
+                )}
+                {info.event && (
+                    <div className="flex gap-2">
+                        <span className="font-semibold">Fecha y hora:</span>
+                        <span>{dateTimeFormatter(new Date(info.dayOfTheEvent))}</span>
+                    </div>
+                )}
                 {info.image && (
                     <div>
                         <img
@@ -246,12 +265,6 @@ const Post = ({
                             src={info.image}
                             className="overflow-y-auto max-h-[400px]"
                         />
-                    </div>
-                )}
-                {info.event && (
-                    <div className="flex gap-2">
-                        <span className="font-semibold">Fecha y hora:</span>
-                        <span>{dateTimeFormatter(new Date(info.dayOfTheEvent))}</span>
                     </div>
                 )}
                 {(!isAdmin() || info.createdByAdmin) && (
@@ -340,6 +353,7 @@ const Post = ({
                     setMutate={setMutate}
                     handleClose={() => setIsNewPostOpen(false)}
                     admin={info.createdByAdmin}
+                    isBenefit={info.benefit}
                 />
             </CustomModal>
             <CustomModal

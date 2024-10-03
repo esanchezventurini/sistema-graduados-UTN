@@ -23,6 +23,10 @@ import MessagesPage from './messages/MessagesPage'
 import CommunitiesPage from './communities/CommunitiesPage'
 import CommunityPage from './communities/CommunityPage'
 import JobPage from './job/JobPage'
+import BenefitsPage from './benefits/BenefitsPage'
+import CredentialPage from './credential/CredentialPage'
+import ValidateCredential from './user/ValidateCredential'
+import UserActivatedPage from './pendingUsers/UserActivatedPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -51,8 +55,12 @@ function App() {
             element: <RecoverPasswordPage />,
         },
         {
-            path: AppRoutes.activateUser,
+            path: AppRoutes.validateMailUser,
             element: <ActivateUserPage />,
+        },
+        {
+            path: AppRoutes.validateDocument,
+            element: <UserActivatedPage />,
         },
         {
             path: AppRoutes.activateLikedinUser,
@@ -61,6 +69,14 @@ function App() {
         {
             path: AppRoutes.pendingUser,
             element: <PendingUserPage />,
+        },
+        {
+            path: AppRoutes.validateCredential,
+            element: <ValidateCredential />,
+        },
+        {
+            path: `${AppRoutes.validateCredential}/:token`,
+            element: <ValidateCredential />,
         },
     ]
 
@@ -104,6 +120,14 @@ function App() {
         {
             path: AppRoutes.singlePost,
             element: <SinglePostPage />,
+        },
+        {
+            path: AppRoutes.benefits,
+            element: <BenefitsPage />,
+        },
+        {
+            path: AppRoutes.credential,
+            element: <CredentialPage />,
         },
         {
             path: AppRoutes.messages,

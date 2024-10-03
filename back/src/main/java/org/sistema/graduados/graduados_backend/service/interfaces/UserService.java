@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.service.interfaces;
 
+import org.sistema.graduados.graduados_backend.dto.CredentialResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
@@ -36,4 +37,6 @@ public interface UserService {
     List<UserResponseDTO> getPendingUsers();
     UserResponseDTO approveUser(String userId);
     void rejectUser(String userId, String rejectionReason);
+    CredentialResponseDTO getCredential(String userId, String university);
+    void updateUser(User user);
 }

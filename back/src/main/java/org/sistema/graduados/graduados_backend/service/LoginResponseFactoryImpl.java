@@ -17,9 +17,10 @@ public class LoginResponseFactoryImpl implements LoginResponseFactory {
         String jwtToken = jwtService.generateToken(authenticatedUser);
 
         return new LoginResponseDTO(jwtToken,
-                jwtService.getExpirationTime(),
                 authenticatedUser.getPicture(),
                 authenticatedUser.getFullName(),
-                authenticatedUser.isValidatedMail());
+                jwtService.getExpirationTime(),
+                authenticatedUser.isValidatedMail(),
+                !authenticatedUser.getPendingApprove());
     }
 }

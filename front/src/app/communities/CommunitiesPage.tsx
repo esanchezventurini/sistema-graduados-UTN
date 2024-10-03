@@ -1,7 +1,7 @@
 import { Navigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { isAdmin, isCurrentUser } from '../../helpers/utils'
-import { useEffect, useState } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { CommunityDTO } from '../../models/community'
 import CustomTabs, { CustomTab } from '../../containers/Tabs'
 import CommunitiesService from '../../services/CommunitiesService'
@@ -10,12 +10,14 @@ import CommunityForm from './CommunityForm'
 import CustomButton from '../../components/Button'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import CustomModal from '../../containers/Modal'
+import NoResults from '../../containers/NoResults'
+import CustomPaper from '../../containers/Paper'
 
 const CommunitiesPage = () => {
     const [selectedTab, setSelectedTab] = useState<string>('Mis comunidades')
-    const [myCommunities, setMyCommunities] = useState<CommunityDTO[]>([])
-    const [myPendingRequests, setMyPendingRequests] = useState<CommunityDTO[]>([])
-    const [publicCommunities, setPublicCommunities] = useState<CommunityDTO[]>([])
+    const [myCommunities, setMyCommunities] = useState<CommunityDTO[]>()
+    const [myPendingRequests, setMyPendingRequests] = useState<CommunityDTO[]>()
+    const [publicCommunities, setPublicCommunities] = useState<CommunityDTO[]>()
     const [isCommunityFormOpen, setIsCommunityFormOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
 
@@ -23,19 +25,19 @@ const CommunitiesPage = () => {
         const communitiesService = new CommunitiesService()
         communitiesService.getMyCommunities().then((response) => {
             if (response.status !== 200) return
-            setMyCommunities(response.data)
+            setMyCommunities(response.data ?? [])
         })
         communitiesService.getMyPendingRequests().then((response) => {
             if (response.status !== 200) return
-            setMyPendingRequests(response.data)
+            setMyPendingRequests(response.data ?? [])
         })
         communitiesService.getPublicCommunities().then((response) => {
             if (response.status !== 200) return
-            setPublicCommunities(response.data)
+            setPublicCommunities(response.data ?? [])
         })
     }, [mutate])
 
-    const communitiesList = (communities: CommunityDTO[], emptyMessage: string) => {
+    const communitiesList = (communities: CommunityDTO[], emptyMessage: ReactNode) => {
         const userIsMember = (community: CommunityDTO) =>
             community.members.some((user) => isCurrentUser(user))
 
@@ -73,20 +75,47 @@ const CommunitiesPage = () => {
         {
             value: 'Mis comunidades',
             label: <div className="flex gap-1 items-center">Mis comunidades</div>,
-            content: communitiesList(myCommunities, 'No perteneces a ninguna comunidad aún'),
+            content:
+                myCommunities &&
+                communitiesList(
+                    myCommunities,
+                    <CustomPaper>
+                        <NoResults
+                            title="No perteneces a comunidades aún"
+                            subtitle="Puedes crear una nueva, unirte a una comunidad pública o ser invitado a una comunidad privada"
+                        />
+                    </CustomPaper>,
+                ),
         },
         {
             value: 'Solicitudes pendientes',
             label: <div className="flex gap-1 items-center">Solicitudes pendientes</div>,
-            content: communitiesList(
-                myPendingRequests,
-                'No tienes ninguna solicitud de ingreso pendiente',
-            ),
+            content:
+                myPendingRequests &&
+                communitiesList(
+                    myPendingRequests,
+                    <CustomPaper>
+                        <NoResults
+                            title="No tiene solicitudes de ingreso pendientes"
+                            subtitle="Si quieres ingresar a una comunidad deberás solicitar ingreso primero"
+                        />
+                    </CustomPaper>,
+                ),
         },
         {
             value: 'Comunidades públicas',
             label: <div className="flex gap-1 items-center">Comunidades públicas</div>,
-            content: communitiesList(publicCommunities, 'No se encontraron comunidades públicas'),
+            content:
+                publicCommunities &&
+                communitiesList(
+                    publicCommunities,
+                    <CustomPaper>
+                        <NoResults
+                            title="No se encontraron comunidades públicas"
+                            subtitle="¡Sé el primero en crear una!"
+                        />
+                    </CustomPaper>,
+                ),
         },
     ]
 

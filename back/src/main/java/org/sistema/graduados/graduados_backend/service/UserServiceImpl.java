@@ -1,6 +1,8 @@
 package org.sistema.graduados.graduados_backend.service;
 
+import com.google.zxing.WriterException;
 import org.modelmapper.ModelMapper;
+import org.sistema.graduados.graduados_backend.dto.CredentialResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
@@ -8,22 +10,34 @@ import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
+import org.sistema.graduados.graduados_backend.exception.Post.UserUnauthorizedException;
+import org.sistema.graduados.graduados_backend.exception.QR.FailToGenerateQRException;
+import org.sistema.graduados.graduados_backend.exception.User.EducationHistoryNotFoundException;
+import org.sistema.graduados.graduados_backend.exception.User.UserAlreadyExistsException;
+import org.sistema.graduados.graduados_backend.exception.User.UserIsAlreadyApproveException;
+import org.sistema.graduados.graduados_backend.exception.User.UserNotFoundException;
+import org.sistema.graduados.graduados_backend.model.Tokens.CredentialToken;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
+import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedCredentialRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.AccessDeniedException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,24 +47,34 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final LoginResponseFactory loginResponseFactory;
     private final ValidatedIDRepository validatedIDRepository;
+    private final ValidatedCredentialRepository validatedCredentialRepository;
+    private final ValidateCredentialTokenServiceImpl validateCredentialTokenService;
     private final EmailService emailService;
+
+    @Value("${front.app.uri}")
+    private String frontAppUri;
+
     @Autowired
     public UserServiceImpl(UserRepository userRepository,
                            PasswordEncoder passwordEncoder,
                            LoginResponseFactory loginResponseFactory,
                            ValidatedIDRepository validatedIDRepository,
-                           EmailService emailService) {
+                           EmailService emailService, ValidatedCredentialRepository validatedCredentialRepository,
+                           ValidateCredentialTokenServiceImpl validateCredentialTokenService) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
         this.passwordEncoder = passwordEncoder;
         this.validatedIDRepository = validatedIDRepository;
         this.emailService = emailService;
+        this.validatedCredentialRepository = validatedCredentialRepository;
+        this.validateCredentialTokenService = validateCredentialTokenService;
     }
 
     @Override
     public List<UserResponseDTO> getUsers() {
         var users = userRepository.findAll();
+        if (users.isEmpty()) return new ArrayList<>();
         return users.stream()
                 .map(user -> mapper.map(user, UserResponseDTO.class))
                 .collect(Collectors.toList());
@@ -71,8 +95,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDTO getUserById(String userId) {
         var user = userRepository.findById(userId).orElse(null);
-
-        return (user != null) ? mapper.map(user, UserResponseDTO.class) : null;
+        if (user == null) {
+            throw new UserNotFoundException("User not found");
+        }
+        return  mapper.map(user, UserResponseDTO.class);
     }
 
     @Override
@@ -82,14 +108,15 @@ public class UserServiceImpl implements UserService {
         var userExists = verifyExistence(user.getEmail(), new DocumentIdentifier(DocumentType.valueOf(userCreateDTO.getDocumentType()),
                 userCreateDTO.getDocumentValue()));
         if (!userExists.getEmailAvailable()) {
-            throw new RuntimeException("User already exists");
+            throw new UserAlreadyExistsException("User already exists");
         }
         if (!userExists.getDniAvailable()) {
-            throw new RuntimeException("An account with this Document already exists");
+            throw new UserAlreadyExistsException("An account with this Document already exists");
         }
 
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         user.setAdmin(false);
+        user.setPendingApprove(false);
         if(validatedIDRepository.existsByTypeAndNumber(user.getDocumentType(),user.getDocumentValue())){
             user.setValidatedDocumentIdentifier(true);
         }
@@ -105,16 +132,22 @@ public class UserServiceImpl implements UserService {
                 new DocumentIdentifier(DocumentType.valueOf(newInfo.getDocumentType()),
                         newInfo.getDocumentValue()));
         if (!newInfo.getEmail().equals(user.getEmail()) && !userExists.getEmailAvailable()) {
-            throw new RuntimeException("There's already an user with that email");
+            throw new UserAlreadyExistsException("There's already an user with that email");
         }
         if (!newInfo.getDocumentType().equals(user.getDocumentType().toString())
                 && !newInfo.getDocumentValue().equals(user.getDocumentValue())
                 && !userExists.getDniAvailable()) {
-            throw new RuntimeException("There's already an user with that Document Identifier");
+            throw new UserAlreadyExistsException("There's already an user with that Document Identifier");
+        }
+
+        if (user.getDocumentValue().isEmpty()) {
+            Boolean isDocumentValid = validateDocumentIdentifier(DocumentType.valueOf(newInfo.getDocumentType()), newInfo.getDocumentValue());
+            user.setPendingApprove(!isDocumentValid);
         }
 
         user.setFirstName(newInfo.getFirstName());
         user.setLastName(newInfo.getLastName());
+        user.setValidatedMail((user.getEmail().equals(newInfo.getEmail())));
         user.setEmail(newInfo.getEmail());
         user.setDocumentType(DocumentType.valueOf(newInfo.getDocumentType()));
         user.setDocumentValue(newInfo.getDocumentValue());
@@ -125,8 +158,7 @@ public class UserServiceImpl implements UserService {
         user.setLivesAbroad(newInfo.getLivesAbroad());
         user.setWorkHistories(newInfo.getWorkHistories());
         user.setEducationalHistories(newInfo.getEducationalHistories());
-        if (newInfo.getPendingApprove() != null) user.setPendingApprove(newInfo.getPendingApprove());
-        user.setValidatedMail(!user.getPendingApprove());
+        user.setAbilities(newInfo.getAbilities());
         user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
 
         var updatedUser = userRepository.save(user);
@@ -135,7 +167,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void updatePassword(String email, String newPassword) {
-        var user = userRepository.findByEmail(email).orElseThrow();
+        var user = userRepository.findByEmail(email).orElseThrow(()-> new UserNotFoundException("User not found"));
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
     }
@@ -160,10 +192,10 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteAdminUser(String userId) {
-        var user = userRepository.findById(userId).orElseThrow();
+        var user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
 
         if(!user.getAdmin()){
-            throw new AccessDeniedException("User is not an admin");
+            throw new UserUnauthorizedException("User is not an admin");
         }
 
         userRepository.delete(user);
@@ -179,13 +211,17 @@ public class UserServiceImpl implements UserService {
     public boolean currentUserIsAdmin() {
         var currentUser = getCurrentUserDTO();
 
-        return currentUser.isAdmin();
+        return currentUser.getAdmin();
     }
 
     @Override
     public LoginResponseDTO updateValidation(String email) {
-        var user = userRepository.findByEmail(email).orElseThrow();
+        var user = userRepository.findByEmail(email).orElseThrow(() -> new UserNotFoundException("User not found"));
         user.setValidatedMail(true);
+
+        Boolean isDocumentValid = validateDocumentIdentifier(user.getDocumentType(), user.getDocumentValue());
+        user.setPendingApprove(!isDocumentValid);
+
         userRepository.save(user);
         return loginResponseFactory.createLoginResponse(user);
     }
@@ -208,7 +244,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User findById(String userId) {
-        return userRepository.findById(userId).orElseThrow();
+        return userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
     }
 
     public Boolean validateDocumentIdentifier(DocumentType type,String valueDoc){
@@ -231,25 +267,68 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDTO approveUser(String userId) {
-        var user = userRepository.findById(userId).orElseThrow();
+        var user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
 
         if(!user.getPendingApprove()) {
-            throw new IllegalArgumentException("User is already approved");
+            throw new UserIsAlreadyApproveException("User is already approved");
         }
 
         user.setPendingApprove(false);
-        user.setValidatedMail(true);
-
         var userCreated = userRepository.save(user);
+
+        var loginResponse = loginResponseFactory.createLoginResponse(user);
+        emailService.sendUserValidationDocumentEmail(user.getEmail(), user.getFullName(), loginResponse.getToken());
+
         return mapper.map(userCreated, UserResponseDTO.class);
     }
 
     @Override
     public void rejectUser(String userId, String rejectionReason) {
-        var user = userRepository.findById(userId).orElseThrow();
+        var user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
 
         emailService.sendUserRejectedEmail(user.getEmail(), user.getFullName(), rejectionReason);
 
         userRepository.delete(user);
+    }
+
+    @Override
+    public CredentialResponseDTO getCredential(String userId,String university) {
+        var user = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
+        CredentialResponseDTO credentialResponseDTO = new CredentialResponseDTO();
+        credentialResponseDTO.setFirstName(user.getFirstName());
+        credentialResponseDTO.setLastName(user.getLastName());
+        credentialResponseDTO.setDocumentType(user.getDocumentType().toString());
+        credentialResponseDTO.setDocumentValue(user.getDocumentValue());
+        credentialResponseDTO.setImage(user.getPicture());
+        credentialResponseDTO.setUniversity(university);
+        EducationalHistory educationalHistory = user.getEducationalHistories().stream()
+                .filter(educationalHistory1 -> educationalHistory1.getSchool().equals(university))
+                .findFirst().orElseThrow(() -> new EducationHistoryNotFoundException("Education history not found"));
+        credentialResponseDTO.setCareer(educationalHistory.getAreaOfStudy());
+        credentialResponseDTO.setDayOfGraduated(educationalHistory.getEndDate());
+        Optional<CredentialToken> credentialToken = validatedCredentialRepository.findByUserId(userId);
+        if(credentialToken.isPresent()) {
+            credentialResponseDTO.setToken(credentialToken.get().getToken());
+        }
+        else {
+            String token = validateCredentialTokenService.createTokenCredential(userId);
+            credentialResponseDTO.setToken(token);
+        }
+        // Generate QR code
+        String qrCodeText = frontAppUri + "/validate/credential/"+credentialResponseDTO.getToken();
+        try {
+            String qrCodeImage = QRCodeGenerator.generateQRCodeImage(qrCodeText, 200, 200);
+            credentialResponseDTO.setQrCodeImage(qrCodeImage);
+        } catch (WriterException | IOException e) {
+            throw new FailToGenerateQRException("Error generating QR code");
+        }
+
+        return credentialResponseDTO;
+
+    }
+
+    @Override
+    public void updateUser(User user) {
+        userRepository.save(user);
     }
 }

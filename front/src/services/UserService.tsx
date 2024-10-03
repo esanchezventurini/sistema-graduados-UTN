@@ -12,6 +12,13 @@ class UserService {
         })
     }
 
+    getUserUsingToken = async (token: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.users.me}`, {
+            method: 'GET',
+            headers: { Authorization: `Bearer ${token}` },
+        })
+    }
+
     getAllUsers = async () => {
         return fetchApi(`${baseUrl}${ApiRoutes.users.getAll}`, {
             method: 'GET',
@@ -85,10 +92,13 @@ class UserService {
         })
     }
 
-    pruebaCSRF = async () => {
-        return fetchApi(`${baseUrl}/prueba`, {
-            method: 'POST',
-        })
+    getCredential = async (userId: string, university: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.users.credential.replace(':userId', userId).replace(':university', university)}`,
+            {
+                method: 'GET',
+            },
+        )
     }
 }
 

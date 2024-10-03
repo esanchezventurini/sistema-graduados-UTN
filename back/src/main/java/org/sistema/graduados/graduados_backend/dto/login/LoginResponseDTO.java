@@ -1,5 +1,14 @@
 package org.sistema.graduados.graduados_backend.dto.login;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class LoginResponseDTO {
     private String token;
 
@@ -7,54 +16,9 @@ public class LoginResponseDTO {
 
     private String fullName;
 
-    private long expiresIn;
+    private Long expiresIn;
 
     private Boolean validated;
 
-    public LoginResponseDTO() {
-    }
-
-    public LoginResponseDTO(String token, long expiresIn, String picture, String fullName, Boolean validated) {
-        this.token = token;
-        this.expiresIn = expiresIn;
-        this.picture = picture;
-        this.fullName = fullName;
-        this.validated = validated;
-    }
-
-    public String getToken() {
-        return token;
-    }
-
-    public void setToken(String token) {
-        this.token = token;
-    }
-
-    public long getExpiresIn() {
-        return expiresIn;
-    }
-
-    public void setExpiresIn(long expiresIn) {
-        this.expiresIn = expiresIn;
-    }
-
-    public String getPicture() {
-        return picture;
-    }
-
-    public void setPicture(String picture) { this.picture = picture; }
-
-    public String getFullName() {
-        return fullName;
-    }
-
-    public void setFullName(String fullName) { this.fullName = fullName; }
-
-    public Boolean getValidated() {
-        return validated;
-    }
-
-    public void setValidated(Boolean validated) {
-        this.validated = validated;
-    }
+    private Boolean approved;
 }

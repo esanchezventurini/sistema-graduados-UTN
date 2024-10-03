@@ -5,7 +5,8 @@ export const AppRoutes = {
     register: '/register',
     user: '/user/:userId',
     recoverPassword: '/recover-password',
-    activateUser: '/activateUser/:token',
+    validateMailUser: '/validateMailUser/:token',
+    validateDocument: '/validateDocument/:token',
     activateLikedinUser: '/activateLinkedinUser',
     admins: '/admins',
     posts: '/posts',
@@ -15,8 +16,14 @@ export const AppRoutes = {
     news: '/news',
     messages: '/messages',
     pendingUser: '/pending-user',
+    benefits: '/benefits',
+    credential: '/credential',
     graduates: '/graduates',
+<<<<<<< HEAD
     jobs: '/jobs',
+=======
+    validateCredential: '/validate/credential',
+>>>>>>> be17a17e2107deb1677bc123b5d922f4e3fcbd8a
 }
 
 export const ApiRoutes = {
@@ -39,6 +46,7 @@ export const ApiRoutes = {
         getPendingUsers: '/pendingUsers',
         approve: '/approve/:userId',
         reject: '/reject/:userId',
+        credential: '/credential/:userId/:university',
     },
     recoverPassword: {
         forgot: '/forgotPassword',
@@ -60,6 +68,7 @@ export const ApiRoutes = {
         reject: '/reject',
         newsAndEvents: '/newsAndEvents',
         events: '/events',
+        benefits: '/benefits',
     },
     admin: {
         getAll: '',
@@ -83,10 +92,17 @@ export const ApiRoutes = {
         addAdmin: '/:communityId/admins',
         removeAdmin: '/:communityId/admins/:userId',
     },
+<<<<<<< HEAD
     jobPosts: {
         getAll: '',
         me: '/me',
         create: '',
         candidates: '/candidates',
+=======
+    utilities: {
+        validateCredential: '/validators/graduate/validateCredential/:token',
+        createNewConfig: '/api/appConfig',
+        getAppConfig: '/api/appConfig',
+>>>>>>> be17a17e2107deb1677bc123b5d922f4e3fcbd8a
     },
 }
