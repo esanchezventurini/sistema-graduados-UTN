@@ -94,10 +94,10 @@ export const ApiRoutes = {
         me: '/me',
         create: '',
         candidates: '/candidates',
-        utilities: {
-            validateCredential: '/validators/graduate/validateCredential/:token',
-            createNewConfig: '/api/appConfig',
-            getAppConfig: '/api/appConfig',
-        },
+    },
+    utilities: {
+        validateCredential: '/validators/graduate/validateCredential/:token',
+        createNewConfig: '/api/appConfig',
+        getAppConfig: '/api/appConfig',
     },
 }
