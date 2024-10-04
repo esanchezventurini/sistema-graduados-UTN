@@ -93,7 +93,7 @@ const JobPost = ({ info, mutate, setMutate }: Props) => {
                 <span className={`block break-words max-w-full`}>{info.description}</span>
                 <div className="grid grid-cols-2 gap-4">
                     <span className={`block break-words max-w-full`}>
-                        Modalidad: {info.remote ? 'Remota' : 'Presencial'}
+                        Modalidad: {info.modality ? 'Remota' : 'Presencial'}
                     </span>
                     <span className={`block break-words max-w-full`}>
                         Fecha Límite: {dateFormatter(new Date(info.finishDate))}

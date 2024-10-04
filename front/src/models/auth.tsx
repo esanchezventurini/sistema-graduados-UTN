@@ -85,7 +85,7 @@ export class RegisterInfoDTO {
         this.documentType = info.registerInfo.documentType
         this.documentValue = info.registerInfo.documentValue
         this.picture = info.personalInfo.image
-        this.dateOfBirth = info.personalInfo.birthdate
+        this.dateOfBirth = formatDateStringToLocalDate(info.personalInfo.birthdate)
         this.phone = info.personalInfo.phone
         this.nationality = Country[info.personalInfo.nationality as keyof typeof Country]
         this.livesAbroad = info.personalInfo.livesAbroad

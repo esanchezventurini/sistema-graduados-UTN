@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction, useState } from 'react'
-import { Currency, JobPostDTO, SimpleJobPostDTO, JobPeriod } from '../../models/post'
+import { Currency, JobPostDTO, SimpleJobPostDTO, JobPeriod, Modality } from '../../models/post'
 import CustomInput from '../TextInput'
 import { IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
@@ -7,7 +7,6 @@ import CustomButton from '../Button'
 import CustomDropdown from '../Dropdown'
 import JobService from '../../services/JobService'
 import { enqueueSnackbar } from 'notistack'
-import CustomRadioButton from '../RadioButton'
 import CustomDatePicker from '../DatePicker'
 import {
     translateEnumJobPeriodToString,
@@ -33,7 +32,7 @@ const DEFAULT_POST: SimpleJobPostDTO = {
     companyLogo: '',
     company: '',
     location: '',
-    remote: false,
+    modality: Modality.IN_PERSON,
     currency: Currency.ARS,
     amount: '',
     jobPeriod: JobPeriod.INTERNSHIP,
@@ -58,6 +57,7 @@ const currencyOptions = [Currency.ARS, Currency.BRL, Currency.EUR, Currency.MXN,
 const workTypeOptions = [JobPeriod.INTERNSHIP, JobPeriod.PART_TIME, JobPeriod.FULL_TIME].map(
     (job) => translateEnumJobPeriodToString(job),
 )
+const modalityOptions = [Modality.IN_PERSON, Modality.REMOTE, Modality.HYBRID]
 
 const JobPostModal = ({
     info,
@@ -94,10 +94,6 @@ const JobPostModal = ({
 
     const handleOnChangeAbilities = (name: string, value: string) => {
         setPost((prevState) => ({ ...prevState, [name]: [value] }))
-    }
-
-    const handleRadio = (value: string) => {
-        setPost((prevState) => ({ ...prevState, remote: value === 'true' }))
     }
 
     const disableSubmit = () =>
@@ -250,12 +246,13 @@ const JobPostModal = ({
                     </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                    <CustomRadioButton
-                        name="remote"
-                        value={post.remote}
-                        onChange={(e) => handleRadio(e.target.value)}
-                        label="¿Es remoto?"
-                        className="ml-1 text-[#777777]"
+                    <CustomDropdown
+                        className="col-span-1"
+                        label="Modalidad"
+                        name="modality"
+                        value={post.modality ?? ''}
+                        onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
+                        data={modalityOptions}
                     />
                     <CustomDatePicker
                         label="Fecha límite"

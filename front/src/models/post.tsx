@@ -67,6 +67,12 @@ export enum JobPeriod {
     FULL_TIME = 'FULL_TIME',
 }
 
+export enum Modality {
+    IN_PERSON = 'PRESENCIAL',
+    REMOTE = 'REMOTO',
+    HYBRID = 'HIBRIDO',
+}
+
 interface Salary {
     currency: Currency
     amount: number
@@ -80,7 +86,7 @@ export interface JobPostDTO {
     companyLogo: string
     company: string
     location: string
-    remote: boolean
+    modality: Modality
     salary: Salary
     finishDate: string
     abilities: string[]
@@ -95,7 +101,7 @@ export class SimpleJobPostDTO {
     companyLogo: string
     company: string
     location: string
-    remote: boolean
+    modality: Modality
     currency: Currency
     amount: string
     jobPeriod: JobPeriod
@@ -109,7 +115,7 @@ export class SimpleJobPostDTO {
         this.companyLogo = info.companyLogo
         this.company = info.company
         this.location = info.location
-        this.remote = info.remote
+        this.modality = info.modality
         this.currency = info.salary.currency
         this.amount = info.salary.amount.toString()
         this.jobPeriod = info.salary.period
@@ -125,7 +131,7 @@ export class RequestJobPostDTO {
     companyLogo: string
     company: string
     location: string
-    remote: boolean
+    modality: Modality
     salary: Salary
     finishDate: string
     abilities: string[]
@@ -137,7 +143,7 @@ export class RequestJobPostDTO {
         this.companyLogo = info.companyLogo
         this.company = info.company
         this.location = info.location
-        this.remote = info.remote
+        this.modality = info.modality
         this.salary = {
             currency: info.currency,
             amount: withoutCommasOrDots(info.amount as string),
@@ -155,7 +161,7 @@ export class RequestEditJobPostDTO {
     companyLogo: string
     company: string
     location: string
-    remote: boolean
+    modality: Modality
     salary: Salary
     finishDate: string
     abilities: string[]
@@ -167,7 +173,7 @@ export class RequestEditJobPostDTO {
         this.companyLogo = info.companyLogo
         this.company = info.company
         this.location = info.location
-        this.remote = info.remote
+        this.modality = info.modality
         this.salary = {
             currency: info.currency,
             amount: withoutCommasOrDots(info.amount as string),
