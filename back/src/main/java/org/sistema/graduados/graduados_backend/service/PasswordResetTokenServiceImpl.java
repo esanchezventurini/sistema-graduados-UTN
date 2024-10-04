@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import lombok.AllArgsConstructor;
+import org.sistema.graduados.graduados_backend.exception.User.UserNotFoundException;
 import org.sistema.graduados.graduados_backend.model.Tokens.PasswordResetToken;
 import org.sistema.graduados.graduados_backend.repository.interfaces.PasswordResetTokenRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
@@ -25,7 +26,7 @@ public class PasswordResetTokenServiceImpl implements PasswordResetTokenService 
         var user = userRepository.findByEmail(email);
 
         if (user.isEmpty()) {
-            return;
+            throw new UserNotFoundException("User with the email " + email+ " not found");
         }
 
        String token=this.createToken(email);

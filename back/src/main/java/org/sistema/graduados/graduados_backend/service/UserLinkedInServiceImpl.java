@@ -6,7 +6,6 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
-import java.util.logging.Logger;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -14,40 +13,39 @@ import com.google.gson.JsonParser;
 import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.linkedIn.UserLinkedInResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.exception.User.CantGetTokenAccessLinkedinException;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.Users.UserLinkedInProfile;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserLinkedInService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserLinkedInServiceImpl implements UserLinkedInService {
     private final UserRepository userRepository;
     private final ModelMapper mapper;
-    private final Logger logger;
     private final LoginResponseFactory loginResponseFactory;
+
+    @Value("${front.app.uri}")
+    private String frontAppUri;
 
     @Autowired
     public UserLinkedInServiceImpl(UserRepository userRepository, LoginResponseFactory loginResponseFactory) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
-        this.logger = Logger.getLogger(UserLinkedInServiceImpl.class.getName());
     }
 
     public UserLinkedInResponseDTO getLinkedInUser(String code) {
-        String redirectUri = "http://localhost:3000/activateLinkedinUser";
+        String redirectUri =frontAppUri + "/activateLinkedinUser";
         String clientId = System.getenv("LINKEDIN_CLIENT_ID");
         String clientSecret = System.getenv("LINKEDIN_CLIENT_SECRET");
 
         var accessToken = getAccessToken(code, redirectUri, clientId, clientSecret);
         var userProfile = getUserProfile(accessToken);
-
-        if(userProfile == null) {
-            return null;
-        }
 
         var user = userRepository.findByUserLinkedInId(userProfile.getUserId());
 
@@ -112,12 +110,10 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
                 JsonObject jsonObject = JsonParser.parseString(response.body()).getAsJsonObject();
                 return jsonObject.get("access_token").getAsString();
             } else {
-                logger.log(java.util.logging.Level.SEVERE, "Error getting access token from LinkedIn, status code: " + response.statusCode());
-                return null;
+               throw new CantGetTokenAccessLinkedinException("Error getting access token from LinkedIn, status code: " + response.statusCode());
             }
         } catch (Exception e) {
-            logger.log(java.util.logging.Level.SEVERE, "Error getting access token from LinkedIn: " + e.getMessage());
-            return null;
+            throw new CantGetTokenAccessLinkedinException("Error getting access token from LinkedIn, status code: " + e.getMessage());
         }
     }
 
@@ -170,12 +166,10 @@ public class UserLinkedInServiceImpl implements UserLinkedInService {
 
                 return user;
             } else {
-                logger.log(java.util.logging.Level.SEVERE, "Error getting user profile from LinkedIn, status code: " + response.statusCode());
-                return null;
+                throw new CantGetTokenAccessLinkedinException("Error getting user profile from LinkedIn, status code: " + response.statusCode());
             }
         } catch (Exception e) {
-            logger.log(java.util.logging.Level.SEVERE, "Error getting user profile from LinkedIn: " + e.getMessage());
-            return null;
+            throw new CantGetTokenAccessLinkedinException("Error getting user profile from LinkedIn, status code: " + e.getMessage());
         }
     }
 }

@@ -15,9 +15,11 @@ import VisibilityIcon from '@mui/icons-material/Visibility'
 import RejectModal from '../../components/Modal/RejectModal'
 import PendingUserForm from './PendingUserForm'
 import { dateFormatter } from '../../helpers/utils'
+import NoResults from '../../containers/NoResults'
 
 const GraduatesPage = () => {
-    const [users, setUsers] = useState<UserDTO[]>([])
+    const [users, setUsers] = useState<UserDTO[]>()
+    const [loading, setLoading] = useState<boolean>(false)
     const [isUserModalOpen, setIsUserModalOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
     const [selectedUser, setSelectedUser] = useState<UserDTO>()
@@ -36,6 +38,7 @@ const GraduatesPage = () => {
         let message
         let closeModal
 
+        setLoading(true)
         if (approve) {
             response = await new UserService().approveUser(selectedUser?.id as string)
             message = 'Graduado pendiente aprobado'
@@ -45,6 +48,7 @@ const GraduatesPage = () => {
             message = 'Graduado pendiente rechazado'
             closeModal = setIsRejectUserOpen
         }
+        setLoading(false)
 
         if ((response as FetchResponse).status === 200) {
             enqueueSnackbar(message, {
@@ -108,7 +112,7 @@ const GraduatesPage = () => {
                     <CustomIconButton
                         icon={<VisibilityIcon />}
                         onClick={() => {
-                            const selected = users.find((user) => user.id === row.original.id)
+                            const selected = users?.find((user) => user.id === row.original.id)
                             setSelectedUser(selected)
                             setIsUserModalOpen(true)
                         }}
@@ -117,8 +121,7 @@ const GraduatesPage = () => {
                     <CustomIconButton
                         icon={<CheckCircleIcon />}
                         onClick={() => {
-                            const selected = users.find((user) => user.id === row.original.id)
-                            console.log(selected)
+                            const selected = users?.find((user) => user.id === row.original.id)
                             setSelectedUser(selected)
                             setIsApproveUserOpen(true)
                         }}
@@ -128,7 +131,7 @@ const GraduatesPage = () => {
                     <CustomIconButton
                         icon={<CancelIcon />}
                         onClick={() => {
-                            const selected = users.find((user) => user.id === row.original.id)
+                            const selected = users?.find((user) => user.id === row.original.id)
                             setSelectedUser(selected)
                             setIsRejectUserOpen(true)
                         }}
@@ -142,12 +145,22 @@ const GraduatesPage = () => {
 
     return (
         <div className="flex flex-col gap-4 w-full">
-            <CustomPaper>
-                <CustomTable
-                    data={users}
-                    columns={columns}
-                />
-            </CustomPaper>
+            {users &&
+                (users.length > 0 ? (
+                    <CustomPaper>
+                        <CustomTable
+                            data={users}
+                            columns={columns}
+                        />
+                    </CustomPaper>
+                ) : (
+                    <CustomPaper>
+                        <NoResults
+                            title="No hay graduados pendientes de aprobación"
+                            subtitle="Aquí aparecerán los graduados que necesiten ser aprobados para completar su registro"
+                        />
+                    </CustomPaper>
+                ))}
             <CustomModal
                 isOpen={isUserModalOpen}
                 handleClose={() => setIsUserModalOpen(false)}
@@ -170,6 +183,7 @@ const GraduatesPage = () => {
                         handleAction(true)
                     }}
                     onClose={() => setIsApproveUserOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
             <CustomModal
@@ -181,6 +195,7 @@ const GraduatesPage = () => {
                     content={'¿Por qué motivo quieres rechazar este graduado?'}
                     onAction={(object) => handleAction(false, object)}
                     onClose={() => setIsRejectUserOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
         </div>

@@ -16,6 +16,7 @@ export interface UserDTO {
     educationalHistories: Array<UserEducationalHistoryDTO>
     workHistories: Array<UserWorkHistoryDTO>
     validated: boolean
+    pendingApprove: boolean
 }
 
 export interface UserWorkHistoryDTO {
@@ -35,4 +36,17 @@ export interface UserEducationalHistoryDTO {
     endDate: Date
     country: string
     areaOfStudy: string
+}
+
+export interface UserCredential {
+    career: string
+    dayOfGraduated: string
+    documentType: string
+    documentValue: string
+    firstName: string
+    image: string
+    lastName: string
+    qrCodeImage: string
+    token: string
+    university: string
 }

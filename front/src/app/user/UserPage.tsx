@@ -17,12 +17,13 @@ import CustomModal from '../../containers/Modal'
 import PostModal from '../../components/Modal/PostModal'
 import CustomButton from '../../components/Button'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import NoResults from '../../containers/NoResults'
 
 const UserPage = () => {
     const { userId } = useParams<{ userId: string }>()
     const [user, setUser] = useState<UserDTO>()
     const [self, setSelf] = useState<boolean>(false)
-    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [posts, setPosts] = useState<PostDTO[]>()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
 
@@ -40,7 +41,8 @@ const UserPage = () => {
 
     useEffect(() => {
         new PostService().getPublishedPostsByUser(userId as string).then((response) => {
-            setPosts(response.data)
+            if (response.status === 200) setPosts(response.data)
+            else if (response.status === 404) setPosts([])
         })
     }, [userId, mutate])
 
@@ -93,16 +95,35 @@ const UserPage = () => {
                                 />
                             )}
                         </div>
-                        <div className="text-black flex flex-col gap-4">
-                            {posts.map((post) => (
-                                <CustomPaper key={post.id}>
-                                    <Post
-                                        info={post}
-                                        setMutate={setMutate}
-                                    />
-                                </CustomPaper>
-                            ))}
-                        </div>
+                        {posts && (
+                            <div className="text-black flex flex-col gap-4">
+                                {posts.length > 0 ? (
+                                    posts.map((post) => (
+                                        <CustomPaper key={post.id}>
+                                            <Post
+                                                info={post}
+                                                setMutate={setMutate}
+                                            />
+                                        </CustomPaper>
+                                    ))
+                                ) : (
+                                    <CustomPaper>
+                                        <NoResults
+                                            title={
+                                                isCurrentUser(user)
+                                                    ? 'No tienes publicaciones aún'
+                                                    : 'El usuario no tiene publicaciones'
+                                            }
+                                            subtitle={
+                                                isCurrentUser(user)
+                                                    ? '¡Pulsa el botón para crear tu primera publicación!'
+                                                    : 'Aquí aparecerán todas sus publicaciones cuando las haya'
+                                            }
+                                        />
+                                    </CustomPaper>
+                                )}
+                            </div>
+                        )}
                     </div>
                 )}
                 <CustomModal

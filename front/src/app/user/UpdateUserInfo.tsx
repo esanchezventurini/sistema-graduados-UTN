@@ -65,7 +65,9 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             livesAbroad: user.livesAbroad,
             image: user.picture,
         })
-        user.workHistories.forEach((x) =>
+        const workHistories = user.workHistories
+        workHistories.reverse()
+        workHistories.forEach((x) =>
             saveInfo(RegisterFormInfoTypes.Professional, {
                 companyName: x.employerName,
                 job: x.jobTitle,
@@ -75,7 +77,9 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                 country: x.employerCountry,
             }),
         )
-        user.educationalHistories.forEach((x) =>
+        const educationalHistories = user.educationalHistories
+        educationalHistories.reverse()
+        educationalHistories.forEach((x) =>
             saveInfo(RegisterFormInfoTypes.Educational, {
                 degree: x.degree,
                 school: x.school,
@@ -162,7 +166,6 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
         } as TRegisterFullInfo)
         setPending(false)
 
-        console.log(response)
         if (response.status === 200) {
             enqueueSnackbar('Información actualizada correctamente', {
                 variant: 'success',

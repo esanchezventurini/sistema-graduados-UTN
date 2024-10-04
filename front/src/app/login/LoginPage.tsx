@@ -49,14 +49,21 @@ const LoginPage = () => {
     const handleLogin = useCallback(async () => {
         if (!validateInfo()) return
         const response = await new AuthService().login(email, password)
-
         if (response.status === 200) {
             const userData = response.data as LoginResponse
             if (!userData.validated) {
-                enqueueSnackbar('Usuario no validado. Revise su correo', {
+                enqueueSnackbar('Email no validado. Revisa tu correo.', {
                     variant: 'warning',
                     autoHideDuration: 6000,
                 })
+            } else if (!userData.approved) {
+                enqueueSnackbar(
+                    'Usuario pendiente de aprobación. Cuando un administrador lo apruebe te llegará un email.',
+                    {
+                        variant: 'warning',
+                        autoHideDuration: 6000,
+                    },
+                )
             } else {
                 signIn({
                     auth: { token: userData.token, type: 'Bearer' },
@@ -73,23 +80,13 @@ const LoginPage = () => {
                     navigate(AppRoutes.home)
                 }
             }
-        } else if (response.status === 401 && response.data.errorCode === 2) {
-            enqueueSnackbar('Usuario no validado. Revise su correo', {
-                variant: 'warning',
-                autoHideDuration: 6000,
-            })
-        } else if (response.status === 401) {
+        } else if (response.status === 401 || response.status === 403) {
             enqueueSnackbar('Usuario o contraseña incorrectos', {
                 variant: 'warning',
                 autoHideDuration: 6000,
             })
-        }else if (response.status === 403) {
-            enqueueSnackbar(`Problema de sesión: ${response.statusText}`, {
-                variant: 'error',
-                autoHideDuration: 6000,
-            })
         } else {
-            enqueueSnackbar(response.statusText, {
+            enqueueSnackbar('Error al enviar la solicitud', {
                 variant: 'error',
                 autoHideDuration: 6000,
             })
@@ -109,16 +106,18 @@ const LoginPage = () => {
 
         var error = localStorage.getItem('error')
 
-        if(error === '1') {
-            enqueueSnackbar('El link de activación ha expirado. Se ha enviado uno nuevo a su correo.', {
-                variant: 'warning',
-                autoHideDuration: 6000,
-            })
-            //localStorage.removeItem('error')
+        if (error === '1') {
+            enqueueSnackbar(
+                'El link de activación ha expirado. Se ha enviado uno nuevo a su correo.',
+                {
+                    variant: 'warning',
+                    autoHideDuration: 6000,
+                },
+            )
         }
 
         return () => window.removeEventListener('keydown', enterPress)
-    }, [isAuthenticated, enterPress, navigate])
+    }, [isAuthenticated, enterPress, navigate, enqueueSnackbar])
 
     return (
         <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">

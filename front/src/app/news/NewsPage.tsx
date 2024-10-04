@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react'
 import { Tab } from '../../components/Sidebar'
 import { isAdmin } from '../../helpers/utils'
 import Post from '../home/Post'
+import NoResults from '../../containers/NoResults'
 
 const tabs: Tab[] = [
     {
@@ -19,7 +20,7 @@ const tabs: Tab[] = [
 ]
 
 const NewsPage = () => {
-    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [posts, setPosts] = useState<PostDTO[]>()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
 
@@ -45,23 +46,34 @@ const NewsPage = () => {
                     ))}
                 </>
             )}
-            {posts.map((post) => (
-                <CustomPaper
-                    id={post.id}
-                    key={post.id}
-                >
-                    <Post
-                        info={post}
-                        setMutate={setMutate}
-                    />
-                </CustomPaper>
-            ))}
+            {posts &&
+                (posts.length > 10 ? (
+                    posts.map((post) => (
+                        <CustomPaper
+                            id={post.id}
+                            key={post.id}
+                        >
+                            <Post
+                                info={post}
+                                setMutate={setMutate}
+                            />
+                        </CustomPaper>
+                    ))
+                ) : (
+                    <CustomPaper>
+                        <NoResults
+                            title="No se encontraron novedades"
+                            subtitle="Aquí aparecerán todas las noticias y comunicados de la universidad"
+                        />
+                    </CustomPaper>
+                ))}
             <CustomModal
                 isOpen={isNewPostOpen}
                 handleClose={() => setIsNewPostOpen(false)}
             >
                 <PostModal
                     handleClose={() => setIsNewPostOpen(false)}
+                    setMutate={() => setMutate((prev) => !prev)}
                     admin
                 />
             </CustomModal>

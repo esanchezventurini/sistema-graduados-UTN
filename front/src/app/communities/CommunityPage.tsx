@@ -12,12 +12,13 @@ import CustomPaper from '../../containers/Paper'
 import Post from '../home/Post'
 import CustomModal from '../../containers/Modal'
 import PostModal from '../../components/Modal/PostModal'
+import NoResults from '../../containers/NoResults'
 
 const CommunityPage = () => {
     const { communityId } = useParams<{ communityId: string }>()
     const [community, setCommunity] = useState<CommunityDTO>()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
-    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [posts, setPosts] = useState<PostDTO[]>()
     const [mutate, setMutate] = useState<boolean>(true)
     const userIsMember = () => community && community.members.some((user) => isCurrentUser(user))
     const userIsCommunityAdmin = () =>
@@ -62,17 +63,28 @@ const CommunityPage = () => {
                                         secondary
                                     />
                                 </div>
-                                <div className="text-black flex flex-col gap-4">
-                                    {posts.map((post) => (
-                                        <CustomPaper key={post.id}>
-                                            <Post
-                                                info={post}
-                                                setMutate={setMutate}
-                                                canDelete={userIsCommunityAdmin()}
-                                            />
-                                        </CustomPaper>
-                                    ))}
-                                </div>
+                                {posts && (
+                                    <div className="text-black flex flex-col gap-4">
+                                        {posts.length > 0 ? (
+                                            posts.map((post) => (
+                                                <CustomPaper key={post.id}>
+                                                    <Post
+                                                        info={post}
+                                                        setMutate={setMutate}
+                                                        canDelete={userIsCommunityAdmin()}
+                                                    />
+                                                </CustomPaper>
+                                            ))
+                                        ) : (
+                                            <CustomPaper>
+                                                <NoResults
+                                                    title="No se encontraron publicaciones de la comunidad"
+                                                    subtitle="¡Sé el primero en crear una!"
+                                                />
+                                            </CustomPaper>
+                                        )}
+                                    </div>
+                                )}
                                 <CustomModal
                                     isOpen={isNewPostOpen}
                                     handleClose={() => {
