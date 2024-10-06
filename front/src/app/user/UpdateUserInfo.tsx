@@ -20,6 +20,7 @@ import AuthService from '../../services/AuthService'
 import { VerifyExistenceResponse } from '../../models/auth'
 import { useNavigate } from 'react-router-dom'
 import useSignOut from 'react-auth-kit/hooks/useSignOut'
+import dayjs from 'dayjs'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -181,7 +182,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             handleClose()
         }
     }
-    console.log(personalInfo)
+
     return (
         <div className="w-full min-h-full flex justify-center items-center">
             <div className="flex flex-col w-[50vw] max-h-[75vh] px-3 pb-2 text-primary overflow-auto">
@@ -247,6 +248,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                         name="birthdate"
                         value={personalInfo.birthdate}
                         onChange={handleOnChange}
+                        maxValue={dayjs(Date.now())}
                     />
                     <CustomInput
                         type="text"

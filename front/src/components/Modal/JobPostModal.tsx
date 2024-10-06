@@ -17,6 +17,7 @@ import {
 import AvatarUploader, { AvatarPlaceholder } from '../../app/register/avatarUploader/AvatarUploader'
 import CustomModal from '../../containers/Modal'
 import { FetchResponse } from '../../models/shared'
+import dayjs from 'dayjs'
 
 interface Props {
     info?: JobPostDTO
@@ -102,7 +103,7 @@ const JobPostModal = ({
 
     const validateInfo = () => {
         const newErrors = {
-            companyLogo: post.companyLogo === '' ? 'Complete este campo' : '',
+            companyLogo: post.companyLogo === '' ? 'Falta logo' : '',
             company: post.company === '' ? 'Complete este campo' : '',
             location: post.location === '' ? 'Complete este campo' : '',
             title: post.title === '' ? 'Complete este campo' : '',
@@ -203,10 +204,10 @@ const JobPostModal = ({
                     minRows={3}
                 />
                 <div className="flex items-center gap-4 h-full">
-                    <div className="flex flex-col w-1/4 gap-2">
+                    <div className="flex flex-col w-1/4 items-center gap-2">
                         <span className="text-center text-primary">Logo</span>
                         <div
-                            className={`ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] cursor-pointer`}
+                            className={`${errors.companyLogo !== '' ? 'w-4/5 h-4/5' : 'w-full h-full'} aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] cursor-pointer`}
                             onClick={() => {
                                 setIsAvatarUploadOpen(true)
                             }}
@@ -223,6 +224,7 @@ const JobPostModal = ({
                                 <AvatarPlaceholder />
                             )}
                         </div>
+                        {errors.companyLogo !== '' && <span>{errors.companyLogo}</span>}
                     </div>
                     <div className="flex flex-col gap-4 w-full">
                         <CustomInput
@@ -259,6 +261,7 @@ const JobPostModal = ({
                         name="finishDate"
                         value={post.finishDate}
                         onChange={handleOnChange}
+                        minValue={dayjs(Date.now())}
                     />
                 </div>
                 <div className="grid grid-cols-3 gap-4">

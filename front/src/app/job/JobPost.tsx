@@ -8,11 +8,19 @@ import MenuDropdown, { MenuOption } from '../../components/MenuDropdown'
 import CustomModal from '../../containers/Modal'
 import JobPostModal from '../../components/Modal/JobPostModal'
 import TextModal from '../../components/Modal/TextModal'
-import { dateFormatter, isAdmin, translateEnumJobPeriodToString } from '../../helpers/utils'
+import {
+    capitalizeWords,
+    dateFormatter,
+    isAdmin,
+    translateEnumJobPeriodToString,
+} from '../../helpers/utils'
 import JobService from '../../services/JobService'
 import { enqueueSnackbar } from 'notistack'
 import HowToRegIcon from '@mui/icons-material/HowToReg'
 import PostulationModal from '../../components/Modal/PostulationModal'
+import CancelIcon from '@mui/icons-material/Cancel'
+import { FetchResponse } from '../../models/shared'
+import PersonRemoveIcon from '@mui/icons-material/PersonRemove'
 
 interface Props {
     info: JobPostDTO
@@ -20,10 +28,18 @@ interface Props {
     setMutate: Dispatch<SetStateAction<boolean>>
 }
 
+enum TextAction {
+    DELETE = 'eliminar',
+    FINISH = 'finalizar',
+    DELETE_POSTULATE = 'remover postulación',
+    DEFAULT = '',
+}
+
 const JobPost = ({ info, mutate, setMutate }: Props) => {
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
-    const [isDeletePostOpen, setIsDeletePostOpen] = useState<boolean>(false)
+    const [isTextModalOpen, setIsTextModalOpen] = useState<boolean>(false)
     const [isPostulatePostOpen, setIsPostulatePostOpen] = useState<boolean>(false)
+    const [modalText, setModalText] = useState<TextAction>(TextAction.DEFAULT)
 
     const options: MenuOption[] = [
         {
@@ -42,15 +58,43 @@ const JobPost = ({ info, mutate, setMutate }: Props) => {
                     <DeleteIcon />
                 </IconButton>
             ),
-            action: () => setIsDeletePostOpen(true),
+            action: () => {
+                setModalText(TextAction.DELETE)
+                setIsTextModalOpen(true)
+            },
+        },
+        {
+            title: 'Finalizar',
+            icon: (
+                <IconButton className="pointer-events-none">
+                    <CancelIcon />
+                </IconButton>
+            ),
+            action: () => {
+                setModalText(TextAction.FINISH)
+                setIsTextModalOpen(true)
+            },
         },
     ]
 
-    const handleDelete = async () => {
-        const response = await new JobService().deleteJobPost(info.id)
+    const handleModalAction = async () => {
+        let response: FetchResponse
+        let message: string
+        const service = new JobService()
+
+        if (modalText === TextAction.DELETE) {
+            response = await service.deleteJobPost(info.id)
+            message = 'Oferta Laboral eliminada'
+        } else if (modalText === TextAction.FINISH) {
+            response = await service.finishJobPost(info.id)
+            message = 'Oferta Laboral finalizada'
+        } else {
+            response = await service.deletePostulate(info.id)
+            message = 'Se ha eliminado la postulación de la Oferta Laboral'
+        }
 
         if (response.status === 200) {
-            enqueueSnackbar('Oferta Laboral eliminada', {
+            enqueueSnackbar(`${message}`, {
                 variant: 'success',
                 autoHideDuration: 6000,
             })
@@ -83,9 +127,18 @@ const JobPost = ({ info, mutate, setMutate }: Props) => {
                     </div>
                     {isAdmin() ? (
                         <MenuDropdown options={options} />
-                    ) : (
+                    ) : !info.userApplied ? (
                         <IconButton onClick={() => setIsPostulatePostOpen(true)}>
                             <HowToRegIcon />
+                        </IconButton>
+                    ) : (
+                        <IconButton
+                            onClick={() => {
+                                setModalText(TextAction.DELETE_POSTULATE)
+                                setIsTextModalOpen(true)
+                            }}
+                        >
+                            <PersonRemoveIcon />
                         </IconButton>
                     )}
                 </div>
@@ -99,7 +152,7 @@ const JobPost = ({ info, mutate, setMutate }: Props) => {
                         Fecha Límite: {dateFormatter(new Date(info.finishDate))}
                     </span>
                     <span className={`block break-words max-w-full`}>
-                        Pago: {info.salary.amount} {info.salary.currency}
+                        Pago: {info.salary.amount.toLocaleString()} {info.salary.currency}
                     </span>
                     <span className={`block break-words max-w-full`}>
                         Jornada Laboral: {translateEnumJobPeriodToString(info.salary.period)}
@@ -120,16 +173,16 @@ const JobPost = ({ info, mutate, setMutate }: Props) => {
                 />
             </CustomModal>
             <CustomModal
-                isOpen={isDeletePostOpen}
-                handleClose={() => setIsDeletePostOpen(false)}
+                isOpen={isTextModalOpen}
+                handleClose={() => setIsTextModalOpen(false)}
             >
                 <TextModal
-                    title={'Eliminar Oferta Laboral'}
-                    content={'¿Estás seguro que deseas eliminar esta oferta laboral?'}
+                    title={`${capitalizeWords(modalText)} Oferta Laboral`}
+                    content={`¿Estás seguro que deseas ${modalText} ${modalText === TextAction.DELETE_POSTULATE && 'de'} esta oferta laboral?`}
                     onAction={() => {
-                        handleDelete()
+                        handleModalAction()
                     }}
-                    onClose={() => setIsDeletePostOpen(false)}
+                    onClose={() => setIsTextModalOpen(false)}
                 />
             </CustomModal>
             <CustomModal

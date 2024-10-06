@@ -5,7 +5,6 @@ import CustomInput from '../TextInput'
 import CustomButton from '../Button'
 import JobService from '../../services/JobService'
 import { useSnackbar } from 'notistack'
-import { withoutCommasOrDots } from '../../helpers/utils'
 
 interface Props {
     postId: string
@@ -22,11 +21,14 @@ const PostulationModal = ({ postId, handleClose, mutate, setMutate }: Props) => 
         profile: DEFAULT_FILE_NAME,
         cv: DEFAULT_FILE_NAME,
     })
-    const [files, setFiles] = useState<{ profile: any; cv: any }>({ profile: {}, cv: {} })
+    const [files, setFiles] = useState<{ profile: File | null; cv: File | null }>({
+        profile: null,
+        cv: null,
+    })
     const [errors, setErrors] = useState<{ cv: string; profile: string }>({ cv: '', profile: '' })
     const { enqueueSnackbar } = useSnackbar()
 
-    const handleFileChange = (name: string, value: string, file: any) => {
+    const handleFileChange = (name: string, value: string, file: File) => {
         if (file) {
             setFiles((prev) => ({ ...prev, [name]: file }))
             setFileName((prev) => ({ ...prev, [name]: file.name }))
@@ -49,7 +51,11 @@ const PostulationModal = ({ postId, handleClose, mutate, setMutate }: Props) => 
     const handleSubmit = async () => {
         if (!validateInfo()) return
 
-        const response = await new JobService().postulateJob(postId, files, salary as string)
+        const response = await new JobService().postulateJob(
+            postId,
+            files as { cv: File; profile: File },
+            salary as string,
+        )
 
         if (response.status === 200) {
             setMutate(!mutate)

@@ -11,6 +11,12 @@ class JobService {
         })
     }
 
+    getRecommandedPosts = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.jobPosts.recommanded}`, {
+            method: 'GET',
+        })
+    }
+
     getMyJobPosts = async () => {
         return fetchApi(`${baseUrl}${ApiRoutes.jobPosts.me}`, {
             method: 'GET',
@@ -37,18 +43,28 @@ class JobService {
         })
     }
 
-    postulateJob = async (postId: string, files: { profile: any; cv: any }, salary: string) => {
-        const formData = new FormData()
+    finishJobPost = async (postId: string) => {
+        return fetchApi(`${baseUrl}/${postId}${ApiRoutes.jobPosts.expiration}`, {
+            method: 'POST',
+        })
+    }
 
-        formData.append('resume', files.profile)
+    postulateJob = async (postId: string, files: { profile: File; cv: File }, salary: string) => {
+        const formData = new FormData()
+        formData.append('pretendedSalary', salary)
         formData.append('resume', files.cv)
 
-        formData.append('pretendedSalary', salary)
+        return fetchApi(`${baseUrl}/${postId}${ApiRoutes.jobPosts.candidates}`, {
+            method: 'POST',
+            body: formData,
+        })
+    }
 
+    deletePostulate = async (postId: string) => {
         return fetchApi(
-            `${baseUrl}/${postId}${ApiRoutes.jobPosts.candidates}?pretendedSalary=${salary}&resume=${files}`,
+            `${baseUrl}/${postId}${ApiRoutes.jobPosts.candidates}${ApiRoutes.jobPosts.me}`,
             {
-                method: 'POST',
+                method: 'DELETE',
             },
         )
     }

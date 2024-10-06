@@ -6,8 +6,9 @@ const fetchApi = async (input: string | URL | globalThis.Request, init?: Request
     try {
         const token = localStorage.getItem('_auth')
         const headers = new Headers(init?.headers)
+        const isFormData = init?.body instanceof FormData
 
-        if (!headers.get('Content-Type')) {
+        if (!headers.get('Content-Type') && !isFormData) {
             headers.set('Content-Type', 'application/json')
         }
 

@@ -25,6 +25,7 @@ import useSignIn from 'react-auth-kit/hooks/useSignIn'
 import { AuthenticatedUserData } from '../../models/auth'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser'
+import dayjs from 'dayjs'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -188,6 +189,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                         name="birthdate"
                         value={personalInfo.birthdate}
                         onChange={handleOnChange}
+                        maxValue={dayjs(Date.now())}
                     />
                     <CustomDropdown
                         label="Nacionalidad"

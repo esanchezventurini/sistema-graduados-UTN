@@ -21,6 +21,7 @@ const buttons: Tab[] = [
 
 const JobPage = () => {
     const [activePosts, setActivePosts] = useState<JobPostDTO[]>([])
+    const [recommandedPosts, setRecommandedPosts] = useState<JobPostDTO[]>([])
     const [pendingPosts, setPendingPosts] = useState<JobPostDTO[]>([])
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
@@ -30,8 +31,16 @@ const JobPage = () => {
         const jobService = new JobService()
         jobService.getJobPosts().then((response) => {
             if (response.status !== 200) return
-            setActivePosts(response.data)
-            console.log(response.data)
+            const posts: JobPostDTO[] = response.data
+            setActivePosts(
+                posts.filter((p) => {
+                    return !p.userApplied && p.active
+                }),
+            )
+        })
+        jobService.getRecommandedPosts().then((response) => {
+            if (response.status !== 200) return
+            setRecommandedPosts(response.data)
         })
         jobService.getMyJobPosts().then((response) => {
             if (response.status !== 200) return
@@ -65,15 +74,17 @@ const JobPage = () => {
         {
             value: 'Ofertas laborales activas',
             label: <div className="flex gap-1 items-center">Ofertas laborales activas</div>,
-            content: jobPostsList(activePosts, 'No hay ninguna oferta laboral activa aún'),
+            content: jobPostsList(activePosts, 'No hay ofertas laborales activas'),
+        },
+        {
+            value: 'Ofertas laborales recomendadas',
+            label: <div className="flex gap-1 items-center">Ofertas laborales recomendadas</div>,
+            content: jobPostsList(recommandedPosts, 'No hay recomendaciones'),
         },
         {
             value: 'Solicitudes pendientes',
             label: <div className="flex gap-1 items-center">Solicitudes pendientes</div>,
-            content: jobPostsList(
-                pendingPosts,
-                'No tienes ninguna solicitud de postulación pendiente',
-            ),
+            content: jobPostsList(pendingPosts, 'No tienes solicitudes de postulación pendientes'),
         },
     ]
 
@@ -91,7 +102,7 @@ const JobPage = () => {
                             secondary
                         />
                     ))}
-                    {jobPostsList(activePosts, '')}
+                    {jobPostsList(activePosts, 'No hay ofertas laborales')}
                 </div>
             ) : (
                 <CustomTabs
