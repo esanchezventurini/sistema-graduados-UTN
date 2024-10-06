@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 
 public class UserJobPost {
     @Id
+    @Getter
     @Setter
     private String id;
 
