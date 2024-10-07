@@ -14,7 +14,7 @@ public class LoginResponseFactoryImpl implements LoginResponseFactory {
 
     @Override
     public LoginResponseDTO createLoginResponse(User authenticatedUser) {
-        String jwtToken = "prueba";
+        String jwtToken = jwtService.generateToken(authenticatedUser);
 
         return new LoginResponseDTO(jwtToken,
                 authenticatedUser.getPicture(),
