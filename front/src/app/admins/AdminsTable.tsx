@@ -6,7 +6,7 @@ import DeleteForeverIcon from '@mui/icons-material/DeleteForever'
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser'
 import CustomIconButton from '../../components/IconButton'
 import AdminService from '../../services/AdminService'
-import { Tooltip } from '@mui/material'
+import { CircularProgress, Tooltip } from '@mui/material'
 import { useSnackbar } from 'notistack'
 import { useNavigate } from 'react-router-dom'
 import CustomModal from '../../containers/Modal'
@@ -16,7 +16,7 @@ import { ROOT_ADMIN_EMAIL } from '../../helpers/utils'
 const AdminsTable = () => {
     const [adminToDelete, setAdminToDelete] = useState<string>('')
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false)
-    const [admins, setAdmins] = useState<Array<UserDTO>>([])
+    const [admins, setAdmins] = useState<Array<UserDTO>>()
     const { enqueueSnackbar } = useSnackbar()
     const [loading, setLoading] = useState<boolean>(false)
     const navigate = useNavigate()
@@ -94,12 +94,19 @@ const AdminsTable = () => {
 
     return (
         <div>
-            <CustomTable
-                columns={columns}
-                data={admins}
-                pageSize={10}
-                withPagination
-            />
+            {admins ? (
+                <CustomTable
+                    columns={columns}
+                    data={admins}
+                    pageSize={10}
+                    withPagination
+                />
+            ) : (
+                <CircularProgress
+                    className="p-5 text-primary"
+                    size={64}
+                />
+            )}
             <CustomModal
                 isOpen={isDeleteModalOpen}
                 handleClose={() => setIsDeleteModalOpen(false)}

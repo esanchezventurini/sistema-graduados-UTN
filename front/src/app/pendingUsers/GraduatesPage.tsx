@@ -16,6 +16,7 @@ import RejectModal from '../../components/Modal/RejectModal'
 import PendingUserForm from './PendingUserForm'
 import { dateFormatter } from '../../helpers/utils'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
 
 const GraduatesPage = () => {
     const [users, setUsers] = useState<UserDTO[]>()
@@ -145,8 +146,8 @@ const GraduatesPage = () => {
 
     return (
         <div className="flex flex-col gap-4 w-full">
-            {users &&
-                (users.length > 0 ? (
+            {users ? (
+                users.length > 0 ? (
                     <CustomPaper>
                         <CustomTable
                             data={users}
@@ -160,7 +161,13 @@ const GraduatesPage = () => {
                             subtitle="Aquí aparecerán los graduados que necesiten ser aprobados para completar su registro"
                         />
                     </CustomPaper>
-                ))}
+                )
+            ) : (
+                <CircularProgress
+                    className="p-5 text-primary"
+                    size={64}
+                />
+            )}
             <CustomModal
                 isOpen={isUserModalOpen}
                 handleClose={() => setIsUserModalOpen(false)}

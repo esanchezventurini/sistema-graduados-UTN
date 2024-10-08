@@ -1,4 +1,4 @@
-import { Divider } from '@mui/material'
+import { CircularProgress, Divider } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
 import { useEffect, useState } from 'react'
 import { LastChatInfo } from '../../models/chat'
@@ -137,7 +137,7 @@ const MessagesPage = () => {
         <StompSessionProvider url={`${process.env.REACT_APP_API_URL}/ws`}>
             {!isAdmin() ? (
                 <>
-                    {currentUser && chats && (
+                    {currentUser && chats ? (
                         <CustomPaper className="relative flex h-[calc(100vh-132px)] w-full p-0 overflow-hidden">
                             <div className="h-full w-[25%] shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col">
                                 <>
@@ -164,8 +164,8 @@ const MessagesPage = () => {
                                     ))}
                                 </div>
                             </div>
-                            {currentUser &&
-                                (selectedChat ? (
+                            {currentUser ? (
+                                selectedChat ? (
                                     <Chat
                                         thisUserId={currentUser.id}
                                         recipient={selectedChat.recipient}
@@ -178,8 +178,19 @@ const MessagesPage = () => {
                                             subtitle="Podés pulsar el botón para comenzar a chatear con cualquier graduado"
                                         />
                                     </div>
-                                ))}
+                                )
+                            ) : (
+                                <CircularProgress
+                                    className="p-5 text-primary"
+                                    size={64}
+                                />
+                            )}
                         </CustomPaper>
+                    ) : (
+                        <CircularProgress
+                            className="p-5 text-primary"
+                            size={64}
+                        />
                     )}
                     <CustomModal
                         isOpen={isModalOpen}

@@ -13,6 +13,7 @@ import Post from '../home/Post'
 import CustomModal from '../../containers/Modal'
 import PostModal from '../../components/Modal/PostModal'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
 
 const CommunityPage = () => {
     const { communityId } = useParams<{ communityId: string }>()
@@ -40,8 +41,8 @@ const CommunityPage = () => {
 
     return (
         <>
-            {community &&
-                (!isAdmin() ? (
+            {community ? (
+                !isAdmin() ? (
                     <div className="flex flex-col gap-4 w-full">
                         <CommunityCard
                             community={community}
@@ -63,7 +64,7 @@ const CommunityPage = () => {
                                         secondary
                                     />
                                 </div>
-                                {posts && (
+                                {posts ? (
                                     <div className="text-black flex flex-col gap-4">
                                         {posts.length > 0 ? (
                                             posts.map((post) => (
@@ -84,6 +85,11 @@ const CommunityPage = () => {
                                             </CustomPaper>
                                         )}
                                     </div>
+                                ) : (
+                                    <CircularProgress
+                                        className="p-5 text-primary"
+                                        size={64}
+                                    />
                                 )}
                                 <CustomModal
                                     isOpen={isNewPostOpen}
@@ -105,7 +111,13 @@ const CommunityPage = () => {
                     </div>
                 ) : (
                     <Navigate to={AppRoutes.login} />
-                ))}
+                )
+            ) : (
+                <CircularProgress
+                    className="p-5 text-primary"
+                    size={64}
+                />
+            )}
         </>
     )
 }

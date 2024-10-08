@@ -12,6 +12,7 @@ import { Navigate } from 'react-router-dom'
 import { isAdmin } from '../../helpers/utils'
 import { AppRoutes } from '../../helpers/routes'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
 
 const tabs: Tab[] = [
     {
@@ -48,8 +49,8 @@ const HomePage = () => {
                             secondary
                         />
                     ))}
-                    {posts &&
-                        (posts.length > 0 ? (
+                    {posts ? (
+                        posts.length > 0 ? (
                             posts.map((post) => (
                                 <CustomPaper
                                     id={post.id}
@@ -68,7 +69,13 @@ const HomePage = () => {
                                     subtitle="¡Sé el primero en crear una!"
                                 />
                             </CustomPaper>
-                        ))}
+                        )
+                    ) : (
+                        <CircularProgress
+                            className="p-5 text-primary"
+                            size={64}
+                        />
+                    )}
                     <CustomModal
                         isOpen={isNewPostOpen}
                         handleClose={() => setIsNewPostOpen(false)}

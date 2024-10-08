@@ -8,7 +8,7 @@ import SendIcon from '@mui/icons-material/Send'
 import dayjs from 'dayjs'
 import { scrollToChildInsideParent, sortDates } from '../../helpers/utils'
 import { UserDTO } from '../../models/users'
-import { Divider } from '@mui/material'
+import { CircularProgress, Divider } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 
@@ -19,7 +19,7 @@ interface ChatProps {
 }
 const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
     const [currentMessage, setCurrentMesage] = useState<string>('')
-    const [messages, setMessages] = useState<ChatMessage[]>([])
+    const [messages, setMessages] = useState<ChatMessage[]>()
     const client = useStompClient()
     const navigate = useNavigate()
 
@@ -29,14 +29,14 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
 
     useEffect(() => {
         new ChatService().getChat(thisUserId, recipient.id).then((response) => {
-            if (response.status !== 200) return
-            setMessages(response.data)
+            if (response.status !== 200) setMessages([])
+            else setMessages(response.data ?? [])
         })
     }, [recipient.id, thisUserId])
 
     const onMessageReceived = (message: ChatMessage) => {
         if (message.senderId === recipient.id) {
-            setMessages((prev) => [...prev, message])
+            setMessages((prev) => [...prev!, message])
         }
         updatePage()
     }
@@ -60,7 +60,7 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
                 destination: '/app/chat',
                 body: JSON.stringify(newMessage),
             })
-            setMessages((prev) => [...prev, newMessage])
+            setMessages((prev) => [...prev!, newMessage])
             updatePage()
         })
     }, [client, currentMessage, recipient.id, thisUserId, updatePage])
@@ -115,13 +115,22 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
             >
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-[6px] overflow-y-auto px-4">
-                        {messages
-                            .sort((x, y) => sortDates(new Date(y.timestamp), new Date(x.timestamp)))
-                            .map((x, index) => (
-                                <div key={'message' + index.toString()}>
-                                    <MessageBubble message={x} />
-                                </div>
-                            ))}
+                        {messages ? (
+                            messages
+                                .sort((x, y) =>
+                                    sortDates(new Date(y.timestamp), new Date(x.timestamp)),
+                                )
+                                .map((x, index) => (
+                                    <div key={'message' + index.toString()}>
+                                        <MessageBubble message={x} />
+                                    </div>
+                                ))
+                        ) : (
+                            <CircularProgress
+                                className="p-5 text-primary"
+                                size={64}
+                            />
+                        )}
                     </div>
                 </div>
                 <div id="lastMessage" />

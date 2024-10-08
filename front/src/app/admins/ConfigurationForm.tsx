@@ -99,7 +99,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
 
     return (
         <>
-            {config && (
+            {config ? (
                 <div className="w-[50vw] max-h-[60vh] flex flex-col gap-4 text-primary px-3">
                     <span className="text-primary text-xl font-semibold">
                         Configurar universidad
@@ -225,6 +225,11 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                         </CustomButton>
                     </div>
                 </div>
+            ) : (
+                <CircularProgress
+                    className="p-5 text-primary"
+                    size={64}
+                />
             )}
             <Tooltip
                 anchorSelect=".tooltip"
