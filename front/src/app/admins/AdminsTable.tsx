@@ -103,7 +103,7 @@ const AdminsTable = () => {
                 />
             ) : (
                 <CircularProgress
-                    className="p-5 text-primary"
+                    className="m-5 text-primary"
                     size={64}
                 />
             )}
