@@ -7,6 +7,7 @@ import { Navigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { AppConfig } from '../../models/shared'
 import UtilitiesService from '../../services/UtilitiesService'
+import { CircularProgress } from '@mui/material'
 
 const DEFAULT_CREDENTIAL = {
     career: '',
@@ -49,10 +50,8 @@ const CredentialPage = () => {
         <>
             {!isAdmin() ? (
                 <div className="w-full h-[calc(100vh-132px)] flex justify-center items-center text-secondary">
-                    {userCredential &&
-                        user &&
-                        config &&
-                        (userCredential.token !== '' ? (
+                    {userCredential && user && config ? (
+                        userCredential.token !== '' ? (
                             <CustomPaper className="min-w-[550px] max-w-[45vw] h-fit p-0 overflow-hidden">
                                 <div className="bg-primary h-8 w-full" />
                                 <div className="flex flex-col p-8 h-full">
@@ -139,7 +138,13 @@ const CredentialPage = () => {
                                     un administrador.
                                 </span>
                             </CustomPaper>
-                        ))}
+                        )
+                    ) : (
+                        <CircularProgress
+                            className="p-5 text-primary"
+                            size={64}
+                        />
+                    )}
                 </div>
             ) : (
                 <Navigate to={AppRoutes.login} />

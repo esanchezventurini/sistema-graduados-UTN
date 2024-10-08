@@ -17,7 +17,7 @@ import { FetchResponse } from '../../models/shared'
 import { useSnackbar } from 'notistack'
 import CustomTabs, { CustomTab } from '../../containers/Tabs'
 import { dateFormatter } from '../../helpers/utils'
-import { Tooltip } from '@mui/material'
+import { CircularProgress, Tooltip } from '@mui/material'
 import NoResults from '../../containers/NoResults'
 
 const PostsPage = () => {
@@ -177,9 +177,8 @@ const PostsPage = () => {
                     Pendientes
                 </div>
             ),
-            content:
-                pendingPosts &&
-                (pendingPosts.length > 0 ? (
+            content: pendingPosts ? (
+                pendingPosts.length > 0 ? (
                     <CustomTable
                         data={pendingPosts}
                         columns={columns}
@@ -189,7 +188,13 @@ const PostsPage = () => {
                         title="No hay publicaciones pendientes de aprobación"
                         subtitle="Aquí aparecerán las publicaciones de los graduados luego de ser creadas"
                     />
-                )),
+                )
+            ) : (
+                <CircularProgress
+                    className="p-5 text-primary"
+                    size={64}
+                />
+            ),
         },
         {
             value: 'Aprobadas',
@@ -199,9 +204,8 @@ const PostsPage = () => {
                     Aprobadas
                 </div>
             ),
-            content:
-                publishedPosts &&
-                (publishedPosts.length > 0 ? (
+            content: publishedPosts ? (
+                publishedPosts.length > 0 ? (
                     <CustomTable
                         data={publishedPosts}
                         columns={columns}
@@ -211,7 +215,13 @@ const PostsPage = () => {
                         title="No hay publicaciones aprobadas"
                         subtitle="Aquí aparecerán las publicaciones de los graduados ya visibles"
                     />
-                )),
+                )
+            ) : (
+                <CircularProgress
+                    className="p-5 text-primary"
+                    size={64}
+                />
+            ),
         },
         {
             value: 'Rechazadas',
@@ -221,9 +231,8 @@ const PostsPage = () => {
                     Rechazadas
                 </div>
             ),
-            content:
-                rejectedPosts &&
-                (rejectedPosts.length > 0 ? (
+            content: rejectedPosts ? (
+                rejectedPosts.length > 0 ? (
                     <CustomTable
                         data={rejectedPosts}
                         columns={columns}
@@ -233,7 +242,13 @@ const PostsPage = () => {
                         title="No hay publicaciones rechazadas"
                         subtitle="Aquí aparecerán las publicaciones que hayan sido descartadas y sus motivos"
                     />
-                )),
+                )
+            ) : (
+                <CircularProgress
+                    className="p-5 text-primary"
+                    size={64}
+                />
+            ),
         },
     ]
 

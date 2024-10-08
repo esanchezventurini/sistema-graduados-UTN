@@ -1,4 +1,4 @@
-import { IconButton } from '@mui/material'
+import { CircularProgress, IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
 import AvatarEditor from 'react-avatar-editor'
 import { useEffect, useState } from 'react'
@@ -37,7 +37,7 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
 
     return (
         <>
-            {graduates && (
+            {graduates ? (
                 <div className="flex flex-col w-[35vw] gap-2">
                     <div className="flex items-center">
                         <label className="text-secondary font-semibold">{text}</label>
@@ -91,6 +91,11 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
                             ))}
                     </div>
                 </div>
+            ) : (
+                <CircularProgress
+                    className="p-5 text-primary"
+                    size={64}
+                />
             )}
         </>
     )

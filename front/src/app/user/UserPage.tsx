@@ -18,6 +18,7 @@ import PostModal from '../../components/Modal/PostModal'
 import CustomButton from '../../components/Button'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
 
 const UserPage = () => {
     const { userId } = useParams<{ userId: string }>()
@@ -49,7 +50,7 @@ const UserPage = () => {
     return (
         <RegisterProvider>
             <div className="w-full">
-                {user && (
+                {user ? (
                     <div className="flex flex-col gap-4 w-full text-secondary">
                         <UserBasicInfo
                             user={user}
@@ -95,7 +96,7 @@ const UserPage = () => {
                                 />
                             )}
                         </div>
-                        {posts && (
+                        {posts ? (
                             <div className="text-black flex flex-col gap-4">
                                 {posts.length > 0 ? (
                                     posts.map((post) => (
@@ -123,8 +124,18 @@ const UserPage = () => {
                                     </CustomPaper>
                                 )}
                             </div>
+                        ) : (
+                            <CircularProgress
+                                className="p-5 text-primary"
+                                size={64}
+                            />
                         )}
                     </div>
+                ) : (
+                    <CircularProgress
+                        className="p-5 text-primary"
+                        size={64}
+                    />
                 )}
                 <CustomModal
                     isOpen={isNewPostOpen}
