@@ -174,8 +174,8 @@ const MessagesPage = () => {
                                 ) : (
                                     <div className="w-fit h-fit px-10 py-5">
                                         <NoResults
-                                            title="No tienes conversaciones aún"
-                                            subtitle="Puedes pulsar el botón para comenzar a chatear con cualquier graduado"
+                                            title="No tenés conversaciones aún"
+                                            subtitle="Podés pulsar el botón para comenzar a chatear con cualquier graduado"
                                         />
                                     </div>
                                 ))}
@@ -186,7 +186,7 @@ const MessagesPage = () => {
                         handleClose={() => setIsModalOpen(false)}
                     >
                         <SearchGraduatesModal
-                            text="Busque y seleccione un graduado para chatear"
+                            text="Buscá y seleccioná un graduado para chatear"
                             handleClose={() => setIsModalOpen(false)}
                             handleSelectGraduate={handleNewMessage}
                         />

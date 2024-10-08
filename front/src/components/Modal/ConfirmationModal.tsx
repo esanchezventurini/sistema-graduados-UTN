@@ -5,8 +5,9 @@ interface Props {
     subtitle: string
     confirm: () => void
     close: () => void
+    loading?: boolean
 }
-const ConfirmationModal = ({ title, subtitle, confirm, close }: Props) => {
+const ConfirmationModal = ({ title, subtitle, confirm, close, loading = false }: Props) => {
     return (
         <div className="text-primary flex flex-col gap-1">
             <span className="mb-3 text-2xl font-bold">Atención</span>
@@ -21,6 +22,7 @@ const ConfirmationModal = ({ title, subtitle, confirm, close }: Props) => {
                 <CustomButton
                     text="Sí"
                     onClick={confirm}
+                    loading={loading}
                 />
             </div>
         </div>

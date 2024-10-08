@@ -20,7 +20,6 @@ const ActivateLikedinUserPage = () => {
         async (code: any) => {
             if (!loading) return
             const response = await new LinkedInService().loginWithLinkedIn(code)
-            console.log(response)
             if (response.status === 200) {
                 const data = response.data as LinkedInLoginResponse
                 if (data.isNewUser) {

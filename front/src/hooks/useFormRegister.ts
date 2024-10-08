@@ -17,7 +17,14 @@ export const DEFAULT_REGISTER_INFO: TRegisterInfo = {
     urlUserLinkedIn: '',
 }
 
-type DocumentType = 'DNI' | 'Cédula de Identidad' | 'Libreta Cívica' | ''
+type DocumentType =
+    | 'DNI'
+    | 'Pasaporte'
+    | 'Cédula de Identidad'
+    | 'Libreta de Enrolamiento'
+    | 'Libreta Cívica'
+    | 'Otro'
+    | ''
 
 export interface TRegisterInfo extends TRegisterFormInfo {
     email: string

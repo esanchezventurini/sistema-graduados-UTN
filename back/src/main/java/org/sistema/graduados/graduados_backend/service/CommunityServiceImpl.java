@@ -84,7 +84,7 @@ public class CommunityServiceImpl implements CommunityService {
         community.setName(communityDTO.getName());
         community.setDescription(communityDTO.getDescription());
         community.setImage(communityDTO.getImage());
-        community.setPrivate(communityDTO.getIsPrivate());
+        community.setIsPrivate(communityDTO.getIsPrivate());
 
         var communityResponse=communityRepository.save(community);
         return mapper.map(communityResponse, CommunityResponseDTO.class);

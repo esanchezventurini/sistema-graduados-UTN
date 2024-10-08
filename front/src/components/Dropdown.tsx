@@ -26,8 +26,16 @@ type Props = {
     multiple?: boolean
     disabled?: boolean
     errorText?: string
+    fullHeight?: boolean
 }
-const CustomDropdown = ({ label, errorText, data, className, ...restOfProps }: Props) => {
+const CustomDropdown = ({
+    label,
+    errorText,
+    data,
+    className,
+    fullHeight = false,
+    ...restOfProps
+}: Props) => {
     return (
         <FormControl>
             <ThemeProvider theme={theme}>
@@ -46,7 +54,7 @@ const CustomDropdown = ({ label, errorText, data, className, ...restOfProps }: P
                         },
                         PaperProps: {
                             sx: {
-                                maxHeight: '208px',
+                                maxHeight: fullHeight ? undefined : '208px',
                             },
                         },
                     }}

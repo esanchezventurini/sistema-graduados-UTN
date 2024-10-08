@@ -47,7 +47,7 @@ const NewsPage = () => {
                 </>
             )}
             {posts &&
-                (posts.length > 10 ? (
+                (posts.length > 0 ? (
                     posts.map((post) => (
                         <CustomPaper
                             id={post.id}

@@ -41,7 +41,7 @@ const ValidateCredential = () => {
             <CustomPaper className="relative flex flex-col gap-8 w-[32vw] text-secondary">
                 <span className="text-4xl font-bold">Validador de credenciales</span>
                 <div className="flex flex-col gap-4">
-                    <span>Ingrese el código de validación presente en la credencial</span>
+                    <span>Ingresá el código de validación presente en la credencial</span>
                     <CustomInput
                         label="Código de validación"
                         onChange={(e) => setToken(e.target.value)}

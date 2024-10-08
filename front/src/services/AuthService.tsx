@@ -1,6 +1,6 @@
 import { ApiRoutes } from '../helpers/routes'
 import { TRegisterFullInfo, TRegisterInfo } from '../hooks/useFormRegister'
-import { RegisterInfoDTO } from '../models/auth'
+import { getDocumentType, RegisterInfoDTO } from '../models/auth'
 import fetchApi from './fetchApi'
 
 const baseUrl = `${process.env.REACT_APP_API_URL}/api/auth`
@@ -22,7 +22,7 @@ class AuthService {
     verifyExistence = async (info: TRegisterInfo) => {
         const params = new URLSearchParams({
             email: info.email,
-            documentType: info.documentType,
+            documentType: getDocumentType(info.documentType),
             documentValue: info.documentValue,
         })
         return fetchApi(`${baseUrl}${ApiRoutes.auth.verifyExistence}?${params.toString()}`, {

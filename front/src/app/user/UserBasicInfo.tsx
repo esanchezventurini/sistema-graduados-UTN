@@ -36,7 +36,7 @@ const UserBasicInfo = ({ user, self }: Props) => {
             <div className="rounded-l-default aspect-square h-48 border-solid border-[8px] border-white shadow-default">
                 <img
                     alt="userImage"
-                    src={user.picture && user.picture !== '' ? user.picture : '/user.jpg'}
+                    src={user.picture && user.picture !== '' ? user.picture : '/adminPhoto.png'}
                     className="rounded-l-[14px]"
                     width="100%"
                     height="100%"

@@ -59,7 +59,11 @@ const CredentialPage = () => {
                                     <div className="flex justify-between items-center">
                                         <div className="flex gap-6 items-center">
                                             <img
-                                                src={userCredential.image}
+                                                src={
+                                                    !!userCredential.image
+                                                        ? userCredential.image
+                                                        : '/adminPhoto.png'
+                                                }
                                                 alt="user"
                                                 className="h-32 rounded-[100%] outline outline-1 outline-secondary"
                                             />

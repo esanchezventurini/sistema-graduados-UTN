@@ -26,7 +26,7 @@ const BenefitsPage = () => {
 
     useEffect(() => {
         new PostService().getBenefits().then((response) => {
-            setPosts([])
+            setPosts(response.data)
         })
     }, [mutate])
 

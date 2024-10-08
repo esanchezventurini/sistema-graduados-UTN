@@ -81,8 +81,8 @@ const CommunitiesPage = () => {
                     myCommunities,
                     <CustomPaper>
                         <NoResults
-                            title="No perteneces a comunidades aún"
-                            subtitle="Puedes crear una nueva, unirte a una comunidad pública o ser invitado a una comunidad privada"
+                            title="No pertenecés a comunidades aún"
+                            subtitle="Podés crear una nueva, unirte a una comunidad pública o ser invitado a una comunidad privada"
                         />
                     </CustomPaper>,
                 ),
@@ -96,8 +96,8 @@ const CommunitiesPage = () => {
                     myPendingRequests,
                     <CustomPaper>
                         <NoResults
-                            title="No tiene solicitudes de ingreso pendientes"
-                            subtitle="Si quieres ingresar a una comunidad deberás solicitar ingreso primero"
+                            title="No tenés solicitudes de ingreso pendientes"
+                            subtitle="Si querés ingresar a una comunidad deberás solicitar ingreso primero"
                         />
                     </CustomPaper>,
                 ),

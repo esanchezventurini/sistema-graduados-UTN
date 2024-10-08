@@ -71,7 +71,11 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
                                         <div className="flex gap-4 items-center">
                                             <div>
                                                 <AvatarEditor
-                                                    image={user.picture}
+                                                    image={
+                                                        !!user.picture
+                                                            ? user.picture
+                                                            : '/adminPhoto.png'
+                                                    }
                                                     height={40}
                                                     width={40}
                                                     border={0}

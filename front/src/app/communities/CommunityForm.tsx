@@ -4,7 +4,6 @@ import { IconButton } from '@mui/material'
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
 import ClearIcon from '@mui/icons-material/Clear'
-import { useNavigate } from 'react-router-dom'
 import CustomInput from '../../components/TextInput'
 import CustomCheckbox from '../../components/Checkbox'
 import CustomButton from '../../components/Button'
@@ -40,6 +39,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
     const [inputKey, setInputKey] = useState(0)
+    const [loading, setLoading] = useState<boolean>(false)
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
@@ -63,8 +63,8 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
 
     const validateInfo = () => {
         const newErrors = {
-            name: community.name === '' ? 'Complete este campo' : '',
-            description: community.description === '' ? 'Complete este campo' : '',
+            name: community.name === '' ? 'Completá este campo' : '',
+            description: community.description === '' ? 'Completá este campo' : '',
         }
 
         setErrors(newErrors)
@@ -74,7 +74,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
 
     const handleSubmit = async () => {
         if (!validateInfo()) return
-
+        setLoading(true)
         let response
         if (info) response = await new CommunitiesService().editCommunity(community)
         else response = await new CommunitiesService().createCommunity(community)
@@ -199,6 +199,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
                 text={info ? 'Editar comunidad' : 'Crear comunidad'}
                 onClick={handleSubmit}
                 disabled={!community.name || !community.description}
+                loading={loading}
             />
         </div>
     )

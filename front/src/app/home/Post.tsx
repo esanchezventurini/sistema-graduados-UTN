@@ -48,6 +48,7 @@ const Post = ({
     const [isCommentPostOpen, setIsCommentPostOpen] = useState<boolean>(false)
     const [isAttendeesPostOpen, setIsAttendeesPostOpen] = useState<boolean>(false)
     const [isLikesPostOpen, setIsLikesPostOpen] = useState<boolean>(false)
+    const [loading, setLoading] = useState<boolean>(false)
     const navigate = useNavigate()
 
     const isLikedByCurrentUser = isAdmin()
@@ -193,7 +194,9 @@ const Post = ({
                         >
                             <AvatarEditor
                                 image={
-                                    info.createdByAdmin ? '/adminPhoto.png' : info.author.picture
+                                    info.createdByAdmin || !info.author.picture
+                                        ? '/adminPhoto.png'
+                                        : info.author.picture
                                 }
                                 height={40}
                                 width={40}
@@ -238,7 +241,9 @@ const Post = ({
                     )}
                 </div>
                 <span className={`block break-words max-w-full text-2xl`}>{info.title}</span>
-                <span className={`block break-words max-w-full`}>{info.content}</span>
+                <span className={`block break-words max-w-full whitespace-pre-line`}>
+                    {info.content}
+                </span>
                 {info.benefit && !!info.link && (
                     <div className="flex gap-2">
                         <span className="font-semibold">Enlace al beneficio: </span>
@@ -363,8 +368,13 @@ const Post = ({
                 <TextModal
                     title={'Eliminar Publicación'}
                     content={'¿Estás seguro que deseas eliminar esta publicación?'}
-                    onAction={() => handleActionPost('DELETE')}
+                    onAction={async () => {
+                        setLoading(true)
+                        await handleActionPost('DELETE')
+                        setLoading(false)
+                    }}
                     onClose={() => setIsDeletePostOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
             <CustomModal

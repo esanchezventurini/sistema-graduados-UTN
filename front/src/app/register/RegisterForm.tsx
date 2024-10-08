@@ -146,7 +146,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     <CustomInput
                         type="text"
                         label="Email"
-                        placeholder="Ingrese su email"
+                        placeholder="Ingresá tu email"
                         name="email"
                         value={registerInfo.email}
                         onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
@@ -156,14 +156,22 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     <CustomDropdown
                         label="Tipo de Documento"
                         name="documentType"
-                        data={['DNI', 'Pasaporte', 'Libreta Cívica']}
+                        data={[
+                            'DNI',
+                            'Pasaporte',
+                            'Cédula de Identidad',
+                            'Libreta de Enrolamiento',
+                            'Libreta Cívica',
+                            'Otro',
+                        ]}
                         value={registerInfo.documentType}
                         onChange={(e) => handleOnChange(e)}
+                        fullHeight
                     />
                     <CustomInput
                         type="text"
                         label="Número de Documento"
-                        placeholder="Ingrese su Número de Docuemtno"
+                        placeholder="Ingresá tu Número de Documento"
                         name="documentValue"
                         value={registerInfo.documentValue}
                         onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
@@ -172,7 +180,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                     <CustomInput
                         type={'text'}
                         label="LinkedIn"
-                        placeholder="Ingrese el link a su perfil de LinkedIn"
+                        placeholder="Ingresá el link a tu perfil de LinkedIn"
                         name="urlUserLinkedIn"
                         value={registerInfo.urlUserLinkedIn}
                         onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
@@ -183,7 +191,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                             <CustomInput
                                 type={show.password ? 'text' : 'password'}
                                 label="Contraseña"
-                                placeholder="Ingrese su contraseña"
+                                placeholder="Ingresá tu contraseña"
                                 name="password"
                                 value={registerInfo.password}
                                 onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
@@ -207,7 +215,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                             <CustomInput
                                 type={show.repeteadPassword ? 'text' : 'password'}
                                 label="Repetir contraseña"
-                                placeholder="Repita su contraseña"
+                                placeholder="Repetí tu contraseña"
                                 name="repeatPassword"
                                 value={registerInfo.repeatPassword}
                                 onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}

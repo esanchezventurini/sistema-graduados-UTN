@@ -178,7 +178,7 @@ const GraduatesPage = () => {
             >
                 <TextModal
                     title={'Aprobar Graduado'}
-                    content={'¿Estás seguro que deseas aprobar este graduado?'}
+                    content={'¿Estás seguro de querer aprobar este graduado?'}
                     onAction={() => {
                         handleAction(true)
                     }}
@@ -192,7 +192,7 @@ const GraduatesPage = () => {
             >
                 <RejectModal
                     title={'Rechazar Graduado'}
-                    content={'¿Por qué motivo quieres rechazar este graduado?'}
+                    content={'¿Por qué motivo querés rechazar este graduado?'}
                     onAction={(object) => handleAction(false, object)}
                     onClose={() => setIsRejectUserOpen(false)}
                     loading={loading}

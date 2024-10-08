@@ -97,7 +97,6 @@ const NewAdminForm = ({ handleClose }: Props) => {
                 })
             }
         }
-        setPending(false)
         handleClose()
         setTimeout(() => navigate(0), 1500)
     }
@@ -111,7 +110,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
                         <CustomInput
                             type="text"
                             label="Nombre"
-                            placeholder="Ingrese el nombre"
+                            placeholder="Ingresá el nombre"
                             name="firstName"
                             value={info.firstName}
                             onChange={handleOnChange}
@@ -119,7 +118,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
                         <CustomInput
                             type="text"
                             label="Apellido"
-                            placeholder="Ingrese el apellido"
+                            placeholder="Ingresá el apellido"
                             name="lastName"
                             value={info.lastName}
                             onChange={handleOnChange}
@@ -128,7 +127,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
                     <CustomInput
                         type="text"
                         label="Email"
-                        placeholder="Ingrese el email"
+                        placeholder="Ingresá el email"
                         name="email"
                         value={info.email}
                         onChange={handleOnChange}
@@ -137,7 +136,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
                     <CustomInput
                         type="password"
                         label="Contraseña"
-                        placeholder="Ingrese la contraseña"
+                        placeholder="Ingresá la contraseña"
                         name="password"
                         value={info.password}
                         onChange={handleOnChange}
@@ -147,7 +146,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
                     <CustomInput
                         type="password"
                         label="Repetir contraseña"
-                        placeholder="Repita la contraseña"
+                        placeholder="Repetí la contraseña"
                         name="repeatPassword"
                         value={info.repeatPassword}
                         onChange={handleOnChange}

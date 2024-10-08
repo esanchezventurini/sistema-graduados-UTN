@@ -31,6 +31,7 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
     const [editableComment, setEditableComment] = useState<string>('')
     const [isDeleteCommentOpen, setIsDeleteCommentOpen] = useState<boolean>(false)
     const [selectedComment, setSelectedComment] = useState<string>('')
+    const [loading, setLoading] = useState<boolean>(false)
     const navigate = useNavigate()
 
     const options: MenuOption[] = [
@@ -63,7 +64,7 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
     ]
 
     const validateInfo = () => {
-        const newError = comment === '' ? 'Complete este campo' : ''
+        const newError = comment === '' ? 'Completá este campo' : ''
 
         setError(newError)
 
@@ -73,6 +74,7 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
     const handleCommentPost = async () => {
         if (!validateInfo()) return
 
+        setLoading(true)
         const response = await new PostService().commentPost(postId, comment)
         if (response.status === 200) {
             setMutate((prev) => !prev)
@@ -83,10 +85,12 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
             })
         }
 
+        setLoading(false)
         setComment('')
     }
 
     const handleEditComment = async () => {
+        setLoading(true)
         const response = await new PostService().editCommentPost(
             postId,
             selectedComment,
@@ -101,11 +105,13 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
             })
         }
 
+        setLoading(false)
         setSelectedComment('')
         setEditableComment('')
     }
 
     const handleDeleteComment = async () => {
+        setLoading(true)
         const response = await new PostService().deleteCommentPost(postId, selectedComment)
         if (response.status === 200) {
             setMutate((prev) => !prev)
@@ -116,6 +122,7 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
             })
         }
 
+        setLoading(false)
         setSelectedComment('')
         setIsDeleteCommentOpen(false)
     }
@@ -158,7 +165,11 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
                                             className="cursor-pointer"
                                         >
                                             <AvatarEditor
-                                                image={comment.user.picture}
+                                                image={
+                                                    !!comment.user.picture
+                                                        ? comment.user.picture
+                                                        : '/adminPhoto.png'
+                                                }
                                                 height={40}
                                                 width={40}
                                                 border={0}
@@ -209,11 +220,15 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
                                             {
                                                 icon: <SendIcon />,
                                                 action: handleEditComment,
+                                                loading: loading,
                                             },
                                         ]}
+                                        multiline
                                     />
                                 ) : (
-                                    <span className="p-2">{comment.content}</span>
+                                    <span className="p-2 whitespace-pre-line">
+                                        {comment.content}
+                                    </span>
                                 )}
                             </div>
                         </div>
@@ -222,7 +237,7 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
                 {!isAdmin() && (
                     <CustomInput
                         type="text"
-                        placeholder="Deja un comentario"
+                        placeholder="Dejá un comentario"
                         name="comment"
                         value={comment}
                         onChange={(e) => setComment(e.target.value)}
@@ -234,12 +249,14 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
                                         onClick={handleCommentPost}
                                         edge="end"
                                         className="text-primary"
+                                        disabled={loading}
                                     >
                                         <SendIcon />
                                     </IconButton>
                                 </InputAdornment>
                             ),
                         }}
+                        multiline
                     />
                 )}
             </div>
@@ -252,6 +269,7 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
                     content={'¿Estás seguro que deseas eliminar este comentario?'}
                     onAction={handleDeleteComment}
                     onClose={() => setIsDeleteCommentOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
         </>

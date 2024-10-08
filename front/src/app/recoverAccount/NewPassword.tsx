@@ -39,13 +39,13 @@ const NewPassword = () => {
         const newErrors = {
             newPassword:
                 info.newPassword === ''
-                    ? 'Complete este campo.'
+                    ? 'Completá este campo.'
                     : validatePassword(info.newPassword)
                       ? ''
                       : 'La nueva contraseña no es válida.',
             confirmedPassword:
                 info.confirmedPassword === ''
-                    ? 'Complete este campo.'
+                    ? 'Completá este campo.'
                     : info.newPassword !== info.confirmedPassword
                       ? 'Las contraseñas deben coincidir.'
                       : '',
@@ -100,7 +100,7 @@ const NewPassword = () => {
                     <CustomInput
                         type={show.password ? 'text' : 'password'}
                         label="Nueva Contraseña"
-                        placeholder="Ingresa una nueva contraseña"
+                        placeholder="Ingresá una nueva contraseña"
                         name="newPassword"
                         value={info.newPassword}
                         onChange={handleInput}
@@ -121,7 +121,7 @@ const NewPassword = () => {
                     <CustomInput
                         type={show.confirmedPassword ? 'text' : 'password'}
                         label="Confirmar Contraseña"
-                        placeholder="Confirma la nueva contraseña"
+                        placeholder="Confirmá la nueva contraseña"
                         name="confirmedPassword"
                         value={info.confirmedPassword}
                         onChange={handleInput}

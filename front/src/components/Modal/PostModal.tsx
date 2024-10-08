@@ -53,6 +53,7 @@ const PostModal = ({
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
     const [inputKey, setInputKey] = useState(0)
+    const [loading, setLoading] = useState<boolean>(false)
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
@@ -79,9 +80,9 @@ const PostModal = ({
             image: '',
             event: '',
             link: '',
-            dayOfEvent: post.event && post.dayOfEvent.trim() === '' ? 'Complete este campo' : '',
-            title: post.title.trim() === '' ? 'Complete este campo' : '',
-            content: post.content.trim() === '' ? 'Complete este campo' : '',
+            dayOfEvent: post.event && post.dayOfEvent.trim() === '' ? 'Completá este campo' : '',
+            title: post.title.trim() === '' ? 'Completá este campo' : '',
+            content: post.content.trim() === '' ? 'Completá este campo' : '',
         }
 
         setErrors(newErrors)
@@ -92,6 +93,7 @@ const PostModal = ({
     const handleSubmit = async () => {
         if (!validateInfo()) return
 
+        setLoading(true)
         let response
         if (!!communityId) {
             response = await new CommunitiesService().createCommunityPost(communityId, post)
@@ -113,7 +115,11 @@ const PostModal = ({
                       ? 'Novedad editada'
                       : 'Publicación editada'
             } else if (isBenefit || admin || !!communityId) {
-                message = isBenefit ? 'Beneficio creado' : 'Novedad creada'
+                message = isBenefit
+                    ? 'Beneficio creado'
+                    : admin
+                      ? 'Novedad creada'
+                      : 'Publicación creada'
             } else
                 message = 'Publicación creada. Espera a que un administrador la apruebe para verla'
 
@@ -148,7 +154,7 @@ const PostModal = ({
     }
 
     return (
-        <div className="flex flex-col w-[35vw] overflow-auto max-h-[65vh] px-2 gap-4 text-error">
+        <div className="flex flex-col w-[35vw] overflow-auto max-h-[80vh] px-2 gap-4 text-error">
             <div className="flex justify-between items-center">
                 <label
                     className="text-secondary font-semibold"
@@ -252,20 +258,20 @@ const PostModal = ({
                 />
             )}
             {post.image && (
-                <div className="relative mt-4 max-w-full max-h-32 overflow-y-auto">
-                    <div className="relative inline-block max-w-full max-h-[200px]">
+                <div className="flex gap-2">
+                    <div>
                         <img
                             alt="post"
                             src={post.image}
-                            className="max-w-full"
+                            className="overflow-y-auto max-h-[250px]"
                         />
-                        <IconButton
-                            onClick={handleImageRemove}
-                            className="absolute top-2 right-2 text-white bg-black p-0 rounded-full"
-                        >
-                            <HighlightOffIcon />
-                        </IconButton>
                     </div>
+                    <IconButton
+                        onClick={handleImageRemove}
+                        className="text-white bg-black p-0 rounded-full h-6"
+                    >
+                        <HighlightOffIcon />
+                    </IconButton>
                 </div>
             )}
             <CustomButton
@@ -273,6 +279,7 @@ const PostModal = ({
                 text={info ? 'Editar' : 'Publicar'}
                 onClick={handleSubmit}
                 disabled={!post.title || !post.content || (post.event && !post.dayOfEvent)}
+                loading={loading}
             />
         </div>
     )

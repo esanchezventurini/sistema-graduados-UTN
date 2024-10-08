@@ -152,7 +152,6 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             }
             setErrors(newErrors)
             if (Object.values(newErrors).some((x) => x !== '')) {
-                setPending(false)
                 return
             }
         }
@@ -164,7 +163,6 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             professionalInfo,
             educationalInfo,
         } as TRegisterFullInfo)
-        setPending(false)
 
         if (response.status === 200) {
             enqueueSnackbar('Información actualizada correctamente', {
