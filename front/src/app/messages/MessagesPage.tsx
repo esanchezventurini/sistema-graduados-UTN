@@ -181,14 +181,14 @@ const MessagesPage = () => {
                                 )
                             ) : (
                                 <CircularProgress
-                                    className="p-5 text-primary"
+                                    className="m-5 text-primary"
                                     size={64}
                                 />
                             )}
                         </CustomPaper>
                     ) : (
                         <CircularProgress
-                            className="p-5 text-primary"
+                            className="m-5 text-primary"
                             size={64}
                         />
                     )}

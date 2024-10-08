@@ -191,7 +191,7 @@ const PostsPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="p-5 text-primary"
+                    className="m-5 text-primary"
                     size={64}
                 />
             ),
@@ -218,7 +218,7 @@ const PostsPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="p-5 text-primary"
+                    className="m-5 text-primary"
                     size={64}
                 />
             ),
@@ -245,7 +245,7 @@ const PostsPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="p-5 text-primary"
+                    className="m-5 text-primary"
                     size={64}
                 />
             ),
