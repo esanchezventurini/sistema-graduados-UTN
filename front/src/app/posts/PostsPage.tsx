@@ -30,6 +30,7 @@ const PostsPage = () => {
     const [selectedPost, setSelectedPost] = useState<PostDTO>()
     const [isAprovePostOpen, setIsAprovePostOpen] = useState<boolean>(false)
     const [isRejectPostOpen, setIsRejectPostOpen] = useState<boolean>(false)
+    const [loading, setLoading] = useState<boolean>(false)
     const { enqueueSnackbar } = useSnackbar()
 
     useEffect(() => {
@@ -266,10 +267,13 @@ const PostsPage = () => {
                 <TextModal
                     title={'Aprobar Publicación'}
                     content={'¿Estás seguro que deseas aprobar esta publicación?'}
-                    onAction={() => {
-                        handleActionPost(true)
+                    onAction={async () => {
+                        setLoading(true)
+                        await handleActionPost(true)
+                        setLoading(false)
                     }}
                     onClose={() => setIsAprovePostOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
             <CustomModal
@@ -278,9 +282,14 @@ const PostsPage = () => {
             >
                 <RejectModal
                     title={'Rechazar Publicación'}
-                    content={'¿Por qué motivo quieres rechazar esta publicación?'}
-                    onAction={(object) => handleActionPost(false, object)}
+                    content={'¿Por qué motivo querés rechazar esta publicación?'}
+                    onAction={async (object) => {
+                        setLoading(true)
+                        await handleActionPost(false, object)
+                        setLoading(false)
+                    }}
                     onClose={() => setIsRejectPostOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
         </div>

@@ -38,7 +38,9 @@ const LikesModal = ({ likes, onClose }: Props) => {
                                 className="cursor-pointer"
                             >
                                 <AvatarEditor
-                                    image={like.user.picture}
+                                    image={
+                                        !!like.user.picture ? like.user.picture : '/adminPhoto.png'
+                                    }
                                     height={40}
                                     width={40}
                                     border={0}

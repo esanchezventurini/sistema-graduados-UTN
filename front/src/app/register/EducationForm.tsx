@@ -69,7 +69,15 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                     name="degree"
                     value={info.degree ?? ''}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
-                    data={['Secundario', 'Universitario', 'Posgrado', 'Curso', 'Exámen', 'Otro']}
+                    data={[
+                        'Curso',
+                        'Examen',
+                        'Posgrado',
+                        'Secundario',
+                        'Terciario',
+                        'Universitario',
+                        'Otro',
+                    ]}
                     disabled={Boolean(config)}
                 />
                 <CustomInput

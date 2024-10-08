@@ -18,6 +18,7 @@ const AdminsTable = () => {
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false)
     const [admins, setAdmins] = useState<Array<UserDTO>>([])
     const { enqueueSnackbar } = useSnackbar()
+    const [loading, setLoading] = useState<boolean>(false)
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -106,8 +107,12 @@ const AdminsTable = () => {
                 <ConfirmationModal
                     title="¿Estás seguro de que deseas eliminar a este administrador?"
                     subtitle="Esta acción es irreversible"
-                    confirm={() => handleRemoveAdmin(adminToDelete)}
+                    confirm={() => {
+                        setLoading(true)
+                        handleRemoveAdmin(adminToDelete)
+                    }}
                     close={() => setIsDeleteModalOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
         </div>

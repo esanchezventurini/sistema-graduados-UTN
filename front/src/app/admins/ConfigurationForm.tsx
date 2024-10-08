@@ -109,7 +109,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                         <CustomInput
                             type="text"
                             label="Nombre de la universidad"
-                            placeholder="Ingrese el nombre de la universidad"
+                            placeholder="Ingresá el nombre de la universidad"
                             name="university"
                             value={config.university}
                             onChange={(e) =>
@@ -128,7 +128,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                                     <CustomInput
                                         type="text"
                                         label="Nombre de la carrera"
-                                        placeholder="Ingrese el nombre de la carrera"
+                                        placeholder="Ingresá el nombre de la carrera"
                                         value={carreer}
                                         onChange={(e) => handleCareerChange(index, e.target.value)}
                                         className="w-full"

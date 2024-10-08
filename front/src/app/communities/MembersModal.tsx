@@ -90,7 +90,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                                 className="cursor-pointer"
                             >
                                 <AvatarEditor
-                                    image={user.picture}
+                                    image={!!user.picture ? user.picture : '/adminPhoto.png'}
                                     height={40}
                                     width={40}
                                     border={0}

@@ -22,7 +22,7 @@ public class Community {
     private String name;
     private String description;
     private String image;
-    private boolean isPrivate;
+    private Boolean isPrivate;
 
     @DBRef
     private User founder;
@@ -36,7 +36,7 @@ public class Community {
     @DBRef
     private List<User> pendingMembers;
 
-    public Community(String name, String description, String image, User creator, boolean isPrivate) {
+    public Community(String name, String description, String image, User creator, Boolean isPrivate) {
         this.name = name;
         this.description = description;
         this.image = image;

@@ -111,12 +111,12 @@ const UserPage = () => {
                                         <NoResults
                                             title={
                                                 isCurrentUser(user)
-                                                    ? 'No tienes publicaciones aún'
+                                                    ? 'No tenés publicaciones aún'
                                                     : 'El usuario no tiene publicaciones'
                                             }
                                             subtitle={
                                                 isCurrentUser(user)
-                                                    ? '¡Pulsa el botón para crear tu primera publicación!'
+                                                    ? '¡Pulsá el botón para crear tu primera publicación!'
                                                     : 'Aquí aparecerán todas sus publicaciones cuando las haya'
                                             }
                                         />

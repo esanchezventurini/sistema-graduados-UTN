@@ -128,7 +128,7 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
             </div>
             <div className="flex p-4 pl-5 pr-2 gap-2">
                 <CustomInput
-                    placeholder="Ingrese un mensaje"
+                    placeholder="Ingresá un mensaje"
                     className="w-full"
                     value={currentMessage}
                     onChange={(e) => setCurrentMesage(e.target.value)}

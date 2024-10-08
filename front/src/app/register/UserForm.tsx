@@ -260,7 +260,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                                 El usuario se creó correctamente y el siguiente paso es validar tu
                                 email.
                             </span>
-                            <span className="text-xl">Revisa tu correo para continuar.</span>
+                            <span className="text-xl">Revisá tu correo para continuar.</span>
                         </div>
                         <CheckCircleOutlineIcon className="text-[200px] text-success" />
                     </div>

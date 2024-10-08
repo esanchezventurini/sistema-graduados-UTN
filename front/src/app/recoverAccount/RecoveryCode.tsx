@@ -59,13 +59,13 @@ const RecoveryCode = ({ handleContinue }: Props) => {
             <Divider />
             <div className="flex flex-col gap-6 mt-8">
                 <span className="text-primary text-base">
-                    Ingresa el código de verificación que enviamos a tu dirección de correo
+                    Ingresá el código de verificación que enviamos a tu dirección de correo
                     electrónico
                 </span>
                 <CustomInput
                     type="text"
                     label="Código de verificación"
-                    placeholder="Ingrese el código"
+                    placeholder="Ingresá el código"
                     name="code"
                     inputProps={{ maxLength: 6 }}
                     value={userCode}
