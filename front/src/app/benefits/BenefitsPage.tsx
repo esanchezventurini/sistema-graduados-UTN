@@ -64,7 +64,7 @@ const BenefitsPage = () => {
                     <CustomPaper>
                         <NoResults
                             title="No se encontraron beneficios"
-                            subtitle="Aquí aparecerán los beneficios y promociones provistos por la universidad"
+                            subtitle="Acá aparecerán los beneficios y promociones provistos por la universidad"
                         />
                     </CustomPaper>
                 )

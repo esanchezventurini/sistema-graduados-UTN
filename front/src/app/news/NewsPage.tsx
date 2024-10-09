@@ -64,7 +64,7 @@ const NewsPage = () => {
                     <CustomPaper>
                         <NoResults
                             title="No se encontraron novedades"
-                            subtitle="Aquí aparecerán todas las noticias y comunicados de la universidad"
+                            subtitle="Acá aparecerán todas las noticias y comunicados de la universidad"
                         />
                     </CustomPaper>
                 )

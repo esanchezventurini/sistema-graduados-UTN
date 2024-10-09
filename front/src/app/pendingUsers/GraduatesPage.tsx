@@ -158,7 +158,7 @@ const GraduatesPage = () => {
                     <CustomPaper>
                         <NoResults
                             title="No hay graduados pendientes de aprobación"
-                            subtitle="Aquí aparecerán los graduados que necesiten ser aprobados para completar su registro"
+                            subtitle="Acá aparecerán los graduados que necesiten ser aprobados para completar su registro"
                         />
                     </CustomPaper>
                 )
