@@ -78,10 +78,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                 registerInfo.password === registerInfo.repeatPassword
                     ? ''
                     : 'Las contraseñas no coinciden.',
-            dni:
-                registerInfo.documentValue.length < 8 || registerInfo.documentValue.length > 8
-                    ? 'El DNI debe estar compuesto únicamente por 8 caracteres numéricos'
-                    : '',
+            dni: '',
             documentType:
                 registerInfo.documentType === '' ? 'Falta seleccionar el tipo de documento' : '',
             urlUserLinkedIn:

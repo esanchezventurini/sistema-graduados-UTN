@@ -107,13 +107,10 @@ const LoginPage = () => {
         var error = localStorage.getItem('error')
 
         if (error === '1') {
-            enqueueSnackbar(
-                'El link de activación ha expirado. Se ha enviado uno nuevo a su correo.',
-                {
-                    variant: 'warning',
-                    autoHideDuration: 6000,
-                },
-            )
+            enqueueSnackbar('El link de activación expiró. Se envió uno nuevo a tu correo.', {
+                variant: 'warning',
+                autoHideDuration: 6000,
+            })
         }
 
         return () => window.removeEventListener('keydown', enterPress)

@@ -186,7 +186,7 @@ const PostsPage = () => {
                 ) : (
                     <NoResults
                         title="No hay publicaciones pendientes de aprobación"
-                        subtitle="Aquí aparecerán las publicaciones de los graduados luego de ser creadas"
+                        subtitle="Acá aparecerán las publicaciones de los graduados luego de ser creadas"
                     />
                 )
             ) : (
@@ -213,7 +213,7 @@ const PostsPage = () => {
                 ) : (
                     <NoResults
                         title="No hay publicaciones aprobadas"
-                        subtitle="Aquí aparecerán las publicaciones de los graduados ya visibles"
+                        subtitle="Acá aparecerán las publicaciones de los graduados ya visibles"
                     />
                 )
             ) : (
@@ -240,7 +240,7 @@ const PostsPage = () => {
                 ) : (
                     <NoResults
                         title="No hay publicaciones rechazadas"
-                        subtitle="Aquí aparecerán las publicaciones que hayan sido descartadas y sus motivos"
+                        subtitle="Acá aparecerán las publicaciones que hayan sido descartadas y sus motivos"
                     />
                 )
             ) : (

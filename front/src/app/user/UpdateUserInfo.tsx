@@ -20,6 +20,7 @@ import AuthService from '../../services/AuthService'
 import { VerifyExistenceResponse } from '../../models/auth'
 import { useNavigate } from 'react-router-dom'
 import useSignOut from 'react-auth-kit/hooks/useSignOut'
+import CustomPhoneInput from '../../components/PhoneInput'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -240,13 +241,9 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                         value={registerInfo.email}
                         onChange={(e) => handleRegisterInfoChange(e.target.name, e.target.value)}
                     />
-                    <CustomInput
-                        type="text"
-                        label="Teléfono"
-                        name="phone"
-                        errorText={errors.phone}
+                    <CustomPhoneInput
                         value={personalInfo.phone}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                        onChange={(e) => handleOnChange('phone', e)}
                     />
                     <CustomDatePicker
                         label="Fecha de nacimiento"
@@ -256,8 +253,8 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                     />
                     <CustomInput
                         type="text"
-                        label="Link a su perfil de LinkedIn"
-                        placeholder="Link a su perfil de LinkedIn"
+                        label="Link a tu perfil de LinkedIn"
+                        placeholder="Link a tu perfil de LinkedIn"
                         name="urlUserLinkedIn"
                         value={registerInfo.urlUserLinkedIn}
                         onChange={(e) => handleRegisterInfoChange(e.target.name, e.target.value)}

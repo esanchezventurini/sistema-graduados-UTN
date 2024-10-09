@@ -126,7 +126,7 @@ const UserPage = () => {
                                             subtitle={
                                                 isCurrentUser(user)
                                                     ? '¡Pulsá el botón para crear tu primera publicación!'
-                                                    : 'Aquí aparecerán todas sus publicaciones cuando las haya'
+                                                    : 'Acá aparecerán todas sus publicaciones'
                                             }
                                         />
                                     </CustomPaper>

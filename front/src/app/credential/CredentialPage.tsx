@@ -129,12 +129,12 @@ const CredentialPage = () => {
                                     Hubo un error al obtener la credencial.
                                 </span>
                                 <span className="text-xl">
-                                    Probablemente se deba a que no se encontró entre su historial
+                                    Probablemente se deba a que no se encontró entre tu historial
                                     educativo a la graduación de la institución:{' '}
                                     <b>{config.university}</b>
                                 </span>
                                 <span className="text-lg">
-                                    En caso de tener su graduación correctamente cargada, contacte a
+                                    En caso de tener tu graduación correctamente cargada, contactá a
                                     un administrador.
                                 </span>
                             </CustomPaper>
