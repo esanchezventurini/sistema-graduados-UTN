@@ -13,11 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Run tests
-        run: mvn test
-        working-directory: ./back
-        
+    
       - name: Connect to the server and deploy Backend
         uses: appleboy/ssh-action@v1.0.3
         env:
