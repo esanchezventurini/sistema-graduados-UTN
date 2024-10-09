@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { Tab } from '../../components/Sidebar'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import JobService from '../../services/JobService'
@@ -10,6 +10,7 @@ import JobPost from './JobPost'
 import JobPostModal from '../../components/Modal/JobPostModal'
 import CustomTabs, { CustomTab } from '../../containers/Tabs'
 import CustomPaper from '../../containers/Paper'
+import NoResults from '../../containers/NoResults'
 
 const buttons: Tab[] = [
     {
@@ -48,7 +49,7 @@ const JobPage = () => {
         })
     }, [mutate])
 
-    const jobPostsList = (jobPosts: JobPostDTO[], emptyMessage: string) => {
+    const jobPostsList = (jobPosts: JobPostDTO[], emptyMessage: ReactNode) => {
         return (
             <div className="flex flex-col w-full gap-4 -mt-4">
                 {jobPosts.length > 0 ? (
@@ -57,7 +58,6 @@ const JobPage = () => {
                             <CustomPaper key={x.id}>
                                 <JobPost
                                     info={x}
-                                    mutate={mutate}
                                     setMutate={setMutate}
                                 />
                             </CustomPaper>
@@ -74,17 +74,50 @@ const JobPage = () => {
         {
             value: 'Ofertas laborales activas',
             label: <div className="flex gap-1 items-center">Ofertas laborales activas</div>,
-            content: jobPostsList(activePosts, 'No hay ofertas laborales activas'),
+            content: jobPostsList(
+                activePosts,
+                <CustomPaper>
+                    <NoResults
+                        title="No hay ofertas laborales activas"
+                        subtitle="Mantente atento, pronto habrá más propuestas"
+                    />
+                </CustomPaper>,
+            ),
+            onChange: () => {
+                setMutate((prevMutate) => !prevMutate)
+            },
         },
         {
             value: 'Ofertas laborales recomendadas',
             label: <div className="flex gap-1 items-center">Ofertas laborales recomendadas</div>,
-            content: jobPostsList(recommandedPosts, 'No hay recomendaciones'),
+            content: jobPostsList(
+                recommandedPosts,
+                <CustomPaper>
+                    <NoResults
+                        title="No hay recomendaciones"
+                        subtitle="Pronto aparecerán ofertas que se ajusten a tu perfil"
+                    />
+                </CustomPaper>,
+            ),
+            onChange: () => {
+                setMutate((prevMutate) => !prevMutate)
+            },
         },
         {
             value: 'Solicitudes pendientes',
             label: <div className="flex gap-1 items-center">Solicitudes pendientes</div>,
-            content: jobPostsList(pendingPosts, 'No tienes solicitudes de postulación pendientes'),
+            content: jobPostsList(
+                pendingPosts,
+                <CustomPaper>
+                    <NoResults
+                        title="No tienes solicitudes pendientes"
+                        subtitle="Buscá entre las ofertas disponibles para postularte"
+                    />
+                </CustomPaper>,
+            ),
+            onChange: () => {
+                setMutate((prevMutate) => !prevMutate)
+            },
         },
     ]
 
@@ -102,7 +135,15 @@ const JobPage = () => {
                             secondary
                         />
                     ))}
-                    {jobPostsList(activePosts, 'No hay ofertas laborales')}
+                    {jobPostsList(
+                        activePosts,
+                        <CustomPaper>
+                            <NoResults
+                                title="No hay propuestas laborales"
+                                subtitle="Podés crear cuantas quieras!"
+                            />
+                        </CustomPaper>,
+                    )}
                 </div>
             ) : (
                 <CustomTabs
@@ -120,7 +161,6 @@ const JobPage = () => {
             >
                 <JobPostModal
                     handleClose={() => setIsNewPostOpen(false)}
-                    mutate={mutate}
                     setMutate={setMutate}
                 />
             </CustomModal>

@@ -24,7 +24,6 @@ import PersonRemoveIcon from '@mui/icons-material/PersonRemove'
 
 interface Props {
     info: JobPostDTO
-    mutate: boolean
     setMutate: Dispatch<SetStateAction<boolean>>
 }
 
@@ -35,7 +34,7 @@ enum TextAction {
     DEFAULT = '',
 }
 
-const JobPost = ({ info, mutate, setMutate }: Props) => {
+const JobPost = ({ info, setMutate }: Props) => {
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [isTextModalOpen, setIsTextModalOpen] = useState<boolean>(false)
     const [isPostulatePostOpen, setIsPostulatePostOpen] = useState<boolean>(false)
@@ -178,7 +177,7 @@ const JobPost = ({ info, mutate, setMutate }: Props) => {
             >
                 <TextModal
                     title={`${capitalizeWords(modalText)} Oferta Laboral`}
-                    content={`¿Estás seguro que deseas ${modalText} ${modalText === TextAction.DELETE_POSTULATE && 'de'} esta oferta laboral?`}
+                    content={`¿Estás seguro que deseas ${modalText} ${modalText === TextAction.DELETE_POSTULATE ? 'de' : ''} esta oferta laboral?`}
                     onAction={() => {
                         handleModalAction()
                     }}
@@ -191,7 +190,6 @@ const JobPost = ({ info, mutate, setMutate }: Props) => {
             >
                 <PostulationModal
                     postId={info.id}
-                    mutate={mutate}
                     setMutate={setMutate}
                     handleClose={() => setIsPostulatePostOpen(false)}
                 />

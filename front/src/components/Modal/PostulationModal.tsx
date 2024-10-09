@@ -9,13 +9,12 @@ import { useSnackbar } from 'notistack'
 interface Props {
     postId: string
     handleClose: () => void
-    mutate: boolean
     setMutate: Dispatch<SetStateAction<boolean>>
 }
 
 const DEFAULT_FILE_NAME = 'Ningún archivo seleccionado'
 
-const PostulationModal = ({ postId, handleClose, mutate, setMutate }: Props) => {
+const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
     const [salary, setSalary] = useState<string>()
     const [fileName, setFileName] = useState({
         profile: DEFAULT_FILE_NAME,
@@ -58,7 +57,7 @@ const PostulationModal = ({ postId, handleClose, mutate, setMutate }: Props) => 
         )
 
         if (response.status === 200) {
-            setMutate(!mutate)
+            setMutate((prevMutate) => !prevMutate)
 
             enqueueSnackbar('Postulación enviada', {
                 variant: 'success',

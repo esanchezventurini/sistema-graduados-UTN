@@ -22,9 +22,7 @@ import dayjs from 'dayjs'
 interface Props {
     info?: JobPostDTO
     handleClose: () => void
-    mutate?: boolean
     setMutate?: Dispatch<SetStateAction<boolean>>
-    jobPostId?: string
 }
 
 const DEFAULT_POST: SimpleJobPostDTO = {
@@ -60,13 +58,7 @@ const workTypeOptions = [JobPeriod.INTERNSHIP, JobPeriod.PART_TIME, JobPeriod.FU
 )
 const modalityOptions = [Modality.IN_PERSON, Modality.REMOTE, Modality.HYBRID]
 
-const JobPostModal = ({
-    info,
-    handleClose,
-    mutate = false,
-    setMutate = () => {},
-    jobPostId,
-}: Props) => {
+const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
     const [post, setPost] = useState<SimpleJobPostDTO>(
         info ? new SimpleJobPostDTO(info) : DEFAULT_POST,
     )
@@ -98,8 +90,7 @@ const JobPostModal = ({
     }
 
     const disableSubmit = () =>
-        Object.entries(post).some((x) => x[0] !== 'companyLogo' && x[1] === '') ||
-        post.abilities.every((x) => x === '')
+        Object.entries(post).some((x) => x[1] === '') || post.abilities.every((x) => x === '')
 
     const validateInfo = () => {
         const newErrors = {
@@ -148,7 +139,7 @@ const JobPostModal = ({
                 message = 'Oferta Laboral creada'
             }
 
-            setMutate(!mutate)
+            setMutate((prevMutate) => !prevMutate)
 
             enqueueSnackbar(message, {
                 variant: 'success',
