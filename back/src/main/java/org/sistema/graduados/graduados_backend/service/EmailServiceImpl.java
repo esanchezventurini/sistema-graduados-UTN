@@ -2,7 +2,6 @@ package org.sistema.graduados.graduados_backend.service;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
-import jakarta.mail.internet.MimePart;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
@@ -20,7 +19,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
@@ -162,7 +160,7 @@ public class EmailServiceImpl implements EmailService {
         return message;
     }
 
-    private String createHtmlContent(String template, List<Map<String, String>> replacements) throws IOException {
+    public String createHtmlContent(String template, List<Map<String, String>> replacements) throws IOException {
         String htmlContent = loadHtmlTemplate(template);
 
         for (Map<String, String> replacement : replacements) {
