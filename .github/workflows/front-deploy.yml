@@ -1,0 +1,47 @@
+name: Deploy Frontend
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'front/**'
+
+jobs:
+  deploy-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Connect to the server and deploy Frontend
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          SHA: ${{ github.sha }}
+          TRAEFIK_HOST: ${{ vars.FRONTEND_HOST }}
+        with:
+          host: ${{ vars.SERVER_IP }}
+          username: ${{ vars.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          envs: SHA,TRAEFIK_HOST
+          script: |
+            cd ~/sistema-graduados/repo/front
+            git fetch origin
+            git checkout $SHA
+            pack build frontend --builder paketobuildpacks/builder-jammy-buildpackless-full \
+              --buildpack paketo-buildpacks/web-servers \
+              --env BP_WEB_SERVER=nginx \
+              --env BP_WEB_SERVER_ROOT=build \
+              --env BP_WEB_SERVER_ENABLE_PUSH_STATE=true \
+              --env BP_NODE_RUN_SCRIPTS=build
+            docker stop frontend || true
+            docker rm frontend || true
+            docker run -d \
+              --label "traefik.enable=true" \
+              --label "traefik.http.routers.frontend.rule=Host(\"$TRAEFIK_HOST\")" \
+              --label "traefik.http.routers.frontend.entrypoints=websecure" \
+              --label "traefik.http.routers.frontend.tls.certresolver=myresolver" \
+              --label "traefik.http.services.frontend.loadbalancer.server.port=5000" \
+              --env PORT=5000 \
+              --network sistema-graduados_default \
+              --name frontend \
+              frontend

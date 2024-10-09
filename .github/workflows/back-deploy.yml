@@ -1,0 +1,44 @@
+name: Deploy Backend
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'back/**'
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Connect to the server and deploy Backend
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          SHA: ${{ github.sha }}
+          TRAEFIK_HOST: ${{ vars.BACKEND_HOST }}
+        with:
+          host: ${{ vars.SERVER_IP }}
+          username: ${{ vars.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          envs: SHA,TRAEFIK_HOST
+          script: |
+            cd ~/sistema-graduados/repo/back
+            git fetch origin
+            git checkout $SHA
+            pack build backend --builder paketobuildpacks/builder-jammy-full \
+              --env BP_JVM_VERSION=21
+            docker stop backend || true
+            docker rm backend || true
+            docker run -d \
+              --label "traefik.enable=true" \
+              --label "traefik.http.routers.backend.rule=Host(\"$TRAEFIK_HOST\")" \
+              --label "traefik.http.routers.backend.entrypoints=websecure" \
+              --label "traefik.http.routers.backend.tls.certresolver=myresolver" \
+              --label "traefik.http.services.backend.loadbalancer.server.port=8080" \
+              --network sistema-graduados_default \
+              --name backend \
+              --env-file .env \
+              --volume $PWD/src/main/resources/abilities.txt:/abilities.txt:ro \
+              backend
