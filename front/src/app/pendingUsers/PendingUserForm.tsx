@@ -87,7 +87,7 @@ const PendingUserForm = ({ info, handleClose }: Props) => {
             />
             <PendingUserFormList<TEducationalInfo>
                 infoArray={mapUserEducationDTOtoEducationInfo(info.educationalHistories)}
-                title="Información Educacional"
+                title="Educación"
                 type={RegisterFormInfoTypes.Educational}
             />
         </div>

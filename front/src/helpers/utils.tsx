@@ -86,6 +86,12 @@ export const validatePassword = (password: string) => {
     return regex.test(password) && noSpaces.test(password)
 }
 
+export const normalizeString = (input: string) =>
+    input
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+
 export const CloseSnackbarButton = ({ bar }: { bar: SnackbarKey }) => {
     const { closeSnackbar } = useSnackbar()
     return (

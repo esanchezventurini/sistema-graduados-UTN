@@ -19,6 +19,8 @@ import CustomButton from '../../components/Button'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import NoResults from '../../containers/NoResults'
 import { CircularProgress } from '@mui/material'
+import UtilitiesService from '../../services/UtilitiesService'
+import { AppConfig } from '../../models/shared'
 
 const UserPage = () => {
     const { userId } = useParams<{ userId: string }>()
@@ -27,6 +29,7 @@ const UserPage = () => {
     const [posts, setPosts] = useState<PostDTO[]>()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
+    const [config, setConfig] = useState<AppConfig>()
 
     useEffect(() => {
         const userService = new UserService()
@@ -37,6 +40,10 @@ const UserPage = () => {
         userService.getCurrentUser().then((response) => {
             if (response.status !== 200) return
             setSelf((response.data as UserDTO).id === userId)
+        })
+        new UtilitiesService().getAppConfig().then((response) => {
+            if (response.status !== 200) return
+            setConfig(response.data)
         })
     }, [userId])
 
@@ -55,6 +62,7 @@ const UserPage = () => {
                         <UserBasicInfo
                             user={user}
                             self={self}
+                            config={config}
                         />
                         <CustomPaper>
                             <span className="text-2xl font-semibold text-primary">

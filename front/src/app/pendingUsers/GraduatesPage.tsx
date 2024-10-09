@@ -185,7 +185,7 @@ const GraduatesPage = () => {
             >
                 <TextModal
                     title={'Aprobar Graduado'}
-                    content={'¿Estás seguro de querer aprobar este graduado?'}
+                    content={'¿Estás seguro de que querés aprobar este graduado?'}
                     onAction={() => {
                         handleAction(true)
                     }}

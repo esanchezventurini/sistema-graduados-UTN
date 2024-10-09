@@ -9,7 +9,7 @@ import { TEducationalInfo, TProfessionalInfo, TRegisterFullInfo } from '../../ho
 import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
 import CustomDropdown from '../../components/Dropdown'
 import CustomRadioButton from '../../components/RadioButton'
-import { FetchResponse } from '../../models/shared'
+import { AppConfig, FetchResponse } from '../../models/shared'
 import UserService from '../../services/UserService'
 import AvatarUploader, { AvatarPlaceholder } from '../register/avatarUploader/AvatarUploader'
 import FormList from '../register/FormList'
@@ -34,8 +34,9 @@ const DEFAULT_ERRORS = {
 interface Props {
     handleClose: () => void
     user: UserDTO
+    config?: AppConfig
 }
-const UpdateUserInfo = ({ handleClose, user }: Props) => {
+const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
     const { enqueueSnackbar } = useSnackbar()
     const navigate = useNavigate()
     const signOut = useSignOut()
@@ -77,8 +78,15 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                 country: x.employerCountry,
             }),
         )
-        const educationalHistories = user.educationalHistories
-        educationalHistories.reverse()
+        const universityGraduation = user.educationalHistories.find(
+            (x) => x.school === config?.university,
+        )
+        const otherEducationalHistories = user.educationalHistories.filter(
+            (x) => x.school !== config?.university,
+        )
+        const educationalHistories = universityGraduation
+            ? [universityGraduation, ...otherEducationalHistories]
+            : otherEducationalHistories
         educationalHistories.forEach((x) =>
             saveInfo(RegisterFormInfoTypes.Educational, {
                 degree: x.degree,
@@ -90,7 +98,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             }),
         )
         setLoading(false)
-    }, [user, saveInfo, loading, registerInfo])
+    }, [user, saveInfo, loading, registerInfo, config])
 
     const validateInfo = () => {
         const newErrors = {
@@ -282,7 +290,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                 />
                 <FormList<TEducationalInfo>
                     infoArray={educationalInfo}
-                    title="Información Educacional"
+                    title="Educación"
                     type={RegisterFormInfoTypes.Educational}
                 />
                 <div className="grid grid-cols-2 gap-4">

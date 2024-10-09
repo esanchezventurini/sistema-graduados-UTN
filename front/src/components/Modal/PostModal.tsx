@@ -121,7 +121,7 @@ const PostModal = ({
                       ? 'Novedad creada'
                       : 'Publicación creada'
             } else
-                message = 'Publicación creada. Espera a que un administrador la apruebe para verla'
+                message = 'Publicación creada. Esperá a que un administrador la apruebe para verla'
 
             enqueueSnackbar(message, {
                 variant: 'success',
@@ -227,7 +227,7 @@ const PostModal = ({
                     </div>
                     {post.event && (
                         <CustomDateTimePicker
-                            label="Fecha del evento"
+                            label="Fecha y hora del evento"
                             name="dayOfEvent"
                             value={post.dayOfEvent}
                             onChange={handleOnChange}
@@ -239,7 +239,7 @@ const PostModal = ({
             )}
             {admin && info && info.event && (
                 <CustomDateTimePicker
-                    label="Fecha del evento"
+                    label="Fecha y hora del evento"
                     name="dayOfEvent"
                     value={post.dayOfEvent}
                     onChange={handleOnChange}
