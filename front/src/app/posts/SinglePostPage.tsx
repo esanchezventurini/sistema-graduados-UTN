@@ -19,20 +19,22 @@ const SinglePostPage = () => {
     }, [postId, mutate])
 
     return (
-        <CustomPaper>
+        <>
             {post ? (
-                <Post
-                    single
-                    info={post}
-                    setMutate={setMutate}
-                />
+                <CustomPaper>
+                    <Post
+                        single
+                        info={post}
+                        setMutate={setMutate}
+                    />
+                </CustomPaper>
             ) : (
                 <CircularProgress
                     className="m-5 text-primary"
                     size={64}
                 />
             )}
-        </CustomPaper>
+        </>
     )
 }
 
