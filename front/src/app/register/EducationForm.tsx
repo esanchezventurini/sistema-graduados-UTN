@@ -62,7 +62,7 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
 
     return (
         <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] py-6 text-primary">
-            <span className="text-xl">Información Educacional</span>
+            <span className="text-xl">Educación</span>
             <div className="grid gap-4 mt-4">
                 <CustomDropdown
                     label="Nivel"

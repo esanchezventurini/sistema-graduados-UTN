@@ -7,7 +7,7 @@ const PendingUserPage = () => {
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8 h-full">
                 <div className="flex flex-col">
                     <span className="text-xl sm:text-3xl">
-                        Espera hasta que un administrador te de permiso.
+                        Esperá hasta que un administrador te de permiso.
                     </span>
                     <span className="text-xl sm:text-3xl">
                         Te llegará una respuesta a tu email.

@@ -112,7 +112,7 @@ const AdminsTable = () => {
                 handleClose={() => setIsDeleteModalOpen(false)}
             >
                 <ConfirmationModal
-                    title="¿Estás seguro de que deseas eliminar a este administrador?"
+                    title="¿Estás seguro de que querés eliminar a este administrador?"
                     subtitle="Esta acción es irreversible"
                     confirm={() => {
                         setLoading(true)

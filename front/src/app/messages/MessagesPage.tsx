@@ -103,12 +103,15 @@ const MessagesPage = () => {
                     onClick={() => setSelectedChat(chat)}
                 >
                     <img
-                        src={chat.recipient.picture}
+                        src={!!chat.recipient.picture ? chat.recipient.picture : '/adminPhoto.png'}
                         alt="chatter"
                         className="h-12 w-12 rounded-[100%] outline outline-primary outline-1"
                     />
-                    <div className="flex flex-col justify-around text-secondary">
-                        <span className="text-lg font-semibold">
+                    <div className="flex flex-col justify-around text-secondary overflow-hidden">
+                        <span
+                            title={chat.recipient.firstName + ' ' + chat.recipient.lastName}
+                            className="text-lg font-semibold line-clamp-1 break-all mr-12"
+                        >
                             {chat.recipient.firstName + ' ' + chat.recipient.lastName}
                         </span>
                         {chat.lastMessage && (

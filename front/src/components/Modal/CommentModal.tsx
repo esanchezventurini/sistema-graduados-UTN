@@ -266,7 +266,7 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
             >
                 <TextModal
                     title={'Eliminar Comentario'}
-                    content={'¿Estás seguro que deseas eliminar este comentario?'}
+                    content={'¿Estás seguro de que querés eliminar este comentario?'}
                     onAction={handleDeleteComment}
                     onClose={() => setIsDeleteCommentOpen(false)}
                     loading={loading}

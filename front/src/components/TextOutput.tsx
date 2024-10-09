@@ -21,7 +21,7 @@ const CustomOutput = ({
 
     return (
         <TextField
-            className={`${className}`}
+            className={`overflow-hidden ${className}`}
             helperText={errorText}
             error={!!errorText}
             multiline

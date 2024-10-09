@@ -217,7 +217,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                 />
                 <FormList<TEducationalInfo>
                     infoArray={educationalInfo}
-                    title="Información Educacional"
+                    title="Educación"
                     type={RegisterFormInfoTypes.Educational}
                     dateRef={personalInfo.birthdate}
                 />

@@ -15,7 +15,7 @@ import { isAdmin, isRootAdmin } from '../helpers/utils'
 
 const userTabs: Tab[] = [
     {
-        label: 'Home',
+        label: 'Inicio',
         route: '/home',
         icon: <HomeIcon />,
     },

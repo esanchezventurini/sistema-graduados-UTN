@@ -4,7 +4,7 @@ type Props = {
 }
 const NoResults = ({
     title = 'No se encuentran resultados.',
-    subtitle = 'Intente cambiar los parámetros de búsqueda.',
+    subtitle = 'Intentá cambiar los parámetros de búsqueda.',
 }: Props) => {
     return (
         <div className="flex">

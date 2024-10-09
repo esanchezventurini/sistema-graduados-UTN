@@ -281,7 +281,7 @@ const PostsPage = () => {
             >
                 <TextModal
                     title={'Aprobar Publicación'}
-                    content={'¿Estás seguro que deseas aprobar esta publicación?'}
+                    content={'¿Estás seguro de que querés aprobar esta publicación?'}
                     onAction={async () => {
                         setLoading(true)
                         await handleActionPost(true)

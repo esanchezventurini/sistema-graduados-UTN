@@ -4,7 +4,7 @@ import AvatarEditor from 'react-avatar-editor'
 import { useEffect, useState } from 'react'
 import { UserDTO } from '../../models/users'
 import UserService from '../../services/UserService'
-import { isCurrentUser } from '../../helpers/utils'
+import { isCurrentUser, normalizeString } from '../../helpers/utils'
 import CustomInput from '../TextInput'
 import NoResults from '../../containers/NoResults'
 
@@ -30,7 +30,9 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
         if (!graduates || filter.trim() === '') return
         setFilteredGraduates(
             graduates.filter((user) =>
-                `${user.firstName} ${user.lastName}`.toLowerCase().includes(filter.toLowerCase()),
+                normalizeString(`${user.firstName} ${user.lastName}`).includes(
+                    normalizeString(filter),
+                ),
             ),
         )
     }, [graduates, filter])

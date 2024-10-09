@@ -164,7 +164,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                 handleClose={() => setIsModalOpen(false)}
             >
                 <ConfirmationModal
-                    title="¿Estás seguro de eliminar a este miembro?"
+                    title="¿Estás seguro de que querés eliminar a este miembro?"
                     subtitle="Esta acción es irreversible"
                     confirm={() => (selectedMember ? deleteMember(selectedMember) : {})}
                     close={() => setIsModalOpen(false)}

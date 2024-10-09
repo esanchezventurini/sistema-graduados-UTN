@@ -83,12 +83,47 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
     const MessageBubble = ({ message }: { message: ChatMessage }) => {
         const extraStyles = message.senderId === thisUserId ? 'bg-optional ml-auto' : 'bg-disabled'
         return (
-            <div
-                className={`w-fit max-w-[47%] break-words ${extraStyles} rounded-[20px] py-2 px-3`}
-            >
-                {message.content}
-            </div>
+            <>
+                {message.recipientId === 'aux' ? (
+                    <div className="flex items-center justify-center gap-3 my-3">
+                        <Divider className="flex w-[46%]" />
+                        <span className="text-xs text-gray">{message.timestamp}</span>
+                        <Divider className="flex w-[46%]" />
+                    </div>
+                ) : (
+                    <div
+                        className={`w-fit max-w-[47%] break-words ${extraStyles} rounded-[20px] py-2 px-3 flex gap-2 items-end`}
+                    >
+                        {message.content}
+                        <span className="text-[13px] text-gray">
+                            {dayjs(message.timestamp).format('HH:mm')}
+                        </span>
+                    </div>
+                )}
+            </>
         )
+    }
+
+    const addDateDividers = (messages: ChatMessage[]) => {
+        const result = [] as ChatMessage[]
+        messages.forEach((message) => {
+            const lastMessageDate =
+                result.length > 0 ? dayjs(result.slice(-1)[0].timestamp) : undefined
+            const isDifferentDate =
+                !lastMessageDate ||
+                lastMessageDate.format('DD/MM/YYYY') !==
+                    dayjs(message.timestamp).format('DD/MM/YYYY')
+
+            if (isDifferentDate)
+                result.push({
+                    timestamp: dayjs(message.timestamp).format('DD/MM/YYYY'),
+                    content: 'aux',
+                    senderId: 'aux',
+                    recipientId: 'aux',
+                })
+            result.push(message)
+        })
+        return result
     }
 
     return (
@@ -96,7 +131,7 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
             <div className="w-full">
                 <div className="flex gap-4 px-6 py-4 items-center">
                     <img
-                        src={recipient.picture}
+                        src={!!recipient.picture ? recipient.picture : '/adminPhoto.png'}
                         alt="chatter"
                         className="h-12 w-12 rounded-[100%] outline outline-primary outline-1"
                     />
@@ -116,15 +151,15 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-[6px] overflow-y-auto px-4">
                         {messages ? (
-                            messages
-                                .sort((x, y) =>
+                            addDateDividers(
+                                messages.sort((x, y) =>
                                     sortDates(new Date(y.timestamp), new Date(x.timestamp)),
-                                )
-                                .map((x, index) => (
-                                    <div key={'message' + index.toString()}>
-                                        <MessageBubble message={x} />
-                                    </div>
-                                ))
+                                ),
+                            ).map((x, index) => (
+                                <div key={'message' + index.toString()}>
+                                    <MessageBubble message={x} />
+                                </div>
+                            ))
                         ) : (
                             <CircularProgress
                                 className="m-5 text-primary"

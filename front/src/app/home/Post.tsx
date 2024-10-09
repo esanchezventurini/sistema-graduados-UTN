@@ -24,6 +24,7 @@ import AtteendeesModal from '../../components/Modal/AttendeesModal'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import SinglePostComments from '../posts/SinglePostComments'
+import VisibilityIcon from '@mui/icons-material/Visibility'
 
 interface Props {
     info: PostDTO
@@ -241,7 +242,9 @@ const Post = ({
                     )}
                 </div>
                 <span className={`block break-words max-w-full text-2xl`}>{info.title}</span>
-                <span className={`block break-words max-w-full whitespace-pre-line`}>
+                <span
+                    className={`block break-words max-w-full whitespace-pre-line ${!single ? 'max-h-[36vh] overflow-auto pr-2' : ''}`}
+                >
                     {info.content}
                 </span>
                 {info.benefit && !!info.link && (
@@ -274,6 +277,16 @@ const Post = ({
                 )}
                 {(!isAdmin() || info.createdByAdmin) && (
                     <div className="flex gap-4">
+                        {!single && (
+                            <IconButton
+                                onClick={() =>
+                                    navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                }
+                                title="Ver más"
+                            >
+                                <VisibilityIcon />
+                            </IconButton>
+                        )}
                         <div className="flex items-center">
                             <IconButton
                                 className={isLikedByCurrentUser ? 'text-primary' : ''}
@@ -367,7 +380,7 @@ const Post = ({
             >
                 <TextModal
                     title={'Eliminar Publicación'}
-                    content={'¿Estás seguro que deseas eliminar esta publicación?'}
+                    content={'¿Estás seguro de que querés eliminar esta publicación?'}
                     onAction={async () => {
                         setLoading(true)
                         await handleActionPost('DELETE')
