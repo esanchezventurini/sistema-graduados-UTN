@@ -240,7 +240,7 @@ public class EmailServiceImpl implements EmailService {
 
             var htmlContent = createHtmlContent("templates/ChangeEvent.html", valuesToReplace);
 
-            var message = setMessageHelper(email, "Sistema de Graduados - Cambios En el Evento", htmlContent);
+            var message = setMessageHelper(email, "Sistema de Graduados - Cambios en el evento", htmlContent);
 
             mailSender.send(message);
         } catch (Exception ex) {
