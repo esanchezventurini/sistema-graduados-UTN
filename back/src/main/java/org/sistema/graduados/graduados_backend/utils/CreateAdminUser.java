@@ -19,7 +19,7 @@ public class CreateAdminUser implements CommandLineRunner {
     @Override
     public void run(String... args) {
         String email="admin@gmail.com";
-        String password= "cd";
+        String password= "admin";
         var userMailExists = userRepository.findByEmail(email);
         if (userMailExists.isEmpty()) {
             var adminUser = new CreateAdminUserDTO("Root", "Admin", email, password);
