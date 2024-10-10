@@ -62,7 +62,7 @@ public class User implements UserDetails {
 
     private boolean pendingApprove;
 
-    private Set<String> abilities;
+    private Set<String> abilities = Collections.emptySet();
 
     private List<JobPost> jobsApplied = new ArrayList<>();
 

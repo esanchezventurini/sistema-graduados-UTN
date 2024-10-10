@@ -38,7 +38,7 @@ public class UserJobPost {
 
     @Getter
     @Setter
-    private boolean remote;
+    private Modality modality;
 
     @Getter
     @Setter
@@ -63,7 +63,7 @@ public class UserJobPost {
 
     @Getter
     @Setter
-    private boolean userApplied;
+    private boolean userApplied = true;
 
     @Getter
     @Setter

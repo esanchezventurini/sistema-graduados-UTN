@@ -10,6 +10,7 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.JobPostRepo
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
+import org.sistema.graduados.graduados_backend.service.interfaces.MailFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.stereotype.Service;
 
@@ -24,16 +25,19 @@ public class JobPostServiceImpl implements JobPostService {
     private final UserRepository userRepository;
     private final UserService userService;
     private final EmailService emailService;
+    private final MailFactory mailFactory;
     private final ModelMapper mapper;
 
     public JobPostServiceImpl(JobPostRepository jobPostRepository,
                               UserRepository userRepository,
                               UserService userService,
-                              EmailService emailService) {
+                              EmailService emailService,
+                              MailFactory mailFactory) {
         this.jobPostRepository = jobPostRepository;
         this.userRepository = userRepository;
         this.userService = userService;
         this.emailService = emailService;
+        this.mailFactory = mailFactory;
         this.mapper = new ModelMapper();
     }
 
@@ -75,6 +79,16 @@ public class JobPostServiceImpl implements JobPostService {
     }
 
     @Override
+    public List<UserJobPost> getRecommendedPosts() {
+        var userJobPosts = getJobPosts();
+
+        userJobPosts
+                .sort((a, b) -> Double.compare(b.getMatchedAbilitiesPercentage(), a.getMatchedAbilitiesPercentage()));
+
+        return userJobPosts.stream().filter(x -> x.getMatchedAbilitiesPercentage() > 0).toList();
+    }
+
+    @Override
     public UserJobPost getJobPost(String id) {
         var jobPost = findJobPostById(id);
         var mappedJobPost = mapper.map(jobPost, UserJobPost.class);
@@ -100,7 +114,9 @@ public class JobPostServiceImpl implements JobPostService {
         if(!user.containsJobApplied(jobPost)) {
             user.addJobsApplied(jobPost);
 
-            emailService.sendJobPostAppliedEmail(jobPost.getContact(), jobApplication.getResume(), user.getFullName(), jobPost.getTitle());
+            var jobPostApplicationEmail = mailFactory.createJobPostApplicationEmail(jobPost, jobApplication, user);
+
+            emailService.sendJobPostAppliedEmail(jobPostApplicationEmail);
 
             userService.updateUser(user);
         }

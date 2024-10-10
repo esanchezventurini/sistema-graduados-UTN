@@ -5,6 +5,7 @@ import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimePart;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
+import org.sistema.graduados.graduados_backend.model.jobPosts.JobPostApplicationEmail;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
@@ -97,28 +98,40 @@ public class EmailServiceImpl implements EmailService {
 
 
     @Override
-    public void sendJobPostAppliedEmail(String to, MultipartFile resume, String fullName, String jobTitle) {
+    public void sendJobPostAppliedEmail(JobPostApplicationEmail jobPostApplicationEmail) {
+        var fullName = jobPostApplicationEmail.getApplicantFullName();
+
         try {
             List<Map<String, String>> valuesToReplace = new ArrayList<>();
             valuesToReplace.add(Map.of("fullName", fullName));
-            valuesToReplace.add(Map.of("jobTitle", jobTitle));
+            valuesToReplace.add(Map.of("jobTitle", jobPostApplicationEmail.getJobPostTitle()));
 
             MimeMessage message = mailSender.createMimeMessage();
 
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
-            if (resume != null) {
-                InputStream resumeInputStream = resume.getInputStream();
-                InputStreamSource attachmentSource = new ByteArrayResource(resumeInputStream.readAllBytes());
+            var systemCreatedResume = jobPostApplicationEmail.getSystemCreatedResume();
 
-                valuesToReplace.add(Map.of("resumeMessage", " Se adjunta en este e-mail el CV del postulante."));
+            var attachmentSource = getInputStreamSource(systemCreatedResume);
+
+            helper.addAttachment(fullName + " - CV autogenerado.pdf", attachmentSource, "application/pdf");
+
+            var resume = jobPostApplicationEmail.getResume();
+
+            if (resume != null) {
+                attachmentSource = getInputStreamSource(resume);
+
+                valuesToReplace.add(Map.of("resumeMessage", " junto con el CV provisto por el postulante"));
 
                 helper.addAttachment(fullName + " - CV.pdf", attachmentSource, "application/pdf");
+            }
+            else{
+                valuesToReplace.add(Map.of("resumeMessage", "."));
             }
 
             var htmlContent = createHtmlContent("templates/JobApplication.html", valuesToReplace);
 
-            helper.setTo(to);
+            helper.setTo(jobPostApplicationEmail.getTo());
             helper.setSubject("Sistema de Graduados - Aplicación de trabajo");
             helper.setText(htmlContent, true);
 
@@ -126,6 +139,7 @@ public class EmailServiceImpl implements EmailService {
 
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending job application email: " + ex.getMessage());
+            throw new RuntimeException("Error sending job application email: " + ex.getMessage());
         }
     }
 
@@ -144,6 +158,7 @@ public class EmailServiceImpl implements EmailService {
             mailSender.send(message);
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending job application cancellation email: " + ex.getMessage());
+            throw new RuntimeException("Error sending job application cancellation email: " + ex.getMessage());
         }
     }
 
@@ -199,6 +214,7 @@ public class EmailServiceImpl implements EmailService {
             mailSender.send(message);
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending user creation email: " + ex.getMessage());
+            throw new RuntimeException("Error sending user creation email: " + ex.getMessage());
         }
     }
 
@@ -220,6 +236,7 @@ public class EmailServiceImpl implements EmailService {
             mailSender.send(message);
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending user creation email: " + ex.getMessage());
+            throw new RuntimeException("Error sending user creation email: " + ex.getMessage());
         }
     }
 
@@ -245,6 +262,7 @@ public class EmailServiceImpl implements EmailService {
             mailSender.send(message);
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending change event email: " + ex.getMessage());
+            throw new RuntimeException("Error sending change event email: " + ex.getMessage());
         }
     }
 
@@ -263,6 +281,12 @@ public class EmailServiceImpl implements EmailService {
             mailSender.send(message);
         } catch (Exception ex) {
             logger.log(java.util.logging.Level.SEVERE, "Error sending user rejection email: " + ex.getMessage());
+            throw new RuntimeException("Error sending user rejection email: " + ex.getMessage());
         }
+    }
+
+    private InputStreamSource getInputStreamSource(MultipartFile file) throws IOException {
+        InputStream resumeInputStream = file.getInputStream();
+        return new ByteArrayResource(resumeInputStream.readAllBytes());
     }
 }
