@@ -187,7 +187,7 @@ const JobPost = ({ info, setMutate }: Props) => {
                         handleModalAction()
                     }}
                     onClose={() => setIsTextModalOpen(false)}
-                    pending={pending}
+                    loading={pending}
                 />
             </CustomModal>
             <CustomModal

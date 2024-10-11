@@ -188,7 +188,7 @@ const GraduatesPage = () => {
                         handleAction(true)
                     }}
                     onClose={() => setIsApproveUserOpen(false)}
-                    pending={loading}
+                    loading={loading}
                 />
             </CustomModal>
             <CustomModal
