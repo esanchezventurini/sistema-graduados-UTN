@@ -26,6 +26,7 @@ import BenefitsPage from './benefits/BenefitsPage'
 import CredentialPage from './credential/CredentialPage'
 import ValidateCredential from './user/ValidateCredential'
 import UserActivatedPage from './pendingUsers/UserActivatedPage'
+import ExamplePage from './examples/ExamplePage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -83,6 +84,10 @@ function App() {
         {
             path: AppRoutes.home,
             element: <HomePage />,
+        },
+        {
+            path: '/example',
+            element: <ExamplePage />,
         },
         {
             path: AppRoutes.user,

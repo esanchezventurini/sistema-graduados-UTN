@@ -26,6 +26,13 @@ class UtilitiesService {
             body: JSON.stringify(body),
         })
     }
+
+    getAbilities = async (prefix: string) => {
+        const params = new URLSearchParams({ prefix })
+        return fetchApi(`${baseUrl}${ApiRoutes.utilities.getAbilities}?${params}`, {
+            method: 'GET',
+        })
+    }
 }
 
 export default UtilitiesService
