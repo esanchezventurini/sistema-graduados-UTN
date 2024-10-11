@@ -8,7 +8,10 @@ import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
 import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
 
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+
 @Getter
 @Setter
 public class UserResponseDTO {
@@ -48,6 +51,24 @@ public class UserResponseDTO {
 
     private Boolean pendingApprove;
 
+    private Set<String> abilities;
+
+    private Set<String> allAbilities = Collections.emptySet();
+
     public void setId(ObjectId id) { this.id = id.toString(); }
+
+    public void calculateAllAbilities() {
+        var allAbilities = new java.util.HashSet<>(Set.copyOf(abilities));
+
+        for (var educationalHistory : educationalHistories) {
+            allAbilities.addAll(educationalHistory.getAbilities());
+        }
+
+        for (var workHistory : workHistories) {
+            allAbilities.addAll(workHistory.getAbilities());
+        }
+
+        this.allAbilities = allAbilities;
+    }
 
 }
