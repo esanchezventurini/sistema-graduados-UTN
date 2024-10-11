@@ -62,7 +62,7 @@ public class User implements UserDetails {
 
     private boolean pendingApprove;
 
-    private Set<String> abilities;
+    private Set<String> abilities = Collections.emptySet();
 
     private List<JobPost> jobsApplied = new ArrayList<>();
 
@@ -77,7 +77,7 @@ public class User implements UserDetails {
     public User(String firstName, String lastName, String picture, String email,DocumentType documentType,
                 String documentValue,String userLinkedInId,LocalDate dateOfBirth, String phone,
                 Country nationality, Boolean livesAbroad,List<EducationalHistory> educationalHistories,
-                List<WorkHistory> workHistories, Boolean pendingApprove, String urlUserLinkedIn) {
+                List<WorkHistory> workHistories, Boolean pendingApprove, String urlUserLinkedIn, Set<String> abilities) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
@@ -95,7 +95,8 @@ public class User implements UserDetails {
         this.validatedMail = false;
         this.validatedDocumentIdentifier = false;
         this.pendingApprove = pendingApprove;
-        this.urlUserLinkedIn=urlUserLinkedIn;
+        this.urlUserLinkedIn = urlUserLinkedIn;
+        this.abilities = abilities;
     }
 
     public User(String firstName, String lastName, String picture, String email, String userLinkedInId,String urlUserLinkedIn) {

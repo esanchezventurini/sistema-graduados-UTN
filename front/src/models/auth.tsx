@@ -95,6 +95,7 @@ export class RegisterInfoDTO {
     workHistories: Array<ProfessionalInfoDTO>
     picture: string
     urlUserLinkedIn: string
+    abilities: string[]
 
     constructor(info: TRegisterFullInfo) {
         this.firstName = info.personalInfo.firstName
@@ -111,6 +112,7 @@ export class RegisterInfoDTO {
         this.educationalHistories = info.educationalInfo.map((item) => new EducationalInfoDTO(item))
         this.workHistories = info.professionalInfo.map((item) => new ProfessionalInfoDTO(item))
         this.urlUserLinkedIn = info.registerInfo.urlUserLinkedIn as string
+        this.abilities = info.personalInfo.abilities
     }
 }
 

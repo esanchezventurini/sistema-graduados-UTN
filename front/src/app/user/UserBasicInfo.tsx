@@ -10,6 +10,9 @@ import { isAdmin } from '../../helpers/utils'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
+import FileDownloadIcon from '@mui/icons-material/FileDownload'
+import { PDFDownloadLink } from '@react-pdf/renderer'
+import PDF from '../job/PDF'
 import { AppConfig } from '../../models/shared'
 
 interface Props {
@@ -38,9 +41,9 @@ const UserBasicInfo = ({ user, self, config }: Props) => {
                     height="100%"
                 />
             </div>
-            <div className="flex gap-2 w-full justify-between">
-                <div className="flex text-2xl justify-between min-w-[70%] max-w-[85%]">
-                    <div className="flex flex-col justify-center gap-4 h-full text-xl pl-10 w-[60%]">
+            <div className="flex gap-2 w-full justify-around">
+                <div className="flex text-2xl justify-between min-w-[70%] max-w-[85%] w-full">
+                    <div className="flex flex-col justify-center gap-4 h-full text-xl w-[50%]">
                         <span
                             className="font-bold text-3xl line-clamp-2"
                             title={user.firstName + ' ' + user.lastName}
@@ -65,7 +68,7 @@ const UserBasicInfo = ({ user, self, config }: Props) => {
                             </span>
                         </div>
                     </div>
-                    <div className="flex flex-col justify-center gap-4 h-full max-w-[400px]">
+                    <div className="flex flex-col justify-center gap-4 h-full w-[50%] max-w-[400px]">
                         <span className="font-semibold">Información de contacto</span>
                         <div className="flex flex-col gap-3 text-xl">
                             <span
@@ -90,32 +93,42 @@ const UserBasicInfo = ({ user, self, config }: Props) => {
                         </div>
                     </div>
                 </div>
-                {!isAdmin() && (
-                    <div className="pr-5 pt-5 w-fit">
-                        {self ? (
+            </div>
+            {!isAdmin() && (
+                <div className="pr-5 pt-5 w-fit">
+                    {self ? (
+                        <div className="flex flex-col gap-2">
                             <CustomButton
                                 startIcon={<EditIcon />}
-                                text="Actualizar perfil"
+                                text="Actualizar"
                                 onClick={() => setIsUpdateInfoOpen(true)}
                                 secondary
-                                className="w-[165px]"
                             />
-                        ) : (
-                            <CustomButton
-                                startIcon={<EmailIcon />}
-                                text="Enviar mensaje"
-                                onClick={() =>
-                                    navigate(AppRoutes.messages.replace(':userId', user.id), {
-                                        state: { messageTo: user },
-                                    })
-                                }
-                                secondary
-                                className="w-[160px]"
-                            />
-                        )}
-                    </div>
-                )}
-            </div>
+                            <PDFDownloadLink
+                                document={<PDF user={user} />}
+                                fileName="profile.pdf"
+                            >
+                                <CustomButton
+                                    startIcon={<FileDownloadIcon />}
+                                    text="Descargar"
+                                    secondary
+                                />
+                            </PDFDownloadLink>
+                        </div>
+                    ) : (
+                        <CustomButton
+                            startIcon={<EmailIcon />}
+                            text="Enviar mensaje"
+                            onClick={() =>
+                                navigate(AppRoutes.messages.replace(':userId', user.id), {
+                                    state: { messageTo: user },
+                                })
+                            }
+                            secondary
+                        />
+                    )}
+                </div>
+            )}
             <CustomModal
                 isOpen={isUpdateInfoOpen}
                 handleClose={() => setIsUpdateInfoOpen(false)}

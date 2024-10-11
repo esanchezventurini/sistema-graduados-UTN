@@ -19,6 +19,7 @@ export const AppRoutes = {
     benefits: '/benefits',
     credential: '/credential',
     graduates: '/graduates',
+    jobs: '/jobs',
     validateCredential: '/validate/credential',
 }
 
@@ -87,6 +88,14 @@ export const ApiRoutes = {
         removeMember: '/:communityId/members/:userId',
         addAdmin: '/:communityId/admins',
         removeAdmin: '/:communityId/admins/:userId',
+    },
+    jobPosts: {
+        getAll: '',
+        me: '/me',
+        create: '',
+        candidates: '/candidates',
+        expiration: '/expiration',
+        recommended: '/recommended',
     },
     utilities: {
         validateCredential: '/validators/graduate/validateCredential/:token',

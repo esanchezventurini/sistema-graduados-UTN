@@ -9,6 +9,8 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
+import java.util.Collections;
+import java.util.Set;
 
 @NoArgsConstructor
 @Getter
@@ -32,13 +34,5 @@ public class WorkHistory {
 
     private String description;
 
-    public WorkHistory(String employerName, String jobTitle, LocalDate startDate, LocalDate endDate, Boolean currentJob, Country employerCountry, String description) {
-        this.employerName = employerName;
-        this.jobTitle = jobTitle;
-        this.startDate = startDate;
-        this.endDate = endDate;
-        this.currentJob = currentJob;
-        this.employerCountry = employerCountry;
-        this.description = description;
-    }
+    private Set<String> abilities = Collections.emptySet();
 }

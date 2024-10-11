@@ -6,13 +6,14 @@ import lombok.Setter;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.annotation.Id;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 public class UserJobPost {
     @Id
+    @Getter
     @Setter
     private String id;
 
@@ -38,7 +39,7 @@ public class UserJobPost {
 
     @Getter
     @Setter
-    private boolean remote;
+    private Modality modality;
 
     @Getter
     @Setter
@@ -46,7 +47,7 @@ public class UserJobPost {
 
     @Getter
     @Setter
-    private Date finishDate;
+    private LocalDate finishDate;
 
     @Getter
     @Setter
@@ -63,7 +64,7 @@ public class UserJobPost {
 
     @Getter
     @Setter
-    private boolean userApplied;
+    private boolean userApplied = false;
 
     @Getter
     @Setter
