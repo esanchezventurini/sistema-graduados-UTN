@@ -9,7 +9,7 @@ import { TEducationalInfo, TProfessionalInfo, TRegisterFullInfo } from '../../ho
 import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
 import CustomDropdown from '../../components/Dropdown'
 import CustomRadioButton from '../../components/RadioButton'
-import { FetchResponse } from '../../models/shared'
+import { AppConfig, FetchResponse } from '../../models/shared'
 import UserService from '../../services/UserService'
 import AvatarUploader, { AvatarPlaceholder } from '../register/avatarUploader/AvatarUploader'
 import FormList from '../register/FormList'
@@ -21,6 +21,7 @@ import { VerifyExistenceResponse } from '../../models/auth'
 import { useNavigate } from 'react-router-dom'
 import useSignOut from 'react-auth-kit/hooks/useSignOut'
 import dayjs from 'dayjs'
+import CustomPhoneInput from '../../components/PhoneInput'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -35,8 +36,9 @@ const DEFAULT_ERRORS = {
 interface Props {
     handleClose: () => void
     user: UserDTO
+    config?: AppConfig
 }
-const UpdateUserInfo = ({ handleClose, user }: Props) => {
+const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
     const { enqueueSnackbar } = useSnackbar()
     const navigate = useNavigate()
     const signOut = useSignOut()
@@ -78,8 +80,15 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                 country: x.employerCountry,
             }),
         )
-        const educationalHistories = user.educationalHistories
-        educationalHistories.reverse()
+        const universityGraduation = user.educationalHistories.find(
+            (x) => x.school === config?.university,
+        )
+        const otherEducationalHistories = user.educationalHistories.filter(
+            (x) => x.school !== config?.university,
+        )
+        const educationalHistories = universityGraduation
+            ? [universityGraduation, ...otherEducationalHistories]
+            : otherEducationalHistories
         educationalHistories.forEach((x) =>
             saveInfo(RegisterFormInfoTypes.Educational, {
                 degree: x.degree,
@@ -91,7 +100,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             }),
         )
         setLoading(false)
-    }, [user, saveInfo, loading, registerInfo])
+    }, [user, saveInfo, loading, registerInfo, config])
 
     const validateInfo = () => {
         const newErrors = {
@@ -153,7 +162,6 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             }
             setErrors(newErrors)
             if (Object.values(newErrors).some((x) => x !== '')) {
-                setPending(false)
                 return
             }
         }
@@ -165,7 +173,6 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
             professionalInfo,
             educationalInfo,
         } as TRegisterFullInfo)
-        setPending(false)
 
         if (response.status === 200) {
             enqueueSnackbar('Información actualizada correctamente', {
@@ -235,13 +242,9 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                         value={registerInfo.email}
                         onChange={(e) => handleRegisterInfoChange(e.target.name, e.target.value)}
                     />
-                    <CustomInput
-                        type="text"
-                        label="Teléfono"
-                        name="phone"
-                        errorText={errors.phone}
+                    <CustomPhoneInput
                         value={personalInfo.phone}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                        onChange={(e) => handleOnChange('phone', e)}
                     />
                     <CustomDatePicker
                         label="Fecha de nacimiento"
@@ -252,8 +255,8 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                     />
                     <CustomInput
                         type="text"
-                        label="Link a su perfil de LinkedIn"
-                        placeholder="Link a su perfil de LinkedIn"
+                        label="Link a tu perfil de LinkedIn"
+                        placeholder="Link a tu perfil de LinkedIn"
                         name="urlUserLinkedIn"
                         value={registerInfo.urlUserLinkedIn}
                         onChange={(e) => handleRegisterInfoChange(e.target.name, e.target.value)}
@@ -286,7 +289,7 @@ const UpdateUserInfo = ({ handleClose, user }: Props) => {
                 />
                 <FormList<TEducationalInfo>
                     infoArray={educationalInfo}
-                    title="Información Educacional"
+                    title="Educación"
                     type={RegisterFormInfoTypes.Educational}
                 />
                 <div className="grid grid-cols-2 gap-4">

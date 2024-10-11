@@ -18,6 +18,9 @@ import PostModal from '../../components/Modal/PostModal'
 import CustomButton from '../../components/Button'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
+import UtilitiesService from '../../services/UtilitiesService'
+import { AppConfig } from '../../models/shared'
 
 const UserPage = () => {
     const { userId } = useParams<{ userId: string }>()
@@ -26,6 +29,7 @@ const UserPage = () => {
     const [posts, setPosts] = useState<PostDTO[]>()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
+    const [config, setConfig] = useState<AppConfig>()
 
     useEffect(() => {
         const userService = new UserService()
@@ -36,6 +40,10 @@ const UserPage = () => {
         userService.getCurrentUser().then((response) => {
             if (response.status !== 200) return
             setSelf((response.data as UserDTO).id === userId)
+        })
+        new UtilitiesService().getAppConfig().then((response) => {
+            if (response.status !== 200) return
+            setConfig(response.data)
         })
     }, [userId])
 
@@ -49,11 +57,12 @@ const UserPage = () => {
     return (
         <RegisterProvider>
             <div className="w-full">
-                {user && (
+                {user ? (
                     <div className="flex flex-col gap-4 w-full text-secondary">
                         <UserBasicInfo
                             user={user}
                             self={self}
+                            config={config}
                         />
                         <CustomPaper>
                             <span className="text-2xl font-semibold text-primary">
@@ -95,7 +104,7 @@ const UserPage = () => {
                                 />
                             )}
                         </div>
-                        {posts && (
+                        {posts ? (
                             <div className="text-black flex flex-col gap-4">
                                 {posts.length > 0 ? (
                                     posts.map((post) => (
@@ -111,20 +120,30 @@ const UserPage = () => {
                                         <NoResults
                                             title={
                                                 isCurrentUser(user)
-                                                    ? 'No tienes publicaciones aún'
+                                                    ? 'No tenés publicaciones aún'
                                                     : 'El usuario no tiene publicaciones'
                                             }
                                             subtitle={
                                                 isCurrentUser(user)
-                                                    ? '¡Pulsa el botón para crear tu primera publicación!'
-                                                    : 'Aquí aparecerán todas sus publicaciones cuando las haya'
+                                                    ? '¡Pulsá el botón para crear tu primera publicación!'
+                                                    : 'Acá aparecerán todas sus publicaciones'
                                             }
                                         />
                                     </CustomPaper>
                                 )}
                             </div>
+                        ) : (
+                            <CircularProgress
+                                className="m-5 text-primary"
+                                size={64}
+                            />
                         )}
                     </div>
+                ) : (
+                    <CircularProgress
+                        className="m-5 text-primary"
+                        size={64}
+                    />
                 )}
                 <CustomModal
                     isOpen={isNewPostOpen}

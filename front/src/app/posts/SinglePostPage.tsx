@@ -4,6 +4,7 @@ import PostService from '../../services/PostService'
 import { PostDTO } from '../../models/post'
 import Post from '../home/Post'
 import CustomPaper from '../../containers/Paper'
+import { CircularProgress } from '@mui/material'
 
 const SinglePostPage = () => {
     const { postId } = useParams<{ postId: string }>()
@@ -18,15 +19,22 @@ const SinglePostPage = () => {
     }, [postId, mutate])
 
     return (
-        <CustomPaper>
-            {post && (
-                <Post
-                    single
-                    info={post}
-                    setMutate={setMutate}
+        <>
+            {post ? (
+                <CustomPaper>
+                    <Post
+                        single
+                        info={post}
+                        setMutate={setMutate}
+                    />
+                </CustomPaper>
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
                 />
             )}
-        </CustomPaper>
+        </>
     )
 }
 

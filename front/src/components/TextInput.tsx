@@ -4,7 +4,7 @@ import { ReactNode } from 'react'
 interface Props extends StandardTextFieldProps {
     errorText?: string
     className?: string
-    iconButtons?: { icon: ReactNode; action?: () => void }[]
+    iconButtons?: { icon: ReactNode; action?: () => void; loading?: boolean }[]
 }
 const CustomInput = ({ className, errorText, iconButtons = [], ...restOfProps }: Props) => {
     return (
@@ -28,6 +28,7 @@ const CustomInput = ({ className, errorText, iconButtons = [], ...restOfProps }:
                                 key={`button-${iconButton.icon?.toString()}`}
                                 className="text-primary"
                                 onClick={iconButton.action}
+                                disabled={iconButton.loading ?? false}
                             >
                                 {iconButton.icon}
                             </IconButton>

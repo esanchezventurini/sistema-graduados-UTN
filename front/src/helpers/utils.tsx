@@ -95,6 +95,12 @@ export const validateNumber = (value: string) => {
     return !isNaN(parseInt(value)) || !isNaN(parseFloat(value))
 }
 
+export const normalizeString = (input: string) =>
+    input
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+
 export const CloseSnackbarButton = ({ bar }: { bar: SnackbarKey }) => {
     const { closeSnackbar } = useSnackbar()
     return (

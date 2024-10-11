@@ -62,14 +62,22 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
 
     return (
         <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] py-6 text-primary">
-            <span className="text-xl">Información Educacional</span>
+            <span className="text-xl">Educación</span>
             <div className="grid gap-4 mt-4">
                 <CustomDropdown
                     label="Nivel"
                     name="degree"
                     value={info.degree ?? ''}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
-                    data={['Secundario', 'Universitario', 'Posgrado', 'Curso', 'Exámen', 'Otro']}
+                    data={[
+                        'Curso',
+                        'Examen',
+                        'Posgrado',
+                        'Secundario',
+                        'Terciario',
+                        'Universitario',
+                        'Otro',
+                    ]}
                     disabled={Boolean(config)}
                 />
                 <CustomInput

@@ -38,15 +38,17 @@ const ValidateCredential = () => {
 
     return (
         <div className="w-full h-[calc(100vh-132px)] flex justify-center items-center">
-            <CustomPaper className="relative flex flex-col gap-8 w-[32vw] text-secondary">
-                <span className="text-4xl font-bold">Validador de credenciales</span>
+            <CustomPaper className="relative flex flex-col gap-8 w-[98vw] md:w-[60vw] lg:w-[40vw] text-secondary">
+                <span className="text-2xl md:text-4xl font-bold mr-10">
+                    Validador de credenciales
+                </span>
                 <div className="flex flex-col gap-4">
-                    <span>Ingrese el código de validación presente en la credencial</span>
+                    <span>Ingresá el código de validación presente en la credencial</span>
                     <CustomInput
                         label="Código de validación"
                         onChange={(e) => setToken(e.target.value)}
                         value={token}
-                        className="w-[300px]"
+                        className="w-[200px] sm:w-[300px]"
                     />
                 </div>
 

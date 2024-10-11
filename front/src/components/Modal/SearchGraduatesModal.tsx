@@ -1,10 +1,10 @@
-import { IconButton } from '@mui/material'
+import { CircularProgress, IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
 import AvatarEditor from 'react-avatar-editor'
 import { useEffect, useState } from 'react'
 import { UserDTO } from '../../models/users'
 import UserService from '../../services/UserService'
-import { isCurrentUser } from '../../helpers/utils'
+import { isCurrentUser, normalizeString } from '../../helpers/utils'
 import CustomInput from '../TextInput'
 import NoResults from '../../containers/NoResults'
 
@@ -30,14 +30,16 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
         if (!graduates || filter.trim() === '') return
         setFilteredGraduates(
             graduates.filter((user) =>
-                `${user.firstName} ${user.lastName}`.toLowerCase().includes(filter.toLowerCase()),
+                normalizeString(`${user.firstName} ${user.lastName}`).includes(
+                    normalizeString(filter),
+                ),
             ),
         )
     }, [graduates, filter])
 
     return (
         <>
-            {graduates && (
+            {graduates ? (
                 <div className="flex flex-col w-[35vw] gap-2">
                     <div className="flex items-center">
                         <label className="text-secondary font-semibold">{text}</label>
@@ -71,7 +73,11 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
                                         <div className="flex gap-4 items-center">
                                             <div>
                                                 <AvatarEditor
-                                                    image={user.picture}
+                                                    image={
+                                                        !!user.picture
+                                                            ? user.picture
+                                                            : '/adminPhoto.png'
+                                                    }
                                                     height={40}
                                                     width={40}
                                                     border={0}
@@ -87,6 +93,11 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
                             ))}
                     </div>
                 </div>
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
             )}
         </>
     )

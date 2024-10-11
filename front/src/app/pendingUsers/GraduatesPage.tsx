@@ -16,6 +16,7 @@ import RejectModal from '../../components/Modal/RejectModal'
 import PendingUserForm from './PendingUserForm'
 import { dateFormatter } from '../../helpers/utils'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
 
 const GraduatesPage = () => {
     const [users, setUsers] = useState<UserDTO[]>()
@@ -143,8 +144,8 @@ const GraduatesPage = () => {
 
     return (
         <div className="flex flex-col gap-4 w-full">
-            {users &&
-                (users.length > 0 ? (
+            {users ? (
+                users.length > 0 ? (
                     <CustomPaper>
                         <CustomTable
                             data={users}
@@ -155,10 +156,16 @@ const GraduatesPage = () => {
                     <CustomPaper>
                         <NoResults
                             title="No hay graduados pendientes de aprobación"
-                            subtitle="Aquí aparecerán los graduados que necesiten ser aprobados para completar su registro"
+                            subtitle="Acá aparecerán los graduados que necesiten ser aprobados para completar su registro"
                         />
                     </CustomPaper>
-                ))}
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            )}
             <CustomModal
                 isOpen={isUserModalOpen}
                 handleClose={() => setIsUserModalOpen(false)}
@@ -176,7 +183,7 @@ const GraduatesPage = () => {
             >
                 <TextModal
                     title={'Aprobar Graduado'}
-                    content={'¿Estás seguro que deseas aprobar este graduado?'}
+                    content={'¿Estás seguro de que querés aprobar este graduado?'}
                     onAction={() => {
                         handleAction(true)
                     }}
@@ -190,7 +197,7 @@ const GraduatesPage = () => {
             >
                 <RejectModal
                     title={'Rechazar Graduado'}
-                    content={'¿Por qué motivo quieres rechazar este graduado?'}
+                    content={'¿Por qué motivo querés rechazar este graduado?'}
                     onAction={(object) => handleAction(false, object)}
                     onClose={() => setIsRejectUserOpen(false)}
                     loading={loading}

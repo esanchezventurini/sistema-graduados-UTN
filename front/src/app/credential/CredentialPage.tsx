@@ -7,6 +7,7 @@ import { Navigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { AppConfig } from '../../models/shared'
 import UtilitiesService from '../../services/UtilitiesService'
+import { CircularProgress } from '@mui/material'
 
 const DEFAULT_CREDENTIAL = {
     career: '',
@@ -49,17 +50,19 @@ const CredentialPage = () => {
         <>
             {!isAdmin() ? (
                 <div className="w-full h-[calc(100vh-132px)] flex justify-center items-center text-secondary">
-                    {userCredential &&
-                        user &&
-                        config &&
-                        (userCredential.token !== '' ? (
+                    {userCredential && user && config ? (
+                        userCredential.token !== '' ? (
                             <CustomPaper className="min-w-[550px] max-w-[45vw] h-fit p-0 overflow-hidden">
                                 <div className="bg-primary h-8 w-full" />
                                 <div className="flex flex-col p-8 h-full">
                                     <div className="flex justify-between items-center">
                                         <div className="flex gap-6 items-center">
                                             <img
-                                                src={userCredential.image}
+                                                src={
+                                                    !!userCredential.image
+                                                        ? userCredential.image
+                                                        : '/adminPhoto.png'
+                                                }
                                                 alt="user"
                                                 className="h-32 rounded-[100%] outline outline-1 outline-secondary"
                                             />
@@ -126,16 +129,22 @@ const CredentialPage = () => {
                                     Hubo un error al obtener la credencial.
                                 </span>
                                 <span className="text-xl">
-                                    Probablemente se deba a que no se encontró entre su historial
+                                    Probablemente se deba a que no se encontró entre tu historial
                                     educativo a la graduación de la institución:{' '}
                                     <b>{config.university}</b>
                                 </span>
                                 <span className="text-lg">
-                                    En caso de tener su graduación correctamente cargada, contacte a
+                                    En caso de tener tu graduación correctamente cargada, contactá a
                                     un administrador.
                                 </span>
                             </CustomPaper>
-                        ))}
+                        )
+                    ) : (
+                        <CircularProgress
+                            className="m-5 text-primary"
+                            size={64}
+                        />
+                    )}
                 </div>
             ) : (
                 <Navigate to={AppRoutes.login} />

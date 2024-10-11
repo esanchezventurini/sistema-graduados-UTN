@@ -23,7 +23,7 @@ const ForgotPassword = ({ handleContinue }: Props) => {
     const validateInfo = () => {
         const newError =
             userEmail === ''
-                ? 'Complete este campo.'
+                ? 'Completá este campo.'
                 : !validateEmail(userEmail)
                   ? 'El email ingresado no es válido.'
                   : ''
@@ -66,12 +66,12 @@ const ForgotPassword = ({ handleContinue }: Props) => {
             <Divider />
             <div className="flex flex-col gap-6 mt-8">
                 <span className="text-primary text-base">
-                    Ingresa tu dirección de correo electrónico para que podamos enviarte un código
+                    Ingresá tu dirección de correo electrónico para que podamos enviarte un código
                 </span>
                 <CustomInput
                     type="text"
                     label="Email"
-                    placeholder="Ingrese su email"
+                    placeholder="Ingresá tu email"
                     name="email"
                     value={userEmail}
                     onChange={(e) => setUserEmail(e.target.value)}

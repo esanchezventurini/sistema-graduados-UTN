@@ -10,6 +10,7 @@ import { Tab } from '../../components/Sidebar'
 import { isAdmin } from '../../helpers/utils'
 import Post from '../home/Post'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
 
 const tabs: Tab[] = [
     {
@@ -26,7 +27,7 @@ const BenefitsPage = () => {
 
     useEffect(() => {
         new PostService().getBenefits().then((response) => {
-            setPosts([])
+            setPosts(response.data)
         })
     }, [mutate])
 
@@ -46,8 +47,8 @@ const BenefitsPage = () => {
                     ))}
                 </>
             )}
-            {posts &&
-                (posts.length > 0 ? (
+            {posts ? (
+                posts.length > 0 ? (
                     posts.map((post) => (
                         <CustomPaper
                             id={post.id}
@@ -63,10 +64,16 @@ const BenefitsPage = () => {
                     <CustomPaper>
                         <NoResults
                             title="No se encontraron beneficios"
-                            subtitle="Aquí aparecerán los beneficios y promociones provistos por la universidad"
+                            subtitle="Acá aparecerán los beneficios y promociones provistos por la universidad"
                         />
                     </CustomPaper>
-                ))}
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            )}
             <CustomModal
                 isOpen={isNewPostOpen}
                 handleClose={() => setIsNewPostOpen(false)}

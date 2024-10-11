@@ -35,11 +35,11 @@ const LoginPage = () => {
     const validateInfo = useCallback(() => {
         const newErrors = {
             email: !email
-                ? 'Complete este campo.'
+                ? 'Completá este campo.'
                 : !validateEmail(email)
                   ? 'El email ingresado no es válido.'
                   : '',
-            password: !password ? 'Complete este campo.' : '',
+            password: !password ? 'Completá este campo.' : '',
         }
 
         setErrors(newErrors)
@@ -52,7 +52,7 @@ const LoginPage = () => {
         if (response.status === 200) {
             const userData = response.data as LoginResponse
             if (!userData.validated) {
-                enqueueSnackbar('Email no validado. Revisa tu correo.', {
+                enqueueSnackbar('Email no validado. Revisá tu correo.', {
                     variant: 'warning',
                     autoHideDuration: 6000,
                 })
@@ -107,13 +107,10 @@ const LoginPage = () => {
         var error = localStorage.getItem('error')
 
         if (error === '1') {
-            enqueueSnackbar(
-                'El link de activación ha expirado. Se ha enviado uno nuevo a su correo.',
-                {
-                    variant: 'warning',
-                    autoHideDuration: 6000,
-                },
-            )
+            enqueueSnackbar('El link de activación expiró. Se envió uno nuevo a tu correo.', {
+                variant: 'warning',
+                autoHideDuration: 6000,
+            })
         }
 
         return () => window.removeEventListener('keydown', enterPress)
@@ -137,7 +134,7 @@ const LoginPage = () => {
                 <CustomInput
                     type="text"
                     label="Email"
-                    placeholder="Ingrese su email"
+                    placeholder="Ingresá tu email"
                     name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -146,7 +143,7 @@ const LoginPage = () => {
                 <CustomInput
                     type={showPassword ? 'text' : 'password'}
                     label="Contraseña"
-                    placeholder="Ingrese su contraseña"
+                    placeholder="Ingresá tu contraseña"
                     name="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}

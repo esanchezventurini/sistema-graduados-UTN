@@ -90,7 +90,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                                 className="cursor-pointer"
                             >
                                 <AvatarEditor
-                                    image={user.picture}
+                                    image={!!user.picture ? user.picture : '/adminPhoto.png'}
                                     height={40}
                                     width={40}
                                     border={0}
@@ -164,7 +164,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                 handleClose={() => setIsModalOpen(false)}
             >
                 <ConfirmationModal
-                    title="¿Estás seguro de eliminar a este miembro?"
+                    title="¿Estás seguro de que querés eliminar a este miembro?"
                     subtitle="Esta acción es irreversible"
                     confirm={() => (selectedMember ? deleteMember(selectedMember) : {})}
                     close={() => setIsModalOpen(false)}

@@ -99,7 +99,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
 
     return (
         <>
-            {config && (
+            {config ? (
                 <div className="w-[50vw] max-h-[60vh] flex flex-col gap-4 text-primary px-3">
                     <span className="text-primary text-xl font-semibold">
                         Configurar universidad
@@ -109,7 +109,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                         <CustomInput
                             type="text"
                             label="Nombre de la universidad"
-                            placeholder="Ingrese el nombre de la universidad"
+                            placeholder="Ingresá el nombre de la universidad"
                             name="university"
                             value={config.university}
                             onChange={(e) =>
@@ -128,7 +128,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                                     <CustomInput
                                         type="text"
                                         label="Nombre de la carrera"
-                                        placeholder="Ingrese el nombre de la carrera"
+                                        placeholder="Ingresá el nombre de la carrera"
                                         value={carreer}
                                         onChange={(e) => handleCareerChange(index, e.target.value)}
                                         className="w-full"
@@ -225,6 +225,11 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                         </CustomButton>
                     </div>
                 </div>
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
             )}
             <Tooltip
                 anchorSelect=".tooltip"

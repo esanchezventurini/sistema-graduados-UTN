@@ -4,7 +4,6 @@ import { IconButton } from '@mui/material'
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
 import ClearIcon from '@mui/icons-material/Clear'
-import { useNavigate } from 'react-router-dom'
 import CustomInput from '../../components/TextInput'
 import CustomCheckbox from '../../components/Checkbox'
 import CustomButton from '../../components/Button'
@@ -40,6 +39,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
     const [inputKey, setInputKey] = useState(0)
+    const [loading, setLoading] = useState<boolean>(false)
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
@@ -63,8 +63,8 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
 
     const validateInfo = () => {
         const newErrors = {
-            name: community.name === '' ? 'Complete este campo' : '',
-            description: community.description === '' ? 'Complete este campo' : '',
+            name: community.name === '' ? 'Completá este campo' : '',
+            description: community.description === '' ? 'Completá este campo' : '',
         }
 
         setErrors(newErrors)
@@ -74,7 +74,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
 
     const handleSubmit = async () => {
         if (!validateInfo()) return
-
+        setLoading(true)
         let response
         if (info) response = await new CommunitiesService().editCommunity(community)
         else response = await new CommunitiesService().createCommunity(community)
@@ -105,7 +105,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
     }
 
     return (
-        <div className="flex flex-col w-[35vw] overflow-auto max-h-[65vh] px-2 gap-4 text-error">
+        <div className="flex flex-col w-[35vw] overflow-auto max-h-[80vh] px-2 gap-4 text-error">
             <div className="flex justify-between items-center">
                 <label
                     className="text-secondary font-semibold"
@@ -177,21 +177,20 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
                 </div>
             </div>
             {community.image && (
-                <div className="relative mt-4 max-w-full max-h-32 overflow-y-auto">
-                    <div className="relative inline-block max-w-full max-h-[200px]">
+                <div className="flex gap-2">
+                    <div>
                         <img
                             alt="community"
                             src={community.image}
-                            className="max-w-full"
+                            className="overflow-y-auto max-h-[250px]"
                         />
-
-                        <IconButton
-                            onClick={handleImageRemove}
-                            className="absolute top-2 right-2 text-white bg-black p-0 rounded-full"
-                        >
-                            <HighlightOffIcon />
-                        </IconButton>
                     </div>
+                    <IconButton
+                        onClick={handleImageRemove}
+                        className="text-white bg-black p-0 rounded-full h-6"
+                    >
+                        <HighlightOffIcon />
+                    </IconButton>
                 </div>
             )}
             <CustomButton
@@ -199,6 +198,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
                 text={info ? 'Editar comunidad' : 'Crear comunidad'}
                 onClick={handleSubmit}
                 disabled={!community.name || !community.description}
+                loading={loading}
             />
         </div>
     )

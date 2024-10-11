@@ -5,9 +5,11 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.UserReposit
 import org.sistema.graduados.graduados_backend.service.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
+@Profile("!test")
 public class CreateAdminUser implements CommandLineRunner {
     @Autowired
     UserServiceImpl userService;

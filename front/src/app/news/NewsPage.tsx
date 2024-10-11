@@ -10,6 +10,7 @@ import { Tab } from '../../components/Sidebar'
 import { isAdmin } from '../../helpers/utils'
 import Post from '../home/Post'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
 
 const tabs: Tab[] = [
     {
@@ -46,8 +47,8 @@ const NewsPage = () => {
                     ))}
                 </>
             )}
-            {posts &&
-                (posts.length > 10 ? (
+            {posts ? (
+                posts.length > 0 ? (
                     posts.map((post) => (
                         <CustomPaper
                             id={post.id}
@@ -63,10 +64,16 @@ const NewsPage = () => {
                     <CustomPaper>
                         <NoResults
                             title="No se encontraron novedades"
-                            subtitle="Aquí aparecerán todas las noticias y comunicados de la universidad"
+                            subtitle="Acá aparecerán todas las noticias y comunicados de la universidad"
                         />
                     </CustomPaper>
-                ))}
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            )}
             <CustomModal
                 isOpen={isNewPostOpen}
                 handleClose={() => setIsNewPostOpen(false)}

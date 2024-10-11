@@ -61,6 +61,25 @@ class EducationalInfoDTO {
     }
 }
 
+export const getDocumentType = (documentType: string) => {
+    switch (documentType) {
+        case 'DNI':
+            return 'DNI'
+        case 'Pasaporte':
+            return 'Pasaporte'
+        case 'Cédula de Identidad':
+            return 'CI'
+        case 'Libreta de Enrolamiento':
+            return 'LE'
+        case 'Libreta Cívica':
+            return 'LC'
+        case 'Otro':
+            return 'Otro'
+        default:
+            return 'DNI'
+    }
+}
+
 export class RegisterInfoDTO {
     firstName: string
     lastName: string
@@ -83,7 +102,7 @@ export class RegisterInfoDTO {
         this.lastName = info.personalInfo.lastName
         this.email = info.registerInfo.email
         this.password = info.registerInfo.password
-        this.documentType = info.registerInfo.documentType
+        this.documentType = getDocumentType(info.registerInfo.documentType)
         this.documentValue = info.registerInfo.documentValue
         this.picture = info.personalInfo.image
         this.dateOfBirth = formatDateStringToLocalDate(info.personalInfo.birthdate)

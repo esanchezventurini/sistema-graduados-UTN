@@ -18,13 +18,20 @@ import javax.crypto.SecretKey;
 
 @Service
 public class JwtService {
-    private final String secretKey = System.getenv("JWT_SECRET_KEY");
-    private final long jwtExpiration = Long.parseLong(System.getenv("JWT_EXPIRATION"));
+    private final String secretKey;
+    private final long jwtExpiration;
 
     private final BlacklistService blacklistService;
 
     public JwtService(BlacklistService blacklistService) {
         this.blacklistService = blacklistService;
+        this.secretKey = System.getenv("JWT_SECRET_KEY");
+        String jwtExpirationStr = System.getenv("JWT_EXPIRATION");
+        if (jwtExpirationStr == null || jwtExpirationStr.isEmpty()) {
+            this.jwtExpiration = 3600000; // Default to 1 hour
+        } else {
+            this.jwtExpiration = Long.parseLong(jwtExpirationStr);
+        }
     }
 
     public String extractUsername(String token) {

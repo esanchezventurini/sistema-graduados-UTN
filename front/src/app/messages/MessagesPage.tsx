@@ -1,4 +1,4 @@
-import { Divider } from '@mui/material'
+import { CircularProgress, Divider } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
 import { useEffect, useState } from 'react'
 import { LastChatInfo } from '../../models/chat'
@@ -103,12 +103,15 @@ const MessagesPage = () => {
                     onClick={() => setSelectedChat(chat)}
                 >
                     <img
-                        src={chat.recipient.picture}
+                        src={!!chat.recipient.picture ? chat.recipient.picture : '/adminPhoto.png'}
                         alt="chatter"
                         className="h-12 w-12 rounded-[100%] outline outline-primary outline-1"
                     />
-                    <div className="flex flex-col justify-around text-secondary">
-                        <span className="text-lg font-semibold">
+                    <div className="flex flex-col justify-around text-secondary overflow-hidden">
+                        <span
+                            title={chat.recipient.firstName + ' ' + chat.recipient.lastName}
+                            className="text-lg font-semibold line-clamp-1 break-all mr-12"
+                        >
                             {chat.recipient.firstName + ' ' + chat.recipient.lastName}
                         </span>
                         {chat.lastMessage && (
@@ -137,7 +140,7 @@ const MessagesPage = () => {
         <StompSessionProvider url={`${process.env.REACT_APP_API_URL}/ws`}>
             {!isAdmin() ? (
                 <>
-                    {currentUser && chats && (
+                    {currentUser && chats ? (
                         <CustomPaper className="relative flex h-[calc(100vh-132px)] w-full p-0 overflow-hidden">
                             <div className="h-full w-[25%] shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col">
                                 <>
@@ -164,8 +167,8 @@ const MessagesPage = () => {
                                     ))}
                                 </div>
                             </div>
-                            {currentUser &&
-                                (selectedChat ? (
+                            {currentUser ? (
+                                selectedChat ? (
                                     <Chat
                                         thisUserId={currentUser.id}
                                         recipient={selectedChat.recipient}
@@ -174,19 +177,30 @@ const MessagesPage = () => {
                                 ) : (
                                     <div className="w-fit h-fit px-10 py-5">
                                         <NoResults
-                                            title="No tienes conversaciones aún"
-                                            subtitle="Puedes pulsar el botón para comenzar a chatear con cualquier graduado"
+                                            title="No tenés conversaciones aún"
+                                            subtitle="Podés pulsar el botón para comenzar a chatear con cualquier graduado"
                                         />
                                     </div>
-                                ))}
+                                )
+                            ) : (
+                                <CircularProgress
+                                    className="m-5 text-primary"
+                                    size={64}
+                                />
+                            )}
                         </CustomPaper>
+                    ) : (
+                        <CircularProgress
+                            className="m-5 text-primary"
+                            size={64}
+                        />
                     )}
                     <CustomModal
                         isOpen={isModalOpen}
                         handleClose={() => setIsModalOpen(false)}
                     >
                         <SearchGraduatesModal
-                            text="Busque y seleccione un graduado para chatear"
+                            text="Buscá y seleccioná un graduado para chatear"
                             handleClose={() => setIsModalOpen(false)}
                             handleSelectGraduate={handleNewMessage}
                         />

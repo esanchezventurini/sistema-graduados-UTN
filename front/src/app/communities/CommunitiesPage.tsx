@@ -12,6 +12,7 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import CustomModal from '../../containers/Modal'
 import NoResults from '../../containers/NoResults'
 import CustomPaper from '../../containers/Paper'
+import { CircularProgress } from '@mui/material'
 
 const CommunitiesPage = () => {
     const [selectedTab, setSelectedTab] = useState<string>('Mis comunidades')
@@ -75,38 +76,47 @@ const CommunitiesPage = () => {
         {
             value: 'Mis comunidades',
             label: <div className="flex gap-1 items-center">Mis comunidades</div>,
-            content:
-                myCommunities &&
+            content: myCommunities ? (
                 communitiesList(
                     myCommunities,
                     <CustomPaper>
                         <NoResults
-                            title="No perteneces a comunidades aún"
-                            subtitle="Puedes crear una nueva, unirte a una comunidad pública o ser invitado a una comunidad privada"
+                            title="No pertenecés a comunidades aún"
+                            subtitle="Podés crear una nueva, unirte a una comunidad pública o ser invitado a una comunidad privada"
                         />
                     </CustomPaper>,
-                ),
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            ),
         },
         {
             value: 'Solicitudes pendientes',
             label: <div className="flex gap-1 items-center">Solicitudes pendientes</div>,
-            content:
-                myPendingRequests &&
+            content: myPendingRequests ? (
                 communitiesList(
                     myPendingRequests,
                     <CustomPaper>
                         <NoResults
-                            title="No tiene solicitudes de ingreso pendientes"
-                            subtitle="Si quieres ingresar a una comunidad deberás solicitar ingreso primero"
+                            title="No tenés solicitudes de ingreso pendientes"
+                            subtitle="Si querés ingresar a una comunidad deberás solicitar ingreso primero"
                         />
                     </CustomPaper>,
-                ),
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            ),
         },
         {
             value: 'Comunidades públicas',
             label: <div className="flex gap-1 items-center">Comunidades públicas</div>,
-            content:
-                publicCommunities &&
+            content: publicCommunities ? (
                 communitiesList(
                     publicCommunities,
                     <CustomPaper>
@@ -115,7 +125,13 @@ const CommunitiesPage = () => {
                             subtitle="¡Sé el primero en crear una!"
                         />
                     </CustomPaper>,
-                ),
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            ),
         },
     ]
 

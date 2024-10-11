@@ -17,7 +17,7 @@ import { FetchResponse } from '../../models/shared'
 import { useSnackbar } from 'notistack'
 import CustomTabs, { CustomTab } from '../../containers/Tabs'
 import { dateFormatter } from '../../helpers/utils'
-import { Tooltip } from '@mui/material'
+import { CircularProgress, Tooltip } from '@mui/material'
 import NoResults from '../../containers/NoResults'
 
 const PostsPage = () => {
@@ -30,6 +30,7 @@ const PostsPage = () => {
     const [selectedPost, setSelectedPost] = useState<PostDTO>()
     const [isAprovePostOpen, setIsAprovePostOpen] = useState<boolean>(false)
     const [isRejectPostOpen, setIsRejectPostOpen] = useState<boolean>(false)
+    const [loading, setLoading] = useState<boolean>(false)
     const { enqueueSnackbar } = useSnackbar()
 
     useEffect(() => {
@@ -176,9 +177,8 @@ const PostsPage = () => {
                     Pendientes
                 </div>
             ),
-            content:
-                pendingPosts &&
-                (pendingPosts.length > 0 ? (
+            content: pendingPosts ? (
+                pendingPosts.length > 0 ? (
                     <CustomTable
                         data={pendingPosts}
                         columns={columns}
@@ -186,9 +186,15 @@ const PostsPage = () => {
                 ) : (
                     <NoResults
                         title="No hay publicaciones pendientes de aprobación"
-                        subtitle="Aquí aparecerán las publicaciones de los graduados luego de ser creadas"
+                        subtitle="Acá aparecerán las publicaciones de los graduados luego de ser creadas"
                     />
-                )),
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            ),
         },
         {
             value: 'Aprobadas',
@@ -198,9 +204,8 @@ const PostsPage = () => {
                     Aprobadas
                 </div>
             ),
-            content:
-                publishedPosts &&
-                (publishedPosts.length > 0 ? (
+            content: publishedPosts ? (
+                publishedPosts.length > 0 ? (
                     <CustomTable
                         data={publishedPosts}
                         columns={columns}
@@ -208,9 +213,15 @@ const PostsPage = () => {
                 ) : (
                     <NoResults
                         title="No hay publicaciones aprobadas"
-                        subtitle="Aquí aparecerán las publicaciones de los graduados ya visibles"
+                        subtitle="Acá aparecerán las publicaciones de los graduados ya visibles"
                     />
-                )),
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            ),
         },
         {
             value: 'Rechazadas',
@@ -220,9 +231,8 @@ const PostsPage = () => {
                     Rechazadas
                 </div>
             ),
-            content:
-                rejectedPosts &&
-                (rejectedPosts.length > 0 ? (
+            content: rejectedPosts ? (
+                rejectedPosts.length > 0 ? (
                     <CustomTable
                         data={rejectedPosts}
                         columns={columns}
@@ -230,9 +240,15 @@ const PostsPage = () => {
                 ) : (
                     <NoResults
                         title="No hay publicaciones rechazadas"
-                        subtitle="Aquí aparecerán las publicaciones que hayan sido descartadas y sus motivos"
+                        subtitle="Acá aparecerán las publicaciones que hayan sido descartadas y sus motivos"
                     />
-                )),
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
+            ),
         },
     ]
 
@@ -265,11 +281,14 @@ const PostsPage = () => {
             >
                 <TextModal
                     title={'Aprobar Publicación'}
-                    content={'¿Estás seguro que deseas aprobar esta publicación?'}
-                    onAction={() => {
-                        handleActionPost(true)
+                    content={'¿Estás seguro de que querés aprobar esta publicación?'}
+                    onAction={async () => {
+                        setLoading(true)
+                        await handleActionPost(true)
+                        setLoading(false)
                     }}
                     onClose={() => setIsAprovePostOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
             <CustomModal
@@ -278,9 +297,14 @@ const PostsPage = () => {
             >
                 <RejectModal
                     title={'Rechazar Publicación'}
-                    content={'¿Por qué motivo quieres rechazar esta publicación?'}
-                    onAction={(object) => handleActionPost(false, object)}
+                    content={'¿Por qué motivo querés rechazar esta publicación?'}
+                    onAction={async (object) => {
+                        setLoading(true)
+                        await handleActionPost(false, object)
+                        setLoading(false)
+                    }}
                     onClose={() => setIsRejectPostOpen(false)}
+                    loading={loading}
                 />
             </CustomModal>
         </div>
