@@ -64,7 +64,7 @@ public class UserJobPost {
 
     @Getter
     @Setter
-    private boolean userApplied = true;
+    private boolean userApplied = false;
 
     @Getter
     @Setter

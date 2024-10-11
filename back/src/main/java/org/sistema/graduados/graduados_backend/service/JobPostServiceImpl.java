@@ -64,7 +64,7 @@ public class JobPostServiceImpl implements JobPostService {
 
         userJobPosts.forEach(userJobPost -> userJobPost.calculateUserProperties(currentUser));
 
-        return userJobPosts;
+        return userJobPosts.stream().filter(x-> x.isActive() & !x.isUserApplied()).toList();
     }
 
     @Override
@@ -75,17 +75,25 @@ public class JobPostServiceImpl implements JobPostService {
 
         userJobPosts.forEach(userJobPost -> userJobPost.calculateMatchedAbilities(currentUser.getAbilities()));
 
+        userJobPosts.forEach(userJobPost -> userJobPost.setUserApplied(true));
+
         return userJobPosts;
     }
 
     @Override
     public List<UserJobPost> getRecommendedPosts() {
-        var userJobPosts = getJobPosts();
+        var currentUser = userService.getCurrentUser();
+
+        var jobPosts = jobPostRepository.findAll();
+
+        var userJobPosts = mapToUserJobPosts(jobPosts);
+
+        userJobPosts.forEach(userJobPost -> userJobPost.calculateUserProperties(currentUser));
 
         userJobPosts
                 .sort((a, b) -> Double.compare(b.getMatchedAbilitiesPercentage(), a.getMatchedAbilitiesPercentage()));
 
-        return userJobPosts.stream().filter(x -> x.getMatchedAbilitiesPercentage() > 0).toList();
+        return userJobPosts.stream().filter(x -> x.getMatchedAbilitiesPercentage() > 0 & x.isActive() & !x.isUserApplied()).toList();
     }
 
     @Override
