@@ -3,15 +3,17 @@ package org.sistema.graduados.graduados_backend.model.jobPosts;
 import lombok.Getter;
 import org.springframework.web.multipart.MultipartFile;
 
+@Getter
 public class JobApplication {
-    @Getter
-    private int pretendedSalary;
+    private Integer pretendedSalary;
 
-    @Getter
     private MultipartFile resume;
 
-    public JobApplication(int pretendedSalary, MultipartFile resume) {
+    private MultipartFile systemCreatedResume;
+
+    public JobApplication(Integer pretendedSalary, MultipartFile resume, MultipartFile systemCreatedResume) {
         this.pretendedSalary = pretendedSalary;
         this.resume = resume;
+        this.systemCreatedResume = systemCreatedResume;
     }
 }

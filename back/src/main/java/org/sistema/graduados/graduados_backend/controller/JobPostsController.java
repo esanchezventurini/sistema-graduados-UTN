@@ -46,8 +46,6 @@ public class JobPostsController {
         jobPostService.deleteJobPost(id);
     }
 
-
-
     @GetMapping()
     ResponseEntity<List<UserJobPost>> getJobPosts() {
         return ResponseEntity.ok(jobPostService.getJobPosts());
@@ -58,6 +56,11 @@ public class JobPostsController {
         return ResponseEntity.ok(jobPostService.getMyJobPosts());
     }
 
+    @GetMapping("/recommended")
+    ResponseEntity<List<UserJobPost>> getRecommendedPosts() {
+        return ResponseEntity.ok(jobPostService.getRecommendedPosts());
+    }
+
     @GetMapping("/{id}")
     ResponseEntity<UserJobPost> getJobPost(@PathVariable String id) {
         return ResponseEntity.ok(jobPostService.getJobPost(id));
@@ -65,9 +68,10 @@ public class JobPostsController {
 
     @PostMapping("/{id}/candidates")
     void addCandidateToJobPost(@PathVariable String id,
-                               @RequestParam("pretendedSalary") int pretendedSalary,
-                               @RequestParam("resume") MultipartFile resume) {
-        var jobApplication = new JobApplication(pretendedSalary, resume);
+                               @RequestParam(value = "pretendedSalary", required = false) Integer pretendedSalary,
+                               @RequestParam("cv") MultipartFile resume,
+                               @RequestParam("profile") MultipartFile systemCreatedResume) {
+        var jobApplication = new JobApplication(pretendedSalary, resume, systemCreatedResume);
 
         jobPostService.applyToJob(id, jobApplication);
     }
