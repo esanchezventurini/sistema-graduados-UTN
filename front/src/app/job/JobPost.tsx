@@ -39,6 +39,7 @@ const JobPost = ({ info, setMutate }: Props) => {
     const [isTextModalOpen, setIsTextModalOpen] = useState<boolean>(false)
     const [isPostulatePostOpen, setIsPostulatePostOpen] = useState<boolean>(false)
     const [modalText, setModalText] = useState<TextAction>(TextAction.DEFAULT)
+    const [pending, setPending] = useState<boolean>(false)
 
     const options: MenuOption[] = [
         {
@@ -80,6 +81,7 @@ const JobPost = ({ info, setMutate }: Props) => {
         let response: FetchResponse
         let message: string
         const service = new JobService()
+        setPending(true)
 
         if (modalText === TextAction.DELETE) {
             response = await service.deleteJobPost(info.id)
@@ -89,8 +91,10 @@ const JobPost = ({ info, setMutate }: Props) => {
             message = 'Oferta Laboral finalizada'
         } else {
             response = await service.deletePostulate(info.id)
-            message = 'Se ha eliminado la postulación de la Oferta Laboral'
+            message = 'Se ha eliminado la postulación'
         }
+
+        setPending(false)
 
         if (response.status === 200) {
             enqueueSnackbar(`${message}`, {
@@ -182,6 +186,7 @@ const JobPost = ({ info, setMutate }: Props) => {
                         handleModalAction()
                     }}
                     onClose={() => setIsTextModalOpen(false)}
+                    pending={pending}
                 />
             </CustomModal>
             <CustomModal

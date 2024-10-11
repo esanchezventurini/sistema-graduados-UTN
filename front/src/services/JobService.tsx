@@ -11,8 +11,8 @@ class JobService {
         })
     }
 
-    getRecommandedPosts = async () => {
-        return fetchApi(`${baseUrl}${ApiRoutes.jobPosts.recommanded}`, {
+    getRecommendedPosts = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.jobPosts.recommended}`, {
             method: 'GET',
         })
     }
@@ -51,8 +51,13 @@ class JobService {
 
     postulateJob = async (postId: string, files: { profile: File; cv: File }, salary: string) => {
         const formData = new FormData()
-        formData.append('pretendedSalary', salary)
-        formData.append('resume', files.cv)
+
+        if (salary) {
+            formData.append('pretendedSalary', salary)
+        }
+
+        formData.append('cv', files.cv)
+        formData.append('profile', files.profile)
 
         return fetchApi(`${baseUrl}/${postId}${ApiRoutes.jobPosts.candidates}`, {
             method: 'POST',

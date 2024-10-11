@@ -1,4 +1,4 @@
-import { IconButton } from '@mui/material'
+import { CircularProgress, IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
 import { Dispatch, SetStateAction, useState } from 'react'
 import CustomInput from '../TextInput'
@@ -26,6 +26,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
     })
     const [errors, setErrors] = useState<{ cv: string; profile: string }>({ cv: '', profile: '' })
     const { enqueueSnackbar } = useSnackbar()
+    const [pending, setPending] = useState<boolean>(false)
 
     const handleFileChange = (name: string, value: string, file: File) => {
         if (file) {
@@ -49,12 +50,15 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
 
     const handleSubmit = async () => {
         if (!validateInfo()) return
+        setPending(true)
 
         const response = await new JobService().postulateJob(
             postId,
             files as { cv: File; profile: File },
             salary as string,
         )
+
+        setPending(false)
 
         if (response.status === 200) {
             setMutate((prevMutate) => !prevMutate)
@@ -72,6 +76,8 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
 
         handleClose()
     }
+
+    const disableSubmit = () => files.cv === null || files.profile === null
 
     return (
         <div className="flex flex-col w-[35vw] overflow-auto max-h-[65vh] px-2 gap-4 text-error">
@@ -167,9 +173,18 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                     value={salary}
                 />
                 <CustomButton
-                    text="Enviar"
                     onClick={handleSubmit}
-                />
+                    disabled={disableSubmit() || pending}
+                >
+                    {!pending ? (
+                        'Enviar'
+                    ) : (
+                        <CircularProgress
+                            className="text-primary"
+                            size={24}
+                        />
+                    )}
+                </CustomButton>
             </div>
         </div>
     )

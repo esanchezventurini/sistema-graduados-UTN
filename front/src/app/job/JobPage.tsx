@@ -22,7 +22,7 @@ const buttons: Tab[] = [
 
 const JobPage = () => {
     const [activePosts, setActivePosts] = useState<JobPostDTO[]>([])
-    const [recommandedPosts, setRecommandedPosts] = useState<JobPostDTO[]>([])
+    const [recommendedPosts, setRecommendedPosts] = useState<JobPostDTO[]>([])
     const [pendingPosts, setPendingPosts] = useState<JobPostDTO[]>([])
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
@@ -32,16 +32,11 @@ const JobPage = () => {
         const jobService = new JobService()
         jobService.getJobPosts().then((response) => {
             if (response.status !== 200) return
-            const posts: JobPostDTO[] = response.data
-            setActivePosts(
-                posts.filter((p) => {
-                    return !p.userApplied && p.active
-                }),
-            )
+            setActivePosts(response.data)
         })
-        jobService.getRecommandedPosts().then((response) => {
+        jobService.getRecommendedPosts().then((response) => {
             if (response.status !== 200) return
-            setRecommandedPosts(response.data)
+            setRecommendedPosts(response.data)
         })
         jobService.getMyJobPosts().then((response) => {
             if (response.status !== 200) return
@@ -91,7 +86,7 @@ const JobPage = () => {
             value: 'Ofertas laborales recomendadas',
             label: <div className="flex gap-1 items-center">Ofertas laborales recomendadas</div>,
             content: jobPostsList(
-                recommandedPosts,
+                recommendedPosts,
                 <CustomPaper>
                     <NoResults
                         title="No hay recomendaciones"

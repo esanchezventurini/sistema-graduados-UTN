@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 
 public class UserJobPost {
     @Id
+    @Getter
     @Setter
     private String id;
 
@@ -63,7 +64,7 @@ public class UserJobPost {
 
     @Getter
     @Setter
-    private boolean userApplied = true;
+    private boolean userApplied = false;
 
     @Getter
     @Setter
