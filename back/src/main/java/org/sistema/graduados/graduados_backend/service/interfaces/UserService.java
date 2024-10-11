@@ -18,6 +18,7 @@ import java.util.List;
 @Service
 public interface UserService {
     List<UserResponseDTO> getUsers();
+    UserResponseDTO getCurrentUserWithAbilities();
     User getCurrentUser();
     UserResponseDTO getCurrentUserDTO();
     UserResponseDTO getUserById(String userId);
