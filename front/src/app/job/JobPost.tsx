@@ -9,10 +9,11 @@ import CustomModal from '../../containers/Modal'
 import JobPostModal from '../../components/Modal/JobPostModal'
 import TextModal from '../../components/Modal/TextModal'
 import {
-    capitalizeWords,
+    upperCaseWords,
     dateFormatter,
     isAdmin,
     translateEnumJobPeriodToString,
+    lowerCaseWords,
 } from '../../helpers/utils'
 import JobService from '../../services/JobService'
 import { enqueueSnackbar } from 'notistack'
@@ -149,7 +150,7 @@ const JobPost = ({ info, setMutate }: Props) => {
                 <span className={`block break-words max-w-full`}>{info.description}</span>
                 <div className="grid grid-cols-2 gap-4">
                     <span className={`block break-words max-w-full`}>
-                        Modalidad: {info.modality ? 'Remota' : 'Presencial'}
+                        Modalidad: {lowerCaseWords(info.modality)}
                     </span>
                     <span className={`block break-words max-w-full`}>
                         Fecha Límite: {dateFormatter(new Date(info.finishDate))}
@@ -170,7 +171,7 @@ const JobPost = ({ info, setMutate }: Props) => {
                 handleClose={() => setIsNewPostOpen(false)}
             >
                 <JobPostModal
-                    info={info}
+                    info={{ ...info, finishDate: dateFormatter(new Date(info.finishDate)) }}
                     setMutate={setMutate}
                     handleClose={() => setIsNewPostOpen(false)}
                 />
@@ -180,7 +181,7 @@ const JobPost = ({ info, setMutate }: Props) => {
                 handleClose={() => setIsTextModalOpen(false)}
             >
                 <TextModal
-                    title={`${capitalizeWords(modalText)} Oferta Laboral`}
+                    title={`${upperCaseWords(modalText)} Oferta Laboral`}
                     content={`¿Estás seguro que deseas ${modalText} ${modalText === TextAction.DELETE_POSTULATE ? 'de' : ''} esta oferta laboral?`}
                     onAction={() => {
                         handleModalAction()

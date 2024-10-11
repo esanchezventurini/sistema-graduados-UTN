@@ -210,11 +210,23 @@ export const translateStringToEnumJobPeriod = (jobPeriod: string): JobPeriod => 
     }
 }
 
-export const capitalizeWords = (str: string) => {
+export const upperCaseWords = (str: string) => {
     const words = str.split(' ')
 
     const capitalizedWords = words.map((word) => {
         return word.charAt(0).toUpperCase() + word.slice(1)
+    })
+
+    return capitalizedWords.join(' ')
+}
+
+export const lowerCaseWords = (str: string) => {
+    if (!str) return ''
+
+    const words = str.split(' ')
+
+    const capitalizedWords = words.map((word) => {
+        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
     })
 
     return capitalizedWords.join(' ')

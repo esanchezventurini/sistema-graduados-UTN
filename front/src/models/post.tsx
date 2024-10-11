@@ -96,6 +96,7 @@ export interface JobPostDTO {
 }
 
 export class SimpleJobPostDTO {
+    id: string
     title: string
     description: string
     companyLogo: string
@@ -108,8 +109,10 @@ export class SimpleJobPostDTO {
     finishDate: string
     abilities: string[]
     contact: string
+    active: boolean
 
     constructor(info: JobPostDTO) {
+        this.id = info.id
         this.title = info.title
         this.description = info.description
         this.companyLogo = info.companyLogo
@@ -122,6 +125,7 @@ export class SimpleJobPostDTO {
         this.finishDate = info.finishDate
         this.abilities = info.abilities
         this.contact = info.contact
+        this.active = info.active
     }
 }
 
@@ -156,6 +160,7 @@ export class RequestJobPostDTO {
 }
 
 export class RequestEditJobPostDTO {
+    id: string
     title: string
     description: string
     companyLogo: string
@@ -166,8 +171,10 @@ export class RequestEditJobPostDTO {
     finishDate: string
     abilities: string[]
     contact: string
+    active: boolean
 
     constructor(info: SimpleJobPostDTO) {
+        this.id = info.id
         this.title = info.title
         this.description = info.description
         this.companyLogo = info.companyLogo
@@ -179,8 +186,9 @@ export class RequestEditJobPostDTO {
             amount: withoutCommasOrDots(info.amount as string),
             period: info.jobPeriod,
         }
-        this.finishDate = info.finishDate
+        this.finishDate = formatDateStringToLocalDate(info.finishDate)
         this.abilities = info.abilities
         this.contact = info.contact
+        this.active = info.active
     }
 }

@@ -105,7 +105,7 @@ const JobPage = () => {
                 pendingPosts,
                 <CustomPaper>
                     <NoResults
-                        title="No tienes solicitudes pendientes"
+                        title="No tenés solicitudes pendientes"
                         subtitle="Buscá entre las ofertas disponibles para postularte"
                     />
                 </CustomPaper>,

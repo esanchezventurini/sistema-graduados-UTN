@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useState } from 'react'
+import { Dispatch, SetStateAction, useEffect, useState } from 'react'
 import { Currency, JobPostDTO, SimpleJobPostDTO, JobPeriod, Modality } from '../../models/post'
 import CustomInput from '../TextInput'
 import { IconButton } from '@mui/material'
@@ -9,6 +9,7 @@ import JobService from '../../services/JobService'
 import { enqueueSnackbar } from 'notistack'
 import CustomDatePicker from '../DatePicker'
 import {
+    dateFormatter,
     translateEnumJobPeriodToString,
     translateStringToEnumJobPeriod,
     validateEmail,
@@ -26,6 +27,7 @@ interface Props {
 }
 
 const DEFAULT_POST: SimpleJobPostDTO = {
+    id: '0',
     title: '',
     description: '',
     companyLogo: '',
@@ -38,6 +40,7 @@ const DEFAULT_POST: SimpleJobPostDTO = {
     finishDate: '',
     abilities: [],
     contact: '',
+    active: true,
 }
 
 const DEFAULT_ERRORS = {
@@ -59,11 +62,25 @@ const workTypeOptions = [JobPeriod.INTERNSHIP, JobPeriod.PART_TIME, JobPeriod.FU
 const modalityOptions = [Modality.IN_PERSON, Modality.REMOTE, Modality.HYBRID]
 
 const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
-    const [post, setPost] = useState<SimpleJobPostDTO>(
-        info ? new SimpleJobPostDTO(info) : DEFAULT_POST,
-    )
+    const [post, setPost] = useState<SimpleJobPostDTO>(DEFAULT_POST)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
+
+    useEffect(() => {
+        if (info) {
+            const [day, month, year] = info.finishDate.split('/')
+
+            const formattedDate = new Date(`${year}-${month}-${day}`)
+            const isValidDate = !isNaN(formattedDate.getTime())
+
+            setPost(
+                new SimpleJobPostDTO({
+                    ...info,
+                    finishDate: isValidDate ? dateFormatter(formattedDate) : '',
+                }),
+            )
+        }
+    }, [info])
 
     const handleOnChange = (name: string, value: string, files?: FileList) => {
         if (files && files[0]) {
@@ -90,7 +107,8 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
     }
 
     const disableSubmit = () =>
-        Object.entries(post).some((x) => x[1] === '') || post.abilities.every((x) => x === '')
+        Object.entries(post).some((x) => x[1] === '' || x[1] === null) ||
+        post.abilities.every((x) => x === '')
 
     const validateInfo = () => {
         const newErrors = {
