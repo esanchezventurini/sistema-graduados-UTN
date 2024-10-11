@@ -7,10 +7,10 @@ interface Props {
     content: string
     onAction: () => void
     onClose: () => void
-    loading?: boolean
+    pending?: boolean
 }
 
-const TextModal = ({ title, content, onAction, onClose, loading = false }: Props) => {
+const TextModal = ({ title, content, onAction, onClose, pending = false }: Props) => {
     return (
         <div className="flex flex-col gap-2">
             <div className="flex items-center">
@@ -26,9 +26,9 @@ const TextModal = ({ title, content, onAction, onClose, loading = false }: Props
             <CustomButton
                 onClick={onAction}
                 className="h-[36px]"
-                disabled={loading}
+                disabled={pending}
             >
-                {loading ? (
+                {pending ? (
                     <CircularProgress
                         size={24}
                         className="text-secondary"

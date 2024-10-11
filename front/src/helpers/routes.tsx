@@ -95,7 +95,7 @@ export const ApiRoutes = {
         create: '',
         candidates: '/candidates',
         expiration: '/expiration',
-        recommanded: '/recommanded',
+        recommended: '/recommended',
     },
     utilities: {
         validateCredential: '/validators/graduate/validateCredential/:token',
