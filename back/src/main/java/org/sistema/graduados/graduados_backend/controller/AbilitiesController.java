@@ -1,6 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
-import org.sistema.graduados.graduados_backend.service.interfaces.AbilitiesService;
+import org.sistema.graduados.graduados_backend.service.interfaces.RedisSearcher;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,14 +11,14 @@ import java.util.List;
         path = "/api/abilities"
 )
 public class AbilitiesController {
-    private final AbilitiesService abilitiesService;
+    private final RedisSearcher abilitiesService;
 
-    public AbilitiesController(AbilitiesService abilitiesService) {
+    public AbilitiesController(RedisSearcher abilitiesService) {
         this.abilitiesService = abilitiesService;
     }
 
     @GetMapping()
-    ResponseEntity<List<String>> getJobPosts(@RequestParam String prefix) {
-        return ResponseEntity.ok(abilitiesService.search(prefix));
+    ResponseEntity<List<String>> getAbilities(@RequestParam String text) {
+        return ResponseEntity.ok(abilitiesService.searchAbilities(text));
     }
 }
