@@ -18,7 +18,7 @@ public class AbilitiesController {
     }
 
     @GetMapping()
-    ResponseEntity<List<String>> getAbilities(@RequestParam String text) {
-        return ResponseEntity.ok(abilitiesService.searchAbilities(text));
+    ResponseEntity<List<String>> getAbilities(@RequestParam String text, @RequestParam Boolean startsWith) {
+        return ResponseEntity.ok(abilitiesService.searchAbilities(text, startsWith));
     }
 }

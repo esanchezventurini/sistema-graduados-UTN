@@ -21,7 +21,7 @@ public class JobTitlesController {
     }
 
     @GetMapping()
-    ResponseEntity<List<String>> getAbilities(@RequestParam String text) {
-        return ResponseEntity.ok(abilitiesService.searchJobTitles(text));
+    ResponseEntity<List<String>> getAbilities(@RequestParam String text, @RequestParam Boolean startsWith) {
+        return ResponseEntity.ok(abilitiesService.searchJobTitles(text, startsWith));
     }
 }

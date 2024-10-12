@@ -63,21 +63,23 @@ public class RedisSearcherImpl implements RedisSearcher {
         }
     }
 
-    public List<String> searchAbilities(String prefix) {
-        return search(prefix, ABILITIES_SET_NAME);
+    public List<String> searchAbilities(String prefix, Boolean startsWith) {
+        return search(prefix, ABILITIES_SET_NAME, startsWith);
     }
 
-    public List<String> searchJobTitles(String prefix) {
-        return search(prefix, JOB_TITLES_SET_NAME);
+    public List<String> searchJobTitles(String prefix, Boolean startsWith) {
+        return search(prefix, JOB_TITLES_SET_NAME, startsWith);
     }
 
-    public List<String> search(String prefix, String setName) {
+    public List<String> search(String prefix, String setName, Boolean startsWith) {
         Set<String> abilities = redisTemplate.opsForZSet().range(setName, 0, -1);
 
         assert abilities != null;
 
         return abilities.stream()
-                .filter(ability -> ability.toLowerCase().contains(prefix.toLowerCase()))
+                .filter(ability ->
+                        (startsWith && ability.toLowerCase().startsWith(prefix.toLowerCase()) ||
+                        (!startsWith && ability.toLowerCase().contains(prefix.toLowerCase()))))
                 .limit(limit)
                 .collect(Collectors.toList());
     }

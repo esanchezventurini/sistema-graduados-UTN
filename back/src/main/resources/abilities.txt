@@ -1,167 +1,30 @@
+A/B testing
+Acabados en construcción
+Accesibilidad en diseño
+Accesibilidad en eventos culturales
 Acero de alta resistencia
-Airbags
-Aluminio en la fabricación automotriz
-Análisis estructural en vehículos
-Asistencia de frenado
-Atención al cliente en talleres automotrices
-Atención al cliente en ventas de vehículos
-Automatización de procesos en la fabricación de automóviles
-Automoción eco-friendly
-Calibración de ECU
-Cámaras de visión trasera
-Certificaciones ambientales en la industria automotriz
-Cinturones de seguridad
-Comercialización de automóviles
-Conectividad en vehículos
-Control de calidad de piezas automotrices
-Control de calidad en la automoción
-Control de estabilidad (ESC)
-Cumplimiento de normativas medioambientales
-Desarrollo de baterías para vehículos eléctricos
-Desarrollo de camiones eléctricos
-Desarrollo de convertidores catalíticos
-Desarrollo de híbridos
-Desarrollo de motocicletas eléctricas
-Desarrollo de motores a gasolina
-Desarrollo de motores diésel
-Desarrollo de motores turboalimentados
-Desarrollo de neumáticos
-Desarrollo de sistemas ADAS (Advanced Driver Assistance Systems)
-Desarrollo de sistemas de escape
-Desarrollo de sistemas de gestión de energía (BMS)
-Desarrollo de sistemas de tracción
-Desarrollo de software para vehículos
-Desarrollo de tecnologías de hidrógeno
-Desarrollo de tracción a las cuatro ruedas
-Desarrollo de vehículos
-Desarrollo de vehículos a hidrógeno
-Desarrollo de vehículos autónomos
-Desarrollo de vehículos autónomos comerciales
-Desguace y reciclaje de componentes automotrices
-Diagnóstico y reparación de motores
-Diagnóstico y reparación de sistemas eléctricos
-Diagnóstico y reparación de sistemas electrónicos
-Diagnóstico y reparación de transmisiones
-Diseño aerodinámico
-Diseño automotriz
-Diseño de carrocerías
-Diseño de chasis
-Diseño de frenos
-Diseño de interiores de vehículos
-Diseño de motores
-Diseño de sistemas de dirección
-Diseño de sistemas de propulsión eléctrica
-Diseño de sistemas de suspensión
-Diseño de sistemas de transmisión
-Diseño de vehículos eléctricos
-Economía circular en la industria automotriz
-Ensayos de impacto
-Estrategias de ventas en la industria automotriz
-Evaluación de autos usados
-Fidelización de clientes en automoción
-Financiamiento automotriz
-Frenos antibloqueo (ABS)
-Gestión de flotas de vehículos
-Gestión de innovación tecnológica en automoción
-Gestión de inventarios en la industria automotriz
-Gestión de la cadena de suministro automotriz
-Gestión de la carga de vehículos eléctricos
-Gestión de la huella de carbono en la automoción
-Gestión de operaciones automotrices
-Gestión de plantas de ensamblaje
-Gestión de reclamaciones automotrices
-Gestión de residuos en la automoción
-Gestión de seguros automotrices
-Gestión de software automotriz
-Gestión de talleres automotrices
-Gestión de transporte y logística automotriz
-Gestión de vehículos al final de su vida útil
-Homologación de vehículos
-Ingeniería automotriz
-Ingeniería de autobuses
-Ingeniería de camiones
-Ingeniería de motocicletas
-Ingeniería de motores de combustión interna
-Ingeniería de producción automotriz
-Ingeniería de vehículos eléctricos
-Ingeniería de vehículos híbridos
-Ingeniería de vehículos pesados
-Innovación en la industria automotriz
-Integración de asistentes de voz
-Integración de sistemas multimedia en vehículos
-Investigación de nuevas tecnologías de reciclaje
-Investigación y desarrollo en automoción
-Inyección directa de combustible
-Lean manufacturing en la automoción
-Logística automotriz
-Mantenimiento automotriz
-Mantenimiento correctivo de automóviles
-Mantenimiento predictivo en la industria automotriz
-Mantenimiento preventivo en vehículos
-Manufactura automotriz
-Marketing automotriz
-Materiales compuestos en automoción
-Materiales ligeros en automoción
-Motores eléctricos para vehículos
-Nanotecnología aplicada a la automoción
-Negociación en ventas de automóviles
-Normas Euro de emisiones
-Normativas de emisiones
-Normativas de seguridad automotriz
-OBD (On-board diagnostics)
-Optimización de eficiencia de combustible
-Optimización de eficiencia energética en vehículos
-Optimización de sistemas de escape
-Optimización de vehículos
-Procesos de ensamblaje automotriz
-Programación de ECU (Unidad de Control Electrónico)
-Programación de sistemas embebidos en automoción
-Protección de datos en vehículos conectados
-Prototipado de automóviles
-Pruebas aerodinámicas
-Pruebas de choque (Crash tests)
-Pruebas de conducción autónoma
-Pruebas de neumáticos
-Reciclaje automotriz
-Recirculación de gases de escape (EGR)
-Redes 5G en automoción
-Reducción de peso en vehículos
-Renting y leasing de vehículos
-Reparación de carrocerías
-Reparación de vehículos
-Robótica industrial en automoción
-Satisfacción del cliente en la automoción
-Seguridad cibernética en la automoción
-Sensores y cámaras para vehículos autónomos
-Servicios de movilidad
-Servicios postventa en automoción
-Simulación y análisis de CFD
-Simulación y modelado de vehículos
-Sistemas de control de crucero
-Sistemas de detección de puntos ciegos
-Sistemas de diagnóstico en vehículos
-Sistemas de infotainment
-Sistemas de navegación en vehículos
-Sistemas de radar y lidar
-Sistemas de seguridad activa
-Sistemas de seguridad pasiva
-Six Sigma en la industria automotriz
-Software para vehículos autónomos
-Sostenibilidad en la producción de vehículos
-Talleres automotrices
-Tasación de vehículos
-Tasas y financiación de vehículos
-Técnicas de diagnóstico automotriz
-Tecnologías de combustibles alternativos
-Tecnologías de conducción autónoma
-Tecnologías V2V (Vehículo a Vehículo)
-Tecnologías V2X (Vehículo a Todo)
-Uso de fibra de carbono en vehículos
-Vehículos compartidos (car-sharing)
-Venta de vehículos
+Actuación
 Acuaponía
 Acuicultura
+Acupuntura
+Acústica
+Adaptabilidad
+Adaptación a cambios del mercado
+Adaptación a nuevas tecnologías
 Adaptación al cambio climático
+Adaptación cultural
+Adjudicación de contratos
+Administración de bases de datos en la nube
+Administración de beneficios
+Administración de infraestructuras complejas
+Administración de medicamentos
+Administración de redes
+Administración de redes TCP/IP
+Administración de sedantes
+Administración de sistemas (Linux)
+Administración de sistemas (Windows)
+Adquisición de materiales
+Aerodinámica
 Aeroponía
 Agricultura de precisión
 Agricultura digital
@@ -171,465 +34,460 @@ Agricultura regenerativa
 Agricultura robótica
 Agricultura sostenible
 Agricultura urbana
+Agrobiotecnología
 Agroecología
 Agroturismo
+AI/ML en la nube
+Airbags
+Albañilería
+Álgebra lineal
+Algoritmos y estructuras de datos
+Alianzas estratégicas con proveedores
+Almacenamiento en la nube (S3, Blob Storage)
+Almacenamiento en la nube de datos logísticos
+Almacenamiento seguro
+Aluminio en la fabricación automotriz
+Análisis actuarial
+Análisis coste-beneficio
+Análisis de algoritmos
+Análisis de audiencias
+Análisis de balances
+Análisis de break-even
+Análisis de calidad del aire
+Análisis de ciclo de vida de productos
+Análisis de código estático
+Análisis de costos
+Análisis de costos de transporte
+Análisis de costos empresarial
+Análisis de costos en proyectos
+Análisis de datos
+Análisis de datos científicos
+Análisis de datos de marketing
+Análisis de datos de medios
+Análisis de datos genómicos
+Análisis de eficiencia
+Análisis de elementos finitos (FEA)
+Análisis de estados financieros
+Análisis de fallas
+Análisis de fatiga de materiales
+Análisis de fusiones y adquisiciones
 Análisis de impacto ambiental en la agricultura
-Asistencia técnica en agricultura
-Auditoría ambiental
-Automatización de procesos agrícolas
-Automatización de riego
-Big Data en agricultura
-Bioeconomía
-Biogás en agricultura
-Biotecnología ambiental
-Blockchain para la trazabilidad agrícola
-Capacitación en agricultura
-Capacitación en biodiversidad agrícola
-Capacitación en gestión ambiental
-Capacitación en prácticas sostenibles
-Captura de carbono en la agricultura
-Certificación de pesca sostenible
-Certificación orgánica
-Certificaciones de agricultura sostenible
-Certificaciones de bienestar animal
-Ciencia del suelo
-Comercialización de productos agrícolas
-Compostaje
-Conservación de agua en la agricultura
-Conservación de bosques
-Conservación de corales
-Conservación de especies en peligro
-Conservación de la biodiversidad
-Conservación del suelo
-Consultoría agrícola
-Consultoría ambiental
-Control automatizado de invernaderos
-Control biológico de plagas
-Control de calidad de alimentos
-Control de erosión
-Control de erosión del suelo
-Control de la contaminación del agua
-Cosecha de agua
-Cultivo de plantas medicinales
-Cumplimiento de normativas ambientales en la agricultura
-Desalinización de agua
-Desarrollo comunitario en zonas rurales
-Desarrollo de políticas de gestión ambiental
-Desarrollo de productos agrícolas innovadores
-Desarrollo de productos agroquímicos
-Desarrollo de productos biológicos
-Desarrollo rural
-Ecodiseño
-Economía circular en agricultura
-Economía circular en el medio ambiente
-Edafología
-Educación ambiental
-Eficiencia energética en la agricultura
-Energía eólica en agricultura
-Energía solar en agricultura
-Estándares internacionales de agricultura sostenible
-Evaluación de impacto ambiental en la agricultura
-Evaluación de la sostenibilidad
-Evaluación de riesgos climáticos
-Evaluación del ciclo de vida de productos agrícolas
-Evaluación del impacto de actividades agrícolas
-Evaluación del riesgo ambiental
-Exportación de productos agrícolas
-Fertilización orgánica
-Fertilizantes biológicos
-Fomento de la biodiversidad
-Forestal sostenible
-Ganadería sostenible
-Gestión de agroecosistemas
-Gestión de certificaciones ambientales
-Gestión de cooperativas agrícolas
-Gestión de cuencas hidrográficas
-Gestión de empresas agroindustriales
-Gestión de la cadena de suministro sostenible
-Gestión de la calidad del agua
-Gestión de la calidad del aire
-Gestión de la producción agrícola
-Gestión de parques nacionales
-Gestión de plagas y enfermedades agrícolas
-Gestión de proyectos agrícolas
-Gestión de recursos hídricos
-Gestión de recursos naturales
-Gestión de reservas naturales
-Gestión de residuos agrícolas
-Gestión de residuos peligrosos
-Gestión de residuos sólidos
-Gestión de subvenciones agrícolas
-Hidroponía
-Ingeniería agrícola
-Ingeniería ambiental
-Innovación agrícola
-Innovación en maquinaria agrícola
-Investigación agronómica
-Investigación en agricultura
-Investigación en sostenibilidad ambiental
-Legislación agrícola
-Legislación ambiental
-Manejo de abonos verdes
-Manejo de agrosilvicultura
-Manejo de áreas marinas protegidas
-Manejo de biodiversidad
-Manejo de cuencas
-Manejo de cultivos
-Manejo de cultivos de ciclo corto
-Manejo de cultivos perennes
-Manejo de datos agrícolas
-Manejo de ecosistemas costeros
-Manejo de fertilizantes
-Manejo de ganado
-Manejo de gases de efecto invernadero en agricultura
-Manejo de humedales
-Manejo de invernaderos
-Manejo de normativas internacionales de comercio agrícola
-Manejo de pastizales
-Manejo de pastoreo
-Manejo de pesquerías
-Manejo de plagas
-Manejo de recursos hídricos
-Manejo de residuos en producción agrícola
-Manejo de sistemas agroforestales
-Manejo de sistemas de producción intensiva
-Manejo de sistemas integrados de agricultura-ganadería
-Manejo de suelos
-Mitigación del cambio climático
-Modelización ambiental
-Modificación genética de cultivos
-Monitoreo ambiental
-Monitoreo de cultivos
-Monitoreo de especies nativas
-Monitoreo de vida silvestre
-Monitoreo satelital de cultivos
-Normas de seguridad alimentaria (HACCP)
-Normas ISO 14001
-Normativas medioambientales
-Pesca sostenible
-Planes de contingencia climática
-Planificación agrícola
-Planificación de áreas protegidas
-Planificación de infraestructura agrícola resiliente
-Planificación estratégica en agricultura
-Plataformas de gestión agrícola
-Políticas de conservación
-Políticas públicas agrícolas
-Producción acuícola
-Producción agrícola a gran escala
-Producción agrícola a pequeña escala
-Producción agroindustrial sostenible
-Producción de alimentos sostenibles
-Producción de biocombustibles
-Producción de bioenergía
-Producción de cereales
-Producción de cultivos hidropónicos
-Producción de frutas
-Producción de hortalizas
-Producción de legumbres
-Producción de plantas aromáticas
-Producción de productos agrícolas ecológicos
-Producción de verduras
-Producción en invernaderos
-Promoción de la resiliencia climática en comunidades rurales
-Reciclaje agrícola
-Reciclaje de agua en agricultura
-Reforestación
-Rehabilitación de áreas degradadas
-Restauración de arrecifes
-Restauración de hábitats
-Restauración ecológica
-Riego por aspersión
-Riego por goteo
-Rotación de cultivos
-Seguridad alimentaria
-Sensibilización ambiental
-Silvicultura
-Sistemas agroalimentarios sostenibles
-Sistemas de alerta temprana para desastres ambientales
-Sistemas de gestión ambiental
-Sistemas de información geográfica (SIG) en agricultura
-Sistemas de producción regenerativa
-Sistemas de trazabilidad en agricultura
-Técnicas de cosecha
-Técnicas de reforestación marina
-Técnicas de siembra
-Tecnología de riego automatizado
-Tecnologías de desalinización
-Tecnologías de monitoreo ambiental
-Tecnologías de sensores para agricultura
-Transferencia tecnológica en agricultura
-Uso de drones en agricultura
-Uso de energías renovables en agricultura
-Uso de inteligencia artificial en agricultura
-Uso de inteligencia artificial en medio ambiente
-Uso de materiales reciclados
-Uso de residuos agrícolas para energía
-Vermicompostaje
-Zonificación agrícola
-Accesibilidad en eventos culturales
-Actuación
 Análisis de impacto cultural
+Análisis de impacto de campañas mediáticas
+Análisis de impuestos
+Análisis de indicadores logísticos
+Análisis de inversiones
+Análisis de la capacidad de transporte
+Análisis de la competencia
+Análisis de la competencia empresarial
+Análisis de la demanda
+Análisis de liquidez
+Análisis de márgenes de beneficio
+Análisis de medios
+Análisis de medios de comunicación
+Análisis de mercados internacionales
+Análisis de métricas de ventas
+Análisis de métricas empresariales
+Análisis de necesidades de formación
+Análisis de necesidades formativas
+Análisis de oportunidades de mercado
+Análisis de órbitas
+Análisis de procesos operativos
+Análisis de productividad y rendimiento laboral
+Análisis de rentabilidad
+Análisis de retorno sobre inversión (ROI)
+Análisis de riesgos cibernéticos
+Análisis de riesgos legales
+Análisis de salario y compensaciones
+Análisis de seguros
+Análisis de sensibilidad
+Análisis de solvencia
+Análisis de tendencias de consumo
+Análisis de tendencias económicas
+Análisis de tendencias tecnológicas
+Análisis de tráfico web
+Análisis de variaciones presupuestarias
+Análisis de viabilidad de proyectos
+Análisis de viabilidad de proyectos de infraestructura
+Análisis de viabilidad económica
+Análisis de vibraciones
+Análisis del comportamiento del consumidor
+Análisis del flujo de caja
+Análisis del punto de equilibrio
+Análisis del tipo de cambio
+Análisis dinámico de estructuras
+Análisis estructural
+Análisis estructural en vehículos
+Análisis financiero
+Análisis financiero de proyectos de construcción
+Análisis financiero empresarial
+Análisis financiero estratégico
+Análisis financiero táctico
+Análisis forense
+Análisis jurídico
+Análisis predictivo
+Análisis predictivo científico
+Análisis predictivo en gestión de talento
+Análisis predictivo en logística
+Análisis predictivo en marketing
+Análisis térmico
+Análisis y control de riesgos
+Análisis y descripción de puestos
+Análisis y diseño sísmico
+Analítica de datos en RRHH
+Anestesiología
+Animación 2D
+Animación 3D
+Animación turística
+Ansible
 Antropología cultural
+Apache Kafka
+API Gateways
+APIs GraphQL
+APIs RESTful
+Aplicación de design thinking
+Aplicación de normativas de accesibilidad
+Aplicación de normativas fiscales internacionales
+Aplicación de TIC en la educación
+Aprendizaje experiencial
+Aprendizaje profundo (Deep learning)
+Aptitud para desarrollar el potencial de los demás
+Arbitraje
 Archivística
+Archivos de medios digitales
 Arqueología
 Arqueología urbana
+Arquitectura de la información
+Arquitectura de microservicios
 Arte callejero
 Arte clásico
 Arte comunitario
 Arte conceptual
+Arte conceptual en el diseño
 Arte contemporáneo
+Arte digital
 Arte digital cultural
 Arte emergente
 Arte experimental
 Arte interactivo
 Arte moderno
 Arte multimedia
+Arte para marketing digital
 Arte participativo
 Arte público
 Artes visuales
+Asertividad
+Asesoramiento en capital riesgo
+Asesoramiento en fusiones y adquisiciones (M&A)
+Asesoramiento en precios de transferencia
+Asesoramiento genético
 Asesoría cultural
-Audiodescripción
-Ballet clásico
-Búsqueda de patrocinadores para eventos culturales
-Capacitación en artes plásticas
-Capacitación en artes visuales
-Capacitación en danza
-Capacitación en educación cultural
-Capacitación en gestión de festivales
-Capacitación en literatura
-Capacitación en medios digitales
-Capacitación en música
-Capacitación en teatro
-Captación de fondos para proyectos culturales
-Catalogación de obras de arte
-Cinematografía cultural
-Colaboraciones interinstitucionales en cultura
-Comercialización de arte
-Comisariado de arte
-Comisariado de arte contemporáneo
-Comisariado de arte urbano
-Composición de bandas sonoras
-Composición musical
-Comunicación cultural
-Conservación arquitectónica
-Conservación de bienes culturales
-Conservación de monumentos
-Conservación y restauración de arte
-Consultoría en arte
-Consultoría en patrimonio cultural
-Coreografía
-Creación de contenido cultural en redes sociales
-Crítica cinematográfica cultural
-Crítica de arte
-Crítica de moda
-Crítica literaria
-Crítica teatral
-Curaduría de arte digital
-Curaduría de colecciones
-Curaduría de exposiciones
-Danza contemporánea
-Danza moderna
-Desarrollo de audiencias
-Desarrollo de guiones cinematográficos
-Desarrollo de plataformas culturales digitales
-Desarrollo de políticas culturales
-Desarrollo de políticas de acceso a la cultura
-Desarrollo de productos culturales
-Desarrollo de programas de fomento a la lectura
-Desarrollo de programas educativos en museos
-Desarrollo de proyectos de arte colaborativo
-Desarrollo de proyectos de inclusión cultural
-Dibujo
-Difusión cultural
-Diplomacia cultural
-Dirección de arte y cultura
-Dirección de fotografía
-Dirección de orquesta
-Dirección de producciones teatrales
-Dirección de proyectos culturales
-Dirección teatral
-Diseño de arte escénico
-Diseño de campañas culturales
-Diseño de carteles culturales
-Diseño de escenografía
-Diseño de espacios culturales
-Diseño de espacios teatrales
-Diseño de exposiciones culturales
-Diseño de fondos de videojuegos
-Diseño de merchandising cultural
-Diseño de moda cultural
-Diseño de parques históricos
-Diseño de personajes animados
-Diseño de programas culturales
-Diseño de programas de mediación cultural
-Diseño de publicaciones culturales
-Diseño de sonido cultural
-Diseño de vestuario
-Diseño gráfico cultural
-Diseño museográfico
-Distribución musical
-Doblaje
-Dramaturgia
-Edición de sonido
-Edición de video cultural
-Edición literaria
-Educación artística
-Ensayo
-Escritura creativa
-Escritura de ficción
-Escritura de no ficción
-Escultura
-Estética
-Estilismo
-Etnografía
-Evaluación de programas culturales
-Facilitación de talleres creativos
-Filosofía del arte
-Financiamiento de proyectos culturales
-Folklore
-Fotografía artística
-Fotografía de archivo
-Fotografía de cine
-Gestión cultural
-Gestión de archivos históricos
-Gestión de artes escénicas
-Gestión de bibliotecas
-Gestión de centros culturales
-Gestión de cineclubes
-Gestión de colecciones
-Gestión de compañías de teatro
-Gestión de danza
-Gestión de festivales de arte
-Gestión de festivales de cine
-Gestión de festivales de música
-Gestión de galerías de arte
-Gestión de museos
-Gestión de orquestas
-Gestión de patrimonio cultural
-Gestión de plataformas digitales culturales
-Gestión de proyectos artísticos
-Gestión de proyectos interculturales
-Gestión de proyectos interdisciplinarios
-Gestión de residencias artísticas
-Gestión de subvenciones culturales
-Grabación de sonido
-Grabado
-Guionismo cultural
-Historia de la moda
-Historia del arte
-Ilustración cultural
-Ingeniería de sonido cultural
-Instalaciones artísticas
-Intervenciones urbanas
-Investigación cultural
-Investigación de audiencias culturales
-Literatura
-Marketing cultural
-Mediación cultural
-Mezcla y masterización
-Motion graphics de personajes
-Música clásica
-Música contemporánea
-Música popular
-Narrativa visual
-Novela
-Organización de espectáculos de danza
-Organización de eventos culturales
-Organización de eventos de teatro
-Organización de exposiciones internacionales
-Organización de lecturas públicas
-Patrimonio inmaterial
-Patrocinio cultural
-Periodismo cultural
-Pintura
-Planificación de eventos artísticos
-Planificación de exposiciones
-Planificación de exposiciones itinerantes
-Planificación de políticas culturales
-Poesía
-Postproducción de video cultural
-Producción audiovisual
-Producción de cine independiente
-Producción de contenidos culturales
-Producción de documentales
-Producción de espectáculos
-Producción de eventos culturales
-Producción de eventos de moda
-Producción de eventos de ópera
-Producción de eventos interdisciplinarios
-Producción de festivales de arte
-Producción musical
-Producción teatral
-Promoción de artistas
-Promoción de la lectura
-Promoción de la música
-Prosa
-Redacción de proyectos artísticos
-Reproducción digital de obras de arte
-Restauración arquitectónica
-Restauración de documentos
-Restauración de esculturas
-Restauración de fotografía
-Restauración de pintura
-Restauración de textiles
-Sonido directo
-Subtitulación
-Talleres de arte
-Tasación de arte
-Técnicas de conservación preventiva
-Teoría del arte
-Teoría literaria
-Traducción audiovisual
-Traducción literaria
-Valoración de obras de arte
-Venta de arte
-Acústica
-Agrobiotecnología
-Álgebra lineal
-Algoritmos y estructuras de datos
-Análisis de algoritmos
-Análisis de calidad del aire
-Análisis de ciclo de vida de productos
-Análisis de datos científicos
-Análisis de datos genómicos
-Análisis de tendencias tecnológicas
-Análisis forense
-Análisis predictivo científico
-Aprendizaje profundo (Deep learning)
+Asesoría educativa
+Asesoría en contratos financieros
+Asesoría en cumplimiento ético
+Asesoría en estrategia empresarial
+Asesoría en inmigración
+Asesoría en inversión extranjera
+Asesoría en licitaciones
+Asesoría en planificación sucesoria
+Asesoría en reestructuraciones corporativas
+Asesoría en regulación bancaria
+Asesoría en regulación de medicamentos
+Asesoría financiera
+Asesoría fiscal
+Asesoría jurídica en comercio internacional
+Asistencia de frenado
+Asistencia en el parto
+Asistencia en partos de emergencia
+Asistencia técnica en agricultura
 Astrobiología
 Astrofísica
 Astronomía
+Atención a clientes con necesidades especiales
+Atención a clientes VIP
+Atención a comunidades vulnerables
+Atención a huéspedes internacionales
+Atención a la salud infantil
+Atención a pacientes con discapacidad
+Atención a pacientes con enfermedades terminales
+Atención a pacientes críticos
+Atención a pacientes oncológicos
+Atención a trabajadores expuestos
+Atención a trastornos del sueño
+Atención a traumatismos
+Atención a víctimas de abuso sexual
+Atención a víctimas de violencia doméstica
+Atención al cliente
+Atención al cliente en cruceros
+Atención al cliente en hoteles
+Atención al cliente en línea
+Atención al cliente en logística
+Atención al cliente en proyectos de construcción
+Atención al cliente en restaurantes
+Atención al cliente en talleres automotrices
+Atención al cliente en ventas de vehículos
+Atención al detalle
+Atención al paciente
+Atención centrada en el paciente
+Atención domiciliaria
+Atención en la sala de urgencias
+Atención en salud materna
+Atención en salud mental
+Atención en servicios de spa
+Atención geriátrica
+Atención integral al paciente
+Atención prenatal
+Atención primaria
+Audiodescripción
+Auditoría
+Auditoría ambiental
+Auditoría de cuentas
+Auditoría de cumplimiento
+Auditoría de ingresos en turismo
+Auditoría en hotelería
+Auditoría externa
+Auditoría interna
+Auditoría interna de RRHH
+Auditoría interna empresarial
+Auditoría legal
+Auditoría tributaria
+Auditorías logísticas
+Autenticación y autorización
+AutoCAD
+Autogestión
+Automatización de almacenes
+Automatización de la nube
+Automatización de procesos
+Automatización de procesos agrícolas
+Automatización de procesos de RRHH
+Automatización de procesos empresariales
+Automatización de procesos en la fabricación de automóviles
+Automatización de pruebas de seguridad
+Automatización de riego
+Automatización de sistemas con procesos empresariales
+Automatización de ventas
+Automatización del marketing
+Automatización empresarial
 Automatización industrial
+Automoción eco-friendly
+Autonomía
+AWS (Amazon Web Services)
+Backup en la nube
+Balance y simetría en el diseño
+Balanceadores de carga
+Balanceo de carga
+Ballet clásico
+Banca comercial
+Banca de inversión
+Banco de sangre
+Bases de datos de series temporales
+Benchmarking
+Benchmarking salarial
+Bienestar y salud ocupacional
+Big Data
 Big Data aplicado a ciencias
+Big Data en agricultura
+Big Data en logística
+Bigtable
+BIM (Building Information Modeling)
+Bioeconomía
+Bioética
 Bioética científica
 Biofísica
+Biogás en agricultura
 Bioinformática
+Bioingeniería
 Biología celular
 Biología del desarrollo
 Biología evolutiva
 Biología molecular
+Biología molecular aplicada a la medicina
 Biología sintética
 Bioquímica
 Bioquímica computacional
 Biotecnología
 Biotecnología agrícola
+Biotecnología ambiental
+Bitbucket
+Blockchain
+Blockchain para la trazabilidad agrícola
 Blockchain para la trazabilidad científica
 Botánica
+Branding
+Branding empresarial
+Branding personal
+Business Intelligence
+Búsqueda de patrocinadores para eventos culturales
+CAD (Diseño asistido por computadora)
+Cadena de suministro digital
+CAE (Ingeniería asistida por computadora)
+Cálculo de cimentaciones
+Cálculo de costos
+Cálculo de estructuras
+Cálculo de resistencia de materiales
+Cálculo de valor presente neto (VPN)
+Cálculo del coste del capital
+Cálculo del EBITDA
+Cálculo del retorno de inversión (ROI)
+Cálculo del valor presente neto (VPN)
+Cálculo del WACC (Weighted Average Cost of Capital)
 Cálculo diferencial e integral
+Cálculo diferencial e integral ingenieril
+Cálculo estructural
 Cálculo numérico
 Cálculo vectorial
+Cálculo y diseño de cimentaciones
+Cálculo y diseño de represas
+Calibración de ECU
+Calidad en la atención médica
+Caligrafía
+CAM (Fabricación asistida por computadora)
+Cámaras de visión trasera
+Campañas de awareness (conocimiento de marca)
+Campañas de retargeting
+Capacidad de análisis
+Capacidad de análisis de riesgos
+Capacidad de escucha
+Capacidad de improvisación
+Capacidad de mediación
+Capacidad de mentoring
+Capacidad de motivar equipos de trabajo
+Capacidad de negociación
+Capacidad de observación
+Capacidad de persuasión
+Capacidad de scripting (Bash, PowerShell)
+Capacidad de síntesis
+Capacidad de storytelling
+Capacidad de supervisión
+Capacidad para aprender rápidamente
+Capacidad para construir consenso
+Capacidad para coordinar actividades
+Capacidad para facilitar el consenso en equipo
+Capacidad para generar confianza en equipos
+Capacidad para gestionar el aprendizaje en equipo
+Capacidad para gestionar equipos remotos
+Capacidad para gestionar múltiples prioridades
+Capacidad para influir en otros
+Capacidad para inspirar confianza
+Capacidad para la facilitación
+Capacidad para liderar equipos multidisciplinarios
+Capacidad para mantener relaciones
+Capacidad para motivar a otros
+Capacidad para planificar a largo plazo
+Capacidad para simplificar problemas complejos
+Capacidad para tomar decisiones en situaciones de crisis
+Capacidad para trabajar bajo presión
+Capacidad para trabajar con autonomía
+Capacidad para trabajar en entornos diversos
+Capacitación continua
+Capacitación de guías turísticos
+Capacitación de operarios de construcción
+Capacitación de personal en hospitalidad
+Capacitación empresarial
+Capacitación en agricultura
+Capacitación en artes plásticas
+Capacitación en artes visuales
+Capacitación en atención al cliente
+Capacitación en biodiversidad agrícola
+Capacitación en competencias tecnológicas
+Capacitación en danza
+Capacitación en educación cultural
+Capacitación en el uso de tecnologías móviles para la educación
+Capacitación en gestión ambiental
+Capacitación en gestión de conflictos
+Capacitación en gestión de festivales
+Capacitación en gestión de la innovación
+Capacitación en gestión de proyectos
+Capacitación en gestión de proyectos educativos
+Capacitación en gestión de recursos educativos
+Capacitación en gestión del cambio
+Capacitación en gestión del estrés
+Capacitación en gestión del talento
+Capacitación en gestión del tiempo
+Capacitación en habilidades blandas
+Capacitación en habilidades blandas para recursos humanos
+Capacitación en habilidades de comunicación efectiva
+Capacitación en habilidades de negociación
+Capacitación en habilidades de resolución de problemas
+Capacitación en habilidades de servicio al cliente
+Capacitación en habilidades de supervisión
+Capacitación en habilidades digitales
+Capacitación en habilidades digitales para recursos humanos
+Capacitación en habilidades directivas
+Capacitación en habilidades organizativas
+Capacitación en habilidades técnicas
+Capacitación en herramientas colaborativas
+Capacitación en inteligencia artificial en la educación
+Capacitación en inteligencia emocional
+Capacitación en liderazgo
+Capacitación en liderazgo empresarial
+Capacitación en liderazgo para recursos humanos
+Capacitación en liderazgo transformacional
+Capacitación en liderazgo transformacional para recursos humanos
+Capacitación en literatura
+Capacitación en manejo de plataformas LMS
+Capacitación en manejo del tiempo
+Capacitación en medios digitales
+Capacitación en metodologías de aprendizaje activo
+Capacitación en modelos de negocio
+Capacitación en música
+Capacitación en nuevas tecnologías
+Capacitación en nuevas tecnologías de la información
+Capacitación en pensamiento crítico
+Capacitación en planificación estratégica educativa
+Capacitación en prácticas sostenibles
+Capacitación en primeros auxilios en hotelería
+Capacitación en productividad
+Capacitación en resolución de problemas
+Capacitación en seguridad en la construcción
+Capacitación en servicio al cliente
+Capacitación en servicio de alimentos
+Capacitación en solución de problemas complejos
+Capacitación en teatro
+Capacitación en toma de decisiones
+Capacitación en trabajo en equipo
+Capacitación en transformación digital
+Capacitación en uso de herramientas tecnológicas
+Capacitación en uso de maquinaria pesada
+Capacitación en ventas y marketing
+Capacitación para emprendedores
+Capacitación y desarrollo
+Capacitación y desarrollo de empleados
+Capacitación y desarrollo para recursos humanos
+Capital de riesgo
+Capital riesgo
+Captación de fondos para proyectos culturales
+Captación de inversores
+Captura de carbono en la agricultura
+Cardiología
+Carpintería en construcción
+Cassandra
+Cata de vinos
+Catalogación de obras de arte
+Certificación de pesca sostenible
+Certificación orgánica
+Certificaciones ambientales en la industria automotriz
+Certificaciones de agricultura sostenible
+Certificaciones de bienestar animal
+Certificaciones de construcción sostenible
+Chef
+CI/CD (Integración y entrega continua)
+Ciberseguridad
 Ciberseguridad aplicada a ciencias
+Ciberseguridad en startups
 Ciencia de adhesivos
+Ciencia de datos
 Ciencia de datos aplicada a ciencias
 Ciencia de la computación
 Ciencia de láseres
 Ciencia de los materiales
 Ciencia de los polímeros
+Ciencia de materiales
 Ciencia de materiales avanzados
 Ciencia de superficies
 Ciencia del magnetismo
 Ciencia del sonido
+Ciencia del suelo
 Ciencia planetaria
 Ciencia y tecnología del suelo
 Ciencias ambientales
@@ -638,170 +496,95 @@ Ciencias criminalísticas
 Ciencias de los alimentos
 Ciencias marinas
 Ciencias planetarias
-Climatología
-Computación cuántica
-Computación de alto rendimiento
-Computación en la nube
-Control de procesos
-Criptografía
-Desarrollo de algoritmos para biología
-Desarrollo de cohetes
-Desarrollo de fármacos
-Desarrollo de nuevos materiales
-Desarrollo de prototipos científicos
-Desarrollo de sensores
-Desarrollo sostenible
-Difracción de rayos X
-Ecología
-Ecuaciones diferenciales
-Electromagnetismo
-Epidemiología científica
-Espectroscopía
-Estadística
-Ética científica
-Evaluación del impacto ambiental
-Exoplanetas
-Fabricación aditiva
-Farmacogenómica
-Farmacología
-Física de estado sólido
-Física de fluidos
-Física de materiales
-Física de partículas
-Física de plasmas
-Física del estado sólido
-Física experimental
-Física nuclear
-Física teórica
-Fisiología
-Fotónica
-Fusión nuclear
-Genética
-Genómica
-Geofísica
-Geología
-Geometría
-Gestión de la investigación en laboratorios
-Gestión de proyectos científicos
-Gestión de proyectos de investigación
-Gestión tecnológica de recursos naturales
-Impresión 3D
-Ingeniería agronómica
-Ingeniería biomédica
-Ingeniería de materiales
-Ingeniería de software
-Ingeniería de tejidos
-Ingeniería espacial
-Ingeniería genética
-Ingeniería nuclear
-Ingeniería y ciencia ambiental
-Inmunología
-Innovación tecnológica y científica
-Inteligencia artificial aplicada
-Investigación científica
-Investigación cualitativa
-Investigación y desarrollo (I+D)
-Machine learning en ciencias y tecnología
-Matemáticas aplicadas
-Materiales avanzados
-Mecánica clásica
-Mecánica cuántica
-Mecánica de fractura
-Medicina personalizada
-Metabolómica
-Métodos cuantitativos
-Microbiología
-Microscopía de fuerza atómica
-Modelado computacional
-Modelado estadístico
-Modelado molecular
-Nanotecnología
-Nanotecnología aplicada
-Neurociencia
-Neurociencia computacional
-Nutrición
-Oceanografía
-Optimización matemática de procesos
-Patentes y propiedad intelectual
-Presentación de resultados científicos
-Probabilidad
-Procesamiento del lenguaje natural
-Propiedad intelectual en ciencias
-Proteómica
-Publicación científica
-Química analítica
-Química cuántica
-Química de materiales
-Química física
-Química general
-Química inorgánica
-Química orgánica
-Redacción de artículos científicos
-Redes neuronales
-Relatividad general
-Resonancia magnética nuclear (RMN)
-Robótica aplicada
-Secuenciación de ADN
-Simulación de procesos científicos
-Simulación por computadora
-Sismología
-Sistemas de comunicación óptica
-Sistemas de energía renovable aplicada
-Sistemas de información geográfica (SIG) y ADM
-Sistemas embebidos aplicados
-Superconductores
-Taxonomía
-Tecnología alimentaria
-Tecnología de cadenas de bloques
-Tecnología de conservación de agua
-Tecnología de conservación de la biodiversidad
-Tecnología de energía eólica
-Tecnología de energía geotérmica
-Tecnología de energía hidráulica
-Tecnología de energía solar
-Tecnología de exploración espacial
-Tecnología de fibra óptica
-Tecnología de microscopía electrónica
-Tecnología de ondas acústicas
-Tecnología de producción agrícola
-Tecnología de reactores nucleares
-Tecnología de satélites
-Tecnología de semiconductores
-Tecnologías emergentes
-Teledetección
-Teoría de la información
-Teoría de sistemas
-Terapia génica
-Toxicología
-Transferencia tecnológica
-Tribología
-Validación de modelos científicos
-Virología
-Visión por computadora
-Zoología
-Acabados en construcción
-Adjudicación de contratos
-Adquisición de materiales
-Albañilería
-Análisis de viabilidad de proyectos de infraestructura
-Análisis financiero de proyectos de construcción
-Aplicación de normativas de accesibilidad
-Atención al cliente en proyectos de construcción
-AutoCAD
-BIM (Building Information Modeling)
-Cálculo de cimentaciones
-Cálculo de costos
-Cálculo de estructuras
-Capacitación de operarios de construcción
-Capacitación en seguridad en la construcción
-Capacitación en uso de maquinaria pesada
-Carpintería en construcción
-Certificaciones de construcción sostenible
+Cierre contable
+Cierre de ventas
+Cinematografía
+Cinematografía cultural
+Cinturones de seguridad
+Cirugía cardíaca
+Cirugía general
+Cirugía laparoscópica
+Cirugía ortopédica
+Cirugía plástica
+Cirugía vascular
 Civil 3D
+Claridad en la comunicación escrita
+Climatología
+CloudFormation
+Cloud-native
+Coaching de equipos
+Coaching ejecutivo
+Coaching empresarial
+Cobertura de eventos culturales
+Cobertura de eventos deportivos
+Cobertura de eventos en directo
+Cobertura de noticias en directo
+Cobertura de riesgo cambiario
+Colaboración
+Colaboraciones interinstitucionales en cultura
 Colocación de hormigón
 Colocación de pisos
 Colocación de techos
+Comercialización de arte
+Comercialización de automóviles
+Comercialización de medios
+Comercialización de productos agrícolas
+Comercio exterior
+Comercio internacional
+Comercio y logística internacional
+Comisariado de arte
+Comisariado de arte contemporáneo
+Comisariado de arte urbano
+Community management
+Compensación por desempeño
+Compensación y beneficios
+Compensaciones y beneficios
+Compliance en la nube (GDPR, HIPAA)
+Compliance en protección de infraestructuras críticas
+Compliance fiscal
+Composición de bandas sonoras
+Composición musical
+Composición visual
+Compostaje
+Compra de medios
+Computación cuántica
+Computación de alto rendimiento
+Computación en la nube
+Comunicación corporativa
+Comunicación cultural
+Comunicación de marca
+Comunicación efectiva
+Comunicación empresarial
+Comunicación en varios idiomas
+Comunicación externa
+Comunicación institucional
+Comunicación intercultural
+Comunicación interna
+Comunicación persuasiva
+Comunicación política
+Concept art
+Conceptualización de campañas
+Conectividad en vehículos
+Confianza
+Confidencialidad
+Conocimiento de normas Sarbanes-Oxley (SOX)
+Conocimiento de vinos
+Consejería en salud mental
+Consejería en salud reproductiva
+Conservación arquitectónica
+Conservación de agua en la agricultura
+Conservación de bienes culturales
+Conservación de bosques
+Conservación de corales
+Conservación de especies en peligro
+Conservación de la biodiversidad
+Conservación de monumentos
 Conservación de patrimonio arquitectónico
+Conservación del suelo
+Conservación y restauración de arte
+Consolidación de carga
+Consolidación de envíos
+Constitución de sociedades
 Construcción con materiales compuestos
 Construcción con materiales sostenibles
 Construcción de aeropuertos
@@ -823,170 +606,142 @@ Construcción ligera
 Construcción modular
 Construcción prefabricada
 Construcción sostenible
-Contratación de subcontratistas
-Control de calidad de materiales
-Control de calidad de suelos
-Control de calidad en la construcción
-Control de costos en costrucción
-Control de plazos de ejecución
-Control financiero en la construcción
-Coordinación de equipos en obra
-Cumplimiento de normativas ambientales
-Cumplimiento de normativas de seguridad en obras de construcción
-Cumplimiento de normativas internacionales de construcción
-Cumplimiento de normativas urbanísticas
-Cumplimiento normativo en construcción
-Demolición controlada
-Demolición de estructuras
-Diseño arquitectónico
-Diseño de espacios accesibles
-Diseño de proyectos de infraestructura sostenible
-Diseño de sistemas de transporte
-Diseño estructural
-Diseño urbano
-Edificación sostenible (LEED, BREEAM)
-Electricidad en la construcción
-Ensayos de materiales
-Estimación de costos de proyectos
-Evaluación de impacto ambiental
-Evaluación de infraestructura crítica
-Evaluación de ofertas de contratistas
-Evaluación de riesgos en la construcción
-Excavación y movimiento de tierras
-Fotografía aérea en la construcción
-Gestión de contratos de construcción
-Gestión de contratos públicos
-Gestión de energías renovables en construcción
-Gestión de equipos multidisciplinarios en construcción
-Gestión de la seguridad en obras
-Gestión de la sostenibilidad en la construcción
-Gestión de licencias de construcción
-Gestión de licitaciones en construcción
-Gestión de mantenimiento de aeropuertos
-Gestión de mantenimiento de carreteras
-Gestión de mantenimiento de edificios
-Gestión de mantenimiento de puentes
-Gestión de mantenimiento ferroviario
-Gestión de modelado 3D en construcción
-Gestión de obras públicas
-Gestión de permisos de obra
-Gestión de presupuestos en obras de construcción
-Gestión de proveedores en obras de construcción
-Gestión de proyectos de construcción en el extranjero
-Gestión de proyectos de infraestructura privada
-Gestión de proyectos de infraestructura pública
-Gestión de proyectos en obras de construcción
-Gestión de recursos en la construcción
-Gestión de recursos internacionales
-Gestión de relaciones con clientes
-Gestión de residuos de construcción
-Gestión de residuos de demolición
-Gestión de trámites legales en construcción
-Herrería en construcción
-Impermeabilización de estructuras
-Implementación de planes de contingencia
-Impresión 3D en construcción
-Ingeniería ambiental en la construcción
-Ingeniería civil
-Ingeniería de suelos
-Ingeniería de transportes para obras de construcción
-Ingeniería estructural
-Ingeniería geotécnica en obras de construcción
-Ingeniería hidráulica en obras de construcción
-Innovación en construcción
-Inspección técnica de obras
-Instalación de casas prefabricadas
-Instalación de estructuras modulares
-Instalación de paneles solares
-Instalación de puertas
-Instalación de revestimientos
-Instalación de sistemas de aire acondicionado
-Instalación de sistemas de calefacción
-Instalación de sistemas de energía renovable
-Instalación de sistemas de plomería
-Instalación de sistemas de ventilación
-Instalación de sistemas eléctricos
-Instalación de sistemas HVAC
-Instalación de ventanas
-Logística en la construcción
-Manejo de conflictos en obra
-Manejo de maquinaria de construcción
-Manejo de software de gestión de proyectos (Primavera, MS Project)
-Mitigación de impacto ambiental en construcción
-Monitoreo de infraestructuras
-Monitoreo remoto de obras
-Montaje de andamios
-Montaje de estructuras de acero
-Montaje de estructuras metálicas
-Montaje de grúas
-Navisworks
-Negociación con contratistas
-Negociación en la construcción
-Operación de maquinaria pesada
-Pintura y decoración en construcción
-Planificación de la seguridad en la obra
-Planificación de mantenimiento de infraestructura
-Planificación de obras
-Planificación de obras civiles
-Planificación de recursos
-Planificación territorial
-Presupuestación en construcción
-Prevención de riesgos laborales en obras de construcción
-Pruebas de hormigón
-Pruebas de resistencia de materiales
-Pruebas de suelos
-Reciclaje de materiales de construcción
-Reforzamiento de estructuras
-Rehabilitación de edificios
-Rehabilitación de infraestructuras
-Rehabilitación de monumentos históricos
-Rehabilitación de patrimonio arquitectónico
-Resolución de conflictos en obras
-Revit
-Seguimiento de cronogramas de obra
-Seguridad ocupacional en la construcción
-SketchUp
-Supervisión de construcción con tecnología avanzada
-Supervisión de contratistas
-Supervisión de licitaciones públicas
-Supervisión de obras
-Supervisión de obras internacionales
-Supervisión de operarios
-Supervisión de seguridad en la construcción
-Supervisión de subcontratistas
-Técnicas de construcción moderna
-Técnicas de construcción tradicional
-Técnicas de demolición
-Tecnologías de construcción avanzada
-Urbanismo
-Uso de drones en la supervisión de obras
-Uso de energías limpias en la construcción
-Uso de materiales reciclados en construcción
-Uso de tecnologías de ahorro energético en la construcción
-Análisis de riesgos legales
-Análisis jurídico
-Arbitraje
-Asesoramiento en capital riesgo
-Asesoramiento en fusiones y adquisiciones (M&A)
-Asesoramiento en precios de transferencia
-Asesoría en contratos financieros
-Asesoría en cumplimiento ético
-Asesoría en inmigración
-Asesoría en inversión extranjera
-Asesoría en licitaciones
-Asesoría en planificación sucesoria
-Asesoría en reestructuraciones corporativas
-Asesoría en regulación bancaria
-Asesoría en regulación de medicamentos
-Asesoría jurídica en comercio internacional
-Auditoría de cumplimiento
-Auditoría legal
-Auditoría tributaria
-Compliance en protección de infraestructuras críticas
-Constitución de sociedades
+Consultoría agrícola
+Consultoría ambiental
+Consultoría contable
+Consultoría empresarial
+Consultoría en arte
+Consultoría en innovación
+Consultoría en patrimonio cultural
+Consultoría financiera
 Consultoría legal
+Contabilidad de costos
+Contabilidad de gestión
+Contabilidad financiera
+Contabilidad general
+Contenedores como servicio (CaaS)
+Content curation
+Contratación de subcontratistas
 Contratación internacional
 Contratación pública
+Contratación y selección de personal
+Control automatizado de invernaderos
+Control biológico de plagas
+Control de calidad
+Control de calidad de alimentos
+Control de calidad de materiales
+Control de calidad de piezas automotrices
+Control de calidad de suelos
+Control de calidad en alimentos
+Control de calidad en almacenes
+Control de calidad en housekeeping
+Control de calidad en la automoción
+Control de calidad en la cadena de suministro
+Control de calidad en la construcción
+Control de calidad en manufactura
+Control de calidad en servicios de alimentos
+Control de costos
+Control de costos en alimentos y bebidas
+Control de costos en costrucción
+Control de erosión
+Control de erosión del suelo
+Control de estabilidad (ESC)
+Control de gastos
+Control de infecciones
+Control de inventarios
+Control de inventarios de operaciones
+Control de inventarios de seguridad
+Control de inventarios en obras de ingeniería
+Control de inventarios mediante RFID
+Control de inversiones a largo plazo
+Control de la contaminación del agua
+Control de la producción
+Control de plazos de ejecución
+Control de procesos
+Control de procesos de combustión
+Control de procesos industriales
+Control financiero en la construcción
+Control interno
+Control numérico computarizado (CNC)
+Control presupuestario
+Control presupuestario en turismo
+Coordinación con operadores logísticos
+Coordinación de actividades al aire libre
+Coordinación de actividades infantiles en hoteles
+Coordinación de actividades turísticas
+Coordinación de catering
+Coordinación de equipos de salud
+Coordinación de equipos en obra
+Coordinación de equipos remotos
+Coordinación de eventos corporativos
+Coordinación de operaciones logísticas
+Coordinación de transporte internacional
+Copywriting
+Coreografía
+Corrección de estilo
+Cortesía y hospitalidad
+Cosecha de agua
+Cosmos DB
+Coste de oportunidad
+Costeo estándar
+Costos ABC
+Couchbase
+Creación de aplicaciones móviles para negocios
+Creación de audiencias personalizadas
+Creación de buyer personas
+Creación de campañas de awareness (conciencia de marca)
+Creación de contenido audiovisual
+Creación de contenido cultural en redes sociales
+Creación de contenido educativo
+Creación de contenido en vivo (streaming)
+Creación de contenido para aplicaciones
+Creación de contenido para newsletters
+Creación de contenido viral
+Creación de contenido visual
+Creación de contenido visual para la comunicación
+Creación de embudos de conversión
+Creación de empresas
+Creación de entornos de aprendizaje colaborativo
+Creación de estilo visual corporativo
+Creación de estrategias de comunicación omnicanal
+Creación de infografías
+Creación de mockups
+Creación de productos digitales
+Creación de programas de incentivos
+Creación de videos virales
+Creación de wireframes
+Creatividad
+Creatividad empresarial
+Creatividad publicitaria
+Crédito comercial
+Criptografía
+Criptografía aplicada
+Criptomonedas
+Crítica cinematográfica
+Crítica cinematográfica cultural
+Crítica cultural
+Crítica de arte
+Crítica de moda
+Crítica literaria
+Crítica literaria comunicacional
+Crítica musical
+Crítica teatral
+CRM (Customer Relationship Management)
+Cross-docking
+Cuadro de mando financiero
+Cuadro de mando logístico
+Cuentas por cobrar
+Cuentas por pagar
+Cuidado de heridas
+Cuidado por los detalles
+Cuidado postparto
+Cuidados en la unidad de cuidados intensivos (UCI)
+Cuidados intensivos
+Cuidados neonatales
+Cuidados paliativos
+Cuidados postoperatorios
+Cultivo de plantas medicinales
+Cumplimiento aduanero
 Cumplimiento de la ley de protección de datos (GDPR)
 Cumplimiento de la ley Sarbanes-Oxley (SOX)
 Cumplimiento de la normativa anti-lavado de dinero (AML)
@@ -994,32 +749,65 @@ Cumplimiento de la normativa de prevención de fraude
 Cumplimiento de la normativa de protección de consumidores
 Cumplimiento de la normativa medioambiental
 Cumplimiento de leyes de ciberseguridad
+Cumplimiento de normas contables (GAAP, IFRS)
 Cumplimiento de normativas aduaneras
+Cumplimiento de normativas ambientales
+Cumplimiento de normativas ambientales en la agricultura
 Cumplimiento de normativas anticorrupción
+Cumplimiento de normativas de seguridad
+Cumplimiento de normativas de seguridad en obras de construcción
+Cumplimiento de normativas internacionales de construcción
+Cumplimiento de normativas laborales
+Cumplimiento de normativas medioambientales
 Cumplimiento de normativas migratorias
 Cumplimiento de normativas sectoriales
+Cumplimiento de normativas urbanísticas
 Cumplimiento de obligaciones tributarias
+Cumplimiento de regulaciones de auditoría
+Cumplimiento de regulaciones financieras
 Cumplimiento de regulaciones internacionales de comercio
 Cumplimiento del derecho tributario
 Cumplimiento en comercio electrónico
 Cumplimiento en ensayos clínicos
 Cumplimiento en materia de prevención de riesgos
 Cumplimiento en normativa bursátil
+Cumplimiento fiscal
+Cumplimiento normativo
 Cumplimiento normativo (Compliance)
 Cumplimiento normativo en biotecnología
+Cumplimiento normativo en construcción
 Cumplimiento normativo en dispositivos médicos
 Cumplimiento normativo en el sector farmacéutico
 Cumplimiento normativo en investigación médica
+Cumplimiento normativo en logística
 Cumplimiento normativo en salud pública
 Cumplimiento normativo en sectores regulados
 Cumplimiento normativo en telecomunicaciones
 Cumplimiento normativo en urbanismo
 Cumplimiento normativo financiero
+Cumplimiento normativo laboral
 Cumplimiento regulatorio
+Cumplimiento tributario
+Curaduría de arte digital
+Curaduría de colecciones
+Curaduría de exposiciones
+Customer lifetime value (CLV)
+Customer success
+Cypress
+Danza contemporánea
+Danza moderna
+Data Lakes
 Debida diligencia (Due Diligence)
+Declaración de impuestos
 Defensa de consumidores
 Defensa de propiedad privada
 Defensa jurídica
+Delegación de responsabilidades
+Delegación de tareas
+Delegación efectiva
+Demolición controlada
+Demolición de estructuras
+Demostración de productos
 Derecho administrativo
 Derecho ambiental
 Derecho bancario
@@ -1057,345 +845,493 @@ Derecho sucesorio
 Derecho tributario
 Derecho urbanístico
 Derecho y regulación en energías renovables
-Elaboración de códigos de conducta
-Elaboración de dictámenes jurídicos
-Elaboración de estrategias fiscales
-Elaboración de políticas de cumplimiento
-Elaboración de políticas de privacidad
-Estrategias de defensa
-Estrategias de litigación
-Formación en cumplimiento normativo
-Fusiones y adquisiciones (M&A)
-Gestión de conflictos de interés
-Gestión de conflictos en comercio internacional
-Gestión de contratos inmobiliarios
-Gestión de insolvencias
-Gestión de la responsabilidad penal empresarial
-Gestión de patentes en biotecnología
-Gestión de políticas de ética corporativa
-Gestión de procedimientos judiciales
-Gestión de procesos de adopción
-Gestión de pruebas
-Gestión de relaciones con reguladores
-Gestión de riesgos legales
-Investigación corporativa
-Investigación de delitos corporativos
-Investigación de fraudes
-Investigación legal
-Investigación y prevención de sobornos
-Legislación sobre energías renovables
-Liquidación de empresas
-Litigación
-Litigación civil
-Litigación comercial
-Litigación internacional
-Litigación penal
-Litigio arbitral
-Litigio de propiedad intelectual
-Mediación
-Monitoreo regulatorio
-Negociación de contratos profesionales
-Planificación fiscal normativa
-Planificación legal estratégica
-Presentación de pruebas
-Prevención de delitos fiscales
-Privacidad y seguridad de la información
-Propiedad industrial
-Protección de datos personales
-Protección de inversiones
-Redacción de contratos
-Redacción de estatutos societarios
-Reestructuración normativa empresarial
-Regulación de medios y comunicación
-Regulación de mercados de valores
-Regulación de propiedad horizontal
-Regulación de tecnología médica
-Representación ante organismos fiscales
-Representación ante tribunales
-Resolución de disputas
-Resolución de disputas en tribunales internacionales
-Revisión de contratos
-Solución de controversias internacionales
-Transformación de sociedades
-Accesibilidad en diseño
-Animación 2D
-Animación 3D
-Aplicación de design thinking
-Arquitectura de la información
-Arte conceptual en el diseño
-Arte digital
-Arte para marketing digital
-Balance y simetría en el diseño
-Caligrafía
-Composición visual
-Concept art
-Conceptualización de campañas
-Creación de contenido visual
-Creación de estilo visual corporativo
-Creación de mockups
-Creación de wireframes
-Creatividad publicitaria
+Derechos de autor
+Derivados financieros
+Dermatología
+Desalinización de agua
+Desarrollo ágil de productos
+Desarrollo backend
+Desarrollo basado en pruebas (TDD)
+Desarrollo comunitario en zonas rurales
+Desarrollo de actividades recreativas
+Desarrollo de algoritmos para biología
+Desarrollo de alianzas estratégicas
+Desarrollo de alianzas estratégicas corporativas
+Desarrollo de alianzas estratégicas en turismo
+Desarrollo de APIs
+Desarrollo de aplicaciones empresariales
+Desarrollo de aplicaciones móviles (Android)
+Desarrollo de aplicaciones móviles (iOS)
+Desarrollo de aplicaciones serverless
 Desarrollo de artes gráficas para editoriales
+Desarrollo de audiencias
+Desarrollo de baterías para vehículos eléctricos
+Desarrollo de bots
 Desarrollo de branding
+Desarrollo de camiones eléctricos
 Desarrollo de campañas de branding
+Desarrollo de campañas de marketing turístico
+Desarrollo de campañas integradas
 Desarrollo de campañas publicitarias
+Desarrollo de campañas publicitarias empresariales
+Desarrollo de campañas publicitarias multicanal
+Desarrollo de canales de venta
+Desarrollo de capacidades de liderazgo
+Desarrollo de capacidades organizacionales
+Desarrollo de cohetes
+Desarrollo de competencias de resiliencia
+Desarrollo de competencias emprendedoras
+Desarrollo de competencias en innovación
+Desarrollo de competencias profesionales
 Desarrollo de conceptos visuales para campañas publicitarias
+Desarrollo de contenido multimedia educativo
+Desarrollo de contenido para campañas virales
+Desarrollo de contenido transmedia
+Desarrollo de contratos inteligentes
+Desarrollo de convertidores catalíticos
+Desarrollo de cursos en línea
+Desarrollo de dispositivos médicos
+Desarrollo de drones
+Desarrollo de e-commerce
+Desarrollo de empresas disruptivas
+Desarrollo de energías alternativas
+Desarrollo de equipos de alto rendimiento
+Desarrollo de equipos de ventas
+Desarrollo de estrategias competitivas
+Desarrollo de estrategias de aprendizaje a distancia
+Desarrollo de estrategias de aprendizaje autónomo
+Desarrollo de estrategias de crecimiento
+Desarrollo de estrategias de crecimiento financiero
+Desarrollo de estrategias de enseñanza
+Desarrollo de estrategias de externalización logística
+Desarrollo de estrategias de formación innovadoras
+Desarrollo de estrategias de marketing
+Desarrollo de estrategias de marketing para medios
+Desarrollo de estrategias de pivote
+Desarrollo de estrategias fiscales
+Desarrollo de estrategias pedagógicas
 Desarrollo de experiencias gamificadas
+Desarrollo de fármacos
+Desarrollo de formatos televisivos
+Desarrollo de franquicias
+Desarrollo de franquicias empresariales
 Desarrollo de gráficos para redes sociales
+Desarrollo de guiones cinematográficos
+Desarrollo de guiones interactivos
+Desarrollo de habilidades de comunicación
+Desarrollo de habilidades de liderazgo para gerentes
+Desarrollo de habilidades de negociación
+Desarrollo de habilidades directivas
+Desarrollo de habilidades interpersonales
+Desarrollo de habilidades para el aprendizaje autodirigido
+Desarrollo de hardware
+Desarrollo de híbridos
 Desarrollo de identidad corporativa
+Desarrollo de identidad corporativa comunicacional
 Desarrollo de interfaces para apps
+Desarrollo de la cultura organizacional
+Desarrollo de liderazgo
+Desarrollo de liderazgo empresarial
+Desarrollo de liderazgo inclusivo
+Desarrollo de líderes futuros
 Desarrollo de mapas de experiencia
 Desarrollo de mapas de usuario
+Desarrollo de maquinaria
+Desarrollo de marca
+Desarrollo de materiales didácticos
+Desarrollo de materiales educativos interactivos
+Desarrollo de metodologías innovadoras de enseñanza
+Desarrollo de microservicios
 Desarrollo de mockups para productos
+Desarrollo de modelos de negocio
+Desarrollo de motocicletas eléctricas
+Desarrollo de motores a gasolina
+Desarrollo de motores diésel
+Desarrollo de motores turboalimentados
+Desarrollo de negocios en línea
+Desarrollo de neumáticos
+Desarrollo de nuevas audiencias
+Desarrollo de nuevas líneas de negocio
+Desarrollo de nuevas oportunidades de negocio
+Desarrollo de nuevos canales de ventas
+Desarrollo de nuevos materiales
+Desarrollo de paquetes turísticos
+Desarrollo de partnerships
+Desarrollo de personal en turismo
+Desarrollo de planes de carrera
+Desarrollo de planes de desarrollo personal
+Desarrollo de planes de expansión
+Desarrollo de planes de formación corporativos
+Desarrollo de planes de negocio
+Desarrollo de planes de sucesión
+Desarrollo de plataformas culturales digitales
+Desarrollo de plataformas de medios digitales
+Desarrollo de plataformas digitales
+Desarrollo de políticas culturales
+Desarrollo de políticas de acceso a la cultura
+Desarrollo de políticas de crédito
+Desarrollo de políticas de flexibilidad laboral
+Desarrollo de políticas de gestión ambiental
+Desarrollo de políticas de retención de alto potencial
+Desarrollo de políticas de trabajo flexible
+Desarrollo de productos
+Desarrollo de productos agrícolas innovadores
+Desarrollo de productos agroquímicos
+Desarrollo de productos biológicos
+Desarrollo de productos culturales
+Desarrollo de productos empresariales
+Desarrollo de productos mínimos viables (MVP)
+Desarrollo de productos y servicios
+Desarrollo de programas de aprendizaje a largo plazo
+Desarrollo de programas de aprendizaje adaptativo
+Desarrollo de programas de aprendizaje mixto
+Desarrollo de programas de bienestar
+Desarrollo de programas de bienestar laboral
+Desarrollo de programas de capacitación
+Desarrollo de programas de capacitación global
+Desarrollo de programas de capacitación técnica
+Desarrollo de programas de diversidad e inclusión
+Desarrollo de programas de employee engagement
+Desarrollo de programas de equidad de género
+Desarrollo de programas de fidelización
+Desarrollo de programas de fidelización de talento
+Desarrollo de programas de fomento a la lectura
+Desarrollo de programas de formación
+Desarrollo de programas de formación en empresas
+Desarrollo de programas de formación en soft skills
+Desarrollo de programas de formación online
+Desarrollo de programas de formación técnica
+Desarrollo de programas de incentivos
+Desarrollo de programas de lealtad
+Desarrollo de programas de RSC (Responsabilidad Social Corporativa)
+Desarrollo de programas de tutoría
+Desarrollo de programas educativos
+Desarrollo de programas educativos en museos
+Desarrollo de promociones
+Desarrollo de prototipos científicos
 Desarrollo de prototipos físicos
+Desarrollo de proveedores
+Desarrollo de proyectos de arte colaborativo
+Desarrollo de proyectos de consultoría
+Desarrollo de proyectos de inclusión cultural
+Desarrollo de redes de distribución
+Desarrollo de redes de distribución empresarial
+Desarrollo de relaciones
+Desarrollo de relaciones con clientes
+Desarrollo de relaciones laborales efectivas
+Desarrollo de satélites
+Desarrollo de sensores
+Desarrollo de sistemas ADAS (Advanced Driver Assistance Systems)
+Desarrollo de sistemas de alcantarillado
+Desarrollo de sistemas de escape
+Desarrollo de sistemas de gestión de energía (BMS)
+Desarrollo de sistemas de riego
+Desarrollo de sistemas de tracción
+Desarrollo de software embebido
+Desarrollo de software para vehículos
+Desarrollo de tecnologías de hidrógeno
+Desarrollo de territorios de ventas
+Desarrollo de tracción a las cuatro ruedas
+Desarrollo de vehículos
+Desarrollo de vehículos a hidrógeno
+Desarrollo de vehículos autónomos
+Desarrollo de vehículos autónomos comerciales
+Desarrollo en entornos de nube
+Desarrollo frontend
+Desarrollo Full Stack
+Desarrollo organizacional
+Desarrollo rural
+Desarrollo sostenible
+Desarrollo turístico
+Desarrollo web (HTML, CSS, JavaScript)
+Desguace y reciclaje de componentes automotrices
+Design thinking
+Desinversión empresarial
+Despliegue continuo
+Despliegue de aplicaciones a escala
+Despliegue de soluciones empresariales
+Detección y respuesta a incidentes
+DevOps
+Diagnóstico de enfermedades profesionales
+Diagnóstico médico
+Diagnóstico y reparación de motores
+Diagnóstico y reparación de sistemas eléctricos
+Diagnóstico y reparación de sistemas electrónicos
+Diagnóstico y reparación de transmisiones
+Dibujo
+Dibujo técnico
+Didáctica de la enseñanza
+Dieta y planificación de alimentos
+Difracción de rayos X
+Difusión cultural
+Diplomacia cultural
 Dirección creativa
 Dirección de arte
+Dirección de arte y cultura
+Dirección de cine
+Dirección de fotografía
+Dirección de fotografía comunicacional
+Dirección de orquesta
+Dirección de producciones teatrales
+Dirección de programas televisivos
+Dirección de proyectos culturales
+Dirección de televisión
+Dirección teatral
+Disciplina
 Diseño 3D
 Diseño adaptativo
+Diseño aerodinámico
+Diseño arquitectónico
+Diseño asistido por computadora (AutoCAD, SolidWorks)
+Diseño automotriz
 Diseño centrado en el usuario
 Diseño colaborativo
 Diseño colaborativo en equipos
+Diseño curricular
 Diseño de accesorios
+Diseño de almacenes
 Diseño de aplicaciones interactivas
 Diseño de aplicaciones móviles
+Diseño de arquitecturas de software
+Diseño de arte escénico
 Diseño de banners
+Diseño de campañas culturales
+Diseño de campañas de comunicación
+Diseño de carrocerías
 Diseño de carteles
+Diseño de carteles culturales
 Diseño de catálogos
+Diseño de chasis
 Diseño de dashboards
 Diseño de ebooks
+Diseño de encuestas de satisfacción laboral
 Diseño de entornos 3D
 Diseño de entornos virtuales
 Diseño de escaparates
+Diseño de escenografía
+Diseño de espacios accesibles
 Diseño de espacios comerciales
+Diseño de espacios culturales
 Diseño de espacios públicos
+Diseño de espacios teatrales
 Diseño de estampados
+Diseño de estrategias de bienestar
+Diseño de estrategias de comunicación
+Diseño de estrategias de publicidad en medios
+Diseño de estrategias de salida al mercado
+Diseño de estructuras organizacionales
+Diseño de evaluaciones
 Diseño de eventos
 Diseño de experiencia de usuario (UX)
+Diseño de experiencias de usuario (UX)
 Diseño de experiencias inmersivas
+Diseño de experiencias personalizadas para clientes
 Diseño de experiencias sensoriales
+Diseño de experiencias turísticas
 Diseño de exposiciones
+Diseño de exposiciones culturales
 Diseño de flyers
 Diseño de folletos
+Diseño de fondos de videojuegos
+Diseño de frenos
 Diseño de iconos
+Diseño de identidad visual
 Diseño de identidad visual creativa
 Diseño de identidades visuales para series y películas
 Diseño de infografías
 Diseño de interacción
 Diseño de interfaces de usuario (UI)
+Diseño de interfaces de usuario (UI/UX)
 Diseño de interfaces gráficas
 Diseño de interfaces para software
 Diseño de interiores
+Diseño de interiores de vehículos
+Diseño de itinerarios formativos
 Diseño de joyería
 Diseño de juegos
 Diseño de landing pages
 Diseño de libros
 Diseño de logotipos
+Diseño de merchandising cultural
 Diseño de mobiliario
 Diseño de mobiliario urbano
 Diseño de moda
+Diseño de moda cultural
+Diseño de motores
 Diseño de newsletters
 Diseño de packaging
+Diseño de parques históricos
 Diseño de personajes
 Diseño de personajes 3D
+Diseño de personajes animados
+Diseño de planes de sucesión
+Diseño de plantas industriales
+Diseño de plataformas educativas interactivas
+Diseño de políticas de retención
+Diseño de políticas de salario emocional
+Diseño de políticas de teletrabajo
 Diseño de pósters
 Diseño de presentaciones corporativas
+Diseño de procesos de selección
 Diseño de producto
 Diseño de productos sostenibles
+Diseño de programas culturales
+Diseño de programas de capacitación empresarial
+Diseño de programas de coaching
+Diseño de programas de desarrollo profesional
+Diseño de programas de diversidad e inclusión
+Diseño de programas de formación a medida
+Diseño de programas de formación continua
+Diseño de programas de mediación cultural
+Diseño de programas de mentoría
+Diseño de programas de mentoring
+Diseño de programas de onboarding digital
+Diseño de programas de voluntariado corporativo
 Diseño de prototipos interactivos
+Diseño de proyectos de infraestructura sostenible
+Diseño de publicaciones culturales
+Diseño de puentes
+Diseño de recursos educativos abiertos (REA)
+Diseño de redes de agua potable
+Diseño de redes de distribución
 Diseño de revistas
 Diseño de señalética
 Diseño de servicios
+Diseño de simulaciones educativas
+Diseño de sistemas de dirección
+Diseño de sistemas de propulsión eléctrica
+Diseño de sistemas de suspensión
+Diseño de sistemas de telecomunicaciones
+Diseño de sistemas de transmisión
+Diseño de sistemas de transporte
+Diseño de sistemas distribuidos
+Diseño de sistemas eléctricos
 Diseño de sonido
+Diseño de sonido cultural
 Diseño de stands
 Diseño de stands para ferias
 Diseño de tejidos
+Diseño de vehículos eléctricos
+Diseño de vestuario
 Diseño de videojuegos
 Diseño de visual merchandising
 Diseño eco-friendly
 Diseño editorial
+Diseño editorial comunicacional
 Diseño emocional
 Diseño en realidad aumentada (AR)
 Diseño en realidad virtual (VR)
 Diseño estratégico
+Diseño estructural
 Diseño gráfico
+Diseño gráfico cultural
 Diseño gráfico textil
 Diseño inclusivo
 Diseño industrial
+Diseño instruccional
 Diseño interactivo
 Diseño interactivo de escaparates
 Diseño modular
 Diseño multimedia
+Diseño museográfico
 Diseño orientado a conversiones
 Diseño para impresión
 Diseño para redes sociales
 Diseño publicitario
+Diseño responsive
+Diseño urbano
 Diseño visual de flujos de trabajo
 Diseño web
+Diseño y optimización de motores
+Diseño y optimización de turbinas
+Distribución de contenido audiovisual
+Distribución de productos
+Distribución eléctrica
+Distribución musical
+DNS
+Doblaje
+Doblaje comunicacional
+Documentalismo
+Dramaturgia
+DynamoDB
+Ecodiseño
+Ecografía
+Ecología
+E-commerce
+Economía circular en agricultura
+Economía circular en el medio ambiente
+Economía circular en la industria automotriz
+Economías de escala
+Ecuaciones diferenciales
+Edafología
+Edge computing
 Edición de audio
+Edición de contenido audiovisual
 Edición de fotografía
+Edición de noticias
+Edición de revistas
+Edición de sonido
 Edición de video
-Escultura digital
-Evaluación heurística
-Flujos de usuario
-Fotografía
-Fotografía comercial
-Fotografía de productos
-Fotografía editorial
-Fotomontaje
-Gestión de color
-Gestión de proyectos creativos
-Gestión de proyectos de diseño
-Gráfica editorial
-Ilustración
-Ilustración digital
-Investigación de usuarios
-Lettering
-Manipulación digital
-Mapeo de interacciones de usuario
-Maquetación
-Maquetación de revistas
-Marketing visual
-Modelado 3D
-Motion design
-Motion graphics
-Optimización de interfaces
-Pintura digital
-Postproducción de sonido
-Postproducción de video
-Preimpresión
-Producción gráfica para cine y TV
-Prototipado
-Publicidad digital
-Publicidad gráfica
-Redacción creativa
-Retoque fotográfico
-Serigrafía
-Sistemas de diseño
-Sketching
-Stop motion
-Storyboard
-Storytelling
-Teoría del color
-Test de usabilidad
-Texturización 3D
-Tipografía
-Trabajo con impresoras 3D
-Uso de 3ds Max
-Uso de Adobe Illustrator
-Uso de Adobe InDesign
-Uso de Adobe Photoshop
-Uso de Adobe XD
-Uso de After Effects
-Uso de Blender
-Uso de Cinema 4D
-Uso de CorelDRAW
-Uso de Figma
-Uso de Maya
-Uso de Premiere Pro
-Uso de Sketch
-UX research
-Wireframing
-Análisis de necesidades formativas
-Aplicación de TIC en la educación
-Aprendizaje experiencial
-Asesoría educativa
-Capacitación empresarial
-Capacitación en competencias tecnológicas
-Capacitación en el uso de tecnologías móviles para la educación
-Capacitación en gestión de conflictos
-Capacitación en gestión de la innovación
-Capacitación en gestión de proyectos
-Capacitación en gestión de proyectos educativos
-Capacitación en gestión de recursos educativos
-Capacitación en gestión del cambio
-Capacitación en gestión del estrés
-Capacitación en gestión del talento
-Capacitación en gestión del tiempo
-Capacitación en habilidades blandas
-Capacitación en habilidades de comunicación efectiva
-Capacitación en habilidades de negociación
-Capacitación en habilidades de resolución de problemas
-Capacitación en habilidades de servicio al cliente
-Capacitación en habilidades de supervisión
-Capacitación en habilidades digitales
-Capacitación en habilidades directivas
-Capacitación en habilidades organizativas
-Capacitación en habilidades técnicas
-Capacitación en herramientas colaborativas
-Capacitación en inteligencia artificial en la educación
-Capacitación en inteligencia emocional
-Capacitación en liderazgo
-Capacitación en liderazgo empresarial
-Capacitación en liderazgo transformacional
-Capacitación en manejo de plataformas LMS
-Capacitación en manejo del tiempo
-Capacitación en metodologías de aprendizaje activo
-Capacitación en nuevas tecnologías de la información
-Capacitación en pensamiento crítico
-Capacitación en planificación estratégica educativa
-Capacitación en productividad
-Capacitación en resolución de problemas
-Capacitación en solución de problemas complejos
-Capacitación en toma de decisiones
-Capacitación en trabajo en equipo
-Capacitación en transformación digital
-Capacitación en uso de herramientas tecnológicas
-Capacitación en ventas y marketing
-Capacitación y desarrollo
-Creación de contenido educativo
-Creación de entornos de aprendizaje colaborativo
-Desarrollo de capacidades de liderazgo
-Desarrollo de competencias en innovación
-Desarrollo de competencias profesionales
-Desarrollo de contenido multimedia educativo
-Desarrollo de cursos en línea
-Desarrollo de estrategias de aprendizaje a distancia
-Desarrollo de estrategias de aprendizaje autónomo
-Desarrollo de estrategias de enseñanza
-Desarrollo de estrategias de formación innovadoras
-Desarrollo de estrategias pedagógicas
-Desarrollo de habilidades de comunicación
-Desarrollo de habilidades de liderazgo para gerentes
-Desarrollo de habilidades de negociación
-Desarrollo de habilidades interpersonales
-Desarrollo de habilidades para el aprendizaje autodirigido
-Desarrollo de materiales didácticos
-Desarrollo de materiales educativos interactivos
-Desarrollo de metodologías innovadoras de enseñanza
-Desarrollo de planes de desarrollo personal
-Desarrollo de planes de formación corporativos
-Desarrollo de programas de aprendizaje a largo plazo
-Desarrollo de programas de aprendizaje adaptativo
-Desarrollo de programas de aprendizaje mixto
-Desarrollo de programas de bienestar
-Desarrollo de programas de capacitación
-Desarrollo de programas de capacitación global
-Desarrollo de programas de capacitación técnica
-Desarrollo de programas de formación en empresas
-Desarrollo de programas de formación en soft skills
-Desarrollo de programas de formación online
-Desarrollo de programas de formación técnica
-Desarrollo de programas de tutoría
-Desarrollo de programas educativos
-Didáctica de la enseñanza
-Diseño curricular
-Diseño de evaluaciones
-Diseño de itinerarios formativos
-Diseño de plataformas educativas interactivas
-Diseño de programas de capacitación empresarial
-Diseño de programas de desarrollo profesional
-Diseño de programas de formación a medida
-Diseño de programas de formación continua
-Diseño de programas de mentoría
-Diseño de recursos educativos abiertos (REA)
-Diseño de simulaciones educativas
-Diseño instruccional
-E-learning
+Edición de video comunicacional
+Edición de video cultural
+Edición literaria
+Edificación sostenible (LEED, BREEAM)
 Educación a distancia
+Educación ambiental
+Educación artística
+Educación en salud comunitaria
+Educación en salud para padres
 Educación inclusiva
+Educación para la salud
 Educación personalizada
+Eficiencia energética en la agricultura
+Eficiencia energética en logística
+Ejecución de operaciones
+Elaboración de códigos de conducta
+Elaboración de comunicados de prensa
+Elaboración de dictámenes jurídicos
+Elaboración de dossiers de prensa
+Elaboración de estados contables
+Elaboración de estrategias fiscales
 Elaboración de guías didácticas
+Elaboración de informes financieros
+Elaboración de informes financieros turísticos
 Elaboración de manuales educativos
+Elaboración de planes de comunicación
+Elaboración de planillas de sueldos
+Elaboración de políticas de cumplimiento
+Elaboración de políticas de privacidad
+Elaboración de presupuestos operativos
+Elasticsearch
+E-learning
+E-learning para recursos humanos
+Electricidad en la construcción
+Electromagnetismo
+Electromecánica
+Electrónica digital y analógica
+Electroquímica
+Email marketing
+Email marketing comunicacional
+Emergencias médicas
+Empatía
+Empatía en la resolución de conflictos
+Employer branding
+Emprendimiento social
+Endocrinología
+Endoscopia
+Energía eólica
+Energía eólica en agricultura
+Energía solar
+Energía solar en agricultura
+Energías renovables
+Enfermería general
+Enfermería geriátrica
+Enfermería pediátrica
+Enfermería quirúrgica
+Ensayo
+Ensayos clínicos
+Ensayos de impacto
+Ensayos de materiales
 Enseñanza a través de plataformas digitales
 Enseñanza basada en proyectos
 Enseñanza colaborativa
@@ -1404,1157 +1340,988 @@ Enseñanza de habilidades blandas
 Enseñanza de idiomas
 Enseñanza interactiva
 Enseñanza y aprendizaje de nuevas tecnologías
+Entretenimiento en cruceros
+Epidemiología
+Epidemiología científica
+Ergonomía
+Ergonomía infantil
+Escalabilidad de empresas
+Escalabilidad de plataformas tecnológicas
+Escritura creativa
+Escritura creativa comunicacional
+Escritura de ficción
+Escritura de guiones
+Escritura de no ficción
+Escucha activa
+Escultura
+Escultura digital
+Espectroscopía
+Estabilidad de taludes
+Estadística
+Estándares internacionales de agricultura sostenible
+Estética
+Estilismo
+Estimación de costos de proyectos
+Estrategia de branding
+Estrategia de comunicación digital
+Estrategia de expansión de mercado
+Estrategia de financiación
+Estrategia de marketing
+Estrategia de precios
+Estrategia de ventas
+Estrategia omnicanal
+Estrategias de aprovisionamiento
+Estrategias de crecimiento en redes sociales
+Estrategias de crecimiento orgánico
+Estrategias de defensa
+Estrategias de exit (salida)
+Estrategias de fidelización
+Estrategias de internacionalización
+Estrategias de litigación
+Estrategias de monetización de contenido
+Estrategias de reducción de costos
+Estrategias de retención de clientes
+Estrategias de retención de empleados
+Estrategias de venta online
+Estrategias de ventas en hotelería
+Estrategias de ventas en la industria automotriz
+Estudios de mercado salarial
+Ética científica
+Ética profesional
+ETL (Extract, Transform, Load)
+Etnografía
+Evaluación 360 grados
 Evaluación continua del aprendizaje
+Evaluación de autos usados
+Evaluación de clima y cultura organizacional
+Evaluación de competencias
+Evaluación de costos logísticos
+Evaluación de crédito
+Evaluación de desempeño
+Evaluación de desempeño de la cadena de suministro
+Evaluación de desempeño directivo
+Evaluación de franquicias
+Evaluación de garantías
+Evaluación de habilidades
+Evaluación de impacto ambiental
+Evaluación de impacto ambiental en la agricultura
+Evaluación de impacto ambiental ingenieril
+Evaluación de impacto logístico
+Evaluación de infraestructura crítica
+Evaluación de la eficiencia en almacenes
+Evaluación de la sostenibilidad
+Evaluación de necesidades de desarrollo
+Evaluación de nuevos modelos de ingreso
+Evaluación de ofertas de contratistas
+Evaluación de oportunidades de mercado
+Evaluación de oportunidades emergentes
+Evaluación de políticas fiscales
+Evaluación de potencial
 Evaluación de procesos formativos
+Evaluación de programas culturales
+Evaluación de programas de salud
 Evaluación de programas educativos
+Evaluación de proveedores
+Evaluación de proveedores logísticos
+Evaluación de proyectos de inversión
+Evaluación de proyectos de inversión empresariales
+Evaluación de riesgo logístico
+Evaluación de riesgos
+Evaluación de riesgos climáticos
+Evaluación de riesgos en la construcción
+Evaluación de ROI en RRHH
+Evaluación del ciclo de vida de productos agrícolas
+Evaluación del desempeño
 Evaluación del desempeño estudiantil
+Evaluación del impacto ambiental
+Evaluación del impacto de actividades agrícolas
+Evaluación del riesgo ambiental
 Evaluación educativa
+Evaluación heurística
 Evaluación por competencias
+Evaluación psicométrica
+Excavación y movimiento de tierras
+Exoplanetas
+Expansión de negocios
+Exportación de productos agrícolas
+Fabricación aditiva
+Fabricación aditiva (Impresión 3D)
 Facilitación de aprendizaje basado en competencias
 Facilitación de aprendizaje basado en experiencias
 Facilitación de aprendizajes colaborativos
 Facilitación de debates
 Facilitación de procesos de aprendizaje corporativo
-Facilitación de talleres
-Formación de docentes
-Formación de formadores
-Formación en atención al cliente
-Formación en habilidades de presentación
-Formación en la diversidad e inclusión
-Formación en resolución de conflictos
-Gamificación en la educación
-Gestión de aulas virtuales
-Gestión de equipos de trabajo
-Gestión de la calidad educativa
-Gestión de la formación continua
-Gestión de plataformas de aprendizaje (LMS)
-Gestión de programas de certificación
-Gestión de programas de formación para adultos
-Gestión de proyectos formativos
-Gestión del conocimiento
-Habilidades de presentación
-Implementación de programas de mejora continua
-Innovación educativa
-Manejo de Blackboard
-Manejo de Moodle
-Mentoring
-Metodologías activas de aprendizaje
-Pedagogía aplicada
-Planificación educativa
-Técnicas de aprendizaje autodirigido
-Técnicas de aprendizaje basado en problemas
-Técnicas de coaching educativo
-Técnicas de enseñanza a nivel superior
-Técnicas de enseñanza con enfoque en resultados
-Técnicas de enseñanza híbrida
-Técnicas de enseñanza para adultos
-Técnicas de motivación laboral
-Técnicas de motivación para el aprendizaje
-Técnicas de retroalimentación efectiva
-Tutoría en línea
-Uso de tecnologías educativas
-Adaptación a cambios del mercado
-Análisis de costos empresarial
-Análisis de la competencia empresarial
-Análisis de mercados internacionales
-Análisis de métricas empresariales
-Análisis de oportunidades de mercado
-Análisis de riesgos cibernéticos
-Análisis de viabilidad de proyectos
-Análisis financiero empresarial
-Asesoría en estrategia empresarial
-Auditoría interna empresarial
-Automatización de procesos empresariales
-Automatización empresarial
-Benchmarking
-Branding empresarial
-Cálculo del retorno de inversión (ROI)
-Cálculo del valor presente neto (VPN)
-Capacitación en modelos de negocio
-Capacitación para emprendedores
-Capacitación y desarrollo de empleados
-Capital riesgo
-Captación de inversores
-Ciberseguridad en startups
-Coaching empresarial
-Comercio internacional
-Compensación y beneficios
-Consultoría empresarial
-Consultoría en innovación
-Contratación y selección de personal
-Control de inventarios
-Creación de aplicaciones móviles para negocios
-Creación de empresas
-Creación de productos digitales
-Creatividad empresarial
-Cumplimiento fiscal
-Cumplimiento normativo
-Delegación de responsabilidades
-Derechos de autor
-Desarrollo ágil de productos
-Desarrollo de alianzas estratégicas corporativas
-Desarrollo de campañas publicitarias empresariales
-Desarrollo de canales de venta
-Desarrollo de competencias emprendedoras
-Desarrollo de e-commerce
-Desarrollo de empresas disruptivas
-Desarrollo de estrategias competitivas
-Desarrollo de estrategias de crecimiento
-Desarrollo de estrategias de marketing
-Desarrollo de estrategias de pivote
-Desarrollo de franquicias empresariales
-Desarrollo de la cultura organizacional
-Desarrollo de liderazgo empresarial
-Desarrollo de líderes futuros
-Desarrollo de modelos de negocio
-Desarrollo de negocios en línea
-Desarrollo de nuevas líneas de negocio
-Desarrollo de planes de expansión
-Desarrollo de planes de negocio
-Desarrollo de planes de sucesión
-Desarrollo de plataformas digitales
-Desarrollo de productos empresariales
-Desarrollo de productos mínimos viables (MVP)
-Desarrollo de productos y servicios
-Desarrollo de proyectos de consultoría
-Desarrollo de redes de distribución empresarial
-Design thinking
-Desinversión empresarial
-Diseño de estrategias de salida al mercado
-Diseño de experiencias de usuario (UX)
-Economías de escala
-Emprendimiento social
-Escalabilidad de empresas
-Escalabilidad de plataformas tecnológicas
-Estrategias de exit (salida)
-Estrategias de internacionalización
-Estrategias de reducción de costos
-Estrategias de retención de clientes
-Estrategias de retención de empleados
-Estrategias de venta online
-Evaluación de desempeño
-Evaluación de desempeño directivo
-Evaluación de franquicias
-Evaluación de nuevos modelos de ingreso
-Evaluación de oportunidades emergentes
-Evaluación de proyectos de inversión empresariales
-Expansión de negocios
-Facilitación de talleres de emprendimiento
-Fidelización de clientes empresariales
-Financiación de startups
-Finanzas empresariales
-Fusiones y adquisiciones
-Gestión de aceleradoras de startups
-Gestión de calidad
-Gestión de conflictos empresariales
-Gestión de crisis empresarial
-Gestión de empresas en crecimiento
-Gestión de empresas familiares
-Gestión de equipos
-Gestión de exportaciones empresariales
-Gestión de flujo de caja
-Gestión de franquicias
-Gestión de importaciones empresariales
-Gestión de incubadoras de startups
-Gestión de innovación
-Gestión de juntas directivas
-Gestión de la cultura organizacional
-Gestión de la diversidad en equipos
-Gestión de la incertidumbre
-Gestión de la innovación tecnológica
-Gestión de la propiedad empresarial
-Gestión de la reputación empresarial
-Gestión de la reputación online empresarial
-Gestión de la responsabilidad legal
-Gestión de la seguridad empresarial
-Gestión de licencias
-Gestión de marketing de afiliación
-Gestión de operaciones empresariales
-Gestión de patentes
-Gestión de plataformas SaaS
-Gestión de proyectos empresariales
-Gestión de recursos financieros
-Gestión de recursos humanos
-Gestión de recursos tecnológicos
-Gestión de redes sociales para empresas
-Gestión de relaciones con clientes empresariales (CRM)
-Gestión de relaciones empresariales
-Gestión de riesgos
-Gestión de startups
-Gestión de talento
-Gestión de ventas
-Gestión del cambio empresarial
-Gestión del tiempo empresarial
-Gestión ética empresarial
-Gobernanza corporativa
-Habilidades de presentación empresarial
-Identificación de nichos de mercado
-Implementación de prácticas sostenibles
-Innovación disruptiva
-Innovación empresarial
-Internacionalización de empresas
-Lean Startup
-Levantamiento de capital
-Liderazgo empresarial
-Logística internacional empresarial
-Marketing digital para startups
-Mediación empresarial
-Mejora continua
-Mentoría en liderazgo empresarial
-Mentoría para emprendedores
-Metodologías ágiles (Scrum, Kanban)
-Monetización de productos digitales
-Motivación de equipos
-Negociación con clientes
-Negociación de contratos internacionales
-Negociación empresarial
-Networking empresarial
-Optimización de impuestos
-Optimización de la cadena de suministro empresarial
-Optimización de la conversión en ventas
-Optimización de la productividad
-Optimización de procesos empresariales
-Pitching para inversores
-Planeación para escenarios de crisis
-Planificación de contingencias empresariales
-Planificación de la producción empresarial
-Planificación de la sucesión empresarial
-Planificación de la sucesión en empresas familiares
-Planificación de lanzamientos de productos
-Planificación estratégica
-Planificación financiera empresarial
-Planificación fiscal empresarial
-Prevención de fraudes empresariales
-Private company equity
-Protección de datos empresariales
-Protección de marcas
-Protección de propiedad intelectual
-Prototipado rápido empresarial
-Pruebas de concepto
-Reclutamiento en startups
-Reestructuración empresarial
-Resolución de problemas empresariales
-Responsabilidad social corporativa (RSC) y de recursos
-Servicio al cliente
-Sostenibilidad empresarial
-Tasa interna de retorno (TIR) empresarial
-Técnicas de ventas empresariales
-Toma de decisiones empresariales
-Transferencia de liderazgo
-Transformación del modelo de negocio
-Transformación digital
-Uso de herramientas colaborativas
-Validación de ideas de negocio
-Validación de productos
-Valoración de empresas y corporaciones
-Valuación para M&A
-Análisis actuarial
-Análisis coste-beneficio
-Análisis de balances
-Análisis de break-even
-Análisis de costos
-Análisis de eficiencia
-Análisis de estados financieros
-Análisis de fusiones y adquisiciones
-Análisis de impuestos
-Análisis de inversiones
-Análisis de liquidez
-Análisis de márgenes de beneficio
-Análisis de rentabilidad
-Análisis de retorno sobre inversión (ROI)
-Análisis de seguros
-Análisis de sensibilidad
-Análisis de solvencia
-Análisis de tendencias económicas
-Análisis de variaciones presupuestarias
-Análisis de viabilidad económica
-Análisis del flujo de caja
-Análisis del punto de equilibrio
-Análisis del tipo de cambio
-Análisis financiero
-Análisis financiero estratégico
-Análisis financiero táctico
-Aplicación de normativas fiscales internacionales
-Asesoría financiera
-Asesoría fiscal
-Auditoría
-Auditoría de cuentas
-Auditoría externa
-Auditoría interna
-Banca comercial
-Banca de inversión
-Cálculo de valor presente neto (VPN)
-Cálculo del coste del capital
-Cálculo del EBITDA
-Cálculo del WACC (Weighted Average Cost of Capital)
-Capital de riesgo
-Cierre contable
-Cobertura de riesgo cambiario
-Comercio exterior
-Compliance fiscal
-Conocimiento de normas Sarbanes-Oxley (SOX)
-Consultoría contable
-Consultoría financiera
-Contabilidad de costos
-Contabilidad de gestión
-Contabilidad financiera
-Contabilidad general
-Control de costos
-Control de gastos
-Control de inversiones a largo plazo
-Control interno
-Control presupuestario
-Coste de oportunidad
-Costeo estándar
-Costos ABC
-Crédito comercial
-Cuadro de mando financiero
-Cuentas por cobrar
-Cuentas por pagar
-Cumplimiento de normas contables (GAAP, IFRS)
-Cumplimiento de regulaciones de auditoría
-Cumplimiento de regulaciones financieras
-Cumplimiento tributario
-Declaración de impuestos
-Derivados financieros
-Desarrollo de estrategias de crecimiento financiero
-Desarrollo de estrategias fiscales
-Desarrollo de políticas de crédito
-Elaboración de estados contables
-Elaboración de informes financieros
-Elaboración de planillas de sueldos
-Elaboración de presupuestos operativos
-Estrategia de financiación
-Evaluación de crédito
-Evaluación de garantías
-Evaluación de oportunidades de mercado
-Evaluación de políticas fiscales
-Evaluación de proyectos de inversión
-Evaluación de riesgos
-Factoring
-Financiación empresarial
-Finanzas corporativas
-Finanzas internacionales
-Flujo de caja libre
-Forecasting financiero
-Gestión de activos
-Gestión de caja
-Gestión de capital de trabajo
-Gestión de cartera
-Gestión de carteras internacionales
-Gestión de clientes bancarios
-Gestión de deuda
-Gestión de divisas
-Gestión de facturación
-Gestión de financiamiento de proyectos
-Gestión de finanzas públicas
-Gestión de fondos de inversión
-Gestión de fondos de pensiones
-Gestión de impuestos diferidos
-Gestión de impuestos internacionales
-Gestión de inventarios
-Gestión de la seguridad financiera
-Gestión de líneas de crédito
-Gestión de liquidez
-Gestión de nóminas contables
-Gestión de pasivos
-Gestión de precios
-Gestión de préstamos
-Gestión de presupuestos
-Gestión de reaseguros
-Gestión de riesgos crediticios
-Gestión de riesgos de mercado
-Gestión de riesgos financieros
-Gestión de riesgos operativos
-Gestión de seguros
-Gestión de tesorería
-Gestión del cash flow
-Gestión financiera
-Hedging
-Inversiones alternativas
-Inversiones en acciones
-Inversiones en bonos
-Leasing financiero
-Macroeconomía
-Manejo de herramientas de conciliación bancaria
-Manejo de hojas de cálculo avanzadas (Excel)
-Manejo de presupuestos de proyectos
-Mercados financieros
-Microeconomía
-Modelización financiera
-Monitoreo de cumplimiento financiero
-Optimización de márgenes
-Optimización de recursos financieros
-Optimización fiscal
-Planes de amortización
-Planificación de auditorías
-Planificación de la deuda
-Planificación de la jubilación
-Planificación de la sucesión financiera
-Planificación estratégica financiera
-Planificación financiera
-Planificación fiscal
-Planificación sucesoria
-Presupuestación
-Prevención de fraudes
-Private equity
-Provisión de fondos
-Proyección de ventas
-Proyecciones financieras
-Ratios financieros
-Reconciliaciones bancarias
-Reestructuración financiera
-Refinanciación de deuda
-Regulación bancaria
-Regulación de Basilea
-Regulación del mercado de valores
-Reportes financieros
-Revisión contable
-Revisión de facturas y cuentas por cobrar
-Revisión y control de facturas
-Tablas dinámicas en Excel
-Tasa interna de retorno (TIR)
-Teneduría de libros
-Toma de decisiones financieras
-Transferencia de precios
-Uso de ERP para finanzas
-Uso de Power BI para finanzas
-Uso de software contable (SAP, Oracle, QuickBooks)
-Uso de Tableau para análisis financiero
-Valoración de activos
-Valoración de empresas
-Valoración de empresas en expansión
-Valoración de intangibles
-Adaptabilidad
-Adaptación a nuevas tecnologías
-Adaptación cultural
-Aptitud para desarrollar el potencial de los demás
-Asertividad
-Atención al detalle
-Autogestión
-Autonomía
-Capacidad de análisis
-Capacidad de análisis de riesgos
-Capacidad de escucha
-Capacidad de improvisación
-Capacidad de mediación
-Capacidad de mentoring
-Capacidad de motivar equipos de trabajo
-Capacidad de negociación
-Capacidad de observación
-Capacidad de persuasión
-Capacidad de síntesis
-Capacidad de storytelling
-Capacidad de supervisión
-Capacidad para aprender rápidamente
-Capacidad para construir consenso
-Capacidad para coordinar actividades
-Capacidad para facilitar el consenso en equipo
-Capacidad para generar confianza en equipos
-Capacidad para gestionar el aprendizaje en equipo
-Capacidad para gestionar equipos remotos
-Capacidad para gestionar múltiples prioridades
-Capacidad para influir en otros
-Capacidad para inspirar confianza
-Capacidad para la facilitación
-Capacidad para liderar equipos multidisciplinarios
-Capacidad para mantener relaciones
-Capacidad para motivar a otros
-Capacidad para planificar a largo plazo
-Capacidad para simplificar problemas complejos
-Capacidad para tomar decisiones en situaciones de crisis
-Capacidad para trabajar bajo presión
-Capacidad para trabajar con autonomía
-Capacidad para trabajar en entornos diversos
-Claridad en la comunicación escrita
-Colaboración
-Comunicación efectiva
-Confianza
-Confidencialidad
-Creatividad
-Cuidado por los detalles
-Delegación de tareas
-Delegación efectiva
-Desarrollo de relaciones
-Disciplina
-Empatía
-Empatía en la resolución de conflictos
-Escucha activa
-Ética profesional
 Facilitación de reuniones
+Facilitación de talleres
+Facilitación de talleres creativos
+Facilitación de talleres de emprendimiento
+Factoring
+Farmacogenómica
+Farmacología
+Farmacología clínica
+Farmacología infantil
+Farmacoterapia
+Farmacovigilancia
+Fertilización orgánica
+Fertilizantes biológicos
+Fidelización de clientes
+Fidelización de clientes empresariales
+Fidelización de clientes en automoción
+Fidelización de clientes en turismo
+Filosofía del arte
+Financiación de startups
+Financiación empresarial
+Financiamiento automotriz
+Financiamiento de proyectos culturales
+Finanzas corporativas
+Finanzas empresariales
+Finanzas internacionales
+Firebase
+Firestore
+Firewall
+Física de estado sólido
+Física de fluidos
+Física de materiales
+Física de partículas
+Física de plasmas
+Física del estado sólido
+Física experimental
+Física nuclear
+Física teórica
+Fisiología
+Fisioterapia
+Fisioterapia respiratoria
+Fitoterapia
 Flexibilidad
+Flujo de caja libre
+Flujos de usuario
+Folklore
 Fomentar el trabajo colaborativo
 Fomentar la cultura de innovación
 Fomentar la cultura de respeto
 Fomentar la participación
+Fomento de la biodiversidad
+Forecasting
+Forecasting financiero
+Forestal sostenible
+Formación corporativa
+Formación de docentes
+Formación de formadores
+Formación de portavoces
+Formación en atención al cliente
+Formación en cumplimiento normativo
+Formación en habilidades de presentación
+Formación en la diversidad e inclusión
+Formación en resolución de conflictos
+Formación en ventas
+Fotografía
+Fotografía aérea en la construcción
+Fotografía artística
+Fotografía comercial
+Fotografía de archivo
+Fotografía de cine
+Fotografía de productos
+Fotografía editorial
+Fotografía editorial comunicacional
+Fotomontaje
+Fotónica
+Fotoperiodismo
+Frenos antibloqueo (ABS)
+Fusión nuclear
+Fusiones y adquisiciones
+Fusiones y adquisiciones (M&A)
+Gamificación en la educación
+Gamificación en procesos de RRHH
+Gamificación en ventas
+Ganadería sostenible
+Gastroenterología
+Generación de energía
+Generación de leads en LinkedIn
+Genética
+Genética médica
+Genómica
+Geofísica
+Geología
+Geometría
+Geotecnia aplicada
+Gestión cultural
+Gestión de aceleradoras de startups
+Gestión de activos
+Gestión de adquisiciones
+Gestión de aduanas
+Gestión de agencias de medios
+Gestión de agencias de viajes
+Gestión de agencias de viajes online (OTA)
+Gestión de agencias externas
+Gestión de agroecosistemas
+Gestión de alimentos y bebidas
+Gestión de almacenes
+Gestión de almacenes automatizados
+Gestión de alojamientos
+Gestión de aranceles
+Gestión de archivos audiovisuales
+Gestión de archivos históricos
+Gestión de artes escénicas
+Gestión de aulas virtuales
+Gestión de balnearios
+Gestión de banquetes
+Gestión de bares
+Gestión de bases de datos de clientes
+Gestión de bases de datos de marketing
+Gestión de beneficios sociales
+Gestión de bibliotecas
+Gestión de blogs
+Gestión de caja
+Gestión de calidad
+Gestión de campañas publicitarias
+Gestión de campañas publicitarias comunicacionales
+Gestión de capital de trabajo
+Gestión de carga
+Gestión de cartera
+Gestión de carteras de clientes
+Gestión de carteras internacionales
+Gestión de centros culturales
+Gestión de centros de distribución
+Gestión de centros vacacionales
+Gestión de certificaciones ambientales
+Gestión de certificaciones ambientales en turismo
+Gestión de check-in y check-out
+Gestión de cineclubes
+Gestión de circuitos turísticos
+Gestión de clientes bancarios
+Gestión de clientes clave (KAM)
+Gestión de clínicas y hospitales
+Gestión de cocina
+Gestión de colecciones
+Gestión de color
+Gestión de compañías de teatro
+Gestión de compras
+Gestión de comunidades en línea
+Gestión de comunidades online
+Gestión de configuraciones
+Gestión de conflictos de interés
+Gestión de conflictos empresariales
+Gestión de conflictos en comercio internacional
+Gestión de conflictos en hotelería
+Gestión de contenido en redes sociales
+Gestión de contingencias logísticas
+Gestión de contratos de compra
+Gestión de contratos de construcción
+Gestión de contratos de proveedores
+Gestión de contratos en hotelería
+Gestión de contratos inmobiliarios
+Gestión de contratos logísticos
+Gestión de contratos públicos
+Gestión de convenciones
+Gestión de cooperativas agrícolas
+Gestión de costos en hotelería
+Gestión de costos operativos
+Gestión de crisis
+Gestión de crisis comunicacional
+Gestión de crisis empresarial
+Gestión de crisis en redes sociales
+Gestión de cruceros
+Gestión de cuencas hidrográficas
+Gestión de cuentas
+Gestión de danza
+Gestión de derechos de autor
+Gestión de despidos
+Gestión de destinos turísticos
+Gestión de deuda
+Gestión de devoluciones
+Gestión de divisas
+Gestión de e-commerce
+Gestión de embudos de ventas
+Gestión de emergencias en hoteles
+Gestión de empresas agroindustriales
+Gestión de empresas en crecimiento
+Gestión de empresas familiares
+Gestión de encuestas de clima laboral
+Gestión de encuestas de satisfacción
+Gestión de energías renovables en construcción
+Gestión de entrevistas
+Gestión de envíos
+Gestión de envíos urgentes
+Gestión de envíos y devoluciones
+Gestión de equipos
+Gestión de equipos comerciales
+Gestión de equipos de trabajo
+Gestión de equipos multiculturales
+Gestión de equipos multiculturales en turismo
+Gestión de equipos multidisciplinarios
+Gestión de equipos multidisciplinarios en construcción
+Gestión de eventos
+Gestión de eventos comunicacionales
+Gestión de eventos deportivos en turismo
+Gestión de eventos en restaurantes
+Gestión de eventos mediáticos
+Gestión de excursiones guiadas
+Gestión de expatriados
+Gestión de exportaciones
+Gestión de exportaciones empresariales
+Gestión de facturación
+Gestión de ferias comerciales
+Gestión de festivales de arte
+Gestión de festivales de cine
+Gestión de festivales de música
+Gestión de financiamiento de proyectos
+Gestión de finanzas públicas
+Gestión de flotas
+Gestión de flotas de vehículos
+Gestión de flujo de caja
+Gestión de fondos de inversión
+Gestión de fondos de pensiones
+Gestión de franquicias
+Gestión de franquicias hoteleras
+Gestión de galerías de arte
+Gestión de grupos turísticos
+Gestión de historias clínicas electrónicas (EHR)
+Gestión de identidades (IAM)
+Gestión de importaciones
+Gestión de importaciones empresariales
+Gestión de impuestos diferidos
+Gestión de impuestos internacionales
+Gestión de incidencias en la entrega
+Gestión de incubadoras de startups
+Gestión de influencers
+Gestión de ingresos en turismo
+Gestión de innovación
+Gestión de innovación tecnológica en automoción
+Gestión de insolvencias
+Gestión de instalaciones hoteleras
+Gestión de inventarios
+Gestión de inventarios cíclicos
+Gestión de inventarios en alimentos y bebidas
+Gestión de inventarios en la industria automotriz
+Gestión de inventarios estacionales
+Gestión de inventarios logísticos
+Gestión de juntas directivas
+Gestión de la atención médica
+Gestión de la cadena de frío
+Gestión de la cadena de suministro
+Gestión de la cadena de suministro automotriz
+Gestión de la cadena de suministro en operaciones
+Gestión de la cadena de suministro sostenible
+Gestión de la calidad
+Gestión de la calidad del agua
+Gestión de la calidad del aire
+Gestión de la calidad educativa
+Gestión de la calidad total (TQM)
+Gestión de la carga de vehículos eléctricos
+Gestión de la comunicación de crisis en medios
+Gestión de la comunicación interna
+Gestión de la cultura organizacional
+Gestión de la diversidad cultural
+Gestión de la diversidad e inclusión
+Gestión de la diversidad en equipos
+Gestión de la diversidad generacional
+Gestión de la experiencia del cliente
+Gestión de la experiencia del empleado
+Gestión de la formación continua
+Gestión de la hospitalidad en restaurantes
+Gestión de la huella de carbono en la automoción
+Gestión de la imagen pública
+Gestión de la incertidumbre
+Gestión de la innovación tecnológica
+Gestión de la investigación en laboratorios
+Gestión de la logística de productos perecederos
+Gestión de la logística ecológica
+Gestión de la logística en tiempos de crisis
+Gestión de la marca en medios
+Gestión de la marca personal en medios
+Gestión de la movilidad interna
+Gestión de la producción agrícola
+Gestión de la propiedad empresarial
+Gestión de la relación con agencias de viajes
+Gestión de la relación con clientes
+Gestión de la relación con proveedores
+Gestión de la reputación corporativa
+Gestión de la reputación empresarial
+Gestión de la reputación online
+Gestión de la reputación online empresarial
+Gestión de la reputación online en turismo
+Gestión de la reputación online en ventas
+Gestión de la responsabilidad legal
+Gestión de la responsabilidad penal empresarial
+Gestión de la satisfacción del cliente
+Gestión de la seguridad empresarial
+Gestión de la seguridad en almacenes
+Gestión de la seguridad en obras
+Gestión de la seguridad financiera
+Gestión de la seguridad hotelera
+Gestión de la sostenibilidad en la construcción
+Gestión de la sostenibilidad en turismo
+Gestión de la transformación cultural
+Gestión de las relaciones interpersonales
+Gestión de lavandería
+Gestión de licencias
+Gestión de licencias de construcción
+Gestión de licitaciones en construcción
+Gestión de líneas de crédito
+Gestión de liquidez
+Gestión de logs y monitoreo (CloudWatch, Datadog, Prometheus)
+Gestión de mantenimiento de aeropuertos
+Gestión de mantenimiento de carreteras
+Gestión de mantenimiento de edificios
+Gestión de mantenimiento de puentes
+Gestión de mantenimiento ferroviario
+Gestión de mantenimiento hotelero
+Gestión de mantenimiento industrial
+Gestión de marca
+Gestión de márgenes de beneficio
+Gestión de marketing de afiliación
+Gestión de medios
+Gestión de medios alternativos
+Gestión de medios digitales
+Gestión de medios impresos
+Gestión de modelado 3D en construcción
+Gestión de museos
+Gestión de nóminas
+Gestión de nóminas contables
+Gestión de noticias en tiempo real
+Gestión de obras civiles
+Gestión de obras públicas
+Gestión de operaciones automotrices
+Gestión de operaciones empresariales
+Gestión de operaciones en tiempo real
+Gestión de operaciones hoteleras
+Gestión de orquestas
+Gestión de parches y actualizaciones
+Gestión de parques nacionales
+Gestión de pasivos
+Gestión de patentes
+Gestión de patentes en biotecnología
+Gestión de patrimonio cultural
+Gestión de pensiones y seguros
+Gestión de permisos de obra
+Gestión de plagas y enfermedades agrícolas
+Gestión de planes de beneficios personalizados
+Gestión de plantas de ensamblaje
+Gestión de plataformas de aprendizaje (LMS)
+Gestión de plataformas de contenido
+Gestión de plataformas de streaming
+Gestión de plataformas digitales culturales
+Gestión de plataformas SaaS
+Gestión de playas privadas
+Gestión de podcasts
+Gestión de políticas de ética corporativa
+Gestión de políticas de igualdad
+Gestión de precios
+Gestión de préstamos
+Gestión de presupuestos
+Gestión de presupuestos en obras de construcción
+Gestión de presupuestos publicitarios
+Gestión de procedimientos judiciales
+Gestión de procesos de adopción
+Gestión de productos
+Gestión de programas de bienestar emocional
+Gestión de programas de certificación
+Gestión de programas de formación para adultos
+Gestión de programas de televisión
+Gestión de promociones turísticas
+Gestión de proveedores
+Gestión de proveedores en obras de construcción
 Gestión de proyectos
+Gestión de proyectos agrícolas
+Gestión de proyectos artísticos
+Gestión de proyectos audiovisuales
+Gestión de proyectos científicos
+Gestión de proyectos creativos
+Gestión de proyectos de construcción
+Gestión de proyectos de construcción en el extranjero
+Gestión de proyectos de diseño
+Gestión de proyectos de energías renovables
+Gestión de proyectos de infraestructura privada
+Gestión de proyectos de infraestructura pública
+Gestión de proyectos de investigación
+Gestión de proyectos empresariales
+Gestión de proyectos en obras de construcción
+Gestión de proyectos en salud
+Gestión de proyectos formativos
+Gestión de proyectos interculturales
+Gestión de proyectos interdisciplinarios
+Gestión de proyectos IT
+Gestión de proyectos logísticos
+Gestión de pruebas
+Gestión de reaseguros
+Gestión de reclamaciones
+Gestión de reclamaciones automotrices
+Gestión de recursos
+Gestión de recursos en la construcción
+Gestión de recursos financieros
+Gestión de recursos hídricos
+Gestión de recursos humanos
+Gestión de recursos humanos en hotelería
+Gestión de recursos internacionales
+Gestión de recursos naturales
+Gestión de recursos tecnológicos
+Gestión de redes
+Gestión de redes de distribución
+Gestión de redes sociales
+Gestión de redes sociales en turismo
+Gestión de redes sociales para empresas
+Gestión de relaciones con clientes
+Gestión de relaciones con clientes (CRM)
+Gestión de relaciones con clientes empresariales (CRM)
+Gestión de relaciones con reguladores
+Gestión de relaciones con socios logísticos
+Gestión de relaciones empresariales
+Gestión de reputación
+Gestión de reservas
+Gestión de reservas naturales
+Gestión de residencias artísticas
+Gestión de residuos agrícolas
+Gestión de residuos de construcción
+Gestión de residuos de demolición
+Gestión de residuos en la automoción
+Gestión de residuos en operaciones
+Gestión de residuos peligrosos
+Gestión de residuos sólidos
+Gestión de riesgos
+Gestión de riesgos crediticios
+Gestión de riesgos de mercado
+Gestión de riesgos en logística
+Gestión de riesgos financieros
+Gestión de riesgos laborales
+Gestión de riesgos legales
+Gestión de riesgos operativos
+Gestión de seguros
+Gestión de seguros automotrices
+Gestión de servidores
+Gestión de sistemas de gestión hotelera (PMS)
+Gestión de sistemas SCADA
+Gestión de software automotriz
+Gestión de spas
+Gestión de startups
+Gestión de stock
+Gestión de subvenciones agrícolas
+Gestión de subvenciones culturales
+Gestión de talento
+Gestión de talento en entornos internacionales
+Gestión de talento en hospitalidad
+Gestión de talleres automotrices
+Gestión de tarifas y precios en hotelería
+Gestión de tesorería
+Gestión de trámites legales en construcción
+Gestión de transporte
+Gestión de transporte con carga completa (FTL)
+Gestión de transporte con carga parcial (LTL)
+Gestión de transporte intermodal
+Gestión de transporte multimodal
+Gestión de transporte y logística automotriz
+Gestión de turnos y horarios
+Gestión de vehículos al final de su vida útil
+Gestión de ventas
+Gestión de ventas en turismo
+Gestión de viajes corporativos
+Gestión de virtualización (VMware, Hyper-V)
 Gestión del cambio
+Gestión del cambio empresarial
+Gestión del cambio en recursos humanos
+Gestión del cash flow
+Gestión del ciclo de vida del empleado
+Gestión del ciclo de vida del producto (PLM)
+Gestión del clima laboral
+Gestión del conocimiento
+Gestión del conocimiento en recursos humanos
 Gestión del estrés
+Gestión del rendimiento
+Gestión del rendimiento organizacional
+Gestión del stock obsoleto
 Gestión del talento
+Gestión del talento en recursos humanos
+Gestión del teletrabajo
 Gestión del tiempo
+Gestión del tiempo empresarial
+Gestión del trabajo en equipo
 Gestión efectiva de proyectos
+Gestión ética empresarial
+Gestión financiera
+Gestión financiera en hotelería
+Gestión hotelera
+Gestión por competencias
+Gestión tecnológica de recursos naturales
+Ginecología
+GitHub
+GitLab
+Gobernanza corporativa
+Google Analytics
+Google Cloud Platform
+Google Tag Manager
+Grabación de sonido
+Grabado
+Gráfica editorial
+GraphQL
+Guía turística
+Guion para cine
+Guion para radio
+Guion para televisión
+Guionismo
+Guionismo cultural
 Habilidad para construir equipos diversos
 Habilidad para delegar tareas correctamente
 Habilidad para gestionar cambios organizacionales
 Habilidad para liderar reuniones efectivas
 Habilidad para negociar en situaciones difíciles
 Habilidad para priorizar
+Habilidades de negociación
+Habilidades de presentación
+Habilidades de presentación empresarial
 Habilidades interpersonales
-Innovación
-Inteligencia emocional
-Liderazgo
-Liderazgo en situaciones difíciles
-Manejo de conflictos
-Manejo de la diversidad
-Manejo del tiempo
-Manejo efectivo del feedback
-Motivación
-Negociación
-Networking
-Orientación a la mejora continua
-Orientación a resultados
-Orientación a soluciones
-Orientación al cliente
-Orientación al logro
-Orientación hacia el cliente interno
-Paciencia
-Pensamiento crítico
-Pensamiento crítico constructivo
-Pensamiento estratégico
-Pensamiento innovador
-Pensamiento sistémico
-Persuasión
-Presentaciones orales
-Proactividad
-Proactividad en la toma de decisiones
-Resiliencia
-Resolución de conflictos
-Resolución de problemas
-Resolución ética de problemas
-Resolución rápida de problemas
-Responsabilidad
-Sensibilidad cultural
-Tolerancia a la frustración
-Tolerancia a la incertidumbre
-Toma de decisiones
-Toma de decisiones rápida
-Trabajo en equipo
-Transparencia
-Transparencia en la comunicación
-Visión de conjunto
-Visión estratégica
-Animación turística
-Atención a clientes con necesidades especiales
-Atención a clientes VIP
-Atención a huéspedes internacionales
-Atención al cliente en cruceros
-Atención al cliente en hoteles
-Atención al cliente en línea
-Atención al cliente en restaurantes
-Atención en servicios de spa
-Auditoría de ingresos en turismo
-Auditoría en hotelería
-Capacitación de guías turísticos
-Capacitación de personal en hospitalidad
-Capacitación en atención al cliente
-Capacitación en primeros auxilios en hotelería
-Capacitación en servicio al cliente
-Capacitación en servicio de alimentos
-Cata de vinos
-Comunicación en varios idiomas
-Comunicación intercultural
-Conocimiento de vinos
-Control de calidad en alimentos
-Control de calidad en housekeeping
-Control de calidad en servicios de alimentos
-Control de costos en alimentos y bebidas
-Control presupuestario en turismo
-Coordinación de actividades al aire libre
-Coordinación de actividades infantiles en hoteles
-Coordinación de actividades turísticas
-Coordinación de catering
-Coordinación de eventos corporativos
-Cortesía y hospitalidad
-Cumplimiento de normativas de seguridad
-Desarrollo de actividades recreativas
-Desarrollo de alianzas estratégicas en turismo
-Desarrollo de campañas de marketing turístico
-Desarrollo de paquetes turísticos
-Desarrollo de personal en turismo
-Desarrollo de programas de fidelización
-Desarrollo turístico
-Diseño de experiencias personalizadas para clientes
-Diseño de experiencias turísticas
-Elaboración de informes financieros turísticos
-Entretenimiento en cruceros
-Estrategias de ventas en hotelería
-Fidelización de clientes en turismo
-Gestión de agencias de viajes
-Gestión de agencias de viajes online (OTA)
-Gestión de alimentos y bebidas
-Gestión de alojamientos
-Gestión de balnearios
-Gestión de banquetes
-Gestión de bares
-Gestión de centros vacacionales
-Gestión de certificaciones ambientales en turismo
-Gestión de check-in y check-out
-Gestión de circuitos turísticos
-Gestión de cocina
-Gestión de conflictos en hotelería
-Gestión de contratos en hotelería
-Gestión de convenciones
-Gestión de costos en hotelería
-Gestión de cruceros
-Gestión de destinos turísticos
-Gestión de emergencias en hoteles
-Gestión de encuestas de satisfacción
-Gestión de equipos multiculturales en turismo
-Gestión de eventos
-Gestión de eventos deportivos en turismo
-Gestión de eventos en restaurantes
-Gestión de excursiones guiadas
-Gestión de franquicias hoteleras
-Gestión de grupos turísticos
-Gestión de ingresos en turismo
-Gestión de instalaciones hoteleras
-Gestión de inventarios en alimentos y bebidas
-Gestión de la diversidad cultural
-Gestión de la experiencia del cliente
-Gestión de la hospitalidad en restaurantes
-Gestión de la relación con agencias de viajes
-Gestión de la reputación online en turismo
-Gestión de la satisfacción del cliente
-Gestión de la seguridad hotelera
-Gestión de la sostenibilidad en turismo
-Gestión de lavandería
-Gestión de mantenimiento hotelero
-Gestión de operaciones hoteleras
-Gestión de playas privadas
-Gestión de promociones turísticas
-Gestión de reclamaciones
-Gestión de recursos humanos en hotelería
-Gestión de redes sociales en turismo
-Gestión de reservas
-Gestión de sistemas de gestión hotelera (PMS)
-Gestión de spas
-Gestión de talento en hospitalidad
-Gestión de tarifas y precios en hotelería
-Gestión de turnos y horarios
-Gestión de ventas en turismo
-Gestión de viajes corporativos
-Gestión financiera en hotelería
-Gestión hotelera
-Guía turística
+Hadoop
+HBase
+Hedging
+Hematología
+Herrería en construcción
+Hidroponía
 Higiene y seguridad en alimentos
+Historia clínica
+Historia de la moda
+Historia del arte
+Homeopatía
+Homologación de vehículos
 Hospitalidad en cruceros
+HR Business Partnering
+HubSpot
+IBM Cloud
+Identificación de nichos de mercado
+Ilustración
+Ilustración cultural
+Ilustración digital
+Imágenes diagnósticas
+Impermeabilización de estructuras
+Implementación de estándares de calidad logística
+Implementación de planes de contingencia
 Implementación de prácticas eco-friendly
-Interpretación del patrimonio
-Liderazgo en hotelería
-Limpieza y mantenimiento de habitaciones
-Manejo de booking engines
-Manejo de proveedores en alimentos y bebidas
-Manejo de quejas de clientes
-Manejo de reservas de restaurantes
-Manejo de sistemas de reputación online (TripAdvisor, Google Reviews)
-Manejo de sistemas de reservas (OTA, GDS)
-Maridaje de alimentos y bebidas
-Marketing digital en turismo
-Marketing turístico
-Mixología
-Motivación de equipos en turismo
-Optimización de la ocupación hotelera
-Optimización de tarifas
-Organización de actividades familiares
-Organización de actividades recreativas
-Organización de eventos
-Organización de incentivos corporativos
-Planificación de bodas
-Planificación de conferencias
-Planificación de contingencias
-Planificación de eventos sociales
-Planificación de itinerarios
-Planificación de menús
-Planificación de reuniones
-Planificación de viajes de negocios
-Planificación turística
-Preparación de cócteles
-Prevención de incendios
-Promoción turística
-Protocolo de servicio en mesa
-Protocolo y etiqueta
-Publicidad en turismo
-Recepción de clientes en restaurantes
-Recepción y atención al cliente
-Reclutamiento y selección en hotelería
-Relaciones públicas en turismo
-Resolución de problemas en hospitalidad
-Revenue management
-Seguridad en piscinas y áreas recreativas
-Servicio de concierge
-Servicio de habitaciones
-Servicios de bienestar
-Supervisión de bodas y eventos especiales
-Supervisión de catering
-Supervisión de guías turísticos
-Supervisión de housekeeping
-Supervisión de mantenimiento
-Supervisión de personal de cocina
-Supervisión de personal de limpieza
-Supervisión de plataformas de reservas
-Supervisión de relaciones con clientes
-Supervisión de restaurantes
-Supervisión de zonas recreativas
-Termalismo
-Turismo académico
-Turismo accesible
-Turismo cultural
-Turismo de aventura
-Turismo de aventura y deportes extremos
-Turismo de cruceros
-Turismo de lujo
-Turismo de negocios
-Turismo de salud y bienestar
-Turismo deportivo
-Turismo ecológico
-Turismo educativo
-Turismo gastronómico
-Turismo MICE (Meetings, Incentives, Conferences, Exhibitions)
-Turismo religioso
-Turismo rural
-Turismo sostenible
-Turismo urbano
-Ventas de boletos de avión
-Ventas de excursiones
-Ventas en turismo
-Aerodinámica
-Análisis de costos en proyectos
-Análisis de elementos finitos (FEA)
-Análisis de fallas
-Análisis de fatiga de materiales
-Análisis de órbitas
-Análisis de vibraciones
-Análisis dinámico de estructuras
-Análisis estructural
-Análisis térmico
-Análisis y control de riesgos
-Análisis y diseño sísmico
-Bioingeniería
-CAD (Diseño asistido por computadora)
-CAE (Ingeniería asistida por computadora)
-Cálculo de resistencia de materiales
-Cálculo diferencial e integral ingenieril
-Cálculo estructural
-Cálculo y diseño de cimentaciones
-Cálculo y diseño de represas
-CAM (Fabricación asistida por computadora)
-Ciencia de materiales
-Control de calidad en manufactura
-Control de inventarios en obras de ingeniería
-Control de procesos de combustión
-Control de procesos industriales
-Control numérico computarizado (CNC)
-Desarrollo de dispositivos médicos
-Desarrollo de drones
-Desarrollo de energías alternativas
-Desarrollo de hardware
-Desarrollo de maquinaria
-Desarrollo de satélites
-Desarrollo de sistemas de alcantarillado
-Desarrollo de sistemas de riego
-Desarrollo de software embebido
-Dibujo técnico
-Diseño asistido por computadora (AutoCAD, SolidWorks)
-Diseño de plantas industriales
-Diseño de puentes
-Diseño de redes de agua potable
-Diseño de sistemas de telecomunicaciones
-Diseño de sistemas eléctricos
-Diseño y optimización de motores
-Diseño y optimización de turbinas
-Distribución eléctrica
-Electromecánica
-Electrónica digital y analógica
-Electroquímica
-Energía eólica
-Energía solar
-Energías renovables
-Ergonomía
-Estabilidad de taludes
-Evaluación de impacto ambiental ingenieril
-Fabricación aditiva (Impresión 3D)
-Generación de energía
-Geotecnia aplicada
-Gestión de la cadena de suministro
-Gestión de la calidad total (TQM)
-Gestión de mantenimiento industrial
-Gestión de obras civiles
-Gestión de proyectos de construcción
-Gestión de proyectos de energías renovables
-Gestión de recursos
-Gestión de sistemas SCADA
-Gestión del ciclo de vida del producto (PLM)
+Implementación de prácticas sostenibles
+Implementación de programas de mejora continua
+Implementación de soluciones tecnológicas en logística
+Impresión 3D
+Impresión 3D en construcción
+Inbound marketing
+Incoterms
+Infraestructura como servicio (IaaS)
+Infraestructura definida por software (SDI)
+Ingeniería agrícola
+Ingeniería agronómica
+Ingeniería ambiental
+Ingeniería ambiental en la construcción
+Ingeniería automotriz
+Ingeniería biomédica
+Ingeniería civil
+Ingeniería de autobuses
 Ingeniería de automatización
 Ingeniería de biocombustibles
 Ingeniería de bioprocesos
+Ingeniería de calidad de software
+Ingeniería de camiones
 Ingeniería de cohetes
 Ingeniería de confiabilidad
+Ingeniería de confiabilidad del sitio (SRE)
 Ingeniería de control ambiental
+Ingeniería de datos
 Ingeniería de desalinización
 Ingeniería de fluidos
 Ingeniería de infraestructura
 Ingeniería de la edificación
 Ingeniería de manufactura flexible
+Ingeniería de materiales
+Ingeniería de motocicletas
+Ingeniería de motores de combustión interna
 Ingeniería de nanotecnología
 Ingeniería de pavimentos
 Ingeniería de polímeros
 Ingeniería de procesos de alimentos
+Ingeniería de producción automotriz
 Ingeniería de redes
 Ingeniería de residuos
 Ingeniería de seguridad
+Ingeniería de software
+Ingeniería de software ágil (Scrum, Kanban)
+Ingeniería de sonido
+Ingeniería de sonido cultural
+Ingeniería de suelos
+Ingeniería de tejidos
 Ingeniería de transportes
+Ingeniería de transportes para obras de construcción
+Ingeniería de vehículos eléctricos
+Ingeniería de vehículos híbridos
+Ingeniería de vehículos pesados
 Ingeniería en perforación
+Ingeniería espacial
+Ingeniería estructural
 Ingeniería ferroviaria
+Ingeniería genética
 Ingeniería geotécnica
+Ingeniería geotécnica en obras de construcción
 Ingeniería hidráulica
+Ingeniería hidráulica en obras de construcción
 Ingeniería marina
+Ingeniería nuclear
 Ingeniería térmica
+Ingeniería y ciencia ambiental
+Inmunología
+Innovación
+Innovación agrícola
+Innovación disruptiva
+Innovación educativa
+Innovación empresarial
+Innovación en construcción
+Innovación en la industria automotriz
+Innovación en maquinaria agrícola
 Innovación tecnológica
+Innovación tecnológica y científica
 Inspección de soldaduras
 Inspección técnica
+Inspección técnica de obras
+Instalación de casas prefabricadas
+Instalación de estructuras modulares
+Instalación de paneles solares
+Instalación de puertas
+Instalación de revestimientos
+Instalación de sistemas de aire acondicionado
+Instalación de sistemas de calefacción
+Instalación de sistemas de energía renovable
+Instalación de sistemas de plomería
+Instalación de sistemas de ventilación
+Instalación de sistemas eléctricos
+Instalación de sistemas HVAC
+Instalación de ventanas
+Instalaciones artísticas
 Instalaciones eléctricas
 Instalaciones HVAC
 Instalaciones sanitarias
+Integración continua
+Integración de asistentes de voz
+Integración de datos
+Integración de sistemas
+Integración de sistemas multimedia en vehículos
+Inteligencia Artificial
+Inteligencia artificial aplicada
+Inteligencia Artificial Ops (AIOps)
+Inteligencia emocional
+Internacionalización de empresas
+Interpretación de exámenes médicos
+Interpretación del patrimonio
+Intervención en trastornos alimentarios
+Intervenciones en crisis
+Intervenciones urbanas
+Inversión publicitaria en medios tradicionales (TV, radio, prensa)
+Inversiones alternativas
+Inversiones en acciones
+Inversiones en bonos
+Investigación agronómica
+Investigación biomédica
+Investigación científica
+Investigación clínica
+Investigación corporativa
+Investigación cualitativa
+Investigación cultural
+Investigación de audiencias
+Investigación de audiencias culturales
+Investigación de delitos corporativos
+Investigación de fraudes
+Investigación de mercados
+Investigación de nuevas tecnologías de reciclaje
 Investigación de suelos
+Investigación de tendencias mediáticas
+Investigación de usuarios
+Investigación en agricultura
+Investigación en enfermedades infecciosas
+Investigación en oncología
+Investigación en salud pública
+Investigación en sostenibilidad ambiental
+Investigación epidemiológica
+Investigación legal
 Investigación operativa
-Kanban
-Lean manufacturing en ingeniería
-Logística y distribución
-Mantenimiento de aeronaves
-Mantenimiento de equipos industriales
-Mantenimiento eléctrico
-Mantenimiento predictivo
-Mantenimiento preventivo
-Matemáticas aplicadas en ingeniería
-Materiales compuestos
-Mecatrónica
-Metrología
-Microcontroladores
-Modelado 3D en ingeniería
-Modelado y simulación de sistemas
-Normativas y regulaciones en ingeniería
-Optimización de procesos
-Optimización matemática
-Planificación de infraestructuras
-Planificación de obras hidráulicas
-Planificación de proyectos de ingeniería
-Planificación y control de obras
-Procesos de manufactura avanzada
-Programación de PLC
-Prototipado rápido
-Proyectos de I+D (Investigación y desarrollo)
-Pruebas no destructivas (NDT)
-Redes de datos
-Robótica
-Robótica industrial
-Simulación computacional (CFD)
-Simulación de líneas de producción
-Simulación de oleajes
-Simulación de procesos
-Simulación de vuelos
-Simulación y pruebas de productos
-Sistemas de automatización industrial
-Sistemas de comunicaciones
-Sistemas de control automático
-Sistemas de distribución de gas
-Sistemas de energía renovable
-Sistemas de información geográfica (SIG)
-Sistemas de navegación
-Sistemas de señalización
-Sistemas de transmisión de energía
-Sistemas de ventilación y aire acondicionado
-Sistemas embebidos
-Six Sigma
-Supervisión de construcción
-Tecnología aeroespacial
-Tecnología de empaquetado
-Tecnología de la información en ingeniería
-Tecnología de radar
-Tecnologías de fabricación limpia
-Tratamiento térmico de materiales
-Alianzas estratégicas con proveedores
-Almacenamiento en la nube de datos logísticos
-Almacenamiento seguro
-Análisis de costos de transporte
-Análisis de indicadores logísticos
-Análisis de la capacidad de transporte
-Análisis de la demanda
-Análisis de procesos operativos
-Análisis predictivo en logística
-Atención al cliente en logística
-Auditorías logísticas
-Automatización de almacenes
-Big Data en logística
-Cadena de suministro digital
-Comercio y logística internacional
-Consolidación de carga
-Consolidación de envíos
-Control de calidad
-Control de calidad en almacenes
-Control de calidad en la cadena de suministro
-Control de inventarios de operaciones
-Control de inventarios de seguridad
-Control de inventarios mediante RFID
-Control de la producción
-Coordinación con operadores logísticos
-Coordinación de operaciones logísticas
-Coordinación de transporte internacional
-Cross-docking
-Cuadro de mando logístico
-Cumplimiento aduanero
-Cumplimiento normativo en logística
-Desarrollo de estrategias de externalización logística
-Desarrollo de proveedores
-Desarrollo de redes de distribución
-Diseño de almacenes
-Diseño de redes de distribución
-Distribución de productos
-Eficiencia energética en logística
-Ejecución de operaciones
-Estrategias de aprovisionamiento
-Evaluación de costos logísticos
-Evaluación de desempeño de la cadena de suministro
-Evaluación de impacto logístico
-Evaluación de la eficiencia en almacenes
-Evaluación de proveedores
-Evaluación de proveedores logísticos
-Evaluación de riesgo logístico
-Forecasting
-Gestión de adquisiciones
-Gestión de aduanas
-Gestión de almacenes
-Gestión de almacenes automatizados
-Gestión de aranceles
-Gestión de carga
-Gestión de centros de distribución
-Gestión de compras
-Gestión de contingencias logísticas
-Gestión de contratos de compra
-Gestión de contratos de proveedores
-Gestión de contratos logísticos
-Gestión de costos operativos
-Gestión de devoluciones
-Gestión de envíos
-Gestión de envíos urgentes
-Gestión de exportaciones
-Gestión de flotas
-Gestión de importaciones
-Gestión de incidencias en la entrega
-Gestión de inventarios cíclicos
-Gestión de inventarios estacionales
-Gestión de inventarios logísticos
-Gestión de la cadena de frío
-Gestión de la cadena de suministro en operaciones
-Gestión de la calidad
-Gestión de la logística de productos perecederos
-Gestión de la logística ecológica
-Gestión de la logística en tiempos de crisis
-Gestión de la relación con clientes
-Gestión de la relación con proveedores
-Gestión de la seguridad en almacenes
-Gestión de operaciones en tiempo real
-Gestión de proveedores
-Gestión de proyectos logísticos
-Gestión de relaciones con socios logísticos
-Gestión de residuos en operaciones
-Gestión de riesgos en logística
-Gestión de stock
-Gestión de transporte
-Gestión de transporte con carga completa (FTL)
-Gestión de transporte con carga parcial (LTL)
-Gestión de transporte intermodal
-Gestión de transporte multimodal
-Gestión del stock obsoleto
-Implementación de estándares de calidad logística
-Implementación de soluciones tecnológicas en logística
-Incoterms
+Investigación y desarrollo (I+D)
+Investigación y desarrollo en automoción
+Investigación y prevención de sobornos
+Inyección directa de combustible
+Jenkins
+JUnit
 Just in time (JIT)
+Kanban
 Key Performance Indicators (KPIs)
+Kubernetes Helm
+Lambda functions
+Lanzamiento de productos
+Lead generation (Generación de leads)
+Lead scoring
 Lean manufacturing
+Lean manufacturing en ingeniería
+Lean manufacturing en la automoción
+Lean Startup
+Leasing financiero
+Legislación agrícola
+Legislación ambiental
+Legislación sobre energías renovables
+Lettering
+Levantamiento de capital
+Licencias de contenido
+Liderazgo
+Liderazgo empresarial
+Liderazgo en hotelería
+Liderazgo en situaciones difíciles
+Limpieza y mantenimiento de habitaciones
+Liquidación de empresas
+Literatura
+Litigación
+Litigación civil
+Litigación comercial
+Litigación internacional
+Litigación penal
+Litigio arbitral
+Litigio de propiedad intelectual
+Locución
+Logística automotriz
 Logística de aprovisionamiento
 Logística de emergencia
 Logística de postventa
 Logística de precisión
 Logística de última milla
+Logística de ventas
 Logística en e-commerce
+Logística en la construcción
 Logística en retail
 Logística farmacéutica
 Logística internacional
+Logística internacional empresarial
 Logística inversa
 Logística militar
 Logística para grandes eventos
 Logística para proyectos de infraestructura
 Logística sostenible
+Logística y distribución
+Machine Learning
+Machine learning en ciencias y tecnología
+Machine Learning Ops (MLOps)
+Macroeconomía
+Manejo de abonos verdes
+Manejo de agrosilvicultura
+Manejo de áreas marinas protegidas
+Manejo de auditorías laborales
+Manejo de bases de datos NoSQL
+Manejo de bases de datos relacionales (SQL)
+Manejo de biodiversidad
+Manejo de Blackboard
+Manejo de booking engines
+Manejo de complicaciones en el embarazo
+Manejo de conflictos
+Manejo de conflictos en obra
+Manejo de conflictos laborales
+Manejo de cuencas
+Manejo de cultivos
+Manejo de cultivos de ciclo corto
+Manejo de cultivos perennes
+Manejo de datos agrícolas
+Manejo de despidos y terminaciones laborales
+Manejo de dolor
+Manejo de ecosistemas costeros
+Manejo de emergencias cardiovasculares
+Manejo de emergencias ginecológicas
+Manejo de emergencias neurológicas
+Manejo de emergencias respiratorias
+Manejo de enfermedades crónicas
+Manejo de enfermedades pediátricas
+Manejo de enfermedades respiratorias
+Manejo de enfermedades tropicales
+Manejo de fertilizantes
+Manejo de ganado
+Manejo de gases de efecto invernadero en agricultura
+Manejo de heridas
+Manejo de herramientas de conciliación bancaria
+Manejo de herramientas de medición de audiencias
+Manejo de hipertensión
+Manejo de hojas de cálculo avanzadas (Excel)
+Manejo de humedales
+Manejo de infraestructura como código
+Manejo de invernaderos
+Manejo de KPIs en RRHH
+Manejo de la diversidad
+Manejo de la insuficiencia cardíaca
+Manejo de la responsabilidad social empresarial
+Manejo de maquinaria de construcción
 Manejo de materiales
+Manejo de medios interactivos
+Manejo de Moodle
+Manejo de normativas internacionales de comercio agrícola
+Manejo de pacientes ventilados
+Manejo de pastizales
+Manejo de pastoreo
+Manejo de pesquerías
+Manejo de plagas
+Manejo de plataformas de gestión de talento
+Manejo de plataformas LMS (Learning Management System)
+Manejo de presupuestos de proyectos
 Manejo de productos peligrosos
+Manejo de proveedores en alimentos y bebidas
+Manejo de quejas de clientes
+Manejo de recursos hídricos
+Manejo de relaciones sindicales
+Manejo de reservas de restaurantes
+Manejo de residuos en producción agrícola
+Manejo de residuos hospitalarios
+Manejo de sistemas agroforestales
 Manejo de sistemas de información logística
+Manejo de sistemas de producción intensiva
+Manejo de sistemas de reputación online (TripAdvisor, Google Reviews)
+Manejo de sistemas de reservas (OTA, GDS)
+Manejo de sistemas integrados de agricultura-ganadería
+Manejo de software de gestión de nómina
+Manejo de software de gestión de proyectos (Primavera, MS Project)
 Manejo de software de gestión logística (WMS, TMS)
-Mejora continua en logística
-Modelos de simulación logística
-Monitoreo en tiempo real de la cadena de suministro
-Negociación con proveedores
-Negociación de contratos de transporte
-Negociación de tarifas de transporte
-Normativas aduaneras
-Normativas de transporte internacional
-Operaciones de almacén
-Optimización de compras
-Optimización de costos logísticos
-Optimización de inventarios
-Optimización de la cadena de suministro
-Optimización de la eficiencia en el transporte
-Optimización de la producción
-Optimización de procesos logísticos
-Optimización de rutas de transporte
-Outsourcing logístico
-Planificación de compras internacionales
-Planificación de contingencias en logística
-Planificación de inventarios
-Planificación de la cadena de suministro
-Planificación de la capacidad
-Planificación de la capacidad de transporte
-Planificación de la demanda
-Planificación de la distribución física
-Planificación de la producción
-Planificación de operaciones internacionales
-Planificación de recursos logísticos
-Planificación de recursos materiales (MRP)
-Planificación de rutas
-Planificación de transporte para mercancías peligrosas
-Planificación de turnos de trabajo en almacenes
-Planificación del transporte
-Planificación operativa
-Procurement estratégico
-Reducción de costos operativos
-Robótica en logística
-Seguridad en la cadena de suministro
-Seguros de transporte
-Selección de operadores logísticos
-Simulación de escenarios logísticos
-Sistemas de planificación de recursos empresariales (ERP)
-Sistemas de trazabilidad de productos
-Six Sigma en logística
-Tecnología blockchain aplicada a la cadena de suministro
-Transporte aéreo
-Transporte ferroviario
-Transporte marítimo
-Transporte por carretera
-Transporte urgente
-Uso de códigos de barras en logística
-Uso de drones en logística
-A/B testing
-Análisis de datos de marketing
-Análisis de la competencia
-Análisis de métricas de ventas
-Análisis de tendencias de consumo
-Análisis de tráfico web
-Análisis del comportamiento del consumidor
-Análisis predictivo en marketing
-Atención al cliente
-Automatización de ventas
-Automatización del marketing
-Branding
-Branding personal
-Campañas de awareness (conocimiento de marca)
-Campañas de retargeting
-Cierre de ventas
-Comercialización de medios
-Content curation
-Copywriting
-Creación de audiencias personalizadas
-Creación de buyer personas
-Creación de embudos de conversión
-CRM (Customer Relationship Management)
-Customer lifetime value (CLV)
-Customer success
-Demostración de productos
-Desarrollo de alianzas estratégicas
-Desarrollo de campañas integradas
-Desarrollo de equipos de ventas
-Desarrollo de franquicias
-Desarrollo de marca
-Desarrollo de nuevas oportunidades de negocio
-Desarrollo de nuevos canales de ventas
-Desarrollo de partnerships
-Desarrollo de productos
-Desarrollo de programas de lealtad
-Desarrollo de promociones
-Desarrollo de relaciones con clientes
-Desarrollo de territorios de ventas
-Diseño de identidad visual
-E-commerce
-Email marketing
-Estrategia de expansión de mercado
-Estrategia de marketing
-Estrategia de precios
-Estrategia de ventas
-Estrategia omnicanal
-Estrategias de crecimiento en redes sociales
-Estrategias de crecimiento orgánico
-Estrategias de fidelización
-Estrategias de monetización de contenido
-Fidelización de clientes
-Formación en ventas
-Gamificación en ventas
-Generación de leads en LinkedIn
-Gestión de agencias externas
-Gestión de bases de datos de clientes
-Gestión de bases de datos de marketing
-Gestión de campañas publicitarias
-Gestión de carteras de clientes
-Gestión de clientes clave (KAM)
-Gestión de comunidades online
-Gestión de crisis
-Gestión de crisis en redes sociales
-Gestión de cuentas
-Gestión de e-commerce
-Gestión de embudos de ventas
-Gestión de envíos y devoluciones
-Gestión de equipos comerciales
-Gestión de ferias comerciales
-Gestión de la reputación online en ventas
-Gestión de marca
-Gestión de márgenes de beneficio
-Gestión de presupuestos publicitarios
-Gestión de productos
-Gestión de redes de distribución
-Gestión de relaciones con clientes (CRM)
-Gestión de reputación
-Google Analytics
-Google Tag Manager
-HubSpot
-Inbound marketing
-Inversión publicitaria en medios tradicionales (TV, radio, prensa)
-Investigación de mercados
-Lanzamiento de productos
-Lead generation (Generación de leads)
-Lead scoring
-Logística de ventas
+Manejo de software HRIS (Sistemas de Información de Recursos Humanos)
+Manejo de suelos
+Manejo de sustancias peligrosas
+Manejo de tecnologías para la gestión del talento
+Manejo de VIH/SIDA
+Manejo del burnout
+Manejo del dolor crónico
+Manejo del dolor en el parto
+Manejo del duelo
+Manejo del estrés
+Manejo del síndrome del cuidador
+Manejo del tiempo
+Manejo efectivo del feedback
+Manipulación digital
+Mantenimiento automotriz
+Mantenimiento correctivo de automóviles
+Mantenimiento de aeronaves
+Mantenimiento de equipos industriales
+Mantenimiento eléctrico
+Mantenimiento predictivo
+Mantenimiento predictivo en la industria automotriz
+Mantenimiento preventivo
+Mantenimiento preventivo en vehículos
+Manufactura automotriz
+Mapeo de interacciones de usuario
+Maquetación
+Maquetación de revistas
+MariaDB
+Maridaje de alimentos y bebidas
 Marketing automation
+Marketing automotriz
 Marketing B2B en LinkedIn
 Marketing basado en datos
 Marketing basado en la ubicación
+Marketing cultural
 Marketing de adquisición
+Marketing de afiliación
 Marketing de afiliados
 Marketing de aplicaciones móviles
 Marketing de contenidos
+Marketing de contenidos comunicacionales
 Marketing de eventos
 Marketing de guerrilla
 Marketing de influencers
+Marketing de influencers comunicacionales
 Marketing de productos
 Marketing de productos digitales
 Marketing de recomendación
 Marketing digital
+Marketing digital en turismo
+Marketing digital para startups
 Marketing directo
 Marketing emocional
 Marketing en el punto de venta (POP)
@@ -2573,535 +2340,22 @@ Marketing relacional
 Marketing SaaS
 Marketing sensorial
 Marketing sostenible
+Marketing turístico
 Marketing viral
-Medición del ROI en marketing
-Merchandising
-Modelos predictivos de ventas
-Negociación creativa
-Negociación de contratos
-Nurturing de leads
-Optimización de anuncios en Google Ads
-Optimización de campañas de marketing
-Optimización de conversión en e-commerce
-Optimización de la conversión (CRO)
-Optimización de la experiencia de usuario (UX)
-Optimización del embudo de ventas
-Optimización del journey del cliente
-Optimización del rendimiento publicitario
-Outbound marketing
-Penetración de mercado
-Personalización del marketing
-Pipedrive
-Pitching
-Planificación de medios
-Posicionamiento de marca
-Presentaciones de ventas
-Previsión de ventas
-Pruebas A/B en marketing digital
-Publicidad en Facebook Ads
-Publicidad en Google Ads
-Publicidad en Instagram Ads
-Publicidad en LinkedIn Ads
-Publicidad en Twitter Ads
-Publicidad nativa
-Publicidad programática
-Rebranding
-Redacción de contenido para blogs
-Redacción de guiones para videos
-Redacción de scripts para podcasts
-Redacción publicitaria
-Relaciones con distribuidores
-Relaciones públicas
-Resolución de problemas con clientes
-Responsabilidad social corporativa (RSC)
-Retargeting
-Salesforce
-Segmentación de audiencias
-Segmentación de mercado
-SEM (Marketing en motores de búsqueda) para ventas
-SEO (Optimización de motores de búsqueda)
-SEO local
-Servicio postventa
-Storytelling para ventas
-Técnicas de cross-selling
-Técnicas de persuasión
-Técnicas de persuasión en ventas
-Técnicas de pricing
-Técnicas de remarketing
-Técnicas de upselling
-Técnicas de ventas
-Ventas B2B
-Ventas B2C
-Ventas consultivas
-Ventas en marketplaces
-Ventas en persona
-Ventas en retail
-Ventas internacionales
-Ventas multicanal
-Ventas por suscripción
-Ventas por teléfono
-Ventas por videoconferencia
-Visualización de datos para marketing
-Zoho CRM
-Análisis de audiencias
-Análisis de datos de medios
-Análisis de impacto de campañas mediáticas
-Análisis de medios
-Análisis de medios de comunicación
-Archivos de medios digitales
-Cinematografía
-Cobertura de eventos culturales
-Cobertura de eventos deportivos
-Cobertura de eventos en directo
-Cobertura de noticias en directo
-Community management
-Compra de medios
-Comunicación corporativa
-Comunicación de marca
-Comunicación empresarial
-Comunicación externa
-Comunicación institucional
-Comunicación interna
-Comunicación persuasiva
-Comunicación política
-Corrección de estilo
-Creación de campañas de awareness (conciencia de marca)
-Creación de contenido audiovisual
-Creación de contenido en vivo (streaming)
-Creación de contenido para aplicaciones
-Creación de contenido para newsletters
-Creación de contenido viral
-Creación de contenido visual para la comunicación
-Creación de estrategias de comunicación omnicanal
-Creación de infografías
-Creación de videos virales
-Crítica cinematográfica
-Crítica cultural
-Crítica literaria comunicacional
-Crítica musical
-Desarrollo de campañas publicitarias multicanal
-Desarrollo de contenido para campañas virales
-Desarrollo de contenido transmedia
-Desarrollo de estrategias de marketing para medios
-Desarrollo de formatos televisivos
-Desarrollo de guiones interactivos
-Desarrollo de identidad corporativa comunicacional
-Desarrollo de nuevas audiencias
-Desarrollo de plataformas de medios digitales
-Dirección de cine
-Dirección de fotografía comunicacional
-Dirección de programas televisivos
-Dirección de televisión
-Diseño de campañas de comunicación
-Diseño de estrategias de comunicación
-Diseño de estrategias de publicidad en medios
-Diseño editorial comunicacional
-Distribución de contenido audiovisual
-Doblaje comunicacional
-Documentalismo
-Edición de contenido audiovisual
-Edición de noticias
-Edición de revistas
-Edición de video comunicacional
-Elaboración de comunicados de prensa
-Elaboración de dossiers de prensa
-Elaboración de planes de comunicación
-Email marketing comunicacional
-Escritura creativa comunicacional
-Escritura de guiones
-Estrategia de branding
-Estrategia de comunicación digital
-Formación de portavoces
-Fotografía editorial comunicacional
-Fotoperiodismo
-Gestión de agencias de medios
-Gestión de archivos audiovisuales
-Gestión de blogs
-Gestión de campañas publicitarias comunicacionales
-Gestión de comunidades en línea
-Gestión de contenido en redes sociales
-Gestión de crisis comunicacional
-Gestión de derechos de autor
-Gestión de entrevistas
-Gestión de eventos comunicacionales
-Gestión de eventos mediáticos
-Gestión de influencers
-Gestión de la comunicación de crisis en medios
-Gestión de la imagen pública
-Gestión de la marca en medios
-Gestión de la marca personal en medios
-Gestión de la reputación corporativa
-Gestión de la reputación online
-Gestión de medios
-Gestión de medios alternativos
-Gestión de medios digitales
-Gestión de medios impresos
-Gestión de noticias en tiempo real
-Gestión de plataformas de contenido
-Gestión de plataformas de streaming
-Gestión de podcasts
-Gestión de programas de televisión
-Gestión de proyectos audiovisuales
-Gestión de redes sociales
-Guion para cine
-Guion para radio
-Guion para televisión
-Guionismo
-Ingeniería de sonido
-Investigación de audiencias
-Investigación de tendencias mediáticas
-Licencias de contenido
-Locución
-Manejo de herramientas de medición de audiencias
-Manejo de medios interactivos
-Marketing de afiliación
-Marketing de contenidos comunicacionales
-Marketing de influencers comunicacionales
-Medición del impacto mediático
-Moderación de foros y redes sociales
-Monetización de contenido en medios digitales
-Monitoreo de medios
-Montaje de video
-Narración
-Narrativa periodística
-Negociación de contratos en medios
-Organización de conferencias
-Organización de ruedas de prensa
-Periodismo
-Periodismo ambiental
-Periodismo científico
-Periodismo colaborativo
-Periodismo cultural y comunicacional
-Periodismo de investigación
-Periodismo de moda
-Periodismo deportivo
-Periodismo digital
-Periodismo económico
-Periodismo especializado
-Periodismo multimedia
-Periodismo político
-Periodismo radial
-Periodismo televisivo
-Planificación de contenidos
-Planificación de contenidos editoriales
-Planificación de eventos mediáticos
-Planificación de medios comunicacionales
-Planificación estratégica en medios
-Portavocía
-Postproducción de audio
-Postproducción de video comunicacional
-Presentación de noticias
-Producción audiovisual comunicacional
-Producción de comerciales de televisión
-Producción de contenido digital
-Producción de contenido inmersivo (AR/VR)
-Producción de contenido interactivo
-Producción de contenido para dispositivos móviles
-Producción de contenido para Instagram
-Producción de contenido para plataformas OTT (Over the Top)
-Producción de contenido para reality shows
-Producción de contenido para redes sociales
-Producción de contenido para TikTok
-Producción de contenido para YouTube
-Producción de cortometrajes
-Producción de documentales comunicacionales
-Producción de eventos en vivo
-Producción de largometrajes
-Producción de noticias internacionales
-Producción de podcasts
-Producción de programas de debate
-Producción de programas de entretenimiento
-Producción de programas de entrevistas
-Producción de programas de noticias
-Producción de radio
-Producción de spots publicitarios
-Producción de spots radiales
-Producción de videos corporativos
-Producción de videos institucionales
-Producción televisiva
-Publicaciones periódicas
-Publicidad digital comunicacional
-Publicidad en medios digitales
-Publicidad en radio
-Publicidad en redes sociales
-Publicidad en televisión
-Publicidad impresa
-Publicidad programática comunicacional
-Realización de documentales
-Realización televisiva
-Redacción de noticias
-Redacción para medios digitales
-Redacción SEO
-Relaciones con los medios
-Relaciones públicas comunicacionales
-Reportaje audiovisual
-SEM (Marketing en motores de búsqueda)
-SEO (Optimización para motores de búsqueda)
-Storytelling comunicacional
-Administración de beneficios
-Análisis de necesidades de formación
-Análisis de productividad y rendimiento laboral
-Análisis de salario y compensaciones
-Análisis predictivo en gestión de talento
-Análisis y descripción de puestos
-Analítica de datos en RRHH
-Auditoría interna de RRHH
-Automatización de procesos de RRHH
-Benchmarking salarial
-Bienestar y salud ocupacional
-Capacitación continua
-Capacitación en habilidades blandas para recursos humanos
-Capacitación en habilidades digitales para recursos humanos
-Capacitación en liderazgo para recursos humanos
-Capacitación en liderazgo transformacional para recursos humanos
-Capacitación en nuevas tecnologías
-Capacitación y desarrollo para recursos humanos
-Coaching de equipos
-Coaching ejecutivo
-Compensación por desempeño
-Compensaciones y beneficios
-Coordinación de equipos remotos
-Creación de programas de incentivos
-Cumplimiento de normativas laborales
-Cumplimiento normativo laboral
-Desarrollo de capacidades organizacionales
-Desarrollo de competencias de resiliencia
-Desarrollo de equipos de alto rendimiento
-Desarrollo de habilidades directivas
-Desarrollo de liderazgo
-Desarrollo de liderazgo inclusivo
-Desarrollo de planes de carrera
-Desarrollo de políticas de flexibilidad laboral
-Desarrollo de políticas de retención de alto potencial
-Desarrollo de políticas de trabajo flexible
-Desarrollo de programas de bienestar laboral
-Desarrollo de programas de diversidad e inclusión
-Desarrollo de programas de employee engagement
-Desarrollo de programas de equidad de género
-Desarrollo de programas de fidelización de talento
-Desarrollo de programas de formación
-Desarrollo de programas de incentivos
-Desarrollo de programas de RSC (Responsabilidad Social Corporativa)
-Desarrollo de relaciones laborales efectivas
-Desarrollo organizacional
-Diseño de encuestas de satisfacción laboral
-Diseño de estrategias de bienestar
-Diseño de estructuras organizacionales
-Diseño de planes de sucesión
-Diseño de políticas de retención
-Diseño de políticas de salario emocional
-Diseño de políticas de teletrabajo
-Diseño de procesos de selección
-Diseño de programas de coaching
-Diseño de programas de diversidad e inclusión
-Diseño de programas de mentoring
-Diseño de programas de onboarding digital
-Diseño de programas de voluntariado corporativo
-E-learning para recursos humanos
-Employer branding
-Estudios de mercado salarial
-Evaluación 360 grados
-Evaluación de clima y cultura organizacional
-Evaluación de competencias
-Evaluación de habilidades
-Evaluación de necesidades de desarrollo
-Evaluación de potencial
-Evaluación de ROI en RRHH
-Evaluación del desempeño
-Evaluación psicométrica
-Formación corporativa
-Gamificación en procesos de RRHH
-Gestión de beneficios sociales
-Gestión de despidos
-Gestión de encuestas de clima laboral
-Gestión de equipos multiculturales
-Gestión de equipos multidisciplinarios
-Gestión de expatriados
-Gestión de la comunicación interna
-Gestión de la diversidad e inclusión
-Gestión de la diversidad generacional
-Gestión de la experiencia del empleado
-Gestión de la movilidad interna
-Gestión de la transformación cultural
-Gestión de las relaciones interpersonales
-Gestión de nóminas
-Gestión de pensiones y seguros
-Gestión de planes de beneficios personalizados
-Gestión de políticas de igualdad
-Gestión de programas de bienestar emocional
-Gestión de riesgos laborales
-Gestión de talento en entornos internacionales
-Gestión del cambio en recursos humanos
-Gestión del ciclo de vida del empleado
-Gestión del clima laboral
-Gestión del conocimiento en recursos humanos
-Gestión del rendimiento
-Gestión del rendimiento organizacional
-Gestión del talento en recursos humanos
-Gestión del teletrabajo
-Gestión del trabajo en equipo
-Gestión por competencias
-Habilidades de negociación
-HR Business Partnering
-Manejo de auditorías laborales
-Manejo de conflictos laborales
-Manejo de despidos y terminaciones laborales
-Manejo de KPIs en RRHH
-Manejo de la responsabilidad social empresarial
-Manejo de plataformas de gestión de talento
-Manejo de plataformas LMS (Learning Management System)
-Manejo de relaciones sindicales
-Manejo de software de gestión de nómina
-Manejo de software HRIS (Sistemas de Información de Recursos Humanos)
-Manejo de tecnologías para la gestión del talento
-Medición del retorno de la inversión en formación
-Motivación y compromiso laboral
-Negociación colectiva
-Negociación de contratos laborales
-Onboarding de nuevos empleados
-Organización de eventos corporativos
-Outplacement
-People analytics
-Planificación de la fuerza laboral
-Planificación de la sucesión directiva
-Planificación de recursos humanos
-Planificación de sucesión
-Planificación estratégica de RRHH
-Políticas de conciliación laboral y familiar
-Políticas de diversidad e inclusión
-Políticas de promoción interna
-Políticas de retribución flexible
-Programas de reconocimiento laboral
-Programas de retención del talento
-Reclutamiento 2.0
-Reclutamiento en redes sociales
-Reclutamiento y selección
-Relaciones laborales
-Resolución de conflictos en empresas
-Retención de empleados
-Talent mapping
-Transformación digital en RRHH
-Uso de inteligencia artificial en reclutamiento
-Uso de plataformas colaborativas en RRHH
-Acupuntura
-Administración de medicamentos
-Administración de sedantes
-Anestesiología
-Asesoramiento genético
-Asistencia en el parto
-Asistencia en partos de emergencia
-Atención a comunidades vulnerables
-Atención a la salud infantil
-Atención a pacientes con discapacidad
-Atención a pacientes con enfermedades terminales
-Atención a pacientes críticos
-Atención a pacientes oncológicos
-Atención a trabajadores expuestos
-Atención a trastornos del sueño
-Atención a traumatismos
-Atención a víctimas de abuso sexual
-Atención a víctimas de violencia doméstica
-Atención al paciente
-Atención centrada en el paciente
-Atención domiciliaria
-Atención en la sala de urgencias
-Atención en salud materna
-Atención en salud mental
-Atención geriátrica
-Atención integral al paciente
-Atención prenatal
-Atención primaria
-Banco de sangre
-Bioética
-Biología molecular aplicada a la medicina
-Calidad en la atención médica
-Cardiología
-Cirugía cardíaca
-Cirugía general
-Cirugía laparoscópica
-Cirugía ortopédica
-Cirugía plástica
-Cirugía vascular
-Consejería en salud mental
-Consejería en salud reproductiva
-Control de infecciones
-Coordinación de equipos de salud
-Cuidado de heridas
-Cuidado postparto
-Cuidados en la unidad de cuidados intensivos (UCI)
-Cuidados intensivos
-Cuidados neonatales
-Cuidados paliativos
-Cuidados postoperatorios
-Dermatología
-Diagnóstico de enfermedades profesionales
-Diagnóstico médico
-Dieta y planificación de alimentos
-Ecografía
-Educación en salud comunitaria
-Educación en salud para padres
-Educación para la salud
-Emergencias médicas
-Endocrinología
-Endoscopia
-Enfermería general
-Enfermería geriátrica
-Enfermería pediátrica
-Enfermería quirúrgica
-Ensayos clínicos
-Epidemiología
-Ergonomía infantil
-Evaluación de programas de salud
-Farmacología clínica
-Farmacología infantil
-Farmacoterapia
-Farmacovigilancia
-Fisioterapia
-Fisioterapia respiratoria
-Fitoterapia
-Gastroenterología
-Genética médica
-Gestión de clínicas y hospitales
-Gestión de historias clínicas electrónicas (EHR)
-Gestión de la atención médica
-Gestión de proyectos en salud
-Ginecología
-Hematología
-Historia clínica
-Homeopatía
-Imágenes diagnósticas
-Interpretación de exámenes médicos
-Intervención en trastornos alimentarios
-Intervenciones en crisis
-Investigación biomédica
-Investigación clínica
-Investigación en enfermedades infecciosas
-Investigación en oncología
-Investigación en salud pública
-Investigación epidemiológica
-Manejo de complicaciones en el embarazo
-Manejo de dolor
-Manejo de emergencias cardiovasculares
-Manejo de emergencias ginecológicas
-Manejo de emergencias neurológicas
-Manejo de emergencias respiratorias
-Manejo de enfermedades crónicas
-Manejo de enfermedades pediátricas
-Manejo de enfermedades respiratorias
-Manejo de enfermedades tropicales
-Manejo de heridas
-Manejo de hipertensión
-Manejo de la insuficiencia cardíaca
-Manejo de pacientes ventilados
-Manejo de residuos hospitalarios
-Manejo de sustancias peligrosas
-Manejo de VIH/SIDA
-Manejo del burnout
-Manejo del dolor crónico
-Manejo del dolor en el parto
-Manejo del duelo
-Manejo del estrés
-Manejo del síndrome del cuidador
+Marketing visual
+Matemáticas aplicadas
+Matemáticas aplicadas en ingeniería
+Materiales avanzados
+Materiales compuestos
+Materiales compuestos en automoción
+Materiales ligeros en automoción
+Mecánica clásica
+Mecánica cuántica
+Mecánica de fractura
+Mecatrónica
+Mediación
+Mediación cultural
+Mediación empresarial
 Medicina basada en la evidencia
 Medicina de urgencias
 Medicina deportiva
@@ -3114,233 +2368,440 @@ Medicina laboral
 Medicina naturista
 Medicina nuclear
 Medicina ocupacional
+Medicina personalizada
 Medicina personalizada infantil
 Medicina regenerativa
 Medicina transfusional
-Monitorización de pacientes críticos
-Nefrología
-Neonatología
-Neumología
-Neurología
-Nutrición clínica
-Nutrición deportiva
-Nutrición pediátrica
-Obstetricia
-Oftalmología
-Oncología
-Otorrinolaringología
-Parto humanizado
-Patología clínica
-Patología forense
-Pediatría
-Planificación familiar
-Planificación sanitaria
-Políticas de salud pública
-Prescripción de medicamentos
-Prevención de accidentes laborales
-Prevención de enfermedades infecciosas
-Prevención de infecciones
-Prevención de riesgos laborales
-Prevención y tratamiento de enfermedades de transmisión sexual (ETS)
-Procedimientos quirúrgicos menores
-Promoción de la salud
-Psicoeducación
-Psicología clínica
-Psicoterapia
-Psiquiatría
-Radiología
-RCP (Reanimación cardiopulmonar)
-Rehabilitación cardiovascular
-Rehabilitación física
-Rehabilitación neurológica
-Rehabilitación oncológica
-Rehabilitación ortopédica
-Resonancia magnética (RM)
-Reumatología
-Salud mental en el trabajo
-Salud ocupacional
-Salud pública
-Seguridad del paciente
-Seguridad y salud en el trabajo
-Soporte emocional a familiares
-Soporte nutricional
-Soporte vital avanzado (SVA)
-Soporte vital básico (SVB)
-Suturas
-Técnicas de intubación
-Técnicas de relajación para pacientes
-Telemedicina
-Terapia asistida por animales
-Terapia celular
-Terapia cognitivo-conductual
-Terapia del lenguaje
-Terapia familiar
-Terapia génica aplicada
-Terapia intravenosa
-Terapia ocupacional
-Terapia ocupacional en geriatría
-Terapia ocupacional en pediatría
-Terapias alternativas en medicina
-Tomografía computarizada (TC)
-Toxicología clínica
-Trabajo social en salud
-Transfusión sanguínea
-Tratamiento de diabetes
-Tratamiento de enfermedades autoinmunes
-Tratamiento de enfermedades infecciosas
-Tratamiento de la depresión
-Tratamiento de la obesidad
-Tratamiento de lesiones deportivas
-Tratamiento de quemaduras
-Tratamiento de trastornos de ansiedad
-Tratamiento de trastornos de la personalidad
-Tratamiento de tuberculosis
-Tratamiento médico
-Urología
-Vacunación
-Vacunación infantil
-Administración de bases de datos en la nube
-Administración de infraestructuras complejas
-Administración de redes
-Administración de redes TCP/IP
-Administración de sistemas (Linux)
-Administración de sistemas (Windows)
-AI/ML en la nube
-Almacenamiento en la nube (S3, Blob Storage)
-Análisis de código estático
-Análisis de datos
-Análisis predictivo
-Ansible
-Apache Kafka
-API Gateways
-APIs GraphQL
-APIs RESTful
-Arquitectura de microservicios
-Autenticación y autorización
-Automatización de la nube
-Automatización de procesos
-Automatización de pruebas de seguridad
-Automatización de sistemas con procesos empresariales
-AWS (Amazon Web Services)
-Backup en la nube
-Balanceadores de carga
-Balanceo de carga
-Bases de datos de series temporales
-Big Data
-Bigtable
-Bitbucket
-Blockchain
-Business Intelligence
-Capacidad de scripting (Bash, PowerShell)
-Cassandra
-Chef
-CI/CD (Integración y entrega continua)
-Ciberseguridad
-Ciencia de datos
-Cloud-native
-CloudFormation
-Compliance en la nube (GDPR, HIPAA)
-Contenedores como servicio (CaaS)
-Cosmos DB
-Couchbase
-Criptografía aplicada
-Criptomonedas
-Cypress
-Data Lakes
-Desarrollo backend
-Desarrollo basado en pruebas (TDD)
-Desarrollo de APIs
-Desarrollo de aplicaciones empresariales
-Desarrollo de aplicaciones móviles (Android)
-Desarrollo de aplicaciones móviles (iOS)
-Desarrollo de aplicaciones serverless
-Desarrollo de bots
-Desarrollo de contratos inteligentes
-Desarrollo de microservicios
-Desarrollo en entornos de nube
-Desarrollo frontend
-Desarrollo Full Stack
-Desarrollo web (HTML, CSS, JavaScript)
-Despliegue continuo
-Despliegue de aplicaciones a escala
-Despliegue de soluciones empresariales
-Detección y respuesta a incidentes
-DevOps
-Diseño de arquitecturas de software
-Diseño de interfaces de usuario (UI/UX)
-Diseño de sistemas distribuidos
-Diseño responsive
-DNS
-DynamoDB
-Edge computing
-Elasticsearch
-ETL (Extract, Transform, Load)
-Firebase
-Firestore
-Firewall
-Gestión de configuraciones
-Gestión de identidades (IAM)
-Gestión de logs y monitoreo (CloudWatch, Datadog, Prometheus)
-Gestión de parches y actualizaciones
-Gestión de proyectos IT
-Gestión de redes
-Gestión de servidores
-Gestión de virtualización (VMware, Hyper-V)
-GitHub
-GitLab
-Google Cloud Platform
-GraphQL
-Hadoop
-HBase
-IBM Cloud
-Infraestructura como servicio (IaaS)
-Infraestructura definida por software (SDI)
-Ingeniería de calidad de software
-Ingeniería de confiabilidad del sitio (SRE)
-Ingeniería de datos
-Ingeniería de software ágil (Scrum, Kanban)
-Integración continua
-Integración de datos
-Integración de sistemas
-Inteligencia Artificial
-Inteligencia Artificial Ops (AIOps)
-Jenkins
-JUnit
-Kubernetes Helm
-Lambda functions
-Machine Learning
-Machine Learning Ops (MLOps)
-Manejo de bases de datos NoSQL
-Manejo de bases de datos relacionales (SQL)
-Manejo de infraestructura como código
-MariaDB
+Medición del impacto mediático
+Medición del retorno de la inversión en formación
+Medición del ROI en marketing
+Mejora continua
+Mejora continua en logística
+Mentoría en liderazgo empresarial
+Mentoría para emprendedores
+Mentoring
+Mercados financieros
+Merchandising
+Metabolómica
+Metodologías activas de aprendizaje
+Metodologías ágiles (Scrum, Kanban)
+Métodos cuantitativos
+Metrología
+Mezcla y masterización
+Microbiología
+Microcontroladores
+Microeconomía
+Microscopía de fuerza atómica
 Microsoft Azure
 Microsoft PowerApps
 Microsoft SQL Server
 Migración a la nube
+Mitigación de impacto ambiental en construcción
+Mitigación del cambio climático
+Mixología
+Modelado 3D
+Modelado 3D en ingeniería
+Modelado computacional
+Modelado estadístico
+Modelado molecular
+Modelado y simulación de sistemas
+Modelización ambiental
+Modelización financiera
+Modelos de simulación logística
 Modelos híbridos de nube
+Modelos predictivos de ventas
+Moderación de foros y redes sociales
+Modificación genética de cultivos
+Monetización de contenido en medios digitales
+Monetización de productos digitales
 MongoDB
+Monitoreo ambiental
+Monitoreo de cultivos
+Monitoreo de cumplimiento financiero
+Monitoreo de especies nativas
+Monitoreo de infraestructuras
+Monitoreo de medios
+Monitoreo de vida silvestre
+Monitoreo en tiempo real de la cadena de suministro
+Monitoreo regulatorio
+Monitoreo remoto de obras
+Monitoreo satelital de cultivos
+Monitorización de pacientes críticos
 Monitorización de sistemas
 Monitorización en tiempo real
+Montaje de andamios
+Montaje de estructuras de acero
+Montaje de estructuras metálicas
+Montaje de grúas
+Montaje de video
+Motion design
+Motion graphics
+Motion graphics de personajes
+Motivación
+Motivación de equipos
+Motivación de equipos en turismo
+Motivación y compromiso laboral
+Motores eléctricos para vehículos
 Multi-cloud
+Música clásica
+Música contemporánea
+Música popular
 MySQL
+Nanotecnología
+Nanotecnología aplicada
+Nanotecnología aplicada a la automoción
+Narración
+Narrativa periodística
+Narrativa visual
+Navisworks
+Nefrología
+Negociación
+Negociación colectiva
+Negociación con clientes
+Negociación con contratistas
+Negociación con proveedores
+Negociación creativa
+Negociación de contratos
+Negociación de contratos de transporte
+Negociación de contratos en medios
+Negociación de contratos internacionales
+Negociación de contratos laborales
+Negociación de contratos profesionales
+Negociación de tarifas de transporte
+Negociación empresarial
+Negociación en la construcción
+Negociación en ventas de automóviles
 Neo4j
+Neonatología
+Networking
+Networking empresarial
 Networking en la nube
+Neumología
+Neurociencia
+Neurociencia computacional
+Neurología
+Normas de seguridad alimentaria (HACCP)
+Normas Euro de emisiones
+Normas ISO 14001
+Normativas aduaneras
+Normativas de emisiones
+Normativas de seguridad automotriz
+Normativas de transporte internacional
+Normativas medioambientales
+Normativas y regulaciones en ingeniería
+Novela
+Nurturing de leads
+Nutrición
+Nutrición clínica
+Nutrición deportiva
+Nutrición pediátrica
 OAuth 2.0
+OBD (On-board diagnostics)
+Obstetricia
+Oceanografía
+Oftalmología
+Onboarding de nuevos empleados
+Oncología
 OpenID Connect
 OpenStack
+Operación de maquinaria pesada
+Operaciones de almacén
+Optimización de anuncios en Google Ads
 Optimización de aplicaciones
 Optimización de bases de datos
+Optimización de campañas de marketing
+Optimización de compras
+Optimización de conversión en e-commerce
+Optimización de costos logísticos
+Optimización de eficiencia de combustible
+Optimización de eficiencia energética en vehículos
+Optimización de impuestos
+Optimización de interfaces
+Optimización de inventarios
+Optimización de la cadena de suministro
+Optimización de la cadena de suministro empresarial
+Optimización de la conversión (CRO)
+Optimización de la conversión en ventas
+Optimización de la eficiencia en el transporte
+Optimización de la experiencia de usuario (UX)
+Optimización de la ocupación hotelera
+Optimización de la producción
+Optimización de la productividad
+Optimización de márgenes
+Optimización de procesos
+Optimización de procesos empresariales
+Optimización de procesos logísticos
+Optimización de recursos financieros
 Optimización de rendimiento de bases de datos
+Optimización de rutas de transporte
 Optimización de servidores
+Optimización de sistemas de escape
+Optimización de tarifas
+Optimización de vehículos
+Optimización del embudo de ventas
+Optimización del journey del cliente
+Optimización del rendimiento publicitario
+Optimización fiscal
+Optimización matemática
+Optimización matemática de procesos
 Oracle Cloud
 Oracle Database
+Organización de actividades familiares
+Organización de actividades recreativas
+Organización de conferencias
+Organización de espectáculos de danza
+Organización de eventos
+Organización de eventos corporativos
+Organización de eventos culturales
+Organización de eventos de teatro
+Organización de exposiciones internacionales
+Organización de incentivos corporativos
+Organización de lecturas públicas
+Organización de ruedas de prensa
+Orientación a la mejora continua
+Orientación a resultados
+Orientación a soluciones
+Orientación al cliente
+Orientación al logro
+Orientación hacia el cliente interno
 Orquestación de contenedores (Kubernetes)
+Otorrinolaringología
+Outbound marketing
+Outplacement
+Outsourcing logístico
+Paciencia
+Parto humanizado
+Patentes y propiedad intelectual
+Patología clínica
+Patología forense
+Patrimonio inmaterial
+Patrocinio cultural
 Patrones de diseño de software
+Pedagogía aplicada
+Pediatría
+Penetración de mercado
+Pensamiento crítico
+Pensamiento crítico constructivo
+Pensamiento estratégico
+Pensamiento innovador
+Pensamiento sistémico
+People analytics
+Periodismo
+Periodismo ambiental
+Periodismo científico
+Periodismo colaborativo
+Periodismo cultural
+Periodismo cultural y comunicacional
+Periodismo de investigación
+Periodismo de moda
+Periodismo deportivo
+Periodismo digital
+Periodismo económico
+Periodismo especializado
+Periodismo multimedia
+Periodismo político
+Periodismo radial
+Periodismo televisivo
+Personalización del marketing
+Persuasión
+Pesca sostenible
+Pintura
+Pintura digital
+Pintura y decoración en construcción
+Pipedrive
 Pipeline de desarrollo
+Pitching
+Pitching para inversores
+Planeación para escenarios de crisis
+Planes de amortización
+Planes de contingencia climática
+Planificación agrícola
+Planificación de áreas protegidas
+Planificación de auditorías
+Planificación de bodas
+Planificación de compras internacionales
+Planificación de conferencias
+Planificación de contenidos
+Planificación de contenidos editoriales
+Planificación de contingencias
+Planificación de contingencias empresariales
+Planificación de contingencias en logística
+Planificación de eventos artísticos
+Planificación de eventos mediáticos
+Planificación de eventos sociales
+Planificación de exposiciones
+Planificación de exposiciones itinerantes
+Planificación de infraestructura agrícola resiliente
+Planificación de infraestructuras
+Planificación de inventarios
+Planificación de itinerarios
+Planificación de la cadena de suministro
+Planificación de la capacidad
+Planificación de la capacidad de transporte
+Planificación de la demanda
+Planificación de la deuda
+Planificación de la distribución física
+Planificación de la fuerza laboral
+Planificación de la jubilación
+Planificación de la producción
+Planificación de la producción empresarial
+Planificación de la seguridad en la obra
+Planificación de la sucesión directiva
+Planificación de la sucesión empresarial
+Planificación de la sucesión en empresas familiares
+Planificación de la sucesión financiera
+Planificación de lanzamientos de productos
+Planificación de mantenimiento de infraestructura
+Planificación de medios
+Planificación de medios comunicacionales
+Planificación de menús
+Planificación de obras
+Planificación de obras civiles
+Planificación de obras hidráulicas
+Planificación de operaciones internacionales
+Planificación de políticas culturales
+Planificación de proyectos de ingeniería
+Planificación de recursos
+Planificación de recursos humanos
+Planificación de recursos logísticos
+Planificación de recursos materiales (MRP)
+Planificación de reuniones
+Planificación de rutas
+Planificación de sucesión
+Planificación de transporte para mercancías peligrosas
+Planificación de turnos de trabajo en almacenes
+Planificación de viajes de negocios
+Planificación del transporte
+Planificación educativa
+Planificación estratégica
+Planificación estratégica de RRHH
+Planificación estratégica en agricultura
+Planificación estratégica en medios
+Planificación estratégica financiera
+Planificación familiar
+Planificación financiera
+Planificación financiera empresarial
+Planificación fiscal
+Planificación fiscal empresarial
+Planificación fiscal normativa
+Planificación legal estratégica
+Planificación operativa
+Planificación sanitaria
+Planificación sucesoria
+Planificación territorial
+Planificación turística
+Planificación y control de obras
 Plataformas como servicio (PaaS)
+Plataformas de gestión agrícola
+Poesía
+Políticas de conciliación laboral y familiar
+Políticas de conservación
+Políticas de diversidad e inclusión
+Políticas de promoción interna
+Políticas de retribución flexible
+Políticas de salud pública
+Políticas públicas agrícolas
+Portavocía
+Posicionamiento de marca
 PostgreSQL
+Postproducción de audio
+Postproducción de sonido
+Postproducción de video
+Postproducción de video comunicacional
+Postproducción de video cultural
 Power BI
+Preimpresión
+Preparación de cócteles
+Prescripción de medicamentos
+Presentación de noticias
+Presentación de pruebas
+Presentación de resultados científicos
+Presentaciones de ventas
+Presentaciones orales
+Presupuestación
+Presupuestación en construcción
+Prevención de accidentes laborales
+Prevención de delitos fiscales
+Prevención de enfermedades infecciosas
+Prevención de fraudes
+Prevención de fraudes empresariales
+Prevención de incendios
+Prevención de infecciones
+Prevención de riesgos laborales
+Prevención de riesgos laborales en obras de construcción
+Prevención y tratamiento de enfermedades de transmisión sexual (ETS)
+Previsión de ventas
+Privacidad y seguridad de la información
+Private company equity
+Private equity
+Proactividad
+Proactividad en la toma de decisiones
+Probabilidad
+Procedimientos quirúrgicos menores
+Procesamiento del lenguaje natural
+Procesos de ensamblaje automotriz
+Procesos de manufactura avanzada
+Procurement estratégico
+Producción acuícola
+Producción agrícola a gran escala
+Producción agrícola a pequeña escala
+Producción agroindustrial sostenible
+Producción audiovisual
+Producción audiovisual comunicacional
+Producción de alimentos sostenibles
+Producción de biocombustibles
+Producción de bioenergía
+Producción de cereales
+Producción de cine independiente
+Producción de comerciales de televisión
+Producción de contenido digital
+Producción de contenido inmersivo (AR/VR)
+Producción de contenido interactivo
+Producción de contenido para dispositivos móviles
+Producción de contenido para Instagram
+Producción de contenido para plataformas OTT (Over the Top)
+Producción de contenido para reality shows
+Producción de contenido para redes sociales
+Producción de contenido para TikTok
+Producción de contenido para YouTube
+Producción de contenidos culturales
+Producción de cortometrajes
+Producción de cultivos hidropónicos
+Producción de documentales
+Producción de documentales comunicacionales
+Producción de espectáculos
+Producción de eventos culturales
+Producción de eventos de moda
+Producción de eventos de ópera
+Producción de eventos en vivo
+Producción de eventos interdisciplinarios
+Producción de festivales de arte
+Producción de frutas
+Producción de hortalizas
+Producción de largometrajes
+Producción de legumbres
+Producción de noticias internacionales
+Producción de plantas aromáticas
+Producción de podcasts
+Producción de productos agrícolas ecológicos
+Producción de programas de debate
+Producción de programas de entretenimiento
+Producción de programas de entrevistas
+Producción de programas de noticias
+Producción de radio
+Producción de spots publicitarios
+Producción de spots radiales
+Producción de verduras
+Producción de videos corporativos
+Producción de videos institucionales
+Producción en invernaderos
+Producción gráfica para cine y TV
+Producción musical
+Producción teatral
+Producción televisiva
+Programación de ECU (Unidad de Control Electrónico)
+Programación de PLC
+Programación de sistemas embebidos en automoción
 Programación en .NET
 Programación en Alamofire
 Programación en Amazon DynamoDB
@@ -3446,3 +2907,542 @@ Programación en Vue.js
 Programación en WebAssembly
 Programación en XML-RPC
 Programación en Yii
+Programas de reconocimiento laboral
+Programas de retención del talento
+Promoción de artistas
+Promoción de la lectura
+Promoción de la música
+Promoción de la resiliencia climática en comunidades rurales
+Promoción de la salud
+Promoción turística
+Propiedad industrial
+Propiedad intelectual en ciencias
+Prosa
+Protección de datos empresariales
+Protección de datos en vehículos conectados
+Protección de datos personales
+Protección de inversiones
+Protección de marcas
+Protección de propiedad intelectual
+Proteómica
+Protocolo de servicio en mesa
+Protocolo y etiqueta
+Prototipado
+Prototipado de automóviles
+Prototipado rápido
+Prototipado rápido empresarial
+Provisión de fondos
+Proyección de ventas
+Proyecciones financieras
+Proyectos de I+D (Investigación y desarrollo)
+Pruebas A/B en marketing digital
+Pruebas aerodinámicas
+Pruebas de choque (Crash tests)
+Pruebas de concepto
+Pruebas de conducción autónoma
+Pruebas de hormigón
+Pruebas de neumáticos
+Pruebas de resistencia de materiales
+Pruebas de suelos
+Pruebas no destructivas (NDT)
+Psicoeducación
+Psicología clínica
+Psicoterapia
+Psiquiatría
+Publicación científica
+Publicaciones periódicas
+Publicidad digital
+Publicidad digital comunicacional
+Publicidad en Facebook Ads
+Publicidad en Google Ads
+Publicidad en Instagram Ads
+Publicidad en LinkedIn Ads
+Publicidad en medios digitales
+Publicidad en radio
+Publicidad en redes sociales
+Publicidad en televisión
+Publicidad en turismo
+Publicidad en Twitter Ads
+Publicidad gráfica
+Publicidad impresa
+Publicidad nativa
+Publicidad programática
+Publicidad programática comunicacional
+Química analítica
+Química cuántica
+Química de materiales
+Química física
+Química general
+Química inorgánica
+Química orgánica
+Radiología
+Ratios financieros
+RCP (Reanimación cardiopulmonar)
+Realización de documentales
+Realización televisiva
+Rebranding
+Recepción de clientes en restaurantes
+Recepción y atención al cliente
+Reciclaje agrícola
+Reciclaje automotriz
+Reciclaje de agua en agricultura
+Reciclaje de materiales de construcción
+Recirculación de gases de escape (EGR)
+Reclutamiento 2.0
+Reclutamiento en redes sociales
+Reclutamiento en startups
+Reclutamiento y selección
+Reclutamiento y selección en hotelería
+Reconciliaciones bancarias
+Redacción creativa
+Redacción de artículos científicos
+Redacción de contenido para blogs
+Redacción de contratos
+Redacción de estatutos societarios
+Redacción de guiones para videos
+Redacción de noticias
+Redacción de proyectos artísticos
+Redacción de scripts para podcasts
+Redacción para medios digitales
+Redacción publicitaria
+Redacción SEO
+Redes 5G en automoción
+Redes de datos
+Redes neuronales
+Reducción de costos operativos
+Reducción de peso en vehículos
+Reestructuración empresarial
+Reestructuración financiera
+Reestructuración normativa empresarial
+Refinanciación de deuda
+Reforestación
+Reforzamiento de estructuras
+Regulación bancaria
+Regulación de Basilea
+Regulación de medios y comunicación
+Regulación de mercados de valores
+Regulación de propiedad horizontal
+Regulación de tecnología médica
+Regulación del mercado de valores
+Rehabilitación cardiovascular
+Rehabilitación de áreas degradadas
+Rehabilitación de edificios
+Rehabilitación de infraestructuras
+Rehabilitación de monumentos históricos
+Rehabilitación de patrimonio arquitectónico
+Rehabilitación física
+Rehabilitación neurológica
+Rehabilitación oncológica
+Rehabilitación ortopédica
+Relaciones con distribuidores
+Relaciones con los medios
+Relaciones laborales
+Relaciones públicas
+Relaciones públicas comunicacionales
+Relaciones públicas en turismo
+Relatividad general
+Renting y leasing de vehículos
+Reparación de carrocerías
+Reparación de vehículos
+Reportaje audiovisual
+Reportes financieros
+Representación ante organismos fiscales
+Representación ante tribunales
+Reproducción digital de obras de arte
+Resiliencia
+Resolución de conflictos
+Resolución de conflictos en empresas
+Resolución de conflictos en obras
+Resolución de disputas
+Resolución de disputas en tribunales internacionales
+Resolución de problemas
+Resolución de problemas con clientes
+Resolución de problemas empresariales
+Resolución de problemas en hospitalidad
+Resolución ética de problemas
+Resolución rápida de problemas
+Resonancia magnética (RM)
+Resonancia magnética nuclear (RMN)
+Responsabilidad
+Responsabilidad social corporativa (RSC)
+Responsabilidad social corporativa (RSC) y de recursos
+Restauración arquitectónica
+Restauración de arrecifes
+Restauración de documentos
+Restauración de esculturas
+Restauración de fotografía
+Restauración de hábitats
+Restauración de pintura
+Restauración de textiles
+Restauración ecológica
+Retargeting
+Retención de empleados
+Retoque fotográfico
+Reumatología
+Revenue management
+Revisión contable
+Revisión de contratos
+Revisión de facturas y cuentas por cobrar
+Revisión y control de facturas
+Revit
+Riego por aspersión
+Riego por goteo
+Robótica
+Robótica aplicada
+Robótica en logística
+Robótica industrial
+Robótica industrial en automoción
+Rotación de cultivos
+Salesforce
+Salud mental en el trabajo
+Salud ocupacional
+Salud pública
+Satisfacción del cliente en la automoción
+Secuenciación de ADN
+Segmentación de audiencias
+Segmentación de mercado
+Seguimiento de cronogramas de obra
+Seguridad alimentaria
+Seguridad cibernética en la automoción
+Seguridad del paciente
+Seguridad en la cadena de suministro
+Seguridad en piscinas y áreas recreativas
+Seguridad ocupacional en la construcción
+Seguridad y salud en el trabajo
+Seguros de transporte
+Selección de operadores logísticos
+SEM (Marketing en motores de búsqueda)
+SEM (Marketing en motores de búsqueda) para ventas
+Sensibilidad cultural
+Sensibilización ambiental
+Sensores y cámaras para vehículos autónomos
+SEO (Optimización de motores de búsqueda)
+SEO (Optimización para motores de búsqueda)
+SEO local
+Serigrafía
+Servicio al cliente
+Servicio de concierge
+Servicio de habitaciones
+Servicio postventa
+Servicios de bienestar
+Servicios de movilidad
+Servicios postventa en automoción
+Silvicultura
+Simulación computacional (CFD)
+Simulación de escenarios logísticos
+Simulación de líneas de producción
+Simulación de oleajes
+Simulación de procesos
+Simulación de procesos científicos
+Simulación de vuelos
+Simulación por computadora
+Simulación y análisis de CFD
+Simulación y modelado de vehículos
+Simulación y pruebas de productos
+Sismología
+Sistemas agroalimentarios sostenibles
+Sistemas de alerta temprana para desastres ambientales
+Sistemas de automatización industrial
+Sistemas de comunicación óptica
+Sistemas de comunicaciones
+Sistemas de control automático
+Sistemas de control de crucero
+Sistemas de detección de puntos ciegos
+Sistemas de diagnóstico en vehículos
+Sistemas de diseño
+Sistemas de distribución de gas
+Sistemas de energía renovable
+Sistemas de energía renovable aplicada
+Sistemas de gestión ambiental
+Sistemas de información geográfica (SIG)
+Sistemas de información geográfica (SIG) en agricultura
+Sistemas de información geográfica (SIG) y ADM
+Sistemas de infotainment
+Sistemas de navegación
+Sistemas de navegación en vehículos
+Sistemas de planificación de recursos empresariales (ERP)
+Sistemas de producción regenerativa
+Sistemas de radar y lidar
+Sistemas de seguridad activa
+Sistemas de seguridad pasiva
+Sistemas de señalización
+Sistemas de transmisión de energía
+Sistemas de trazabilidad de productos
+Sistemas de trazabilidad en agricultura
+Sistemas de ventilación y aire acondicionado
+Sistemas embebidos
+Sistemas embebidos aplicados
+Six Sigma
+Six Sigma en la industria automotriz
+Six Sigma en logística
+Sketching
+SketchUp
+Software para vehículos autónomos
+Solución de controversias internacionales
+Sonido directo
+Soporte emocional a familiares
+Soporte nutricional
+Soporte vital avanzado (SVA)
+Soporte vital básico (SVB)
+Sostenibilidad empresarial
+Sostenibilidad en la producción de vehículos
+Stop motion
+Storyboard
+Storytelling
+Storytelling comunicacional
+Storytelling para ventas
+Subtitulación
+Superconductores
+Supervisión de bodas y eventos especiales
+Supervisión de catering
+Supervisión de construcción
+Supervisión de construcción con tecnología avanzada
+Supervisión de contratistas
+Supervisión de guías turísticos
+Supervisión de housekeeping
+Supervisión de licitaciones públicas
+Supervisión de mantenimiento
+Supervisión de obras
+Supervisión de obras internacionales
+Supervisión de operarios
+Supervisión de personal de cocina
+Supervisión de personal de limpieza
+Supervisión de plataformas de reservas
+Supervisión de relaciones con clientes
+Supervisión de restaurantes
+Supervisión de seguridad en la construcción
+Supervisión de subcontratistas
+Supervisión de zonas recreativas
+Suturas
+Tablas dinámicas en Excel
+Talent mapping
+Talleres automotrices
+Talleres de arte
+Tasa interna de retorno (TIR)
+Tasa interna de retorno (TIR) empresarial
+Tasación de arte
+Tasación de vehículos
+Tasas y financiación de vehículos
+Taxonomía
+Técnicas de aprendizaje autodirigido
+Técnicas de aprendizaje basado en problemas
+Técnicas de coaching educativo
+Técnicas de conservación preventiva
+Técnicas de construcción moderna
+Técnicas de construcción tradicional
+Técnicas de cosecha
+Técnicas de cross-selling
+Técnicas de demolición
+Técnicas de diagnóstico automotriz
+Técnicas de enseñanza a nivel superior
+Técnicas de enseñanza con enfoque en resultados
+Técnicas de enseñanza híbrida
+Técnicas de enseñanza para adultos
+Técnicas de intubación
+Técnicas de motivación laboral
+Técnicas de motivación para el aprendizaje
+Técnicas de persuasión
+Técnicas de persuasión en ventas
+Técnicas de pricing
+Técnicas de reforestación marina
+Técnicas de relajación para pacientes
+Técnicas de remarketing
+Técnicas de retroalimentación efectiva
+Técnicas de siembra
+Técnicas de upselling
+Técnicas de ventas
+Técnicas de ventas empresariales
+Tecnología aeroespacial
+Tecnología alimentaria
+Tecnología blockchain aplicada a la cadena de suministro
+Tecnología de cadenas de bloques
+Tecnología de conservación de agua
+Tecnología de conservación de la biodiversidad
+Tecnología de empaquetado
+Tecnología de energía eólica
+Tecnología de energía geotérmica
+Tecnología de energía hidráulica
+Tecnología de energía solar
+Tecnología de exploración espacial
+Tecnología de fibra óptica
+Tecnología de la información en ingeniería
+Tecnología de microscopía electrónica
+Tecnología de ondas acústicas
+Tecnología de producción agrícola
+Tecnología de radar
+Tecnología de reactores nucleares
+Tecnología de riego automatizado
+Tecnología de satélites
+Tecnología de semiconductores
+Tecnologías de combustibles alternativos
+Tecnologías de conducción autónoma
+Tecnologías de construcción avanzada
+Tecnologías de desalinización
+Tecnologías de fabricación limpia
+Tecnologías de monitoreo ambiental
+Tecnologías de sensores para agricultura
+Tecnologías emergentes
+Tecnologías V2V (Vehículo a Vehículo)
+Tecnologías V2X (Vehículo a Todo)
+Teledetección
+Telemedicina
+Teneduría de libros
+Teoría de la información
+Teoría de sistemas
+Teoría del arte
+Teoría del color
+Teoría literaria
+Terapia asistida por animales
+Terapia celular
+Terapia cognitivo-conductual
+Terapia del lenguaje
+Terapia familiar
+Terapia génica
+Terapia génica aplicada
+Terapia intravenosa
+Terapia ocupacional
+Terapia ocupacional en geriatría
+Terapia ocupacional en pediatría
+Terapias alternativas en medicina
+Termalismo
+Test de usabilidad
+Texturización 3D
+Tipografía
+Tolerancia a la frustración
+Tolerancia a la incertidumbre
+Toma de decisiones
+Toma de decisiones empresariales
+Toma de decisiones financieras
+Toma de decisiones rápida
+Tomografía computarizada (TC)
+Toxicología
+Toxicología clínica
+Trabajo con impresoras 3D
+Trabajo en equipo
+Trabajo social en salud
+Traducción audiovisual
+Traducción literaria
+Transferencia de liderazgo
+Transferencia de precios
+Transferencia tecnológica
+Transferencia tecnológica en agricultura
+Transformación de sociedades
+Transformación del modelo de negocio
+Transformación digital
+Transformación digital en RRHH
+Transfusión sanguínea
+Transparencia
+Transparencia en la comunicación
+Transporte aéreo
+Transporte ferroviario
+Transporte marítimo
+Transporte por carretera
+Transporte urgente
+Tratamiento de diabetes
+Tratamiento de enfermedades autoinmunes
+Tratamiento de enfermedades infecciosas
+Tratamiento de la depresión
+Tratamiento de la obesidad
+Tratamiento de lesiones deportivas
+Tratamiento de quemaduras
+Tratamiento de trastornos de ansiedad
+Tratamiento de trastornos de la personalidad
+Tratamiento de tuberculosis
+Tratamiento médico
+Tratamiento térmico de materiales
+Tribología
+Turismo académico
+Turismo accesible
+Turismo cultural
+Turismo de aventura
+Turismo de aventura y deportes extremos
+Turismo de cruceros
+Turismo de lujo
+Turismo de negocios
+Turismo de salud y bienestar
+Turismo deportivo
+Turismo ecológico
+Turismo educativo
+Turismo gastronómico
+Turismo MICE (Meetings, Incentives, Conferences, Exhibitions)
+Turismo religioso
+Turismo rural
+Turismo sostenible
+Turismo urbano
+Tutoría en línea
+Urbanismo
+Urología
+Uso de 3ds Max
+Uso de Adobe Illustrator
+Uso de Adobe InDesign
+Uso de Adobe Photoshop
+Uso de Adobe XD
+Uso de After Effects
+Uso de Blender
+Uso de Cinema 4D
+Uso de códigos de barras en logística
+Uso de CorelDRAW
+Uso de drones en agricultura
+Uso de drones en la supervisión de obras
+Uso de drones en logística
+Uso de energías limpias en la construcción
+Uso de energías renovables en agricultura
+Uso de ERP para finanzas
+Uso de fibra de carbono en vehículos
+Uso de Figma
+Uso de herramientas colaborativas
+Uso de inteligencia artificial en agricultura
+Uso de inteligencia artificial en medio ambiente
+Uso de inteligencia artificial en reclutamiento
+Uso de materiales reciclados
+Uso de materiales reciclados en construcción
+Uso de Maya
+Uso de plataformas colaborativas en RRHH
+Uso de Power BI para finanzas
+Uso de Premiere Pro
+Uso de residuos agrícolas para energía
+Uso de Sketch
+Uso de software contable (SAP, Oracle, QuickBooks)
+Uso de Tableau para análisis financiero
+Uso de tecnologías de ahorro energético en la construcción
+Uso de tecnologías educativas
+UX research
+Vacunación
+Vacunación infantil
+Validación de ideas de negocio
+Validación de modelos científicos
+Validación de productos
+Valoración de activos
+Valoración de empresas
+Valoración de empresas en expansión
+Valoración de empresas y corporaciones
+Valoración de intangibles
+Valoración de obras de arte
+Valuación para M&A
+Vehículos compartidos (car-sharing)
+Venta de arte
+Venta de vehículos
+Ventas B2B
+Ventas B2C
+Ventas consultivas
+Ventas de boletos de avión
+Ventas de excursiones
+Ventas en marketplaces
+Ventas en persona
+Ventas en retail
+Ventas en turismo
+Ventas internacionales
+Ventas multicanal
+Ventas por suscripción
+Ventas por teléfono
+Ventas por videoconferencia
+Vermicompostaje
+Virología
+Visión de conjunto
+Visión estratégica
+Visión por computadora
+Visualización de datos para marketing
+Wireframing
+Zoho CRM
+Zonificación agrícola
+Zoología

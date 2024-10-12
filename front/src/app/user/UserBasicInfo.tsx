@@ -118,14 +118,15 @@ const UserBasicInfo = ({ user, self, config }: Props) => {
                     ) : (
                         <CustomButton
                             startIcon={<EmailIcon />}
-                            text="Enviar mensaje"
                             onClick={() =>
                                 navigate(AppRoutes.messages.replace(':userId', user.id), {
                                     state: { messageTo: user },
                                 })
                             }
                             secondary
-                        />
+                        >
+                            <span className="whitespace-nowrap">Enviar mensaje</span>
+                        </CustomButton>
                     )}
                 </div>
             )}

@@ -39,8 +39,8 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
 
     const validateInfo = () => {
         const newErrors = {
-            cv: fileName.cv === DEFAULT_FILE_NAME ? 'Complete este campo' : '',
-            profile: fileName.profile === DEFAULT_FILE_NAME ? 'Complete este campo' : '',
+            cv: fileName.cv === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
+            profile: fileName.profile === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
         }
 
         setErrors(newErrors)
@@ -130,7 +130,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                     {errors.profile !== '' && <span className="text-error">{errors.profile}</span>}
                     <span className="text-primary text-sm">
                         {
-                            '(Podras descargar tu información cargada en la aplicación desde tu perfil)'
+                            '(Podés descargar tu información cargada en la aplicación desde tu perfil)'
                         }
                     </span>
                 </div>
@@ -167,7 +167,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                 </div>
                 <CustomInput
                     label="Salario (opcional)"
-                    placeholder="Ingrese un monto pretendido"
+                    placeholder="Ingresá un monto pretendido"
                     name="salary"
                     onChange={(e) => setSalary(e.target.value)}
                     value={salary}

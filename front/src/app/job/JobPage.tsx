@@ -74,7 +74,7 @@ const JobPage = () => {
                 <CustomPaper>
                     <NoResults
                         title="No hay ofertas laborales activas"
-                        subtitle="Mantente atento, pronto habrá más propuestas"
+                        subtitle="Mantenete atento, pronto habrá más propuestas"
                     />
                 </CustomPaper>,
             ),
@@ -135,7 +135,7 @@ const JobPage = () => {
                         <CustomPaper>
                             <NoResults
                                 title="No hay propuestas laborales"
-                                subtitle="Podés crear cuantas quieras!"
+                                subtitle="¡Podés crear cuantas quieras!"
                             />
                         </CustomPaper>,
                     )}

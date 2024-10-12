@@ -182,7 +182,7 @@ const JobPost = ({ info, setMutate }: Props) => {
             >
                 <TextModal
                     title={`${upperCaseWords(modalText)} Oferta Laboral`}
-                    content={`¿Estás seguro que deseas ${modalText} ${modalText === TextAction.DELETE_POSTULATE ? 'de' : ''} esta oferta laboral?`}
+                    content={`¿Estás seguro de que querés ${modalText} ${modalText === TextAction.DELETE_POSTULATE ? 'de' : ''} esta oferta laboral?`}
                     onAction={() => {
                         handleModalAction()
                     }}

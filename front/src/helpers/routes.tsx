@@ -101,5 +101,7 @@ export const ApiRoutes = {
         validateCredential: '/validators/graduate/validateCredential/:token',
         createNewConfig: '/api/appConfig',
         getAppConfig: '/api/appConfig',
+        getAbilities: '/api/abilities',
+        getJobTitles: '/api/jobTitles',
     },
 }
