@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction, useState } from 'react'
 import { JobPostDTO } from '../../models/post'
-import { IconButton } from '@mui/material'
+import { Chip, IconButton } from '@mui/material'
 import AvatarEditor from 'react-avatar-editor'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
@@ -162,9 +162,17 @@ const JobPost = ({ info, setMutate }: Props) => {
                         Jornada Laboral: {translateEnumJobPeriodToString(info.salary.period)}
                     </span>
                 </div>
-                <span className={`block break-words max-w-full`}>
-                    Requerimientos: {info.abilities.join(', ')}
-                </span>
+                <div className="flex gap-1 items-center flex-wrap">
+                    <span className={`block break-words max-w-full`}>Aptitudes deseadas:</span>
+                    {info.abilities.map((ability) => (
+                        <div key={`${info.id}selected${ability}`}>
+                            <Chip
+                                label={ability}
+                                className="bg-optional text-secondary font-[500]"
+                            />
+                        </div>
+                    ))}
+                </div>
             </div>
             <CustomModal
                 isOpen={isNewPostOpen}
