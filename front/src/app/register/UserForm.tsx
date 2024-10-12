@@ -1,4 +1,4 @@
-import { CircularProgress } from '@mui/material'
+import { Chip, CircularProgress } from '@mui/material'
 import CustomInput from '../../components/TextInput'
 import CustomPaper from '../../containers/Paper'
 import CustomButton from '../../components/Button'
@@ -26,6 +26,9 @@ import { AuthenticatedUserData } from '../../models/auth'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser'
 import dayjs from 'dayjs'
+import CustomIconButton from '../../components/IconButton'
+import EditIcon from '@mui/icons-material/Edit'
+import SearchAbilitiesModal from '../../components/Modal/SearchAbilitiesModal'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -46,6 +49,7 @@ const UserForm = ({ linkedInUser }: Props) => {
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
     const [isSuccessModalOpen, setIsSuccessModalOpen] = useState<boolean>(false)
     const [isPendingModalOpen, setIsPendingModalOpen] = useState<boolean>(false)
+    const [isAbilitiesModalOpen, setIsAbilitiesModalOpen] = useState<boolean>(false)
     const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
         useContext(RegisterContext)
     const signIn = useSignIn()
@@ -76,12 +80,25 @@ const UserForm = ({ linkedInUser }: Props) => {
     }
 
     const disableSubmit = () =>
-        Object.entries(personalInfo).some((x) => x[0] !== 'image' && x[1] === '') ||
+        Object.entries(personalInfo).some(
+            (x) => x[0] !== 'image' && x[0] !== 'abilities' && x[1] === '',
+        ) ||
         professionalInfo.length === 0 ||
-        educationalInfo.length === 0
+        educationalInfo.length === 0 ||
+        personalInfo.abilities.length === 0
 
     const handleOnChange = (name: string, value: string) => {
         const newInfo = { ...personalInfo, [name]: value }
+        saveInfo(RegisterFormInfoTypes.Personal, newInfo)
+    }
+
+    const handleAbilityChange = (ability: string) => {
+        const newInfo = {
+            ...personalInfo,
+            abilities: personalInfo.abilities.includes(ability)
+                ? personalInfo.abilities.filter((x) => x !== ability)
+                : [...personalInfo.abilities, ability],
+        }
         saveInfo(RegisterFormInfoTypes.Personal, newInfo)
     }
 
@@ -136,7 +153,7 @@ const UserForm = ({ linkedInUser }: Props) => {
 
     return (
         <div className="w-full min-h-full flex justify-center items-center">
-            <CustomPaper className="flex flex-col w-[50vw] py-6 text-primary overflow-auto">
+            <CustomPaper className="flex flex-col w-[50vw] py-6 text-primary overflow-auto max-h-[90vh]">
                 <span className="text-2xl">Registro de usuario</span>
                 <span className="my-3 text-xl">Información personal</span>
                 <div className="h-[140px]">
@@ -223,6 +240,38 @@ const UserForm = ({ linkedInUser }: Props) => {
                     type={RegisterFormInfoTypes.Educational}
                     dateRef={personalInfo.birthdate}
                 />
+                <div className="flex gap-2 mt-5 items-center">
+                    <span className="text-xl">Aptitudes</span>
+                    <CustomIconButton
+                        className="h-fit"
+                        icon={<EditIcon />}
+                        onClick={() => setIsAbilitiesModalOpen(true)}
+                    />
+                </div>
+                {personalInfo.abilities.length > 0 ? (
+                    <div className="flex gap-1 items-center my-2 flex-wrap">
+                        {personalInfo.abilities.map((ability) => (
+                            <div key={`selected${ability}`}>
+                                <Chip
+                                    label={ability}
+                                    className="bg-primary text-white"
+                                    sx={{
+                                        '& .MuiChip-deleteIcon': {
+                                            color: 'white',
+                                        },
+                                        '&:hover .MuiChip-deleteIcon': {
+                                            color: 'white',
+                                        },
+                                    }}
+                                />
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <span>
+                        Seleccioná las aptitudes o habilidades que creas que te identifican mejor.
+                    </span>
+                )}
                 <CustomButton
                     className="w-full mt-6 h-[36px]"
                     onClick={handleSubmit}
@@ -298,6 +347,17 @@ const UserForm = ({ linkedInUser }: Props) => {
                         onClick={() => navigate(AppRoutes.login)}
                     />
                 </div>
+            </CustomModal>
+            <CustomModal
+                isOpen={isAbilitiesModalOpen}
+                handleClose={() => setIsAbilitiesModalOpen(false)}
+            >
+                <SearchAbilitiesModal
+                    text="Seleccionar aptitudes"
+                    handleClose={() => setIsAbilitiesModalOpen(false)}
+                    selectedAbilities={personalInfo.abilities}
+                    setSelectedAbility={handleAbilityChange}
+                />
             </CustomModal>
         </div>
     )

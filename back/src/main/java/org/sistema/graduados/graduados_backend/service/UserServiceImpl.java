@@ -113,6 +113,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
+        user.setEmail(userCreateDTO.getEmail().toLowerCase());
 
         var userExists = verifyExistence(user.getEmail(), new DocumentIdentifier(DocumentType.valueOf(userCreateDTO.getDocumentType()),
                 userCreateDTO.getDocumentValue()));
@@ -136,11 +137,12 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDTO updateUser(UpdateUserDTO newInfo) {
         var user = getCurrentUser();
+        var newEmail = newInfo.getEmail().toLowerCase();
 
-        var userExists = verifyExistence(newInfo.getEmail(),
+        var userExists = verifyExistence(newEmail,
                 new DocumentIdentifier(DocumentType.valueOf(newInfo.getDocumentType()),
                         newInfo.getDocumentValue()));
-        if (!newInfo.getEmail().equals(user.getEmail()) && !userExists.getEmailAvailable()) {
+        if (!newEmail.equals(user.getEmail()) && !userExists.getEmailAvailable()) {
             throw new UserAlreadyExistsException("There's already an user with that email");
         }
         if (!newInfo.getDocumentType().equals(user.getDocumentType().toString())
@@ -156,8 +158,8 @@ public class UserServiceImpl implements UserService {
 
         user.setFirstName(newInfo.getFirstName());
         user.setLastName(newInfo.getLastName());
-        user.setValidatedMail((user.getEmail().equals(newInfo.getEmail())));
-        user.setEmail(newInfo.getEmail());
+        user.setValidatedMail((user.getEmail().equals(newEmail)));
+        user.setEmail(newEmail);
         user.setDocumentType(DocumentType.valueOf(newInfo.getDocumentType()));
         user.setDocumentValue(newInfo.getDocumentValue());
         user.setPicture(newInfo.getPicture());
@@ -334,6 +336,19 @@ public class UserServiceImpl implements UserService {
 
         return credentialResponseDTO;
 
+    }
+
+    @Override
+    public void updateUniversityGraduations(String oldUniversity, String newUniversity) {
+        if (oldUniversity.isEmpty()) return;
+        var graduates = userRepository.findAllByAdmin(false);
+        graduates.forEach(graduate -> {
+            var educationalHistories = graduate.getEducationalHistories();
+            educationalHistories.stream()
+                    .filter(x -> x.getSchool().equals(oldUniversity)).findFirst()
+                    .ifPresent(graduation -> graduation.setSchool(newUniversity));
+        });
+        userRepository.saveAll(graduates);
     }
 
     @Override

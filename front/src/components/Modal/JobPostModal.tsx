@@ -113,23 +113,23 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
     const validateInfo = () => {
         const newErrors = {
             companyLogo: post.companyLogo === '' ? 'Falta logo' : '',
-            company: post.company === '' ? 'Complete este campo' : '',
-            location: post.location === '' ? 'Complete este campo' : '',
-            title: post.title === '' ? 'Complete este campo' : '',
-            description: post.description === '' ? 'Complete este campo' : '',
+            company: post.company === '' ? 'Completá este campo' : '',
+            location: post.location === '' ? 'Completá este campo' : '',
+            title: post.title === '' ? 'Completá este campo' : '',
+            description: post.description === '' ? 'Completá este campo' : '',
             amount:
                 post.amount === ''
-                    ? 'Complete este campo'
+                    ? 'Completá este campo'
                     : validateNumber(post.amount)
                       ? ''
                       : 'El monto no es válido',
-            finishDate: post.finishDate === '' ? 'Complete este campo' : '',
-            abilities: post.abilities.length === 0 ? 'Complete este campo' : '',
+            finishDate: post.finishDate === '' ? 'Completá este campo' : '',
+            abilities: post.abilities.length === 0 ? 'Completá este campo' : '',
             contact:
                 post.contact === ''
-                    ? 'Complete este campo'
+                    ? 'Completá este campo'
                     : !validateEmail(post.contact)
-                      ? 'El contacto ingresado no es válido'
+                      ? 'El email de contacto ingresado no es válido'
                       : '',
         }
 
@@ -308,7 +308,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                     />
                     <CustomInput
                         className="w-full border col-span-2"
-                        label="Contacto"
+                        label="Email de contacto"
                         name="contact"
                         onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                         value={post.contact}

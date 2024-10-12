@@ -35,7 +35,7 @@ const PDF = ({ user }: Props) => {
                         </Text>
                     </View>
                     <Text style={tw('text-2xl')}>Información Personal</Text>
-                    <View style={{ borderBottomWidth: 1, width: '100%' }} />
+                    <View style={{ borderBottomWidth: 1, width: '100%', marginTop: '-25px' }} />
                     <View>
                         <Text style={tw('text-xl')}>
                             Fecha de nacimiento: {dateFormatter(new Date(user.dateOfBirth))}
@@ -44,11 +44,11 @@ const PDF = ({ user }: Props) => {
                         <Text style={tw('text-xl')}>País: {user.nationality}</Text>
                         <Text style={tw('text-xl')}>Teléfono: {user.phone}</Text>
                         <Text style={tw('text-xl')}>
-                            Modalidad: {user.livesAbroad ? 'Si' : 'No'}
+                            {user.livesAbroad ? 'Viviendo en el extranjero' : ''}
                         </Text>
                     </View>
                     <Text style={tw('text-2xl')}>Información Educacional</Text>
-                    <View style={{ borderBottomWidth: 1, width: '100%' }} />
+                    <View style={{ borderBottomWidth: 1, width: '100%', marginTop: '-25px' }} />
                     {user.educationalHistories.length > 0 &&
                         user.educationalHistories.map((info, index) => (
                             <View key={info.school}>
@@ -58,9 +58,7 @@ const PDF = ({ user }: Props) => {
                                     <Text style={tw('text-xl')}>Carrera: {info.areaOfStudy}</Text>
                                     <Text style={tw('text-xl')}>País: {info.country}</Text>
                                     <Text style={tw('text-xl')}>
-                                        Fecha de inicio: {dateFormatter(new Date(info.startDate))}
-                                    </Text>
-                                    <Text style={tw('text-xl')}>
+                                        Fecha de inicio: {dateFormatter(new Date(info.startDate))} -
                                         Fecha de fin:{' '}
                                         {info.endDate
                                             ? dateFormatter(new Date(info.endDate))
@@ -73,7 +71,7 @@ const PDF = ({ user }: Props) => {
                             </View>
                         ))}
                     <Text style={tw('text-2xl')}>Información Profesional</Text>
-                    <View style={{ borderBottomWidth: 1, width: '100%' }} />
+                    <View style={{ borderBottomWidth: 1, width: '100%', marginTop: '-25px' }} />
                     {user.workHistories.length > 0 &&
                         user.workHistories.map((info, index) => (
                             <View key={info.employerName}>
@@ -82,15 +80,13 @@ const PDF = ({ user }: Props) => {
                                     <Text style={tw('text-xl')}>País: {info.employerCountry}</Text>
                                     <Text style={tw('text-xl')}>Puesto: {info.jobTitle}</Text>
                                     <Text style={tw('text-xl')}>
-                                        Habilidades: {info.description}
+                                        Responsabilidades: {info.description}
                                     </Text>
                                     <Text style={tw('text-xl')}>
                                         Trabajo actual: {info.currentJob ? 'Si' : 'No'}
                                     </Text>
                                     <Text style={tw('text-xl')}>
-                                        Fecha de inicio: {dateFormatter(new Date(info.startDate))}
-                                    </Text>
-                                    <Text style={tw('text-xl')}>
+                                        Fecha de inicio: {dateFormatter(new Date(info.startDate))} -
                                         Fecha de fin:{' '}
                                         {info.endDate
                                             ? dateFormatter(new Date(info.endDate))
@@ -102,6 +98,9 @@ const PDF = ({ user }: Props) => {
                                 )}
                             </View>
                         ))}
+                    <Text style={tw('text-2xl')}>Aptitudes</Text>
+                    <View style={{ borderBottomWidth: 1, width: '100%', marginTop: '-25px' }} />
+                    <Text style={tw('text-xl')}>{user.allAbilities.join(', ')}</Text>
                 </View>
             </Page>
         </Document>

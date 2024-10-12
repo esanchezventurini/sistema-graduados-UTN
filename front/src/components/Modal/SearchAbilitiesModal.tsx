@@ -5,6 +5,7 @@ import CustomInput from '../TextInput'
 import NoResults from '../../containers/NoResults'
 import UtilitiesService from '../../services/UtilitiesService'
 import CustomCheckbox from '../Checkbox'
+import CustomSwitch from '../Switch'
 
 interface Props {
     text: string
@@ -20,6 +21,7 @@ const SearchAbilitiesModal = ({
 }: Props) => {
     const [abilities, setAbilities] = useState<string[] | null>()
     const [filter, setFilter] = useState<string>('')
+    const [startsWith, setStartsWith] = useState<boolean>(false)
 
     useEffect(() => {
         if (!filter) {
@@ -29,14 +31,14 @@ const SearchAbilitiesModal = ({
 
         setAbilities(null)
         const timeout = setTimeout(() => {
-            new UtilitiesService().getAbilities(filter).then((response) => {
+            new UtilitiesService().getAbilities(filter, startsWith).then((response) => {
                 if (response.status !== 200) return
                 setAbilities(response.data)
             })
-        }, 2000)
+        }, 1500)
 
         return () => clearTimeout(timeout)
-    }, [filter])
+    }, [filter, startsWith])
 
     const abilityDisplay = (ability: string) => {
         return (
@@ -61,9 +63,11 @@ const SearchAbilitiesModal = ({
                     <ClearIcon />
                 </IconButton>
             </div>
-            <div className="flex gap-1 items-center my-4 flex-wrap">
+            <div
+                className={`flex gap-1 items-center ${selectedAbilities.length > 0 ? 'my-4' : ''} flex-wrap`}
+            >
                 {selectedAbilities.map((ability) => (
-                    <div id={`selected${ability}`}>
+                    <div key={`selected${ability}`}>
                         <Chip
                             label={ability}
                             onDelete={() => setSelectedAbility(ability)}
@@ -80,19 +84,27 @@ const SearchAbilitiesModal = ({
                     </div>
                 ))}
             </div>
-            <CustomInput
-                type="text"
-                name="filter"
-                value={filter}
-                label="Buscar"
-                placeholder="Se mostrarán los primeros 10 resultados"
-                onChange={(event) => setFilter(event.target.value)}
-            />
+            <div className="flex gap-2 w-full items-center">
+                <CustomInput
+                    type="text"
+                    name="filter"
+                    value={filter}
+                    label="Buscar"
+                    placeholder="Se mostrarán los primeros 10 resultados"
+                    onChange={(event) => setFilter(event.target.value)}
+                    className="w-full mr-2"
+                />
+                <CustomSwitch
+                    value={startsWith}
+                    onChange={(e) => setStartsWith(e.target.checked)}
+                />
+                <span className="whitespace-nowrap">Búsqueda textual</span>
+            </div>
             {!!abilities ? (
                 abilities.length > 0 ? (
                     <div className="flex flex-col">
                         {abilities.map((ability) => (
-                            <div id={`filtered${ability}`}>{abilityDisplay(ability)}</div>
+                            <div key={`filtered${ability}`}>{abilityDisplay(ability)}</div>
                         ))}
                     </div>
                 ) : (

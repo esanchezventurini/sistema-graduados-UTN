@@ -31,7 +31,7 @@ public class PasswordRecoverController {
     @PostMapping("/forgotPassword")
     public void forgotPassword(@RequestParam String email) {
         log.info("Request to recover password");
-        tokenService.createPasswordResetToken(email);
+        tokenService.createPasswordResetToken(email.toLowerCase());
         log.info("Password recovery email sent successfully");
 
     }
@@ -39,7 +39,7 @@ public class PasswordRecoverController {
     @PostMapping("/checkResetPassword")
     public ResponseEntity<Boolean> checkResetPassword(@RequestBody CheckResetPasswordDTO checkResetPasswordDTO) {
         log.info("Request to check reset password token");
-        boolean isValid = tokenService.validateToken(checkResetPasswordDTO.getEmail(), checkResetPasswordDTO.getToken());
+        boolean isValid = tokenService.validateToken(checkResetPasswordDTO.getEmail().toLowerCase(), checkResetPasswordDTO.getToken());
         log.info("Reset password token checked successfully");
         return ResponseEntity.ok(isValid);
     }
@@ -47,12 +47,12 @@ public class PasswordRecoverController {
     @PatchMapping()
     public ResponseEntity<String> updatePassword(@RequestBody UpdatePasswordDTO updatePasswordDTO) {
         log.info("Request to update password");
-        boolean isValid = tokenService.validateToken(updatePasswordDTO.getEmail(), updatePasswordDTO.getToken());
+        boolean isValid = tokenService.validateToken(updatePasswordDTO.getEmail().toLowerCase(), updatePasswordDTO.getToken());
         if (!isValid) {
             throw new TokenInvalidOrExpiredException("Invalid or expired token.");
         }
-        userService.updatePassword(updatePasswordDTO.getEmail(), updatePasswordDTO.getNewPassword());
-        tokenService.invalidateToken(updatePasswordDTO.getEmail(), updatePasswordDTO.getToken());
+        userService.updatePassword(updatePasswordDTO.getEmail().toLowerCase(), updatePasswordDTO.getNewPassword());
+        tokenService.invalidateToken(updatePasswordDTO.getEmail().toLowerCase(), updatePasswordDTO.getToken());
         log.info("Password updated successfully");
         return ResponseEntity.ok("Password updated successfully.");
     }

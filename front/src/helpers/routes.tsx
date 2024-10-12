@@ -102,5 +102,6 @@ export const ApiRoutes = {
         createNewConfig: '/api/appConfig',
         getAppConfig: '/api/appConfig',
         getAbilities: '/api/abilities',
+        getJobTitles: '/api/jobTitles',
     },
 }

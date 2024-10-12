@@ -27,9 +27,16 @@ class UtilitiesService {
         })
     }
 
-    getAbilities = async (prefix: string) => {
-        const params = new URLSearchParams({ prefix })
+    getAbilities = async (text: string, startsWith: boolean) => {
+        const params = new URLSearchParams({ text, startsWith: startsWith.toString() })
         return fetchApi(`${baseUrl}${ApiRoutes.utilities.getAbilities}?${params}`, {
+            method: 'GET',
+        })
+    }
+
+    getJobTitles = async (text: string, startsWith: boolean) => {
+        const params = new URLSearchParams({ text, startsWith: startsWith.toString() })
+        return fetchApi(`${baseUrl}${ApiRoutes.utilities.getJobTitles}?${params}`, {
             method: 'GET',
         })
     }

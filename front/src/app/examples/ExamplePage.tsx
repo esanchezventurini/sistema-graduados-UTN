@@ -2,10 +2,12 @@ import CustomButton from '../../components/Button'
 import SearchAbilitiesModal from '../../components/Modal/SearchAbilitiesModal'
 import CustomModal from '../../containers/Modal'
 import { useState } from 'react'
+import JobTitleFinder from '../register/JobTitleFinder'
 
 const ExamplePage = () => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
     const [abilities, setAbilities] = useState<string[]>([])
+    const [job, setJob] = useState<string>('')
 
     return (
         <div className="flex flex-col gap-4 w-full">
@@ -33,6 +35,10 @@ const ExamplePage = () => {
                     }
                 />
             </CustomModal>
+            <JobTitleFinder
+                value={job}
+                setValue={setJob}
+            />
         </div>
     )
 }
