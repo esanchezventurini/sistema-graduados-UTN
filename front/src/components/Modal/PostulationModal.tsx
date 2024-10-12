@@ -5,6 +5,7 @@ import CustomInput from '../TextInput'
 import CustomButton from '../Button'
 import JobService from '../../services/JobService'
 import { useSnackbar } from 'notistack'
+import { validateNumber } from '../../helpers/utils'
 
 interface Props {
     postId: string
@@ -12,7 +13,7 @@ interface Props {
     setMutate: Dispatch<SetStateAction<boolean>>
 }
 
-const DEFAULT_FILE_NAME = 'Ningún archivo seleccionado'
+const DEFAULT_FILE_NAME = 'Ningún archivo seleccionado (únicamente PDF)'
 
 const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
     const [salary, setSalary] = useState<string>()
@@ -24,7 +25,11 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
         profile: null,
         cv: null,
     })
-    const [errors, setErrors] = useState<{ cv: string; profile: string }>({ cv: '', profile: '' })
+    const [errors, setErrors] = useState<{ cv: string; profile: string; salary: string }>({
+        cv: '',
+        profile: '',
+        salary: '',
+    })
     const { enqueueSnackbar } = useSnackbar()
     const [pending, setPending] = useState<boolean>(false)
 
@@ -41,6 +46,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
         const newErrors = {
             cv: fileName.cv === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
             profile: fileName.profile === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
+            salary: !!salary && !validateNumber(salary) ? 'El monto no es válido' : '',
         }
 
         setErrors(newErrors)
@@ -122,7 +128,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                         </label>
                         <span
                             id="file-name"
-                            className="text-primary text-sm"
+                            className={`${fileName.profile === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-sm ml-3`}
                         >
                             {fileName.profile}
                         </span>
@@ -158,7 +164,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                         </label>
                         <span
                             id="file-name"
-                            className="text-primary text-sm"
+                            className={`${fileName.cv === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-sm ml-3`}
                         >
                             {fileName.cv}
                         </span>
@@ -171,6 +177,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                     name="salary"
                     onChange={(e) => setSalary(e.target.value)}
                     value={salary}
+                    errorText={errors.salary}
                 />
                 <CustomButton
                     onClick={handleSubmit}
