@@ -7,7 +7,7 @@ import lombok.Setter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.Set;
 
 @Setter
@@ -40,7 +40,7 @@ public class JobPost {
     private Salary salary;
 
     @Getter
-    private Date finishDate;
+    private LocalDate finishDate;
 
     @Getter
     private Set<String> abilities;

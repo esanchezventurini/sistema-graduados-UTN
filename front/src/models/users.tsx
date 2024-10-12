@@ -9,7 +9,7 @@ export interface UserDTO {
     admin: boolean
     userLinkedinId: string
     urlUserLinkedIn?: string
-    dateOfBirth: Date
+    dateOfBirth: string
     phone: string
     nationality: string
     livesAbroad: boolean

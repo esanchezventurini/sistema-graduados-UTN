@@ -12,6 +12,7 @@ import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -40,6 +41,8 @@ public class RegisterUserDTO {
     private Country nationality;
     @NotNull
     private Boolean livesAbroad;
+    @NotNull
+    private Set<String> abilities;
     private List<EducationalHistory> educationalHistories;
     private List<WorkHistory> workHistories;
     private String urlUserLinkedIn;

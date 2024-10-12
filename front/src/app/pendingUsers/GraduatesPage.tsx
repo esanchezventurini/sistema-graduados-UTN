@@ -89,9 +89,7 @@ const GraduatesPage = () => {
         columnHelper.accessor('dateOfBirth', {
             header: 'Fecha de nacimiento',
             cell: ({ getValue }) => (
-                <div className="text-sm text-secondary">
-                    {dateFormatter(new Date(getValue<string>()))}
-                </div>
+                <div className="text-sm text-secondary">{getValue<string>()}</div>
             ),
         }),
         columnHelper.accessor('documentType', {

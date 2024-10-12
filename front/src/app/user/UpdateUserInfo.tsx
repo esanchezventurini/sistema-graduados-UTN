@@ -20,6 +20,7 @@ import AuthService from '../../services/AuthService'
 import { VerifyExistenceResponse } from '../../models/auth'
 import { useNavigate } from 'react-router-dom'
 import useSignOut from 'react-auth-kit/hooks/useSignOut'
+import dayjs from 'dayjs'
 import CustomPhoneInput from '../../components/PhoneInput'
 
 const DEFAULT_ERRORS = {
@@ -61,7 +62,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
         saveInfo(RegisterFormInfoTypes.Personal, {
             firstName: user.firstName,
             lastName: user.lastName,
-            birthdate: dateFormatter(new Date(user.dateOfBirth)),
+            birthdate: user.dateOfBirth,
             phone: user.phone,
             nationality: user.nationality,
             livesAbroad: user.livesAbroad,
@@ -250,6 +251,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                         name="birthdate"
                         value={personalInfo.birthdate}
                         onChange={handleOnChange}
+                        maxValue={dayjs(Date.now())}
                     />
                     <CustomInput
                         type="text"

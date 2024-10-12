@@ -43,6 +43,7 @@ export const DEFAULT_PERSONAL_INFO = {
     nationality: 'Argentina',
     livesAbroad: false,
     image: '',
+    abilities: [],
 }
 
 export interface TPersonalInfo extends TRegisterFormInfo {
@@ -53,6 +54,7 @@ export interface TPersonalInfo extends TRegisterFormInfo {
     nationality: string
     livesAbroad: boolean
     image: string
+    abilities: string[]
 }
 
 export const DEFAULT_PROFESSIONAL_INFO: TProfessionalInfo = {

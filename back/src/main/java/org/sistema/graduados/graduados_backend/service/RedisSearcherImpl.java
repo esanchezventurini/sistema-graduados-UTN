@@ -1,7 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import jakarta.annotation.PostConstruct;
-import org.sistema.graduados.graduados_backend.service.interfaces.AbilitiesService;
+import org.sistema.graduados.graduados_backend.service.interfaces.RedisSearcher;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -15,8 +15,9 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Service
-public class AbilitiesServiceImpl implements AbilitiesService {
+public class RedisSearcherImpl implements RedisSearcher {
     String ABILITIES_SET_NAME = System.getenv("ABILITIES_REDIS_SET_NAME");
+    String JOB_TITLES_SET_NAME = System.getenv("JOB_TITLES_REDIS_SET_NAME");
     int limit;
 
     @Value("${environment}")
@@ -25,9 +26,9 @@ public class AbilitiesServiceImpl implements AbilitiesService {
     private final RedisTemplate<String, String> redisTemplate;
     private final Logger logger;
 
-    public AbilitiesServiceImpl(RedisTemplate<String, String> redisTemplate) {
+    public RedisSearcherImpl(RedisTemplate<String, String> redisTemplate) {
         this.redisTemplate = redisTemplate;
-        this.logger = Logger.getLogger(AbilitiesServiceImpl.class.getName());
+        this.logger = Logger.getLogger(RedisSearcherImpl.class.getName());
         if (System.getenv("ABILITIES_LIMIT") == null) {
             this.limit = 10;
         } else {
@@ -37,31 +38,46 @@ public class AbilitiesServiceImpl implements AbilitiesService {
 
     @PostConstruct
     public void uploadRedisAbilities() {
-        String filePath = System.getenv("ABILITIES_FILE_PATH");
-        if (filePath == null){
-            filePath= "";
-        }
+        uploadSetToRedis("ABILITIES_FILE_PATH", ABILITIES_SET_NAME);
+        uploadSetToRedis("JOB_TITLE_FILE_PATH", JOB_TITLES_SET_NAME);
+    }
+
+    private void uploadSetToRedis(String filePathEnvironmentVariable, String setName) {
+        String filePath = System.getenv(filePathEnvironmentVariable);
+
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
 
+            if (Boolean.TRUE.equals(redisTemplate.hasKey(setName))) {
+                redisTemplate.delete(setName);
+            }
+
             while ((line = br.readLine()) != null) {
-                redisTemplate.opsForZSet().add(ABILITIES_SET_NAME, line, 0);
+                redisTemplate.opsForZSet().add(setName, line, 0);
             }
         } catch (IOException e) {
-            logger.log(java.util.logging.Level.SEVERE, "Error reading abilities file.");
+            logger.log(java.util.logging.Level.SEVERE, "Error reading file with path: " + filePath);
             if (!isTestEnvironment()) {
-                throw new RuntimeException("Error reading abilities file.");
+                throw new RuntimeException("Error reading " + setName + " file.");
             }
         }
     }
 
-    public List<String> search(String prefix) {
-        Set<String> abilities = redisTemplate.opsForZSet().range(ABILITIES_SET_NAME, 0, -1);
+    public List<String> searchAbilities(String prefix) {
+        return search(prefix, ABILITIES_SET_NAME);
+    }
+
+    public List<String> searchJobTitles(String prefix) {
+        return search(prefix, JOB_TITLES_SET_NAME);
+    }
+
+    public List<String> search(String prefix, String setName) {
+        Set<String> abilities = redisTemplate.opsForZSet().range(setName, 0, -1);
 
         assert abilities != null;
 
         return abilities.stream()
-                .filter(ability -> ability.toLowerCase().startsWith(prefix.toLowerCase()))
+                .filter(ability -> ability.toLowerCase().contains(prefix.toLowerCase()))
                 .limit(limit)
                 .collect(Collectors.toList());
     }

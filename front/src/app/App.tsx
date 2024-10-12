@@ -22,6 +22,7 @@ import SinglePostPage from './posts/SinglePostPage'
 import MessagesPage from './messages/MessagesPage'
 import CommunitiesPage from './communities/CommunitiesPage'
 import CommunityPage from './communities/CommunityPage'
+import JobPage from './job/JobPage'
 import BenefitsPage from './benefits/BenefitsPage'
 import CredentialPage from './credential/CredentialPage'
 import ValidateCredential from './user/ValidateCredential'
@@ -104,6 +105,10 @@ function App() {
         {
             path: AppRoutes.news,
             element: <NewsPage />,
+        },
+        {
+            path: AppRoutes.jobs,
+            element: <JobPage />,
         },
         {
             path: AppRoutes.communities,
