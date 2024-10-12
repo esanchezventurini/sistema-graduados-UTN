@@ -66,6 +66,8 @@ public class User implements UserDetails {
 
     private List<JobPost> jobsApplied = new ArrayList<>();
 
+    private Set<String> allAbilities = Collections.emptySet();
+
     public User(String firstName, String lastName, String email, String password, boolean admin) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -123,6 +125,20 @@ public class User implements UserDetails {
 
         return firstNameOk && lastNameOk && emailOk && dniOk && phoneOk && dateOfBirth != null && nationality != null
              && livesAbroad != null && !workHistories.isEmpty() && !educationalHistories.isEmpty();
+    }
+
+    public void calculateAllAbilities() {
+        var allAbilities = new java.util.HashSet<>(Set.copyOf(abilities));
+
+        for (var educationalHistory : educationalHistories) {
+            allAbilities.addAll(educationalHistory.getAbilities());
+        }
+
+        for (var workHistory : workHistories) {
+            allAbilities.addAll(workHistory.getAbilities());
+        }
+
+        this.allAbilities = allAbilities;
     }
 
     public @Email String getEmail() {

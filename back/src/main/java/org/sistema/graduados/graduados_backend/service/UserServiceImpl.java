@@ -82,9 +82,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDTO getCurrentUserWithAbilities() {
-        var currentUser = getCurrentUserDTO();
+        var currentUser = getCurrentUser();
         currentUser.calculateAllAbilities();
-        return currentUser;
+        return mapper.map(currentUser, UserResponseDTO.class);
     }
 
     @Override
@@ -105,9 +105,10 @@ public class UserServiceImpl implements UserService {
         if (user == null) {
             throw new UserNotFoundException("User not found");
         }
-        var mappedUser = mapper.map(user, UserResponseDTO.class);
-        mappedUser.calculateAllAbilities();
-        return mappedUser;
+
+        user.calculateAllAbilities();
+
+        return mapper.map(user, UserResponseDTO.class);
     }
 
     @Override

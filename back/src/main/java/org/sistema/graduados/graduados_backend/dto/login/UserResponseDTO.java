@@ -53,22 +53,7 @@ public class UserResponseDTO {
 
     private Set<String> abilities;
 
-    private Set<String> allAbilities = Collections.emptySet();
+    private Set<String> allAbilities;
 
     public void setId(ObjectId id) { this.id = id.toString(); }
-
-    public void calculateAllAbilities() {
-        var allAbilities = new java.util.HashSet<>(Set.copyOf(abilities));
-
-        for (var educationalHistory : educationalHistories) {
-            allAbilities.addAll(educationalHistory.getAbilities());
-        }
-
-        for (var workHistory : workHistories) {
-            allAbilities.addAll(workHistory.getAbilities());
-        }
-
-        this.allAbilities = allAbilities;
-    }
-
 }

@@ -62,6 +62,8 @@ public class JobPostServiceImpl implements JobPostService {
 
         var userJobPosts = mapToUserJobPosts(jobPosts);
 
+        currentUser.calculateAllAbilities();
+
         userJobPosts.forEach(userJobPost -> userJobPost.calculateUserProperties(currentUser));
 
         return userJobPosts.stream().filter(x-> x.isActive() & !x.isUserApplied()).toList();
@@ -88,6 +90,8 @@ public class JobPostServiceImpl implements JobPostService {
 
         var userJobPosts = mapToUserJobPosts(jobPosts);
 
+        currentUser.calculateAllAbilities();
+
         userJobPosts.forEach(userJobPost -> userJobPost.calculateUserProperties(currentUser));
 
         userJobPosts
@@ -100,7 +104,9 @@ public class JobPostServiceImpl implements JobPostService {
     public UserJobPost getJobPost(String id) {
         var jobPost = findJobPostById(id);
         var mappedJobPost = mapper.map(jobPost, UserJobPost.class);
-        mappedJobPost.calculateUserProperties(userService.getCurrentUser());
+        var currentUser = userService.getCurrentUser();
+        currentUser.calculateAllAbilities();
+        mappedJobPost.calculateUserProperties(currentUser);
         return mappedJobPost;
     }
 
