@@ -133,7 +133,7 @@ public class UserServiceImplTest {
         registerUserDTO.setEmail("test@example.com");
         registerUserDTO.setDocumentType("DNI");
         registerUserDTO.setDocumentValue("12345678");
-        registerUserDTO.setPendingApprove(false);
+        //registerUserDTO.setPendingApprove(false);
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(new User()));
         when(userRepository.findByDocumentTypeAndDocumentValue(any(), anyString())).thenReturn(Optional.of(new User()));
 
@@ -149,7 +149,7 @@ public class UserServiceImplTest {
         registerUserDTO.setEmail("test@example.com");
         registerUserDTO.setDocumentType("DNI");
         registerUserDTO.setDocumentValue("12345678");
-        registerUserDTO.setPendingApprove(false);
+        //registerUserDTO.setPendingApprove(false);
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
         when(userRepository.findByDocumentTypeAndDocumentValue(any(), anyString())).thenReturn(Optional.empty());
         when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
