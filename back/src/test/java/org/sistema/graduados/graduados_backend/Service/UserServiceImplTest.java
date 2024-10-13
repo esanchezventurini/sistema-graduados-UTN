@@ -119,6 +119,8 @@ public class UserServiceImplTest {
         ObjectId objectId = new ObjectId();
         user.setId(objectId);
         user.setFirstName("Test");
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userRepository.findById(anyString())).thenReturn(Optional.of(user));
 
         UserResponseDTO result = userService.getUserById("userId");
@@ -418,6 +420,9 @@ public class UserServiceImplTest {
         user.setPendingApprove(true);
         when(userRepository.findById(anyString())).thenReturn(Optional.of(user));
         when(userRepository.save(any(User.class))).thenReturn(user);
+        LoginResponseDTO loginResponseDTO= new LoginResponseDTO();
+        loginResponseDTO.setToken("token");
+        when(loginResponseFactory.createLoginResponse(user)).thenReturn(loginResponseDTO);
 
         UserResponseDTO result = userService.approveUser("userId");
 
@@ -425,7 +430,7 @@ public class UserServiceImplTest {
         verify(userRepository, times(1)).findById("userId");
         verify(userRepository, times(1)).save(user);
         verify(emailService, times(1)).sendUserValidationDocumentEmail(eq("Test"),
-                eq("Test Test"), eq(objectId.toString()));
+                eq("Test Test"), eq("token"));
     }
 
     @Test

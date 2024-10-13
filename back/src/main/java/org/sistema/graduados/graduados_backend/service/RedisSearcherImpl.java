@@ -3,6 +3,7 @@ package org.sistema.graduados.graduados_backend.service;
 import jakarta.annotation.PostConstruct;
 import org.sistema.graduados.graduados_backend.service.interfaces.RedisSearcher;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +16,10 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Service
+@Profile("!test")
 public class RedisSearcherImpl implements RedisSearcher {
-    String ABILITIES_SET_NAME = System.getenv("ABILITIES_REDIS_SET_NAME");
-    String JOB_TITLES_SET_NAME = System.getenv("JOB_TITLES_REDIS_SET_NAME");
+    String ABILITIES_SET_NAME;
+    String JOB_TITLES_SET_NAME;
     int limit;
 
     @Value("${environment}")
@@ -34,6 +36,18 @@ public class RedisSearcherImpl implements RedisSearcher {
         } else {
             this.limit = Integer.parseInt(System.getenv("ABILITIES_LIMIT"));
         }
+        if (System.getenv("ABILITIES_REDIS_SET_NAME")!= null){
+            this.ABILITIES_SET_NAME = System.getenv("ABILITIES_REDIS_SET_NAME");
+        }
+        else {
+            this.ABILITIES_SET_NAME = "abilities";
+        }
+        if(System.getenv("JOB_TITLES_REDIS_SET_NAME")!=null){
+            this.JOB_TITLES_SET_NAME = System.getenv("JOB_TITLES_REDIS_SET_NAME");
+        }
+        else {
+            this.JOB_TITLES_SET_NAME = "job_titles";
+        }
     }
 
     @PostConstruct
@@ -44,6 +58,9 @@ public class RedisSearcherImpl implements RedisSearcher {
 
     private void uploadSetToRedis(String filePathEnvironmentVariable, String setName) {
         String filePath = System.getenv(filePathEnvironmentVariable);
+        if (filePath == null){
+            filePath = "src/main/resources/" + setName + ".txt";
+        }
 
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
