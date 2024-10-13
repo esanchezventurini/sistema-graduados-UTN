@@ -135,7 +135,6 @@ public class UserServiceImplTest {
         registerUserDTO.setEmail("test@example.com");
         registerUserDTO.setDocumentType("DNI");
         registerUserDTO.setDocumentValue("12345678");
-        //registerUserDTO.setPendingApprove(false);
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(new User()));
         when(userRepository.findByDocumentTypeAndDocumentValue(any(), anyString())).thenReturn(Optional.of(new User()));
 
@@ -151,7 +150,6 @@ public class UserServiceImplTest {
         registerUserDTO.setEmail("test@example.com");
         registerUserDTO.setDocumentType("DNI");
         registerUserDTO.setDocumentValue("12345678");
-        //registerUserDTO.setPendingApprove(false);
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
         when(userRepository.findByDocumentTypeAndDocumentValue(any(), anyString())).thenReturn(Optional.empty());
         when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
@@ -422,7 +420,7 @@ public class UserServiceImplTest {
         user.setPendingApprove(true);
         when(userRepository.findById(anyString())).thenReturn(Optional.of(user));
         when(userRepository.save(any(User.class))).thenReturn(user);
-        LoginResponseDTO loginResponseDTO= new LoginResponseDTO();
+        LoginResponseDTO loginResponseDTO = new LoginResponseDTO();
         loginResponseDTO.setToken("token");
         when(loginResponseFactory.createLoginResponse(user)).thenReturn(loginResponseDTO);
 
