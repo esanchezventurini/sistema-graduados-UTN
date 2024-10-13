@@ -420,7 +420,7 @@ public class UserServiceImplTest {
         user.setPendingApprove(true);
         when(userRepository.findById(anyString())).thenReturn(Optional.of(user));
         when(userRepository.save(any(User.class))).thenReturn(user);
-        LoginResponseDTO loginResponseDTO= new LoginResponseDTO();
+        LoginResponseDTO loginResponseDTO = new LoginResponseDTO();
         loginResponseDTO.setToken("token");
         when(loginResponseFactory.createLoginResponse(user)).thenReturn(loginResponseDTO);
 
