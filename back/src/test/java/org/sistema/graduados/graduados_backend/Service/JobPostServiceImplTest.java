@@ -22,10 +22,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -86,6 +83,8 @@ public class JobPostServiceImplTest {
     public void testGetJobPosts() {
         User user= new User();
         user.setAbilities(Set.of(("ability")));
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userService.getCurrentUser()).thenReturn(user);
         JobPost jobPost = new JobPost();
         jobPost.setAbilities(Set.of("ability"));
@@ -114,6 +113,8 @@ public class JobPostServiceImplTest {
         when(jobPostRepository.findById(anyString())).thenReturn(Optional.of(jobPost));
         User user= new User();
         user.setAbilities(Set.of(("ability")));
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userService.getCurrentUser()).thenReturn(user);
 
         UserJobPost result = jobPostService.getJobPost("jobPostId");
@@ -158,6 +159,7 @@ public class JobPostServiceImplTest {
                 "Test User",
                 123);
 
+        when(mailFactory.createJobPostApplicationEmail(jobPost, jobApplication, user)).thenReturn(jobPostApplicationEmail);
         Mockito.doNothing().when(emailService).sendJobPostAppliedEmail(jobPostApplicationEmail);
         Mockito.doNothing().when(userService).updateUser(user);
 
@@ -173,6 +175,8 @@ public class JobPostServiceImplTest {
         user.setEmail("test@example.com");
         user.setFirstName("Test");
         user.setLastName("User");
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userService.getCurrentUser()).thenReturn(user);
         JobPost jobPost = new JobPost();
         jobPost.setAbilities(Set.of("ability"));
