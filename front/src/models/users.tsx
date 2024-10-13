@@ -9,7 +9,7 @@ export interface UserDTO {
     admin: boolean
     userLinkedinId: string
     urlUserLinkedIn?: string
-    dateOfBirth: Date
+    dateOfBirth: string
     phone: string
     nationality: string
     livesAbroad: boolean
@@ -17,6 +17,8 @@ export interface UserDTO {
     workHistories: Array<UserWorkHistoryDTO>
     validated: boolean
     pendingApprove: boolean
+    abilities: string[]
+    allAbilities: string[]
 }
 
 export interface UserWorkHistoryDTO {
@@ -27,6 +29,7 @@ export interface UserWorkHistoryDTO {
     currentJob: boolean
     employerCountry: string
     description: string
+    abilities: string[]
 }
 
 export interface UserEducationalHistoryDTO {
@@ -36,6 +39,7 @@ export interface UserEducationalHistoryDTO {
     endDate: Date
     country: string
     areaOfStudy: string
+    abilities: string[]
 }
 
 export interface UserCredential {

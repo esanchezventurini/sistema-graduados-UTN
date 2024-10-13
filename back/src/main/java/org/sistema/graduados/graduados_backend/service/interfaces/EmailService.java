@@ -3,6 +3,7 @@ package org.sistema.graduados.graduados_backend.service.interfaces;
 import jakarta.mail.internet.MimePart;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
+import org.sistema.graduados.graduados_backend.model.jobPosts.JobPostApplicationEmail;
 import org.springframework.web.multipart.MultipartFile;
 
 public interface EmailService {
@@ -13,6 +14,6 @@ public interface EmailService {
     void sendUserValidationDocumentEmail(String to, String fullName,String id);
     void sendChangesOnEvent(String email, String fullName, EditPostDTO eventNew, Event eventPrev);
     void sendUserRejectedEmail(String to, String fullName, String rejectionReason);
-    void sendJobPostAppliedEmail(String to, MultipartFile resume, String fullName, String jobTitle);
+    void sendJobPostAppliedEmail(JobPostApplicationEmail jobPostApplicationEmail);
     void sendJobPostApplicationCanceledEmail(String to, String fullName, String jobTitle);
 }

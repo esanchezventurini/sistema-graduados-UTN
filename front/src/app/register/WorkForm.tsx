@@ -10,6 +10,12 @@ import { DEFAULT_PROFESSIONAL_INFO, TProfessionalInfo } from '../../hooks/useFor
 import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
 import CustomDropdown from '../../components/Dropdown'
 import dayjs from 'dayjs'
+import CustomIconButton from '../../components/IconButton'
+import EditIcon from '@mui/icons-material/Edit'
+import SearchAbilitiesModal from '../../components/Modal/SearchAbilitiesModal'
+import CustomModal from '../../containers/Modal'
+import { Chip } from '@mui/material'
+import JobTitleFinder from './JobTitleFinder'
 
 interface Props {
     handleClose: () => void
@@ -19,6 +25,7 @@ interface Props {
 const WorkForm = ({ handleClose, id, dateRef }: Props) => {
     const index = parseInt(id as string) - 1
     const { professionalInfo, saveInfo } = useContext(RegisterContext)
+    const [isAbilitiesModalOpen, setIsAbilitiesModalOpen] = useState<boolean>(false)
     const [present, setPresent] = useState<boolean>(
         id ? professionalInfo[index].endingDate === '' : false,
     )
@@ -57,12 +64,9 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     value={info.companyName}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
-                <CustomInput
-                    type="text"
-                    label="Rol"
-                    name="job"
-                    value={info.job}
-                    onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                <JobTitleFinder
+                    value={info.job ?? ''}
+                    setValue={(job) => handleOnChange('job', job)}
                 />
                 <div className="grid grid-cols-[auto_120px] gap-4">
                     <div className="grid grid-cols-2 gap-4">
@@ -71,6 +75,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                             name="startDate"
                             value={info.startDate}
                             onChange={handleOnChange}
+                            maxValue={dayjs(Date.now())}
                         />
                         <CustomDatePicker
                             label="Fecha de Fin"
@@ -79,6 +84,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                             onChange={handleOnChange}
                             disabled={present || info.startDate === ''}
                             minValue={dayjs(dateParser(info.startDate as string))}
+                            maxValue={dayjs(Date.now())}
                             disableManualInput
                         />
                     </div>
@@ -105,6 +111,28 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     value={info.country ?? ''}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                 />
+                <div className="flex gap-2 items-center text-[#777777] ml-1 -my-1">
+                    <span className="text-base">Aptitudes</span>
+                    <CustomIconButton
+                        className="h-fit text-gray"
+                        icon={<EditIcon />}
+                        onClick={() => setIsAbilitiesModalOpen(true)}
+                    />
+                </div>
+                {info.abilities && info.abilities.length > 0 ? (
+                    <div className="flex gap-1 items-center flex-wrap ml-1">
+                        {info.abilities.map((ability) => (
+                            <div key={`selected${ability}`}>
+                                <Chip label={ability} />
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <span className="ml-1 text-[#777777]">
+                        Seleccioná las aptitudes o habilidades que relaciones con esta experiencia
+                        (opcional).
+                    </span>
+                )}
             </div>
             <div className="grid grid-cols-2 gap-4">
                 <CustomButton
@@ -120,6 +148,24 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     disabled={!validateForm()}
                 />
             </div>
+            <CustomModal
+                isOpen={isAbilitiesModalOpen}
+                handleClose={() => setIsAbilitiesModalOpen(false)}
+            >
+                <SearchAbilitiesModal
+                    text="Seleccionar aptitudes"
+                    handleClose={() => setIsAbilitiesModalOpen(false)}
+                    selectedAbilities={info.abilities ?? []}
+                    setSelectedAbility={(ability: string) =>
+                        setInfo((prev) => ({
+                            ...prev,
+                            abilities: prev.abilities?.includes(ability)
+                                ? prev.abilities.filter((x) => x !== ability)
+                                : [...(prev.abilities ?? []), ability],
+                        }))
+                    }
+                />
+            </CustomModal>
         </CustomPaper>
     )
 }

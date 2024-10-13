@@ -1,4 +1,4 @@
-import { CircularProgress } from '@mui/material'
+import { Chip, CircularProgress } from '@mui/material'
 import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { useContext, useEffect, useState } from 'react'
@@ -20,7 +20,11 @@ import AuthService from '../../services/AuthService'
 import { VerifyExistenceResponse } from '../../models/auth'
 import { useNavigate } from 'react-router-dom'
 import useSignOut from 'react-auth-kit/hooks/useSignOut'
+import dayjs from 'dayjs'
 import CustomPhoneInput from '../../components/PhoneInput'
+import CustomIconButton from '../../components/IconButton'
+import EditIcon from '@mui/icons-material/Edit'
+import SearchAbilitiesModal from '../../components/Modal/SearchAbilitiesModal'
 
 const DEFAULT_ERRORS = {
     firstName: '',
@@ -43,6 +47,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
     const signOut = useSignOut()
     const [loading, setLoading] = useState<boolean>(true)
     const [pending, setPending] = useState<boolean>(false)
+    const [isAbilitiesModalOpen, setIsAbilitiesModalOpen] = useState<boolean>(false)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
     const { registerInfo, personalInfo, professionalInfo, educationalInfo, saveInfo } =
@@ -66,6 +71,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
             nationality: user.nationality,
             livesAbroad: user.livesAbroad,
             image: user.picture,
+            abilities: user.abilities,
         })
         const workHistories = user.workHistories
         workHistories.reverse()
@@ -77,6 +83,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                 endingDate: x.endDate ? dateFormatter(new Date(x.endDate)) : '',
                 responsabilities: x.description,
                 country: x.employerCountry,
+                abilities: x.abilities,
             }),
         )
         const universityGraduation = user.educationalHistories.find(
@@ -96,6 +103,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                 startDate: dateFormatter(new Date(x.startDate)),
                 endingDate: x.endDate ? dateFormatter(new Date(x.endDate)) : '',
                 country: x.country,
+                abilities: x.abilities,
             }),
         )
         setLoading(false)
@@ -134,6 +142,16 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
     const handleRegisterInfoChange = (name: string, value: string) => {
         const newInfo = { ...registerInfo, [name]: value }
         saveInfo(RegisterFormInfoTypes.Register, newInfo)
+    }
+
+    const handleAbilityChange = (ability: string) => {
+        const newInfo = {
+            ...personalInfo,
+            abilities: personalInfo.abilities.includes(ability)
+                ? personalInfo.abilities.filter((x) => x !== ability)
+                : [...personalInfo.abilities, ability],
+        }
+        saveInfo(RegisterFormInfoTypes.Personal, newInfo)
     }
 
     const handleSubmit = async () => {
@@ -250,6 +268,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                         name="birthdate"
                         value={personalInfo.birthdate}
                         onChange={handleOnChange}
+                        maxValue={dayjs(Date.now())}
                     />
                     <CustomInput
                         type="text"
@@ -290,6 +309,38 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                     title="Educación"
                     type={RegisterFormInfoTypes.Educational}
                 />
+                <div className="flex gap-2 mt-3 items-center">
+                    <span className="text-xl">Aptitudes</span>
+                    <CustomIconButton
+                        className="h-fit"
+                        icon={<EditIcon />}
+                        onClick={() => setIsAbilitiesModalOpen(true)}
+                    />
+                </div>
+                {personalInfo.abilities.length > 0 ? (
+                    <div className="flex gap-1 items-center mt-2 flex-wrap">
+                        {personalInfo.abilities.map((ability) => (
+                            <div key={`selected${ability}`}>
+                                <Chip
+                                    label={ability}
+                                    className="bg-primary text-white"
+                                    sx={{
+                                        '& .MuiChip-deleteIcon': {
+                                            color: 'white',
+                                        },
+                                        '&:hover .MuiChip-deleteIcon': {
+                                            color: 'white',
+                                        },
+                                    }}
+                                />
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <span>
+                        Seleccioná las aptitudes o habilidades que creas que te identifican mejor.
+                    </span>
+                )}
                 <div className="grid grid-cols-2 gap-4">
                     <CustomButton
                         className="w-full mt-6 h-[36px]"
@@ -320,6 +371,17 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                 <AvatarUploader
                     handleClose={() => setIsAvatarUploadOpen(false)}
                     setAvatarImage={(image?: string) => handleOnChange('image', image!)}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isAbilitiesModalOpen}
+                handleClose={() => setIsAbilitiesModalOpen(false)}
+            >
+                <SearchAbilitiesModal
+                    text="Seleccionar aptitudes"
+                    handleClose={() => setIsAbilitiesModalOpen(false)}
+                    selectedAbilities={personalInfo.abilities}
+                    setSelectedAbility={handleAbilityChange}
                 />
             </CustomModal>
         </div>

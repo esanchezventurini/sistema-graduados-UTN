@@ -43,6 +43,7 @@ export const DEFAULT_PERSONAL_INFO = {
     nationality: 'Argentina',
     livesAbroad: false,
     image: '',
+    abilities: [],
 }
 
 export interface TPersonalInfo extends TRegisterFormInfo {
@@ -53,6 +54,7 @@ export interface TPersonalInfo extends TRegisterFormInfo {
     nationality: string
     livesAbroad: boolean
     image: string
+    abilities: string[]
 }
 
 export const DEFAULT_PROFESSIONAL_INFO: TProfessionalInfo = {
@@ -63,6 +65,7 @@ export const DEFAULT_PROFESSIONAL_INFO: TProfessionalInfo = {
     endingDate: '',
     responsabilities: '',
     country: 'Argentina',
+    abilities: [],
 }
 
 export interface TProfessionalInfo extends TRegisterFormInfo {
@@ -73,6 +76,7 @@ export interface TProfessionalInfo extends TRegisterFormInfo {
     endingDate?: string
     responsabilities?: string
     country?: string
+    abilities?: string[]
 }
 
 export const DEFAULT_EDUCATIONAL_INFO: TEducationalInfo = {
@@ -83,6 +87,7 @@ export const DEFAULT_EDUCATIONAL_INFO: TEducationalInfo = {
     startDate: '',
     endingDate: '',
     country: 'Argentina',
+    abilities: [],
 }
 
 export interface TEducationalInfo extends TRegisterFormInfo {
@@ -93,6 +98,7 @@ export interface TEducationalInfo extends TRegisterFormInfo {
     startDate?: string
     endingDate?: string
     country?: string
+    abilities?: string[]
 }
 
 export interface TRegisterFormInfo {}

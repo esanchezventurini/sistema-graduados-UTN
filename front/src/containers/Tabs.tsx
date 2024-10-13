@@ -9,6 +9,7 @@ export interface CustomTab {
     value: string
     label: string | ReactNode
     content: ReactNode
+    onChange?: () => void
 }
 
 interface Props {
@@ -31,6 +32,15 @@ const CustomTabs = ({
 }: Props) => {
     const handleChange = (_: React.SyntheticEvent, newValue: string) => {
         setValue(newValue)
+    }
+
+    const handleChangeTab = (
+        _: React.SyntheticEvent,
+        newValue: string,
+        tabFunction: () => void,
+    ) => {
+        setValue(newValue)
+        tabFunction()
     }
 
     const gapStyle = `gap-${gap}`
@@ -64,7 +74,13 @@ const CustomTabs = ({
                             {tabs.map((tab) => (
                                 <CustomButton
                                     key={tab.value}
-                                    onClick={(e) => handleChange(e, tab.value)}
+                                    onClick={(e) => {
+                                        if (tab.onChange) {
+                                            handleChangeTab(e, tab.value, tab.onChange)
+                                        } else {
+                                            handleChange(e, tab.value)
+                                        }
+                                    }}
                                     secondary={tab.value !== value}
                                     disableElevation
                                 >

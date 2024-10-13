@@ -25,11 +25,9 @@ import static org.springframework.util.MimeTypeUtils.APPLICATION_JSON_VALUE;
 public class UserController {
     private final UserService userService;
 
-    private final ValidateUserTokenService tokenService;
-
     @Autowired
-    public UserController(UserService userService, ValidateUserTokenService tokenService) {
-        this.userService = userService; this.tokenService = tokenService;
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
     @RequestMapping(
@@ -51,7 +49,7 @@ public class UserController {
     @GetMapping("/me")
     ResponseEntity<UserResponseDTO> authenticatedUser() {
         log.info("Request to get current user");
-        var currentUser = userService.getCurrentUserDTO();
+        var currentUser = userService.getCurrentUserWithAbilities();
         log.info("Current user obtained successfully");
         return ResponseEntity.ok(currentUser);
     }
