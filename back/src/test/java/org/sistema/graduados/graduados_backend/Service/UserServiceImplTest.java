@@ -119,6 +119,8 @@ public class UserServiceImplTest {
         ObjectId objectId = new ObjectId();
         user.setId(objectId);
         user.setFirstName("Test");
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userRepository.findById(anyString())).thenReturn(Optional.of(user));
 
         UserResponseDTO result = userService.getUserById("userId");
