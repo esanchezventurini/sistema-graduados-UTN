@@ -18,7 +18,6 @@ import java.util.List;
 @Service
 public interface UserService {
     List<UserResponseDTO> getUsers();
-    UserResponseDTO getCurrentUserWithAbilities();
     User getCurrentUser();
     UserResponseDTO getCurrentUserDTO();
     UserResponseDTO getUserById(String userId);
@@ -40,5 +39,4 @@ public interface UserService {
     void rejectUser(String userId, String rejectionReason);
     CredentialResponseDTO getCredential(String userId, String university);
     void updateUser(User user);
-    void updateUniversityGraduations(String oldUniversity, String newUniversity);
 }

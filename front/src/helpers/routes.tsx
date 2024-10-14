@@ -19,7 +19,6 @@ export const AppRoutes = {
     benefits: '/benefits',
     credential: '/credential',
     graduates: '/graduates',
-    jobs: '/jobs',
     validateCredential: '/validate/credential',
 }
 
@@ -89,19 +88,9 @@ export const ApiRoutes = {
         addAdmin: '/:communityId/admins',
         removeAdmin: '/:communityId/admins/:userId',
     },
-    jobPosts: {
-        getAll: '',
-        me: '/me',
-        create: '',
-        candidates: '/candidates',
-        expiration: '/expiration',
-        recommended: '/recommended',
-    },
     utilities: {
         validateCredential: '/validators/graduate/validateCredential/:token',
         createNewConfig: '/api/appConfig',
         getAppConfig: '/api/appConfig',
-        getAbilities: '/api/abilities',
-        getJobTitles: '/api/jobTitles',
     },
 }

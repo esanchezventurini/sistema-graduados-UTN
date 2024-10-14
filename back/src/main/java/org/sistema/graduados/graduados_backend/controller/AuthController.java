@@ -45,7 +45,7 @@ public class AuthController {
     @GetMapping()
     public ResponseEntity<VerifyAccountExistenceResponse> verifyExistence(VerifyAccountExistenceRequest request) {
         log.info("Request to verify existence of account");
-        VerifyAccountExistenceResponse response = userService.verifyExistence(request.getEmail().toLowerCase(),
+        VerifyAccountExistenceResponse response = userService.verifyExistence(request.getEmail(),
                 new DocumentIdentifier(DocumentType.valueOf(request.getDocumentType()),
                         request.getDocumentValue()));
         log.info("Account existence verified successfully");

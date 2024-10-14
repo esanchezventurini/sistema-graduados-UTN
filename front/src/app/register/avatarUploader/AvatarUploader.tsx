@@ -45,9 +45,9 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
     }
 
     return (
-        <div className="w-[24vw] px-4 pt-1">
+        <div className="w-[35vw] px-4 pt-1">
             <div className="order-none mb-4 flex-none flex-grow-0 text-xl font-medium text-secondary sm:text-2xl">
-                Subir imagen
+                Subir imagen de perfil
             </div>
 
             <div className="h-[140px]">
@@ -82,12 +82,11 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
                             }}
                             secondary={Boolean(image)}
                         />
-                        <div className="font-medium text-secondary">
-                            Podés arrastrar la imagen y acercarla para lograr un buen encuadre.
-                        </div>
                         {image && (
-                            <div className="w-[96%]">
-                                <div className="font-medium text-secondary">Acercamiento</div>
+                            <div className="w-[98%]">
+                                <div className="my-2 pl-1 font-medium text-secondary">
+                                    Acercamiento
+                                </div>
                                 <CustomSlider
                                     className="text-primary mx-1"
                                     marks={false}
@@ -130,9 +129,11 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
                     }
                 }}
             />
-
+            <div className="font-medium text-secondary">
+                Podés arrastrar la imagen y acercarla para lograr un buen encuadre.
+            </div>
             <div className="flex justify-end">
-                <div className="w-full flex gap-4">
+                <div className="w-[50%] grid grid-cols-2 gap-4 mt-6 mr-1">
                     <CustomButton
                         className="bg-light-bg text-secondary w-full"
                         text="Cerrar"

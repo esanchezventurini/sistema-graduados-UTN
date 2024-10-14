@@ -38,7 +38,7 @@ const PendingUserForm = ({ info, handleClose }: Props) => {
                             width="100%"
                             height="100%"
                             alt="userImage"
-                            src={!!info.picture ? info.picture : '/adminPhoto.png'}
+                            src={info.picture}
                             className="rounded-full"
                         />
                     </div>

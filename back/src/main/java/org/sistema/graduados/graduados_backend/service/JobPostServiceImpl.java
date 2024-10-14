@@ -10,7 +10,6 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.JobPostRepo
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
-import org.sistema.graduados.graduados_backend.service.interfaces.MailFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.stereotype.Service;
 
@@ -25,19 +24,16 @@ public class JobPostServiceImpl implements JobPostService {
     private final UserRepository userRepository;
     private final UserService userService;
     private final EmailService emailService;
-    private final MailFactory mailFactory;
     private final ModelMapper mapper;
 
     public JobPostServiceImpl(JobPostRepository jobPostRepository,
                               UserRepository userRepository,
                               UserService userService,
-                              EmailService emailService,
-                              MailFactory mailFactory) {
+                              EmailService emailService) {
         this.jobPostRepository = jobPostRepository;
         this.userRepository = userRepository;
         this.userService = userService;
         this.emailService = emailService;
-        this.mailFactory = mailFactory;
         this.mapper = new ModelMapper();
     }
 
@@ -62,11 +58,9 @@ public class JobPostServiceImpl implements JobPostService {
 
         var userJobPosts = mapToUserJobPosts(jobPosts);
 
-        currentUser.calculateAllAbilities();
-
         userJobPosts.forEach(userJobPost -> userJobPost.calculateUserProperties(currentUser));
 
-        return userJobPosts.stream().filter(x-> x.isActive() & !x.isUserApplied()).toList();
+        return userJobPosts;
     }
 
     @Override
@@ -77,36 +71,14 @@ public class JobPostServiceImpl implements JobPostService {
 
         userJobPosts.forEach(userJobPost -> userJobPost.calculateMatchedAbilities(currentUser.getAbilities()));
 
-        userJobPosts.forEach(userJobPost -> userJobPost.setUserApplied(true));
-
         return userJobPosts;
-    }
-
-    @Override
-    public List<UserJobPost> getRecommendedPosts() {
-        var currentUser = userService.getCurrentUser();
-
-        var jobPosts = jobPostRepository.findAll();
-
-        var userJobPosts = mapToUserJobPosts(jobPosts);
-
-        currentUser.calculateAllAbilities();
-
-        userJobPosts.forEach(userJobPost -> userJobPost.calculateUserProperties(currentUser));
-
-        userJobPosts
-                .sort((a, b) -> Double.compare(b.getMatchedAbilitiesPercentage(), a.getMatchedAbilitiesPercentage()));
-
-        return userJobPosts.stream().filter(x -> x.getMatchedAbilitiesPercentage() > 0 & x.isActive() & !x.isUserApplied()).toList();
     }
 
     @Override
     public UserJobPost getJobPost(String id) {
         var jobPost = findJobPostById(id);
         var mappedJobPost = mapper.map(jobPost, UserJobPost.class);
-        var currentUser = userService.getCurrentUser();
-        currentUser.calculateAllAbilities();
-        mappedJobPost.calculateUserProperties(currentUser);
+        mappedJobPost.calculateUserProperties(userService.getCurrentUser());
         return mappedJobPost;
     }
 
@@ -128,9 +100,7 @@ public class JobPostServiceImpl implements JobPostService {
         if(!user.containsJobApplied(jobPost)) {
             user.addJobsApplied(jobPost);
 
-            var jobPostApplicationEmail = mailFactory.createJobPostApplicationEmail(jobPost, jobApplication, user);
-
-            emailService.sendJobPostAppliedEmail(jobPostApplicationEmail);
+            emailService.sendJobPostAppliedEmail(jobPost.getContact(), jobApplication.getResume(), user.getFullName(), jobPost.getTitle());
 
             userService.updateUser(user);
         }

@@ -26,7 +26,7 @@ function CustomDatePicker({
     errorText,
     size = 'medium',
     disabled = false,
-    maxValue,
+    maxValue = dayjs(Date.now()),
     minValue,
     disableManualInput = false,
 }: DatePickerProps) {

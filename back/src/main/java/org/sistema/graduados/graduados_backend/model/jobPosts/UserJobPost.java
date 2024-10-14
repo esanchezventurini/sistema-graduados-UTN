@@ -6,63 +6,76 @@ import lombok.Setter;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.annotation.Id;
 
-import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Getter
 public class UserJobPost {
     @Id
     @Setter
     private String id;
 
+    @Getter
     @Setter
     private String title;
 
+    @Getter
     @Setter
     private String description;
 
+    @Getter
     @Setter
     private String companyLogo;
 
+    @Getter
     @Setter
     private String company;
 
+    @Getter
     @Setter
     private String location;
 
+    @Getter
     @Setter
-    private Modality modality;
+    private boolean remote;
 
+    @Getter
     @Setter
     private Salary salary;
 
+    @Getter
     @Setter
-    private LocalDate finishDate;
+    private Date finishDate;
 
+    @Getter
     @Setter
     private Set<String> abilities;
 
+    @Getter
     @Setter
     private boolean active = true;
 
+    @Getter
     @Setter
     @Email
     private String contact;
 
+    @Getter
     @Setter
-    private boolean userApplied = false;
+    private boolean userApplied;
 
+    @Getter
     @Setter
     private Set<String> matchedAbilities;
 
+    @Getter
     @Setter
     private double matchedAbilitiesPercentage;
 
     public void calculateUserProperties(User user) {
         this.setUserAppliedIfApplied(user.getJobsApplied());
-        this.calculateMatchedAbilities(user.getAllAbilities());
+        this.calculateMatchedAbilities(user.getAbilities());
     }
 
     public void calculateMatchedAbilities(Set<String> userAbilities) {

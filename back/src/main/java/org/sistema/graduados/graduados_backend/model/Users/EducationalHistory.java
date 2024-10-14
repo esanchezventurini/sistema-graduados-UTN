@@ -9,8 +9,6 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
-import java.util.Collections;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -32,5 +30,12 @@ public class EducationalHistory {
 
     private String areaOfStudy;
 
-    private Set<String> abilities = Collections.emptySet();
+    public EducationalHistory(String degree, String school, LocalDate startDate, LocalDate endDate, Country country, String areaOfStudy) {
+        this.degree = degree;
+        this.school = school;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.country = country;
+        this.areaOfStudy = areaOfStudy;
+    }
 }

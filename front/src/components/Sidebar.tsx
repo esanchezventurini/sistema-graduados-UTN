@@ -58,11 +58,6 @@ const adminTabs: Tab[] = [
         icon: <NewspaperIcon />,
     },
     {
-        label: 'Bolsa de trabajo',
-        route: '/jobs',
-        icon: <WorkIcon />,
-    },
-    {
         label: 'Beneficios',
         route: '/benefits',
         icon: <RedeemIcon />,

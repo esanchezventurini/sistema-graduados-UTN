@@ -5,7 +5,7 @@ import lombok.Getter;
 import org.sistema.graduados.graduados_backend.model.jobPosts.Modality;
 import org.sistema.graduados.graduados_backend.model.jobPosts.Salary;
 
-import java.time.LocalDate;
+import java.util.Date;
 import java.util.Set;
 
 @Getter
@@ -17,7 +17,7 @@ public class JobPostDTO {
     private String location;
     private Modality modality;
     private Salary salary;
-    private LocalDate finishDate;
+    private Date finishDate;
     private Set<String> abilities;
 
     @Email
@@ -33,7 +33,7 @@ public class JobPostDTO {
                       String location,
                       Modality modality,
                       Salary salary,
-                      LocalDate finishDate,
+                      Date finishDate,
                       Set<String> abilities,
                       String contact) {
         this.title = title;

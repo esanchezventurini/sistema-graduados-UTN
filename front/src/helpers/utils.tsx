@@ -4,7 +4,6 @@ import { SnackbarKey, useSnackbar } from 'notistack'
 import { AuthToken } from '../models/auth'
 import { UserDTO, UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../models/users'
 import { TEducationalInfo, TProfessionalInfo } from '../hooks/useFormRegister'
-import { JobPeriod } from '../models/post'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
@@ -41,10 +40,6 @@ export const formatDateStringToLocalDate = (input: string) => {
     const day = input.substring(0, 2)
 
     return `${year}-${month}-${day}`
-}
-
-export const withoutCommasOrDots = (value: string) => {
-    return parseFloat(value.replace(/\./g, '').replace(',', ''))
 }
 
 export const dateParser: (dateDD_MM_YYYY: string) => Date = (dateDD_MM_YYYY) => {
@@ -89,10 +84,6 @@ export const validatePassword = (password: string) => {
     const noSpaces = /^\S*$/
 
     return regex.test(password) && noSpaces.test(password)
-}
-
-export const validateNumber = (value: string) => {
-    return !isNaN(parseInt(value)) || !isNaN(parseFloat(value))
 }
 
 export const normalizeString = (input: string) =>
@@ -190,50 +181,4 @@ export const scrollToChildInsideParent = (parentId: string, childId: string) => 
         childPosition.top <= parentPosition.top + parentViewableArea.height
 
     if (!isViewable) parent.scrollTop = childPosition.top + parent.scrollTop - parentPosition.top
-}
-
-export const translateEnumJobPeriodToString = (jobPeriod: JobPeriod): string => {
-    switch (jobPeriod) {
-        case JobPeriod.FULL_TIME:
-            return 'Full Time'
-        case JobPeriod.PART_TIME:
-            return 'Part Time'
-        case JobPeriod.INTERNSHIP:
-            return 'Pasantía'
-        default:
-            return ''
-    }
-}
-
-export const translateStringToEnumJobPeriod = (jobPeriod: string): JobPeriod => {
-    switch (jobPeriod) {
-        case 'Full Time':
-            return JobPeriod.FULL_TIME
-        case 'Part Time':
-            return JobPeriod.PART_TIME
-        default:
-            return JobPeriod.INTERNSHIP
-    }
-}
-
-export const upperCaseWords = (str: string) => {
-    const words = str.split(' ')
-
-    const capitalizedWords = words.map((word) => {
-        return word.charAt(0).toUpperCase() + word.slice(1)
-    })
-
-    return capitalizedWords.join(' ')
-}
-
-export const lowerCaseWords = (str: string) => {
-    if (!str) return ''
-
-    const words = str.split(' ')
-
-    const capitalizedWords = words.map((word) => {
-        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-    })
-
-    return capitalizedWords.join(' ')
 }

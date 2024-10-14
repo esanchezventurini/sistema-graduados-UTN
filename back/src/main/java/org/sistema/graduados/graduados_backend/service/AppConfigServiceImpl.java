@@ -6,7 +6,6 @@ import org.sistema.graduados.graduados_backend.exception.NewConfigNoAdminExcepti
 import org.sistema.graduados.graduados_backend.model.Config.AppConfig;
 import org.sistema.graduados.graduados_backend.repository.interfaces.AppConfigRepository;
 
-import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.AppConfigService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 
@@ -34,10 +33,6 @@ public class AppConfigServiceImpl implements AppConfigService {
 
         var newConfig = new AppConfig(newConfigDTO.getUniversity(), newConfigDTO.getCareers(), newConfigDTO.getLogo());
         appConfigRepository.save(newConfig);
-
-        var oldUniversity = currentConfig != null ? currentConfig.getUniversity() : "";
-        userService.updateUniversityGraduations(oldUniversity, newConfig.getUniversity());
-
         return newConfig;
     }
 }

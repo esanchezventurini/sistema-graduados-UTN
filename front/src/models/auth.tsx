@@ -31,7 +31,6 @@ class ProfessionalInfoDTO {
     currentJob: boolean
     employerCountry: string
     description: string
-    abilities: string[]
 
     constructor(info: TProfessionalInfo) {
         this.employerName = info.companyName!
@@ -41,7 +40,6 @@ class ProfessionalInfoDTO {
         this.currentJob = info.endingDate === ''
         this.employerCountry = info.country!
         this.description = info.responsabilities!
-        this.abilities = info.abilities ?? []
     }
 }
 
@@ -52,7 +50,6 @@ class EducationalInfoDTO {
     endDate?: string
     country: string
     areaOfStudy: string
-    abilities: string[]
 
     constructor(info: TEducationalInfo) {
         this.degree = info.degree!
@@ -61,7 +58,6 @@ class EducationalInfoDTO {
         this.endDate = info.endingDate ? formatDateStringToLocalDate(info.endingDate) : undefined
         this.country = info.country!
         this.areaOfStudy = info.carrer!
-        this.abilities = info.abilities ?? []
     }
 }
 
@@ -99,7 +95,6 @@ export class RegisterInfoDTO {
     workHistories: Array<ProfessionalInfoDTO>
     picture: string
     urlUserLinkedIn: string
-    abilities: string[]
 
     constructor(info: TRegisterFullInfo) {
         this.firstName = info.personalInfo.firstName
@@ -116,7 +111,6 @@ export class RegisterInfoDTO {
         this.educationalHistories = info.educationalInfo.map((item) => new EducationalInfoDTO(item))
         this.workHistories = info.professionalInfo.map((item) => new ProfessionalInfoDTO(item))
         this.urlUserLinkedIn = info.registerInfo.urlUserLinkedIn as string
-        this.abilities = info.personalInfo.abilities
     }
 }
 

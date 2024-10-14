@@ -12,7 +12,6 @@ public interface JobPostService {
     void finishJobPost(String id);
     List<UserJobPost> getJobPosts();
     List<UserJobPost> getMyJobPosts();
-    List<UserJobPost> getRecommendedPosts();
     UserJobPost getJobPost(String id);
     void updateJobPostsState();
     void applyToJob(String jobPostId, JobApplication jobApplicationDTO);
