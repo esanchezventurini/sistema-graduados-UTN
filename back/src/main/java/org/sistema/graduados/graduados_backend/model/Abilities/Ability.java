@@ -14,7 +14,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class Ability {
     @Id
     private ObjectId id;
-    private String sector;
-    private String position;
-    private Responsibility responsibilityLevel;
+    private Area area;
+    private String ability;
 }
