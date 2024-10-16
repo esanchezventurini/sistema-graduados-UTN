@@ -27,6 +27,21 @@ import BenefitsPage from './benefits/BenefitsPage'
 import CredentialPage from './credential/CredentialPage'
 import ValidateCredential from './user/ValidateCredential'
 import UserActivatedPage from './pendingUsers/UserActivatedPage'
+import StatisticsPage from './statistics/StatisticsPage'
+import {
+    CategoryScale,
+    Chart,
+    Legend,
+    LinearScale,
+    LineElement,
+    PointElement,
+    Title,
+    Tooltip,
+    BarElement,
+    ArcElement,
+    Filler,
+    RadialLinearScale,
+} from 'chart.js'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -133,9 +148,27 @@ function App() {
             path: AppRoutes.messages,
             element: <MessagesPage />,
         },
+        {
+            path: AppRoutes.statistics,
+            element: <StatisticsPage />,
+        },
     ]
 
     const snackbarAction = (bar: SnackbarKey) => <CloseSnackbarButton bar={bar} />
+
+    Chart.register(
+        CategoryScale,
+        LinearScale,
+        PointElement,
+        LineElement,
+        Title,
+        Tooltip,
+        Legend,
+        BarElement,
+        ArcElement,
+        Filler,
+        RadialLinearScale,
+    )
 
     return (
         <StyledEngineProvider injectFirst>

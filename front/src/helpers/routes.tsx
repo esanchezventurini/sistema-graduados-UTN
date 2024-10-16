@@ -21,6 +21,7 @@ export const AppRoutes = {
     graduates: '/graduates',
     jobs: '/jobs',
     validateCredential: '/validate/credential',
+    statistics: '/statistics',
 }
 
 export const ApiRoutes = {
