@@ -23,6 +23,8 @@ import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedCredentialRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
+import org.sistema.graduados.graduados_backend.service.AbilitiesMapperImpl;
+import org.sistema.graduados.graduados_backend.service.UserMapperImpl;
 import org.sistema.graduados.graduados_backend.service.UserServiceImpl;
 import org.sistema.graduados.graduados_backend.service.ValidateCredentialTokenServiceImpl;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
@@ -63,6 +65,12 @@ public class UserServiceImplTest {
     private ValidateCredentialTokenServiceImpl validateCredentialTokenService;
 
     @Mock
+    private AbilitiesMapperImpl abilitiesMapper;
+
+    @Mock
+    private UserMapperImpl userMapper;
+
+    @Mock
     private EmailService emailService;
 
     @InjectMocks
@@ -71,7 +79,7 @@ public class UserServiceImplTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        userService = new UserServiceImpl(userRepository, passwordEncoder, loginResponseFactory, validatedIDRepository, emailService, validatedCredentialRepository, validateCredentialTokenService);
+        userService = new UserServiceImpl(userRepository, passwordEncoder, loginResponseFactory, validatedIDRepository, emailService, validatedCredentialRepository, validateCredentialTokenService, abilitiesMapper, userMapper);
     }
 
     @Test

@@ -75,7 +75,7 @@ public class JobPostServiceImpl implements JobPostService {
 
         var userJobPosts = mapToUserJobPosts(currentUser.getJobsApplied());
 
-        userJobPosts.forEach(userJobPost -> userJobPost.calculateMatchedAbilities(currentUser.getAbilities()));
+        userJobPosts.forEach(userJobPost -> userJobPost.calculateMatchedAbilities(currentUser.getAllAbilities()));
 
         userJobPosts.forEach(userJobPost -> userJobPost.setUserApplied(true));
 

@@ -24,9 +24,7 @@ import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedCredentialRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
-import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
-import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
-import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
+import org.sistema.graduados.graduados_backend.service.interfaces.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
@@ -50,6 +48,8 @@ public class UserServiceImpl implements UserService {
     private final ValidatedCredentialRepository validatedCredentialRepository;
     private final ValidateCredentialTokenServiceImpl validateCredentialTokenService;
     private final EmailService emailService;
+    private final AbilitiesMapper abilitiesMapper;
+    private final UserMapper userMapper;
 
     @Value("${front.app.uri}")
     private String frontAppUri;
@@ -60,7 +60,9 @@ public class UserServiceImpl implements UserService {
                            LoginResponseFactory loginResponseFactory,
                            ValidatedIDRepository validatedIDRepository,
                            EmailService emailService, ValidatedCredentialRepository validatedCredentialRepository,
-                           ValidateCredentialTokenServiceImpl validateCredentialTokenService) {
+                           ValidateCredentialTokenServiceImpl validateCredentialTokenService,
+                           AbilitiesMapper abilitiesMapper,
+                           UserMapper userMapper) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
@@ -69,6 +71,8 @@ public class UserServiceImpl implements UserService {
         this.emailService = emailService;
         this.validatedCredentialRepository = validatedCredentialRepository;
         this.validateCredentialTokenService = validateCredentialTokenService;
+        this.abilitiesMapper = abilitiesMapper;
+        this.userMapper = userMapper;
     }
 
     @Override
@@ -76,7 +80,7 @@ public class UserServiceImpl implements UserService {
         var users = userRepository.findAll();
         if (users.isEmpty()) return new ArrayList<>();
         return users.stream()
-                .map(user -> mapper.map(user, UserResponseDTO.class))
+                .map(userMapper::mapToUserResponseDTO)
                 .collect(Collectors.toList());
     }
 
@@ -84,12 +88,12 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO getCurrentUserWithAbilities() {
         var currentUser = getCurrentUser();
         currentUser.calculateAllAbilities();
-        return mapper.map(currentUser, UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(currentUser);
     }
 
     @Override
     public UserResponseDTO getCurrentUserDTO() {
-        return mapper.map(getCurrentUser(), UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(getCurrentUser());
     }
 
     @Override
@@ -108,7 +112,7 @@ public class UserServiceImpl implements UserService {
 
         user.calculateAllAbilities();
 
-        return mapper.map(user, UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(user);
     }
 
     @Override
@@ -125,6 +129,10 @@ public class UserServiceImpl implements UserService {
             throw new UserAlreadyExistsException("An account with this Document already exists");
         }
 
+        user.setWorkHistories(abilitiesMapper.mapToWorkHistoryList(userCreateDTO.getWorkHistories()));
+        user.setEducationalHistories(abilitiesMapper.mapToEducationalHistoryList(userCreateDTO.getEducationalHistories()));
+        user.setAbilities(abilitiesMapper.mapAbilities(userCreateDTO.getAbilities()));
+
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         user.setAdmin(false);
         user.setPendingApprove(false);
@@ -132,7 +140,7 @@ public class UserServiceImpl implements UserService {
             user.setValidatedDocumentIdentifier(true);
         }
         var userCreated = userRepository.save(user);
-        return mapper.map(userCreated, UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(userCreated);
     }
 
     @Override
@@ -168,13 +176,13 @@ public class UserServiceImpl implements UserService {
         user.setPhone(newInfo.getPhone());
         user.setNationality(newInfo.getNationality());
         user.setLivesAbroad(newInfo.getLivesAbroad());
-        user.setWorkHistories(newInfo.getWorkHistories());
-        user.setEducationalHistories(newInfo.getEducationalHistories());
-        user.setAbilities(newInfo.getAbilities());
+        user.setWorkHistories(abilitiesMapper.mapToWorkHistoryList(newInfo.getWorkHistories()));
+        user.setEducationalHistories(abilitiesMapper.mapToEducationalHistoryList(newInfo.getEducationalHistories()));
+        user.setAbilities(abilitiesMapper.mapAbilities(newInfo.getAbilities()));
         user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
 
         var updatedUser = userRepository.save(user);
-        return mapper.map(updatedUser, UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(updatedUser);
     }
 
     @Override
@@ -250,7 +258,7 @@ public class UserServiceImpl implements UserService {
     public List<UserResponseDTO> getAllGraduates() {
         var users = userRepository.findAllByAdmin(false);
         return users.stream()
-                .map(user -> mapper.map(user, UserResponseDTO.class))
+                .map(userMapper::mapToUserResponseDTO)
                 .collect(Collectors.toList());
     }
 
@@ -273,7 +281,7 @@ public class UserServiceImpl implements UserService {
     public List<UserResponseDTO> getPendingUsers() {
         var users = userRepository.findAllByPendingApprove(true);
         return users.stream()
-                .map(user -> mapper.map(user, UserResponseDTO.class))
+                .map(userMapper::mapToUserResponseDTO)
                 .collect(Collectors.toList());
     }
 
@@ -291,7 +299,7 @@ public class UserServiceImpl implements UserService {
         var loginResponse = loginResponseFactory.createLoginResponse(user);
         emailService.sendUserValidationDocumentEmail(user.getEmail(), user.getFullName(), loginResponse.getToken());
 
-        return mapper.map(userCreated, UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(userCreated);
     }
 
     @Override

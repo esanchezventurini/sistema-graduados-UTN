@@ -11,4 +11,5 @@ import java.util.List;
 @Repository
 public interface JobTitleRepository extends MongoRepository<JobTitle, ObjectId> {
     List<JobTitle> findAllByResponsibilityLevel(Responsibility responsibility);
+    JobTitle findFirstByPosition(String position);
 }
