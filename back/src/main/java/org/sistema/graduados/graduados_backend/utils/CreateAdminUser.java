@@ -2,8 +2,9 @@ package org.sistema.graduados.graduados_backend.utils;
 
 import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
-import org.sistema.graduados.graduados_backend.service.AbilitiesServiceImpl;
 import org.sistema.graduados.graduados_backend.service.UserServiceImpl;
+import org.sistema.graduados.graduados_backend.service.interfaces.AbilitiesService;
+import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
@@ -14,13 +15,23 @@ import java.io.IOException;
 @Component
 @Profile("!test")
 public class CreateAdminUser implements CommandLineRunner {
-    @Autowired
     UserServiceImpl userService;
-    @Autowired
+
     UserRepository userRepository;
 
+    JobPostService jobPostService;
+
+    AbilitiesService abilitiesService;
+
     @Autowired
-    AbilitiesServiceImpl abilitiesService;
+    public CreateAdminUser(UserServiceImpl userService, UserRepository userRepository, JobPostService jobPostService,
+                           AbilitiesService abilitiesService) {
+        this.userService = userService;
+        this.userRepository = userRepository;
+        this.jobPostService = jobPostService;
+        this.abilitiesService = abilitiesService;
+    }
+
 
     @Override
     public void run(String... args) throws IOException {
@@ -31,6 +42,8 @@ public class CreateAdminUser implements CommandLineRunner {
             var adminUser = new CreateAdminUserDTO("Root", "Admin", email, password);
             userService.createAdminUser(adminUser);
         }
+        jobPostService.deleteAllJobTitles();
+        jobPostService.readAndSaveJobTitleFromExcel();
         abilitiesService.deleteAllAbilities();
         abilitiesService.readAndSaveAbilitiesFromExcel();
     }

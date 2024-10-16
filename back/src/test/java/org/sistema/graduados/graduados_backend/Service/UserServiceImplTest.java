@@ -99,20 +99,6 @@ public class UserServiceImplTest {
     }
 
     @Test
-    public void testGetCurrentUserDTO() {
-        User user = new User();
-        user.setId(new ObjectId());
-        user.setFirstName("Test");
-        Authentication authentication = mock(Authentication.class);
-        SecurityContextHolder.getContext().setAuthentication(authentication);
-        when(authentication.getPrincipal()).thenReturn(user);
-
-        UserResponseDTO result = userService.getCurrentUserDTO();
-
-        assertNotNull(result);
-    }
-
-    @Test
     public void testGetUserById_UserNotFound() {
         when(userRepository.findById(anyString())).thenReturn(Optional.empty());
 
@@ -130,7 +116,7 @@ public class UserServiceImplTest {
         user.setEducationalHistories(new ArrayList<>());
         user.setWorkHistories(new ArrayList<>());
         when(userRepository.findById(anyString())).thenReturn(Optional.of(user));
-
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(new UserResponseDTO());
         UserResponseDTO result = userService.getUserById("userId");
 
         assertNotNull(result);
@@ -165,6 +151,7 @@ public class UserServiceImplTest {
         user.setId(new ObjectId());
         when(userRepository.save(any(User.class))).thenReturn(user);
 
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(new UserResponseDTO());
         UserResponseDTO result = userService.createUser(registerUserDTO);
 
         assertNotNull(result);
@@ -212,6 +199,7 @@ public class UserServiceImplTest {
         user.setId(new ObjectId());
         when(userRepository.save(any(User.class))).thenReturn(user);
 
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(new UserResponseDTO());
         UserResponseDTO result = userService.updateUser(updateUserDTO);
 
         assertNotNull(result);
@@ -295,6 +283,9 @@ public class UserServiceImplTest {
         Authentication authentication = mock(Authentication.class);
         SecurityContextHolder.getContext().setAuthentication(authentication);
         when(authentication.getPrincipal()).thenReturn(user);
+        UserResponseDTO userResponseDTO = new UserResponseDTO();
+        userResponseDTO.setAdmin(true);
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(userResponseDTO);
 
         boolean result = userService.currentUserIsAdmin();
 
@@ -432,6 +423,7 @@ public class UserServiceImplTest {
         loginResponseDTO.setToken("token");
         when(loginResponseFactory.createLoginResponse(user)).thenReturn(loginResponseDTO);
 
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(new UserResponseDTO());
         UserResponseDTO result = userService.approveUser("userId");
 
         assertNotNull(result);

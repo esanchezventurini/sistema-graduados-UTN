@@ -16,4 +16,9 @@ public class Ability {
     private ObjectId id;
     private Area area;
     private String ability;
+
+    public Ability(String ability) {
+        this.ability = ability;
+    }
 }
+

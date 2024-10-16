@@ -7,6 +7,7 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.sistema.graduados.graduados_backend.dto.jobPosts.JobPostDTO;
+import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
@@ -52,7 +53,7 @@ public class JobPostServiceImplTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        jobPostService = new JobPostServiceImpl(jobPostRepository, userRepository, userService, emailService, mailFactory);
+        jobPostService = new JobPostServiceImpl(jobPostRepository, userRepository, userService, emailService, mailFactory,null);
     }
 
     @Test
@@ -82,7 +83,7 @@ public class JobPostServiceImplTest {
     @Test
     public void testGetJobPosts() {
         User user= new User();
-        user.setAbilities(Set.of(("ability")));
+        user.setAbilities(Set.of((new Ability("ability"))));
         user.setEducationalHistories(new ArrayList<>());
         user.setWorkHistories(new ArrayList<>());
         when(userService.getCurrentUser()).thenReturn(user);
@@ -112,7 +113,7 @@ public class JobPostServiceImplTest {
         jobPost.setAbilities(Set.of("ability"));
         when(jobPostRepository.findById(anyString())).thenReturn(Optional.of(jobPost));
         User user= new User();
-        user.setAbilities(Set.of(("ability")));
+        user.setAbilities(Set.of((new Ability("ability"))));
         user.setEducationalHistories(new ArrayList<>());
         user.setWorkHistories(new ArrayList<>());
         when(userService.getCurrentUser()).thenReturn(user);
@@ -171,7 +172,7 @@ public class JobPostServiceImplTest {
     @Test
     public void testCancelApplication() {
         User user= new User();
-        user.setAbilities(Set.of(("ability")));
+        user.setAbilities(Set.of((new Ability("ability"))));
         user.setEmail("test@example.com");
         user.setFirstName("Test");
         user.setLastName("User");
