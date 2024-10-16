@@ -6,9 +6,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import org.sistema.graduados.graduados_backend.dto.user.EducationalHistoryDTO;
+import org.sistema.graduados.graduados_backend.dto.user.WorkHistoryDTO;
 import org.sistema.graduados.graduados_backend.model.Country;
-import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
-import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -38,8 +38,8 @@ public class UpdateUserDTO {
     private Country nationality;
     @NotNull
     private Boolean livesAbroad;
-    private List<EducationalHistory> educationalHistories;
-    private List<WorkHistory> workHistories;
+    private List<EducationalHistoryDTO> educationalHistories;
+    private List<WorkHistoryDTO> workHistories;
     private String urlUserLinkedIn;
     private Boolean pendingApprove;
     private Set<String> abilities;

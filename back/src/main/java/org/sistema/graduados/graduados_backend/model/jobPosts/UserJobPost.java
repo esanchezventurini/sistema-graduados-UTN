@@ -11,53 +11,39 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@Setter
 @Getter
 public class UserJobPost {
     @Id
-    @Setter
     private String id;
 
-    @Setter
     private String title;
 
-    @Setter
     private String description;
 
-    @Setter
     private String companyLogo;
 
-    @Setter
     private String company;
 
-    @Setter
     private String location;
 
-    @Setter
     private Modality modality;
 
-    @Setter
     private Salary salary;
 
-    @Setter
     private LocalDate finishDate;
 
-    @Setter
     private Set<String> abilities;
 
-    @Setter
     private boolean active = true;
 
-    @Setter
     @Email
     private String contact;
 
-    @Setter
     private boolean userApplied = false;
 
-    @Setter
     private Set<String> matchedAbilities;
 
-    @Setter
     private double matchedAbilitiesPercentage;
 
     public void calculateUserProperties(User user) {
@@ -66,7 +52,7 @@ public class UserJobPost {
     }
 
     public void calculateMatchedAbilities(Set<String> userAbilities) {
-        this.matchedAbilities = this.abilities.stream().filter(x -> userAbilities.contains(x)).collect(Collectors.toSet());
+        this.matchedAbilities = this.abilities.stream().filter(userAbilities::contains).collect(Collectors.toSet());
         this.matchedAbilitiesPercentage = (double) this.matchedAbilities.size() / this.abilities.size();
     }
 
