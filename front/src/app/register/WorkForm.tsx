@@ -47,9 +47,9 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
     }
 
     return (
-        <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] py-6 text-primary">
-            <span className="text-xl">Información Profesional</span>
-            <div className="grid gap-4 mt-4">
+        <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] md:w-[45vw] py-3 md:py-6 text-primary">
+            <span className="text-base md:text-xl">Información Profesional</span>
+            <div className="grid gap-2 md:gap-4 mt-2 md:mt-4">
                 <CustomInput
                     type="text"
                     label="Empresa"
@@ -64,27 +64,26 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     value={info.job}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                 />
-                <div className="grid grid-cols-[auto_120px] gap-4">
-                    <div className="grid grid-cols-2 gap-4">
-                        <CustomDatePicker
-                            label="Fecha de Inicio"
-                            name="startDate"
-                            value={info.startDate}
-                            onChange={handleOnChange}
-                            maxValue={dayjs(Date.now())}
-                        />
-                        <CustomDatePicker
-                            label="Fecha de Fin"
-                            name="endingDate"
-                            value={info.endingDate}
-                            onChange={handleOnChange}
-                            disabled={present || info.startDate === ''}
-                            minValue={dayjs(dateParser(info.startDate as string))}
-                            maxValue={dayjs(Date.now())}
-                            disableManualInput
-                        />
-                    </div>
-                    <div className="flex justify-between items-center text-[#777777]">
+
+                <div className="grid grid-cols-1 md:grid-cols-3 w-full gap-2 md:gap-4">
+                    <CustomDatePicker
+                        label="Fecha de Inicio"
+                        name="startDate"
+                        value={info.startDate}
+                        onChange={handleOnChange}
+                        maxValue={dayjs(Date.now())}
+                    />
+                    <CustomDatePicker
+                        label="Fecha de Fin"
+                        name="endingDate"
+                        value={info.endingDate}
+                        onChange={handleOnChange}
+                        disabled={present || info.startDate === ''}
+                        minValue={dayjs(dateParser(info.startDate as string))}
+                        maxValue={dayjs(Date.now())}
+                        disableManualInput
+                    />
+                    <div className="flex items-center justify-center text-[#777777]">
                         Actualidad
                         <CustomCheckbox
                             checked={present}
@@ -108,16 +107,16 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                 />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-2 md:gap-4">
                 <CustomButton
                     text="Volver"
-                    className="w-full mt-6 h-[36px]"
+                    className="w-full mt-2 md:mt-6 h-[36px]"
                     onClick={handleClose}
                     secondary
                 />
                 <CustomButton
                     text={id ? 'Actualizar' : 'Agregar'}
-                    className="w-full mt-6 h-[36px]"
+                    className="w-full mt-2 md:mt-6 h-[36px]"
                     onClick={() => handleSubmit(info, id)}
                     disabled={!validateForm()}
                 />

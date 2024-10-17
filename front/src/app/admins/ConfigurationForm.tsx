@@ -100,30 +100,27 @@ const ConfigurationForm = ({ handleClose }: Props) => {
     return (
         <>
             {config ? (
-                <div className="w-[50vw] max-h-[60vh] flex flex-col gap-4 text-primary px-3">
-                    <span className="text-primary text-xl font-semibold">
+                <div className="w-[65vw] md:w-[50vw] max-h-[50vh] md:max-h-[60vh] flex flex-col gap-2 md:gap-4 text-primary md:px-3">
+                    <span className="text-primary text-base md:text-xl font-semibold">
                         Configurar universidad
                     </span>
-                    <div className="flex flex-col gap-4">
-                        Nombre:
-                        <CustomInput
-                            type="text"
-                            label="Nombre de la universidad"
-                            placeholder="Ingresá el nombre de la universidad"
-                            name="university"
-                            value={config.university}
-                            onChange={(e) =>
-                                setConfig((prev) => ({ ...prev!, university: e.target.value }))
-                            }
-                        />
-                    </div>
-                    <div className="flex flex-col gap-4">
-                        Carreras:
-                        <div className="flex flex-col gap-3">
+                    <CustomInput
+                        type="text"
+                        label="Nombre de la universidad"
+                        placeholder="Ingresá el nombre de la universidad"
+                        name="university"
+                        value={config.university}
+                        onChange={(e) =>
+                            setConfig((prev) => ({ ...prev!, university: e.target.value }))
+                        }
+                    />
+                    <div className="flex flex-col gap-2 md:gap-4">
+                        <span className="text-sm md:text-base">Carreras:</span>
+                        <div className="flex flex-col gap-2 md:gap-3">
                             {config.careers.map((carreer, index) => (
                                 <div
                                     key={`career` + index}
-                                    className="flex gap-2"
+                                    className="flex gap-1 md:gap-2"
                                 >
                                     <CustomInput
                                         type="text"
@@ -136,7 +133,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                                     />
                                     <CustomIconButton
                                         icon={<DeleteIcon />}
-                                        className="px-4"
+                                        className="px-2 md:px-4"
                                         onClick={() => handleDeleteCareer(index)}
                                     />
                                 </div>
@@ -150,11 +147,12 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                                 setConfig((prev) => ({ ...prev!, careers: [...prev!.careers, ''] }))
                             }
                         >
-                            Agregar carrera
+                            <span className="text-sm md:text-base">Agregar carrera</span>
                         </CustomButton>
                     </div>
-                    <div className="flex flex-col gap-4">
-                        Logo:
+                    <div className="flex flex-col gap-2 md:gap-4">
+                        <span className="text-sm md:text-base">Logo:</span>
+
                         <CustomInput
                             key={inputKey}
                             id="image"
@@ -174,7 +172,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                                     component="span"
                                     startIcon={<AddPhotoAlternateIcon />}
                                 >
-                                    Subir logo
+                                    <span className="text-sm md:text-base">Subir logo</span>
                                 </CustomButton>
                             </label>
                         ) : (
@@ -183,7 +181,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                                     <img
                                         alt="logo"
                                         src={config.logo}
-                                        className="max-w-full max-h-[200px]"
+                                        className="max-w-full max-h-[100px] md:max-h-[200px]"
                                     />
                                     <IconButton
                                         onClick={() => {

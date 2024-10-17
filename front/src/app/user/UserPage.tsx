@@ -64,11 +64,11 @@ const UserPage = () => {
                             self={self}
                             config={config}
                         />
-                        <CustomPaper>
-                            <span className="text-2xl font-semibold text-primary">
+                        <CustomPaper className="p-3 md:p-5">
+                            <span className="text-lg md:text-2xl font-semibold text-primary">
                                 Experiencia laboral
                             </span>
-                            <div className="flex flex-col gap-5 mt-2">
+                            <div className="flex flex-col gap-2 md:gap-5 mt-2">
                                 {user.workHistories
                                     .sort((x, y) => sortDates(x.endDate, y.endDate))
                                     .map((info) => (
@@ -79,9 +79,11 @@ const UserPage = () => {
                                     ))}
                             </div>
                         </CustomPaper>
-                        <CustomPaper>
-                            <span className="text-2xl font-semibold text-primary">Educación</span>
-                            <div className="flex flex-col gap-5 mt-2">
+                        <CustomPaper className="p-3 md:p-5">
+                            <span className="text-lg md:text-2xl font-semibold text-primary">
+                                Educación
+                            </span>
+                            <div className="flex flex-col gap-2 md:gap-5 mt-2">
                                 {user.educationalHistories
                                     .sort((x, y) => sortDates(x.endDate, y.endDate))
                                     .map((info) => (
@@ -92,8 +94,8 @@ const UserPage = () => {
                                     ))}
                             </div>
                         </CustomPaper>
-                        <div className="flex gap-6 mt-2 items-center">
-                            <span className="text-3xl font-semibold">Publicaciones</span>
+                        <div className="flex gap-3 md:gap-6 md:mt-2 items-center">
+                            <span className="text-xl md:text-3xl font-semibold">Publicaciones</span>
                             {isCurrentUser(user) && (
                                 <CustomButton
                                     text={`Crear Publicación`}
@@ -105,7 +107,7 @@ const UserPage = () => {
                             )}
                         </div>
                         {posts ? (
-                            <div className="text-black flex flex-col gap-4">
+                            <div className="text-black flex flex-col gap-2 md:gap-4">
                                 {posts.length > 0 ? (
                                     posts.map((post) => (
                                         <CustomPaper key={post.id}>

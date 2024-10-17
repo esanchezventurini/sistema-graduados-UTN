@@ -72,7 +72,7 @@ const HomePage = () => {
                         )
                     ) : (
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="my-5 text-primary w-full flex justify-center"
                             size={64}
                         />
                     )}

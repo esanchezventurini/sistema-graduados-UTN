@@ -43,7 +43,7 @@ const CommunityPage = () => {
         <>
             {community ? (
                 !isAdmin() ? (
-                    <div className="flex flex-col gap-4 w-full">
+                    <div className="flex flex-col gap-2 md:gap-4 w-full">
                         <CommunityCard
                             community={community}
                             userIsCommunityAdmin={userIsCommunityAdmin()}
@@ -54,8 +54,8 @@ const CommunityPage = () => {
                         />
                         {mutate !== undefined && userIsMember() && (
                             <>
-                                <div className="flex gap-6 mt-2 items-center">
-                                    <span className="text-2xl">Publicaciones</span>
+                                <div className="flex gap-3 md:gap-6 mt-1 md:mt-2 justify-between items-center">
+                                    <span className="text-xl md:text-2xl">Publicaciones</span>
                                     <CustomButton
                                         text="Crear Publicación"
                                         className="h-[36px]"

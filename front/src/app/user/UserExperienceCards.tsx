@@ -10,20 +10,22 @@ interface ProfessionalProps {
 }
 export const UserProfessionalExperienceCard = ({ info }: ProfessionalProps) => {
     return (
-        <div className="flex gap-4 items-center h-[110px]">
-            <div className="bg-success w-[5px] h-full" />
-            <div className="flex justify-center gap-20 w-full max-h-[110px]">
+        <div className="flex gap-2 md:gap-4 items-center h-[90px] md:h-[110px]">
+            <div className="bg-success w-[3px] md:w-[5px] h-full" />
+            <div className="flex justify-center gap-5 md:gap-20 w-full max-h-[90px] md:max-h-[110px]">
                 <div className="flex flex-col w-[50%]">
-                    <span className="line-clamp-1 text-lg">{info.jobTitle}</span>
-                    <span className="line-clamp-1 text-lg mb-3">{info.employerName}</span>
-                    <span className="line-clamp-1">
+                    <span className="line-clamp-1 text-xs md:text-lg">{info.jobTitle}</span>
+                    <span className="line-clamp-1 text-xs md:text-lg mb-2 md:mb-3">
+                        {info.employerName}
+                    </span>
+                    <span className="line-clamp-1 text-xs md:text-base">
                         {`${dateFormatter(new Date(info.startDate))} - ${getEndDate(info.endDate)}`}
                     </span>
-                    <span>{info.employerCountry}</span>
+                    <span className="text-xs md:text-base">{info.employerCountry}</span>
                 </div>
                 <div className="flex flex-col overflow-auto w-[50%]">
-                    <span className="text-lg mb-3">Responsabilidades:</span>
-                    <span>{info.description}</span>
+                    <span className="text-xs md:text-lg md:mb-3">Responsabilidades:</span>
+                    <span className="text-xs md:text-base">{info.description}</span>
                 </div>
             </div>
         </div>
@@ -35,29 +37,29 @@ interface EducationalProps {
 }
 export const UserEducationalExperienceCard = ({ info }: EducationalProps) => {
     return (
-        <div className="flex gap-4 items-center h-[110px]">
-            <div className="bg-alert w-[5px] h-full" />
-            <div className="flex justify-center gap-20 w-full max-h-[110px]">
+        <div className="flex gap-2 md:gap-4 items-center h-[90px] md:h-[110px]">
+            <div className="bg-alert w-[3px] md:w-[5px] h-full" />
+            <div className="flex justify-center gap-5 md:gap-20 w-full max-h-[90px] md:max-h-[110px]">
                 <div className="flex flex-col h-full w-[50%]">
                     <span
                         title={info.areaOfStudy}
-                        className="text-lg mb-3 line-clamp-2"
+                        className="text-xs md:text-lg mb-2 md:mb-3 line-clamp-2"
                     >
                         {info.areaOfStudy}
                     </span>
-                    <span>
+                    <span className="line-clamp-1 text-xs md:text-base">
                         {`${dateFormatter(new Date(info.startDate))} - ${getEndDate(info.endDate)}`}
                     </span>
-                    <span>{info.degree}</span>
+                    <span className="line-clamp-1 text-xs md:text-base">{info.degree}</span>
                 </div>
                 <div className="flex flex-col w-[50%]">
                     <span
                         title={info.school}
-                        className="text-lg mb-3 line-clamp-2"
+                        className="text-xs md:text-lg mb-2 md:mb-3 line-clamp-2"
                     >
                         {info.school}
                     </span>
-                    <span>{info.country}</span>
+                    <span className="text-xs md:text-base">{info.country}</span>
                 </div>
             </div>
         </div>

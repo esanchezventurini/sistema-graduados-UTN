@@ -76,7 +76,7 @@ const CommunityCard = ({
 
     return (
         <CustomPaper
-            className={`flex gap-4 overflow-hidden p-0 ${userIsMember && !singlePage ? 'cursor-pointer' : ''}`}
+            className={`flex gap-2 md:gap-4 overflow-hidden p-0 ${userIsMember && !singlePage ? 'cursor-pointer' : ''}`}
             onClick={() =>
                 userIsMember && !singlePage
                     ? navigate(AppRoutes.community.replace(':communityId', community.id))
@@ -84,7 +84,7 @@ const CommunityCard = ({
             }
         >
             <div
-                className={`shadow-default ${singlePage ? 'h-[224px]' : 'h-[150px]'} aspect-square`}
+                className={`shadow-default ${singlePage ? 'h-[150px] md:h-[224px]' : 'h-[125px] md:h-[150px]'} aspect-square`}
             >
                 <img
                     alt="community"
@@ -92,21 +92,23 @@ const CommunityCard = ({
                     className="h-full w-full object-cover"
                 />
             </div>
-            <div className="p-5 flex flex-col justify-between w-full">
-                <span className="break-words max-w-full line-clamp-1 overflow-ellipsis text-2xl">
+            <div className="p-2 md:p-5 flex flex-col justify-between w-full">
+                <span className="break-words max-w-full line-clamp-1 overflow-ellipsis text-base md:text-2xl">
                     {community.name}
                 </span>
                 <span
-                    className={`whitespace-pre-wrap break-words max-w-full ${singlePage ? 'line-clamp-5' : 'line-clamp-2'} overflow-ellipsis`}
+                    className={`whitespace-pre-wrap break-words max-w-full ${singlePage ? 'line-clamp-5' : 'line-clamp-2'} overflow-ellipsis text-xs md:text-base`}
                     title={community.description}
                 >
                     {community.description}
                 </span>
-                <span className="break-words line-clamp-1">
-                    Comunidad {community.isPrivate ? 'privada' : 'pública'} -{' '}
+                <span className="break-words line-clamp-1 text-xs md:text-base">
+                    {community.isPrivate ? 'Privada' : 'Pública'} -{' '}
                     <span
                         className={
-                            singlePage && userIsMember ? 'cursor-pointer hover:underline' : ''
+                            singlePage && userIsMember
+                                ? 'cursor-pointer hover:underline text-xs md:text-base'
+                                : 'text-xs md:text-base'
                         }
                         onClick={() =>
                             singlePage && userIsMember ? setIsMembersModalOpen(true) : undefined
@@ -117,19 +119,21 @@ const CommunityCard = ({
                     </span>
                 </span>
             </div>
-            <div className="w-fit flex flex-col items-end gap-2 p-5">
-                {getRequestsButton()}
-                {singlePage && userIsCommunityAdmin && (
-                    <CustomButton
-                        startIcon={<EditIcon />}
-                        secondary
-                        className="w-fit"
-                        onClick={() => setIsEditFormOpen(true)}
-                    >
-                        Editar
-                    </CustomButton>
-                )}
-            </div>
+            {getRequestsButton() !== null && (
+                <div className="w-fit flex flex-col items-end gap-2 p-5">
+                    {getRequestsButton()}
+                    {singlePage && userIsCommunityAdmin && (
+                        <CustomButton
+                            startIcon={<EditIcon />}
+                            secondary
+                            className="w-fit"
+                            onClick={() => setIsEditFormOpen(true)}
+                        >
+                            Editar
+                        </CustomButton>
+                    )}
+                </div>
+            )}
             <CustomModal
                 isOpen={isEditFormOpen}
                 handleClose={() => setIsEditFormOpen(false)}

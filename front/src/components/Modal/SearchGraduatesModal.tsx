@@ -40,7 +40,7 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
     return (
         <>
             {graduates ? (
-                <div className="flex flex-col w-[35vw] gap-2">
+                <div className="flex flex-col w-[60vw] md:w-[35vw] gap-1 md:gap-2">
                     <div className="flex items-center">
                         <label className="text-secondary font-semibold">{text}</label>
                         <IconButton
@@ -58,19 +58,19 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
                         label="Buscar por nombre"
                         onChange={(event) => setFilter(event.target.value)}
                     />
-                    <div className="flex flex-col max-h-[60vh] overflow-y-auto px-5">
+                    <div className="flex flex-col max-h-[48vh] md:max-h-[60vh] overflow-y-auto px-2 md:px-5">
                         {filter !== '' &&
                             (filteredGraduates.length > 0 ? (
                                 filteredGraduates.map((user) => (
                                     <div
                                         key={user.id}
-                                        className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full cursor-pointer"
+                                        className="flex flex-col mt-1 md:mt-2 gap-2 md:gap-4 bg-light rounded-[20px] p-2 shadow box-border w-full cursor-pointer"
                                         onClick={() => {
                                             handleSelectGraduate(user)
                                             handleClose()
                                         }}
                                     >
-                                        <div className="flex gap-4 items-center">
+                                        <div className="flex gap-2 md:gap-4 items-center">
                                             <div>
                                                 <AvatarEditor
                                                     image={
@@ -84,7 +84,9 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
                                                     className="z-1 rounded-full pointer-events-none"
                                                 />
                                             </div>
-                                            <span>{user.firstName + ' ' + user.lastName}</span>
+                                            <span className="text-sm md:text-base">
+                                                {user.firstName + ' ' + user.lastName}
+                                            </span>
                                         </div>
                                     </div>
                                 ))

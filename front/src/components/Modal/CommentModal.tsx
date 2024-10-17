@@ -129,7 +129,7 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
 
     return (
         <>
-            <div className="flex flex-col w-[35vw] gap-4">
+            <div className="flex flex-col w-[60vw] md:w-[35vw] gap-2 md:gap-4">
                 <div className="flex justify-between items-center">
                     <label
                         className="text-secondary font-semibold"
@@ -144,15 +144,15 @@ const CommentModal = ({ handleClose, comments, postId, setMutate }: Props) => {
                         <ClearIcon />
                     </IconButton>
                 </div>
-                <div className="flex flex-col gap-1 max-h-64 overflow-y-auto">
+                <div className="flex flex-col gap-1 max-h-48 md:max-h-64 overflow-y-auto">
                     {comments.map((comment) => (
                         <div
                             key={comment.id}
-                            className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full"
+                            className="flex flex-col mt-1 md:mt-2 gap-2 md:gap-4 bg-light rounded-[20px] p-2 shadow box-border w-full"
                         >
                             <div className="flex flex-col">
                                 <div className="flex justify-between">
-                                    <div className="flex gap-4 items-center">
+                                    <div className="flex gap-2 md:gap-4 items-center">
                                         <div
                                             onClick={() =>
                                                 navigate(

@@ -43,7 +43,7 @@ const CommunitiesPage = () => {
             community.members.some((user) => isCurrentUser(user))
 
         return (
-            <div className="flex flex-col w-full gap-4 -mt-4">
+            <div className="flex flex-col w-full gap-4 mt-2 md:mt-4">
                 <CustomButton
                     startIcon={<AddCircleOutlineIcon />}
                     className="w-fit"

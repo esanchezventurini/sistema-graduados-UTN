@@ -175,7 +175,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
 
     return (
         <>
-            <div className="flex flex-col w-[35vw] overflow-auto max-h-[65vh] px-2 gap-4 text-error">
+            <div className="flex flex-col w-[65vw] md:w-[35vw] overflow-auto max-h-[50vh] md:max-h-[65vh] px-0.5 md:px-2 gap-3 md:gap-4 text-error">
                 <div className="flex justify-between items-center">
                     <label
                         className="text-secondary font-semibold"
@@ -192,7 +192,6 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         </IconButton>
                     </div>
                 </div>
-
                 <CustomInput
                     label="Título"
                     name="title"
@@ -212,9 +211,9 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                     multiline
                     minRows={3}
                 />
-                <div className="flex items-center gap-4 h-full">
-                    <div className="flex flex-col w-1/4 items-center gap-2">
-                        <span className="text-center text-primary">Logo</span>
+                <div className="flex items-center gap-2 md:gap-4 h-full">
+                    <div className="flex flex-col w-1/3 md:w-1/4 items-center gap-2">
+                        <span className="text-center text-primary text-sm md:text-base">Logo</span>
                         <div
                             className={`${errors.companyLogo !== '' ? 'w-4/5 h-4/5' : 'w-full h-full'} aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] cursor-pointer`}
                             onClick={() => {
@@ -235,7 +234,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         </div>
                         {errors.companyLogo !== '' && <span>{errors.companyLogo}</span>}
                     </div>
-                    <div className="flex flex-col gap-4 w-full">
+                    <div className="flex flex-col gap-2 md:gap-4 w-full">
                         <CustomInput
                             label="Empresa"
                             name="company"
@@ -256,7 +255,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         />
                     </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
                     <CustomDropdown
                         className="col-span-1"
                         label="Modalidad"
@@ -273,7 +272,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         minValue={dayjs(Date.now())}
                     />
                 </div>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
                     <CustomDropdown
                         className="col-span-1"
                         label="Tipo de Moneda"
@@ -283,7 +282,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         data={currencyOptions}
                     />
                     <CustomInput
-                        className="w-full border col-span-2"
+                        className="w-full border col-span-1 md:col-span-2"
                         label="Monto"
                         name="amount"
                         onChange={(e) => {
@@ -307,7 +306,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         data={workTypeOptions}
                     />
                     <CustomInput
-                        className="w-full border col-span-2"
+                        className="w-full border col-span-1 md:col-span-2"
                         label="Contacto"
                         name="contact"
                         onChange={(e) => handleOnChange(e.target.name, e.target.value)}

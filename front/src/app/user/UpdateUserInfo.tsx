@@ -192,13 +192,15 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
 
     return (
         <div className="w-full min-h-full flex justify-center items-center">
-            <div className="flex flex-col w-[50vw] max-h-[75vh] px-3 pb-2 text-primary overflow-auto">
-                <span className="text-2xl">Actualizar información</span>
-                <span className="my-3 text-xl">Información personal</span>
-                <div className="h-[140px]">
-                    <div className="flex items-center gap-4 h-full">
+            <div className="flex flex-col w-[65vw] md:w-[50vw] max-h-[50vh] md:max-h-[75vh] gap-2 md:gap-0 px-2 md:px-3 md:pb-2 text-primary overflow-auto">
+                <span className="text-lg md:text-2xl">Actualizar información</span>
+                <span className="mb-1 md:mb-0 md:my-3 text-base md:text-xl">
+                    Información personal
+                </span>
+                <div className="h-fit md:h-[140px]">
+                    <div className="flex items-center gap-2 md:gap-4 h-full">
                         <div
-                            className={`ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] cursor-pointer`}
+                            className={`ml-2 h-[85px] md:h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] cursor-pointer`}
                             onClick={() => {
                                 setIsAvatarUploadOpen(true)
                             }}
@@ -215,7 +217,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                                 <AvatarPlaceholder />
                             )}
                         </div>
-                        <div className="flex flex-col gap-4 w-full">
+                        <div className="flex flex-col gap-2 md:gap-4 w-full">
                             <CustomInput
                                 type="text"
                                 label="Nombres"
@@ -233,7 +235,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                         </div>
                     </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4 mt-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 md:mt-3">
                     <CustomInput
                         type="text"
                         label="Email"
@@ -279,7 +281,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                             })
                         }
                         label="¿Vivís en el extranjero?"
-                        className="ml-1 text-[#777777]"
+                        className="md:ml-1 text-[#777777] text-xs md:text-base"
                     />
                 </div>
                 <FormList<TProfessionalInfo>
@@ -292,15 +294,15 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                     title="Educación"
                     type={RegisterFormInfoTypes.Educational}
                 />
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-2 md:gap-4">
                     <CustomButton
-                        className="w-full mt-6 h-[36px]"
+                        className="w-full md:mt-6 h-[36px]"
                         onClick={handleClose}
                         secondary
                         text="Cerrar"
                     />
                     <CustomButton
-                        className="w-full mt-6 h-[36px]"
+                        className="w-full md:mt-6 h-[36px]"
                         onClick={handleSubmit}
                         disabled={disableSubmit() || pending}
                     >

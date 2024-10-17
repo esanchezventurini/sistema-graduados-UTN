@@ -3,7 +3,7 @@ import CustomModal from '../../containers/Modal'
 import { PostDTO } from '../../models/post'
 import PostService from '../../services/PostService'
 import Post from '../home/Post'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import CancelIcon from '@mui/icons-material/Cancel'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import PendingIcon from '@mui/icons-material/Pending'
@@ -19,6 +19,7 @@ import CustomTabs, { CustomTab } from '../../containers/Tabs'
 import { dateFormatter } from '../../helpers/utils'
 import { CircularProgress, Tooltip } from '@mui/material'
 import NoResults from '../../containers/NoResults'
+import { PageContext } from '../../context/PageContext'
 
 const PostsPage = () => {
     const [pendingPosts, setPendingPosts] = useState<PostDTO[]>()
@@ -32,6 +33,7 @@ const PostsPage = () => {
     const [isRejectPostOpen, setIsRejectPostOpen] = useState<boolean>(false)
     const [loading, setLoading] = useState<boolean>(false)
     const { enqueueSnackbar } = useSnackbar()
+    const { smallScreen } = useContext(PageContext)
 
     useEffect(() => {
         new PostService().getPendingPosts().then((response) => {
@@ -80,7 +82,7 @@ const PostsPage = () => {
         columnHelper.accessor('dateCreated', {
             header: 'Fecha',
             cell: ({ getValue }) => (
-                <div className="text-sm text-secondary w-[80px]">
+                <div className="text-sm text-secondary w-fit md:w-[80px]">
                     {dateFormatter(new Date(getValue<string>()))}
                 </div>
             ),
@@ -88,95 +90,135 @@ const PostsPage = () => {
         columnHelper.accessor('author', {
             header: 'Autor',
             cell: ({ row }) => (
-                <div className="text-sm text-secondary w-[200px]">
+                <div className="text-sm text-secondary w-fit md:w-[200px]">
                     {row.original.author.firstName + ' ' + row.original.author.lastName}
-                </div>
-            ),
-        }),
-        columnHelper.accessor('title', {
-            header: 'Título de la publicación',
-            cell: ({ getValue }) => (
-                <Tooltip title={getValue<string>()}>
-                    <div
-                        className={`break-words line-clamp-2 text-sm text-secondary ${selectedTab === 'Rechazadas' ? 'w-[292px]' : 'w-[600px]'}`}
-                    >
-                        {getValue<string>()}
-                    </div>
-                </Tooltip>
-            ),
-        }),
-        ...(selectedTab === 'Rechazadas'
-            ? [
-                  columnHelper.accessor('rejectionReason', {
-                      header: 'Razón del rechazo',
-                      cell: ({ getValue }) => (
-                          <Tooltip title={getValue<string>()}>
-                              <div
-                                  className={`break-words line-clamp-2 text-sm text-secondary w-[292px]`}
-                              >
-                                  {getValue<string>()}
-                              </div>
-                          </Tooltip>
-                      ),
-                  }),
-              ]
-            : []),
-        columnHelper.accessor('image', {
-            header: 'Imagen',
-            cell: ({ getValue }) => (
-                <div className={`text-sm text-secondary w-[60px]`}>
-                    {getValue<string>() !== '' ? 'Sí' : 'No'}
-                </div>
-            ),
-        }),
-        columnHelper.accessor('id', {
-            header: 'Acciones',
-            cell: ({ row }) => (
-                <div className="flex justify-start w-[110px] -ml-2">
-                    <CustomIconButton
-                        icon={<VisibilityIcon />}
-                        onClick={() => {
-                            setSelectedPost(row.original)
-                            setIsPostOpen(true)
-                        }}
-                        title="Ver detalles"
-                    />
-                    {selectedTab !== 'Aprobadas' && (
-                        <CustomIconButton
-                            icon={<CheckCircleIcon />}
-                            onClick={() => {
-                                setSelectedPost(row.original)
-                                setIsAprovePostOpen(true)
-                            }}
-                            title="Aprobar"
-                            className="text-success"
-                        />
-                    )}
-                    {selectedTab !== 'Rechazadas' && (
-                        <CustomIconButton
-                            icon={<CancelIcon />}
-                            onClick={() => {
-                                setSelectedPost(row.original)
-                                setIsRejectPostOpen(true)
-                            }}
-                            title="Rechazar"
-                            className="text-error"
-                        />
-                    )}
                 </div>
             ),
         }),
     ]
 
+    if (!smallScreen) {
+        columns.push(
+            columnHelper.accessor('title', {
+                header: 'Título de la publicación',
+                cell: ({ getValue }) => (
+                    <Tooltip title={getValue<string>()}>
+                        <div
+                            className={`break-words line-clamp-2 text-sm text-secondary ${selectedTab === 'Rechazadas' ? 'w-[292px]' : 'w-[600px]'}`}
+                        >
+                            {getValue<string>()}
+                        </div>
+                    </Tooltip>
+                ),
+            }),
+            ...(selectedTab === 'Rechazadas'
+                ? [
+                      columnHelper.accessor('rejectionReason', {
+                          header: 'Razón del rechazo',
+                          cell: ({ getValue }) => (
+                              <Tooltip title={getValue<string>()}>
+                                  <div
+                                      className={`break-words line-clamp-2 text-sm text-secondary w-[292px]`}
+                                  >
+                                      {getValue<string>()}
+                                  </div>
+                              </Tooltip>
+                          ),
+                      }),
+                  ]
+                : []),
+            columnHelper.accessor('image', {
+                header: 'Imagen',
+                cell: ({ getValue }) => (
+                    <div className={`text-sm text-secondary w-[60px]`}>
+                        {getValue<string>() !== '' ? 'Sí' : 'No'}
+                    </div>
+                ),
+            }),
+            columnHelper.accessor('id', {
+                header: 'Acciones',
+                cell: ({ row }) => (
+                    <div className="flex justify-start w-[110px] -ml-2">
+                        <CustomIconButton
+                            icon={<VisibilityIcon />}
+                            onClick={() => {
+                                setSelectedPost(row.original)
+                                setIsPostOpen(true)
+                            }}
+                            title="Ver detalles"
+                        />
+                        {selectedTab !== 'Aprobadas' && (
+                            <CustomIconButton
+                                icon={<CheckCircleIcon />}
+                                onClick={() => {
+                                    setSelectedPost(row.original)
+                                    setIsAprovePostOpen(true)
+                                }}
+                                title="Aprobar"
+                                className="text-success"
+                            />
+                        )}
+                        {selectedTab !== 'Rechazadas' && (
+                            <CustomIconButton
+                                icon={<CancelIcon />}
+                                onClick={() => {
+                                    setSelectedPost(row.original)
+                                    setIsRejectPostOpen(true)
+                                }}
+                                title="Rechazar"
+                                className="text-error"
+                            />
+                        )}
+                    </div>
+                ),
+            }),
+        )
+    } else {
+        columns.push(
+            columnHelper.accessor('id', {
+                header: 'Acciones',
+                cell: ({ row }) => (
+                    <div className="flex justify-start w-fit md:w-[110px] ml-2">
+                        <CustomIconButton
+                            icon={<VisibilityIcon />}
+                            onClick={() => {
+                                setSelectedPost(row.original)
+                                setIsPostOpen(true)
+                            }}
+                            title="Ver detalles"
+                        />
+                        {selectedTab !== 'Aprobadas' && (
+                            <CustomIconButton
+                                icon={<CheckCircleIcon />}
+                                onClick={() => {
+                                    setSelectedPost(row.original)
+                                    setIsAprovePostOpen(true)
+                                }}
+                                title="Aprobar"
+                                className="text-success"
+                            />
+                        )}
+                        {selectedTab !== 'Rechazadas' && (
+                            <CustomIconButton
+                                icon={<CancelIcon />}
+                                onClick={() => {
+                                    setSelectedPost(row.original)
+                                    setIsRejectPostOpen(true)
+                                }}
+                                title="Rechazar"
+                                className="text-error"
+                            />
+                        )}
+                    </div>
+                ),
+            }),
+        )
+    }
+
     const tabs: CustomTab[] = [
         {
             value: 'Pendientes',
-            label: (
-                <div className="flex gap-1 items-center">
-                    <PendingIcon />
-                    Pendientes
-                </div>
-            ),
+            label: <div className="flex gap-1 items-center">Pendientes</div>,
             content: pendingPosts ? (
                 pendingPosts.length > 0 ? (
                     <CustomTable
@@ -198,12 +240,7 @@ const PostsPage = () => {
         },
         {
             value: 'Aprobadas',
-            label: (
-                <div className="flex gap-1 items-center">
-                    <CheckCircleIcon />
-                    Aprobadas
-                </div>
-            ),
+            label: <div className="flex gap-1 items-center">Aprobadas</div>,
             content: publishedPosts ? (
                 publishedPosts.length > 0 ? (
                     <CustomTable
@@ -225,12 +262,7 @@ const PostsPage = () => {
         },
         {
             value: 'Rechazadas',
-            label: (
-                <div className="flex gap-1 items-center">
-                    <CancelIcon />
-                    Rechazadas
-                </div>
-            ),
+            label: <div className="flex gap-1 items-center">Rechazadas</div>,
             content: rejectedPosts ? (
                 rejectedPosts.length > 0 ? (
                     <CustomTable
@@ -253,8 +285,8 @@ const PostsPage = () => {
     ]
 
     return (
-        <div className="flex flex-col gap-4 w-full">
-            <CustomPaper className="flex mt-2 gap-4 text-error">
+        <div className="flex flex-col gap-2 md:gap-4 w-full">
+            <CustomPaper className="flex mt-1 md:mt-2 gap-2 md:gap-4 p-3 md:p-5 text-error">
                 <CustomTabs
                     tabs={tabs}
                     value={selectedTab}

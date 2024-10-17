@@ -154,7 +154,7 @@ const PostModal = ({
     }
 
     return (
-        <div className="flex flex-col w-[35vw] overflow-auto max-h-[80vh] px-2 gap-4 text-error">
+        <div className="flex flex-col w-[70vw] overflow-auto max-h-[50vh] gap-2 md:gap-4 text-error md:px-2 md:w-[35vw] md:max-h-[80vh]">
             <div className="flex justify-between items-center">
                 <label
                     className="text-secondary font-semibold"
@@ -216,12 +216,12 @@ const PostModal = ({
                 minRows={3}
             />
             {admin && !info && (
-                <div className="flex gap-4 h-[56px]">
+                <div className="flex flex-col md:flex-row gap-2 md:gap-4 md:h-[56px]">
                     <div className="flex gap-2 ml-4 items-center text-[#777777] w-[20%]">
                         Evento
                         <CustomCheckbox
                             checked={post.event}
-                            className="text-[#666666]"
+                            className="text-[#666666] p-0"
                             onChange={(e) => handleCheckbox(e.target.checked)}
                         />
                     </div>
@@ -258,12 +258,12 @@ const PostModal = ({
                 />
             )}
             {post.image && (
-                <div className="flex gap-2">
+                <div className="flex gap-2 ">
                     <div>
                         <img
                             alt="post"
                             src={post.image}
-                            className="overflow-y-auto max-h-[250px]"
+                            className="overflow-y-auto max-h-[250px] max-w-[225px] md:max-w-full"
                         />
                     </div>
                     <IconButton

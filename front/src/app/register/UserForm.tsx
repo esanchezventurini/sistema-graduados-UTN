@@ -136,13 +136,13 @@ const UserForm = ({ linkedInUser }: Props) => {
 
     return (
         <div className="w-full min-h-full flex justify-center items-center">
-            <CustomPaper className="flex flex-col w-[50vw] py-6 text-primary overflow-auto">
-                <span className="text-2xl">Registro de usuario</span>
-                <span className="my-3 text-xl">Información personal</span>
-                <div className="h-[140px]">
-                    <div className="flex items-center gap-4 h-full">
+            <CustomPaper className="flex flex-col w-[350px] md:w-[50vw] py-3 md:py-6 gap-2 md:gap-3 text-primary overflow-auto">
+                <span className="text-xl md:text-2xl">Registro de usuario</span>
+                <span className="text-base md:text-xl">Información personal</span>
+                <div className="h-[100px] md:h-[140px]">
+                    <div className="flex items-center gap-2 md:gap-4 h-full">
                         <div
-                            className={`ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] ${!linkedInUser ? 'cursor-pointer' : ''}`}
+                            className={`ml-1 md:ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px] ${!linkedInUser ? 'cursor-pointer' : ''}`}
                             onClick={() => {
                                 if (!linkedInUser) setIsAvatarUploadOpen(true)
                             }}
@@ -159,7 +159,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                                 <AvatarPlaceholder />
                             )}
                         </div>
-                        <div className="flex flex-col gap-4 w-full">
+                        <div className="flex flex-col gap-2 md:gap-4 w-full">
                             <CustomInput
                                 type="text"
                                 label="Nombres"
@@ -179,7 +179,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                         </div>
                     </div>
                 </div>
-                <div className="grid grid-cols-2 gap-4 mt-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mt-2 md:mt-3">
                     <CustomPhoneInput
                         value={personalInfo.phone}
                         onChange={(e) => handleOnChange('phone', e)}
@@ -208,7 +208,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                             })
                         }
                         label="¿Vivís en el extranjero?"
-                        className="ml-1 text-[#777777]"
+                        className="ml-1 text-[#777777] text-sm md:text-base"
                     />
                 </div>
                 <FormList<TProfessionalInfo>
@@ -224,7 +224,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                     dateRef={personalInfo.birthdate}
                 />
                 <CustomButton
-                    className="w-full mt-6 h-[36px]"
+                    className="w-full md:mt-6 h-[36px]"
                     onClick={handleSubmit}
                     disabled={disableSubmit() || pending}
                 >
@@ -252,19 +252,21 @@ const UserForm = ({ linkedInUser }: Props) => {
                 handleClose={() => setIsSuccessModalOpen(false)}
                 onBackdropClick={() => navigate(AppRoutes.login)}
             >
-                <div className="w-[35vw] text-primary flex flex-col gap-8">
-                    <span className="w-full text-center text-4xl font-bold">
+                <div className="w-[70vw] md:w-[35vw] text-primary flex flex-col gap-3 md:gap-8">
+                    <span className="w-full text-center text-xl md:text-4xl font-bold">
                         ¡Usuario creado correctamente!
                     </span>
-                    <div className="flex gap-6 mx-2 items-center justify-center">
-                        <div className="flex gap-6 flex-col">
-                            <span className="text-2xl font-semibold">
+                    <div className="flex gap-2 md:gap-6 mx-2 items-center justify-center">
+                        <div className="flex gap-2 md:gap-6 flex-col">
+                            <span className="text-base md:text-2xl font-semibold">
                                 El usuario se creó correctamente y el siguiente paso es validar tu
                                 email.
                             </span>
-                            <span className="text-xl">Revisá tu correo para continuar.</span>
+                            <span className="text-sm md:text-xl">
+                                Revisá tu correo para continuar.
+                            </span>
                         </div>
-                        <CheckCircleOutlineIcon className="text-[200px] text-success" />
+                        <CheckCircleOutlineIcon className="text-[75px] md:text-[200px] text-success" />
                     </div>
                     <CustomButton
                         text="Volver al inicio"
@@ -277,21 +279,21 @@ const UserForm = ({ linkedInUser }: Props) => {
                 handleClose={() => setIsPendingModalOpen(false)}
                 onBackdropClick={() => navigate(AppRoutes.login)}
             >
-                <div className="w-[40vw] text-primary flex flex-col gap-8">
-                    <span className="w-full text-center text-4xl font-bold">
+                <div className="w-[70vw] md:w-[40vw] text-primary flex flex-col gap-3 md:gap-8">
+                    <span className="w-full text-center text-xl md:text-4xl font-bold">
                         Usuario pendiente de aprobación
                     </span>
-                    <div className="flex gap-6 mx-2 items-center justify-center">
-                        <div className="flex gap-6 flex-col">
-                            <span className="text-2xl font-semibold">
+                    <div className="flex gap-2 md:gap-6 mx-2 items-center justify-center">
+                        <div className="flex gap-2 md:gap-6 flex-col">
+                            <span className="text-base md:text-2xl font-semibold">
                                 El usuario se creó correctamente y ahora necesita ser aprobado por
                                 un administrador.
                             </span>
-                            <span className="text-xl">
+                            <span className="text-sm md:text-xl">
                                 Se te informará por correo cuando esto suceda.
                             </span>
                         </div>
-                        <VerifiedUserIcon className="text-[200px] text-alert" />
+                        <VerifiedUserIcon className="text-[75px] md:text-[200px] text-alert" />
                     </div>
                     <CustomButton
                         text="Volver al inicio"

@@ -113,9 +113,9 @@ const JobPost = ({ info, setMutate }: Props) => {
 
     return (
         <>
-            <div className="flex flex-col gap-4">
-                <div className="flex gap-4 justify-between">
-                    <div className="flex gap-4 items-center">
+            <div className="flex flex-col gap-2 md:gap-4">
+                <div className="flex gap-2 md:gap-4 justify-between">
+                    <div className="flex gap-2 md:gap-4 items-center">
                         <AvatarEditor
                             image={info.companyLogo}
                             height={40}
@@ -124,9 +124,11 @@ const JobPost = ({ info, setMutate }: Props) => {
                             className="z-1 rounded-full pointer-events-none"
                         />
                         <div className="flex flex-col">
-                            <span>{info.company}</span>
-                            {isAdmin() && <span className="text-xs">{info.contact}</span>}
-                            <span className="text-xs">{info.location}</span>
+                            <span className="text-sm md:text-base">{info.company}</span>
+                            {isAdmin() && (
+                                <span className="text-[10px] md:text-xs">{info.contact}</span>
+                            )}
+                            <span className="text-[10px] md:text-xs">{info.location}</span>
                         </div>
                     </div>
                     {isAdmin() ? (
@@ -146,23 +148,27 @@ const JobPost = ({ info, setMutate }: Props) => {
                         </IconButton>
                     )}
                 </div>
-                <span className={`block break-words max-w-full text-2xl`}>{info.title}</span>
-                <span className={`block break-words max-w-full`}>{info.description}</span>
-                <div className="grid grid-cols-2 gap-4">
-                    <span className={`block break-words max-w-full`}>
+                <span className={`block break-words max-w-full text-xl md:text-2xl`}>
+                    {info.title}
+                </span>
+                <span className={`block break-words max-w-full text-sm md:text-base`}>
+                    {info.description}
+                </span>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+                    <span className={`block break-words max-w-full text-sm md:text-base`}>
                         Modalidad: {lowerCaseWords(info.modality)}
                     </span>
-                    <span className={`block break-words max-w-full`}>
+                    <span className={`block break-words max-w-full text-sm md:text-base`}>
                         Fecha Límite: {dateFormatter(new Date(info.finishDate))}
                     </span>
-                    <span className={`block break-words max-w-full`}>
+                    <span className={`block break-words max-w-full text-sm md:text-base`}>
                         Pago: {info.salary.amount.toLocaleString()} {info.salary.currency}
                     </span>
-                    <span className={`block break-words max-w-full`}>
+                    <span className={`block break-words max-w-full text-sm md:text-base`}>
                         Jornada Laboral: {translateEnumJobPeriodToString(info.salary.period)}
                     </span>
                 </div>
-                <span className={`block break-words max-w-full`}>
+                <span className={`block break-words max-w-full text-sm md:text-base`}>
                     Requerimientos: {info.abilities.join(', ')}
                 </span>
             </div>
