@@ -188,11 +188,11 @@ public class JobPostServiceImpl implements JobPostService {
     public void cancelApplication(String jobPostId) {
         var user = userService.getCurrentUser();
 
-        var jobTitle = getJobPost(jobPostId).getTitle();
+        var jobPost = getJobPost(jobPostId);
 
         user.removeJobApplied(jobPostId);
 
-        emailService.sendJobPostApplicationCanceledEmail(user.getEmail(), user.getFullName(), jobTitle);
+        emailService.sendJobPostApplicationCanceledEmail(jobPost.getContact(), user.getFullName(), jobPost.getTitle());
 
         userService.updateUser(user);
     }

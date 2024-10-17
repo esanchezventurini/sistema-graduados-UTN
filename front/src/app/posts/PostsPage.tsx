@@ -254,7 +254,7 @@ const PostsPage = () => {
 
     return (
         <div className="flex flex-col gap-4 w-full">
-            <CustomPaper className="flex mt-2 gap-4 text-error">
+            <CustomPaper className="flex gap-4 text-error">
                 <CustomTabs
                     tabs={tabs}
                     value={selectedTab}

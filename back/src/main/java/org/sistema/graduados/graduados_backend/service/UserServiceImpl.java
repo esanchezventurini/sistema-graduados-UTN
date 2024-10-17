@@ -34,6 +34,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -205,6 +206,9 @@ public class UserServiceImpl implements UserService {
         user.setValidatedMail(true);
         user.setValidatedDocumentIdentifier(true);
         user.setPicture("");
+        user.setWorkHistories(new ArrayList<>());
+        user.setEducationalHistories(new ArrayList<>());
+        user.setAbilities(new HashSet<>());
         var admin = userRepository.save(user);
 
         return mapper.map(admin, AdminUserResponseDTO.class);
