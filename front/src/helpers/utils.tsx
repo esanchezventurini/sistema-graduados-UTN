@@ -5,6 +5,7 @@ import { AuthToken } from '../models/auth'
 import { UserDTO, UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../models/users'
 import { TEducationalInfo, TProfessionalInfo } from '../hooks/useFormRegister'
 import { JobPeriod } from '../models/post'
+import { months } from './enums'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
@@ -236,4 +237,8 @@ export const lowerCaseWords = (str: string) => {
     })
 
     return capitalizedWords.join(' ')
+}
+
+export const formatDateToOnlyMonthAndYear = (dateDDMMYYYY: string) => {
+    return `${months[Number(dateDDMMYYYY.slice(3, 5)) as keyof typeof months]} ${dateDDMMYYYY.slice(6, 10)}`
 }

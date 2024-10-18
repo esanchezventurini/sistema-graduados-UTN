@@ -21,7 +21,7 @@ import LikesModal from '../../components/Modal/LikesModal'
 import { FetchResponse } from '../../models/shared'
 import ClearIcon from '@mui/icons-material/Clear'
 import AtteendeesModal from '../../components/Modal/AttendeesModal'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import SinglePostComments from '../posts/SinglePostComments'
 import VisibilityIcon from '@mui/icons-material/Visibility'
@@ -51,6 +51,7 @@ const Post = ({
     const [isLikesPostOpen, setIsLikesPostOpen] = useState<boolean>(false)
     const [loading, setLoading] = useState<boolean>(false)
     const navigate = useNavigate()
+    const location = useLocation()
 
     const isLikedByCurrentUser = isAdmin()
         ? false
@@ -208,7 +209,9 @@ const Post = ({
                         {info.createdByAdmin ? (
                             <span
                                 onClick={() =>
-                                    navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                    navigate(AppRoutes.singlePost.replace(':postId', info.id), {
+                                        state: { goBackPath: location?.pathname },
+                                    })
                                 }
                                 className={'text-sm cursor-pointer hover:underline'}
                             >
@@ -226,7 +229,9 @@ const Post = ({
                                 </span>
                                 <span
                                     onClick={() =>
-                                        navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                        navigate(AppRoutes.singlePost.replace(':postId', info.id), {
+                                            state: { goBackPath: location?.pathname },
+                                        })
                                     }
                                     className="text-xs cursor-pointer hover:underline"
                                 >
@@ -280,7 +285,9 @@ const Post = ({
                         {!single && (
                             <IconButton
                                 onClick={() =>
-                                    navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                    navigate(AppRoutes.singlePost.replace(':postId', info.id), {
+                                        state: { goBackPath: location?.pathname },
+                                    })
                                 }
                                 title="Ver más"
                             >
