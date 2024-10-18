@@ -3,6 +3,7 @@ package org.sistema.graduados.graduados_backend.controller;
 import org.sistema.graduados.graduados_backend.dto.jobPosts.JobPostDTO;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
+import org.sistema.graduados.graduados_backend.model.jobPosts.Salary;
 import org.sistema.graduados.graduados_backend.model.jobPosts.UserJobPost;
 import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,7 +69,7 @@ public class JobPostsController {
 
     @PostMapping("/{id}/candidates")
     void addCandidateToJobPost(@PathVariable String id,
-                               @RequestParam(value = "pretendedSalary", required = false) Integer pretendedSalary,
+                               @RequestParam(value = "pretendedSalary", required = false) Salary pretendedSalary,
                                @RequestParam("cv") MultipartFile resume,
                                @RequestParam("profile") MultipartFile systemCreatedResume) {
         var jobApplication = new JobApplication(pretendedSalary, resume, systemCreatedResume);
