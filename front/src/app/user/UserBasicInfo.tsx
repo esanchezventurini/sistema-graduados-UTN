@@ -142,7 +142,7 @@ const UserBasicInfo = ({ user, self, config }: Props) => {
                     </div>
                 </div>
             </div>
-            {smallScreen
+            {!smallScreen
                 ? !isAdmin() && (
                       <div className="pr-2 md:pr-5 pt-2 md:pt-5 w-fit">
                           {self ? (
@@ -167,14 +167,17 @@ const UserBasicInfo = ({ user, self, config }: Props) => {
                           ) : (
                               <CustomButton
                                   startIcon={<EmailIcon />}
-                                  text="Enviar mensaje"
                                   onClick={() =>
                                       navigate(AppRoutes.messages.replace(':userId', user.id), {
                                           state: { messageTo: user },
                                       })
                                   }
                                   secondary
-                              />
+                              >
+                                  <span className="whitespace-nowrap text-xs md:text-base">
+                                      Enviar mensaje
+                                  </span>
+                              </CustomButton>
                           )}
                       </div>
                   )

@@ -37,7 +37,7 @@ const PendingUserForm = ({ info, handleClose }: Props) => {
                             width="100%"
                             height="100%"
                             alt="userImage"
-                            src={info.picture}
+                            src={!!info.picture ? info.picture : '/adminPhoto.png'}
                             className="rounded-full"
                         />
                     </div>
@@ -65,7 +65,7 @@ const PendingUserForm = ({ info, handleClose }: Props) => {
                 />
                 <CustomInput
                     label="Fecha de nacimiento"
-                    value={info.dateOfBirth}
+                    value={dateFormatter(new Date(info.dateOfBirth))}
                     disabled
                 />
                 <CustomInput

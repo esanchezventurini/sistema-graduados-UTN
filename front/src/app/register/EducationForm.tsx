@@ -11,6 +11,11 @@ import { Country, RegisterFormInfoTypes } from '../../helpers/enums'
 import CustomDropdown from '../../components/Dropdown'
 import dayjs from 'dayjs'
 import { AppConfig } from '../../models/shared'
+import CustomIconButton from '../../components/IconButton'
+import EditIcon from '@mui/icons-material/Edit'
+import SearchAbilitiesModal from '../../components/Modal/SearchAbilitiesModal'
+import CustomModal from '../../containers/Modal'
+import { Chip } from '@mui/material'
 
 interface Props {
     handleClose: () => void
@@ -21,6 +26,7 @@ interface Props {
 const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
     const index = parseInt(id as string) - 1
     const { educationalInfo, saveInfo } = useContext(RegisterContext)
+    const [isAbilitiesModalOpen, setIsAbilitiesModalOpen] = useState<boolean>(false)
     const [present, setPresent] = useState<boolean>(
         id ? educationalInfo[index].endingDate === '' : false,
     )
@@ -36,6 +42,7 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                     startDate: '',
                     endingDate: '',
                     country: 'Argentina',
+                    abilities: [],
                 }
               : DEFAULT_EDUCATIONAL_INFO,
     )
@@ -61,7 +68,7 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
     }
 
     return (
-        <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] md:w-[45vw] py-3 md:py-6 text-primary">
+        <div className="flex flex-col w-[70vw] md:w-[45vw] overflow-auto max-h-[60vh] md:max-h-[70vh] px-0.5 md:px-2 gap-3 md:gap-4 text-primary">
             <span className="text-base md:text-xl">Educación</span>
             <div className="grid gap-2 md:gap-4 mt-2 md:mt-4">
                 <CustomDropdown
@@ -144,6 +151,28 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                     disabled={Boolean(config)}
                 />
+                <div className="flex gap-2 items-center text-[#777777] ml-1 -my-1">
+                    <span className="text-base">Aptitudes</span>
+                    <CustomIconButton
+                        className="h-fit text-gray"
+                        icon={<EditIcon />}
+                        onClick={() => setIsAbilitiesModalOpen(true)}
+                    />
+                </div>
+                {info.abilities && info.abilities.length > 0 ? (
+                    <div className="flex gap-1 items-center flex-wrap ml-1">
+                        {info.abilities.map((ability) => (
+                            <div key={`selected${ability}`}>
+                                <Chip label={ability} />
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <span className="ml-1 text-[#777777]">
+                        Seleccioná las aptitudes o habilidades que relaciones con esta experiencia
+                        (opcional).
+                    </span>
+                )}
             </div>
             <div className="grid grid-cols-2 gap-2 md:gap-4">
                 <CustomButton
@@ -159,7 +188,25 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                     disabled={!validateForm()}
                 />
             </div>
-        </CustomPaper>
+            <CustomModal
+                isOpen={isAbilitiesModalOpen}
+                handleClose={() => setIsAbilitiesModalOpen(false)}
+            >
+                <SearchAbilitiesModal
+                    text="Seleccionar aptitudes"
+                    handleClose={() => setIsAbilitiesModalOpen(false)}
+                    selectedAbilities={info.abilities ?? []}
+                    setSelectedAbility={(ability: string) =>
+                        setInfo((prev) => ({
+                            ...prev,
+                            abilities: prev.abilities?.includes(ability)
+                                ? prev.abilities.filter((x) => x !== ability)
+                                : [...(prev.abilities ?? []), ability],
+                        }))
+                    }
+                />
+            </CustomModal>
+        </div>
     )
 }
 

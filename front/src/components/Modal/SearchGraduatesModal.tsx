@@ -58,7 +58,7 @@ const SearchGraduatesModal = ({ text, handleSelectGraduate, handleClose }: Props
                         label="Buscar por nombre"
                         onChange={(event) => setFilter(event.target.value)}
                     />
-                    <div className="flex flex-col max-h-[48vh] md:max-h-[60vh] overflow-y-auto px-2 md:px-5">
+                    <div className="flex flex-col max-h-[48vh] md:max-h-[60vh] overflow-y-aut mt-2 md:mt-0 px-2 md:px-5">
                         {filter !== '' &&
                             (filteredGraduates.length > 0 ? (
                                 filteredGraduates.map((user) => (

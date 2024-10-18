@@ -19,6 +19,10 @@ import AvatarUploader, { AvatarPlaceholder } from '../../app/register/avatarUplo
 import CustomModal from '../../containers/Modal'
 import { FetchResponse } from '../../models/shared'
 import dayjs from 'dayjs'
+import EditIcon from '@mui/icons-material/Edit'
+import SearchAbilitiesModal from '../../components/Modal/SearchAbilitiesModal'
+import { Chip } from '@mui/material'
+import CustomIconButton from '../IconButton'
 
 interface Props {
     info?: JobPostDTO
@@ -65,6 +69,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
     const [post, setPost] = useState<SimpleJobPostDTO>(DEFAULT_POST)
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const [isAvatarUploadOpen, setIsAvatarUploadOpen] = useState<boolean>(false)
+    const [isAbilitiesModalOpen, setIsAbilitiesModalOpen] = useState<boolean>(false)
 
     useEffect(() => {
         if (info) {
@@ -102,34 +107,30 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
         }
     }
 
-    const handleOnChangeAbilities = (name: string, value: string) => {
-        setPost((prevState) => ({ ...prevState, [name]: [value] }))
-    }
-
     const disableSubmit = () =>
         Object.entries(post).some((x) => x[1] === '' || x[1] === null) ||
-        post.abilities.every((x) => x === '')
+        post.abilities.length === 0
 
     const validateInfo = () => {
         const newErrors = {
             companyLogo: post.companyLogo === '' ? 'Falta logo' : '',
-            company: post.company === '' ? 'Complete este campo' : '',
-            location: post.location === '' ? 'Complete este campo' : '',
-            title: post.title === '' ? 'Complete este campo' : '',
-            description: post.description === '' ? 'Complete este campo' : '',
+            company: post.company === '' ? 'Completá este campo' : '',
+            location: post.location === '' ? 'Completá este campo' : '',
+            title: post.title === '' ? 'Completá este campo' : '',
+            description: post.description === '' ? 'Completá este campo' : '',
             amount:
                 post.amount === ''
-                    ? 'Complete este campo'
+                    ? 'Completá este campo'
                     : validateNumber(post.amount)
                       ? ''
                       : 'El monto no es válido',
-            finishDate: post.finishDate === '' ? 'Complete este campo' : '',
-            abilities: post.abilities.length === 0 ? 'Complete este campo' : '',
+            finishDate: post.finishDate === '' ? 'Completá este campo' : '',
+            abilities: post.abilities.length === 0 ? 'Completá este campo' : '',
             contact:
                 post.contact === ''
-                    ? 'Complete este campo'
+                    ? 'Completá este campo'
                     : !validateEmail(post.contact)
-                      ? 'El contacto ingresado no es válido'
+                      ? 'El email de contacto ingresado no es válido'
                       : '',
         }
 
@@ -307,7 +308,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                     />
                     <CustomInput
                         className="w-full border col-span-1 md:col-span-2"
-                        label="Contacto"
+                        label="Email de contacto"
                         name="contact"
                         onChange={(e) => handleOnChange(e.target.name, e.target.value)}
                         value={post.contact}
@@ -315,17 +316,30 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         error={errors.contact !== ''}
                     />
                 </div>
-                <CustomInput
-                    label="Habilidades"
-                    name="abilities"
-                    onChange={(e) => handleOnChangeAbilities(e.target.name, e.target.value)}
-                    value={post.abilities[0]}
-                    errorText={errors.abilities}
-                    error={errors.abilities !== ''}
-                    className="w-full border"
-                    multiline
-                    minRows={3}
-                />
+                <div className="flex gap-1 md:gap-2 items-center text-[#777777] ml-1 md:mb-2 md:mt-3">
+                    <span className="text-sm md:text-base">Aptitudes deseadas</span>
+                    <CustomIconButton
+                        className="h-fit text-gray"
+                        icon={<EditIcon />}
+                        onClick={() => setIsAbilitiesModalOpen(true)}
+                    />
+                </div>
+                {post.abilities && post.abilities.length > 0 ? (
+                    <div className="flex gap-1 items-center px-0.5 md:px-0 flex-wrap ml-1 md:mt-1 md:mb-1">
+                        {post.abilities.map((ability) => (
+                            <div
+                                className="w-full"
+                                key={`selected${ability}`}
+                            >
+                                <Chip label={ability} />
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <span className="ml-1 text-[#777777] text-xs md:text-base ">
+                        Seleccioná las aptitudes o habilidades deseadas para el puesto.
+                    </span>
+                )}
                 <CustomButton
                     text={info ? 'Editar' : 'Publicar'}
                     onClick={handleSubmit}
@@ -339,6 +353,24 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                 <AvatarUploader
                     handleClose={() => setIsAvatarUploadOpen(false)}
                     setAvatarImage={(image?: string) => handleOnChange('companyLogo', image!)}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isAbilitiesModalOpen}
+                handleClose={() => setIsAbilitiesModalOpen(false)}
+            >
+                <SearchAbilitiesModal
+                    text="Seleccionar aptitudes"
+                    handleClose={() => setIsAbilitiesModalOpen(false)}
+                    selectedAbilities={post.abilities ?? []}
+                    setSelectedAbility={(ability: string) =>
+                        setPost((prev) => ({
+                            ...prev,
+                            abilities: prev.abilities?.includes(ability)
+                                ? prev.abilities.filter((x) => x !== ability)
+                                : [...(prev.abilities ?? []), ability],
+                        }))
+                    }
                 />
             </CustomModal>
         </>

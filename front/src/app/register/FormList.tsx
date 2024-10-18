@@ -51,7 +51,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
     }
 
     return (
-        <>
+        <div className="flex flex-col gap-2 md:gap-0">
             <span className="md:mt-4 text-base md:text-xl">{title}</span>
             {infoArray.length > 0 && (
                 <>
@@ -116,7 +116,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                     />
                 )}
             </CustomModal>
-        </>
+        </div>
     )
 }
 

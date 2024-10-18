@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction, useState } from 'react'
 import { JobPostDTO } from '../../models/post'
-import { IconButton } from '@mui/material'
+import { Chip, IconButton } from '@mui/material'
 import AvatarEditor from 'react-avatar-editor'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
@@ -9,7 +9,6 @@ import CustomModal from '../../containers/Modal'
 import JobPostModal from '../../components/Modal/JobPostModal'
 import TextModal from '../../components/Modal/TextModal'
 import {
-    upperCaseWords,
     dateFormatter,
     isAdmin,
     translateEnumJobPeriodToString,
@@ -31,7 +30,7 @@ interface Props {
 enum TextAction {
     DELETE = 'eliminar',
     FINISH = 'finalizar',
-    DELETE_POSTULATE = 'remover postulación',
+    DELETE_POSTULATE = 'eliminar tu postulación a',
     DEFAULT = '',
 }
 
@@ -168,9 +167,19 @@ const JobPost = ({ info, setMutate }: Props) => {
                         Jornada Laboral: {translateEnumJobPeriodToString(info.salary.period)}
                     </span>
                 </div>
-                <span className={`block break-words max-w-full text-sm md:text-base`}>
-                    Requerimientos: {info.abilities.join(', ')}
-                </span>
+                <div className="flex gap-1 items-center flex-wrap">
+                    <span className={`block break-words max-w-full text-sm md:text-base`}>
+                        Aptitudes deseadas:
+                    </span>
+                    {info.abilities.map((ability) => (
+                        <div key={`${info.id}selected${ability}`}>
+                            <Chip
+                                label={ability}
+                                className="bg-optional text-secondary font-[500]"
+                            />
+                        </div>
+                    ))}
+                </div>
             </div>
             <CustomModal
                 isOpen={isNewPostOpen}
@@ -187,8 +196,8 @@ const JobPost = ({ info, setMutate }: Props) => {
                 handleClose={() => setIsTextModalOpen(false)}
             >
                 <TextModal
-                    title={`${upperCaseWords(modalText)} Oferta Laboral`}
-                    content={`¿Estás seguro que deseas ${modalText} ${modalText === TextAction.DELETE_POSTULATE ? 'de' : ''} esta oferta laboral?`}
+                    title={`${modalText.charAt(0).toUpperCase()}${modalText.slice(1)} oferta laboral`}
+                    content={`¿Estás seguro de que querés ${modalText} esta oferta laboral?`}
                     onAction={() => {
                         handleModalAction()
                     }}

@@ -112,6 +112,7 @@ const AccountMenu = () => {
     const openMenu = Boolean(anchorEl)
     const navigate = useNavigate()
     const logout = useLogout()
+    const { setShowSidebar } = useContext(PageContext)
 
     const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget)
@@ -127,6 +128,7 @@ const AccountMenu = () => {
         if (userInfo.status === 200) {
             const userId = (userInfo.data as UserDTO).id
             navigate(AppRoutes.user.replace(':userId', userId))
+            setShowSidebar(false)
         }
     }
 

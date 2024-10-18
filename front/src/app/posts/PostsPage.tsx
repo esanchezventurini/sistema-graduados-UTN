@@ -233,7 +233,7 @@ const PostsPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="my-2 md:my-5 text-primary w-full flex justify-center"
                     size={64}
                 />
             ),
@@ -255,7 +255,7 @@ const PostsPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="my-2 md:my-5 text-primary w-full flex justify-center"
                     size={64}
                 />
             ),
@@ -277,7 +277,7 @@ const PostsPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="my-2 md:my-5 text-primary w-full flex justify-center"
                     size={64}
                 />
             ),
@@ -286,7 +286,7 @@ const PostsPage = () => {
 
     return (
         <div className="flex flex-col gap-2 md:gap-4 w-full">
-            <CustomPaper className="flex mt-1 md:mt-2 gap-2 md:gap-4 p-3 md:p-5 text-error">
+            <CustomPaper className="flex gap-2 md:gap-4 text-error">
                 <CustomTabs
                     tabs={tabs}
                     value={selectedTab}

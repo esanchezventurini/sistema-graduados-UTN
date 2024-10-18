@@ -24,11 +24,11 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     public User authenticate(LoginUserDTO loginUserDTO) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        loginUserDTO.getEmail(),
+                        loginUserDTO.getEmail().toLowerCase(),
                         loginUserDTO.getPassword()
                 )
         );
-        var user = userRepository.findByEmail(loginUserDTO.getEmail())
+        var user = userRepository.findByEmail(loginUserDTO.getEmail().toLowerCase())
                 .orElseThrow(() -> new UserNotFoundException("User with email " + loginUserDTO.getEmail() + " not found"));
         if(!user.isValidatedMail()){
             var resetToken = tokenRepository.findFirstByEmailOrderByExpiryDateDesc(user.getEmail());

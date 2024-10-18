@@ -18,7 +18,7 @@ import PostModal from '../../components/Modal/PostModal'
 import CustomButton from '../../components/Button'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import NoResults from '../../containers/NoResults'
-import { CircularProgress } from '@mui/material'
+import { Chip, CircularProgress } from '@mui/material'
 import UtilitiesService from '../../services/UtilitiesService'
 import { AppConfig } from '../../models/shared'
 
@@ -92,6 +92,29 @@ const UserPage = () => {
                                             key={`education${info.startDate}`}
                                         />
                                     ))}
+                            </div>
+                        </CustomPaper>
+                        <CustomPaper>
+                            <span className="text-lg md:text-2xl font-semibold text-primary">
+                                Aptitudes
+                            </span>
+                            <div className={`flex gap-1 items-center flex-wrap mt-1 md:mt-3`}>
+                                {user.allAbilities.map((ability) => (
+                                    <div key={`selected${ability}`}>
+                                        <Chip
+                                            label={ability}
+                                            className="bg-optional text-secondary font-[500]"
+                                            sx={{
+                                                '& .MuiChip-deleteIcon': {
+                                                    color: 'white',
+                                                },
+                                                '&:hover .MuiChip-deleteIcon': {
+                                                    color: 'white',
+                                                },
+                                            }}
+                                        />
+                                    </div>
+                                ))}
                             </div>
                         </CustomPaper>
                         <div className="flex gap-3 md:gap-6 md:mt-2 items-center">

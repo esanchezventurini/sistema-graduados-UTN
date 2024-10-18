@@ -24,9 +24,7 @@ import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedCredentialRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
-import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
-import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
-import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
+import org.sistema.graduados.graduados_backend.service.interfaces.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
@@ -36,6 +34,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -50,6 +49,8 @@ public class UserServiceImpl implements UserService {
     private final ValidatedCredentialRepository validatedCredentialRepository;
     private final ValidateCredentialTokenServiceImpl validateCredentialTokenService;
     private final EmailService emailService;
+    private final AbilitiesMapper abilitiesMapper;
+    private final UserMapper userMapper;
 
     @Value("${front.app.uri}")
     private String frontAppUri;
@@ -60,7 +61,9 @@ public class UserServiceImpl implements UserService {
                            LoginResponseFactory loginResponseFactory,
                            ValidatedIDRepository validatedIDRepository,
                            EmailService emailService, ValidatedCredentialRepository validatedCredentialRepository,
-                           ValidateCredentialTokenServiceImpl validateCredentialTokenService) {
+                           ValidateCredentialTokenServiceImpl validateCredentialTokenService,
+                           AbilitiesMapper abilitiesMapper,
+                           UserMapper userMapper) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
         this.mapper = new ModelMapper();
@@ -69,6 +72,8 @@ public class UserServiceImpl implements UserService {
         this.emailService = emailService;
         this.validatedCredentialRepository = validatedCredentialRepository;
         this.validateCredentialTokenService = validateCredentialTokenService;
+        this.abilitiesMapper = abilitiesMapper;
+        this.userMapper = userMapper;
     }
 
     @Override
@@ -76,20 +81,20 @@ public class UserServiceImpl implements UserService {
         var users = userRepository.findAll();
         if (users.isEmpty()) return new ArrayList<>();
         return users.stream()
-                .map(user -> mapper.map(user, UserResponseDTO.class))
+                .map(userMapper::mapToUserResponseDTO)
                 .collect(Collectors.toList());
     }
 
     @Override
     public UserResponseDTO getCurrentUserWithAbilities() {
-        var currentUser = getCurrentUserDTO();
+        var currentUser = getCurrentUser();
         currentUser.calculateAllAbilities();
-        return currentUser;
+        return userMapper.mapToUserResponseDTO(currentUser);
     }
 
     @Override
     public UserResponseDTO getCurrentUserDTO() {
-        return mapper.map(getCurrentUser(), UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(getCurrentUser());
     }
 
     @Override
@@ -105,14 +110,16 @@ public class UserServiceImpl implements UserService {
         if (user == null) {
             throw new UserNotFoundException("User not found");
         }
-        var mappedUser = mapper.map(user, UserResponseDTO.class);
-        mappedUser.calculateAllAbilities();
-        return mappedUser;
+
+        user.calculateAllAbilities();
+
+        return userMapper.mapToUserResponseDTO(user);
     }
 
     @Override
     public UserResponseDTO createUser(RegisterUserDTO userCreateDTO) {
         User user = mapper.map(userCreateDTO, User.class);
+        user.setEmail(userCreateDTO.getEmail().toLowerCase());
 
         var userExists = verifyExistence(user.getEmail(), new DocumentIdentifier(DocumentType.valueOf(userCreateDTO.getDocumentType()),
                 userCreateDTO.getDocumentValue()));
@@ -123,6 +130,10 @@ public class UserServiceImpl implements UserService {
             throw new UserAlreadyExistsException("An account with this Document already exists");
         }
 
+        user.setWorkHistories(abilitiesMapper.mapToWorkHistoryList(userCreateDTO.getWorkHistories()));
+        user.setEducationalHistories(abilitiesMapper.mapToEducationalHistoryList(userCreateDTO.getEducationalHistories()));
+        user.setAbilities(abilitiesMapper.mapAbilities(userCreateDTO.getAbilities()));
+
         user.setPassword(passwordEncoder.encode(userCreateDTO.getPassword()));
         user.setAdmin(false);
         user.setPendingApprove(false);
@@ -130,17 +141,18 @@ public class UserServiceImpl implements UserService {
             user.setValidatedDocumentIdentifier(true);
         }
         var userCreated = userRepository.save(user);
-        return mapper.map(userCreated, UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(userCreated);
     }
 
     @Override
     public UserResponseDTO updateUser(UpdateUserDTO newInfo) {
         var user = getCurrentUser();
+        var newEmail = newInfo.getEmail().toLowerCase();
 
-        var userExists = verifyExistence(newInfo.getEmail(),
+        var userExists = verifyExistence(newEmail,
                 new DocumentIdentifier(DocumentType.valueOf(newInfo.getDocumentType()),
                         newInfo.getDocumentValue()));
-        if (!newInfo.getEmail().equals(user.getEmail()) && !userExists.getEmailAvailable()) {
+        if (!newEmail.equals(user.getEmail()) && !userExists.getEmailAvailable()) {
             throw new UserAlreadyExistsException("There's already an user with that email");
         }
         if (!newInfo.getDocumentType().equals(user.getDocumentType().toString())
@@ -156,8 +168,8 @@ public class UserServiceImpl implements UserService {
 
         user.setFirstName(newInfo.getFirstName());
         user.setLastName(newInfo.getLastName());
-        user.setValidatedMail((user.getEmail().equals(newInfo.getEmail())));
-        user.setEmail(newInfo.getEmail());
+        user.setValidatedMail((user.getEmail().equals(newEmail)));
+        user.setEmail(newEmail);
         user.setDocumentType(DocumentType.valueOf(newInfo.getDocumentType()));
         user.setDocumentValue(newInfo.getDocumentValue());
         user.setPicture(newInfo.getPicture());
@@ -165,13 +177,13 @@ public class UserServiceImpl implements UserService {
         user.setPhone(newInfo.getPhone());
         user.setNationality(newInfo.getNationality());
         user.setLivesAbroad(newInfo.getLivesAbroad());
-        user.setWorkHistories(newInfo.getWorkHistories());
-        user.setEducationalHistories(newInfo.getEducationalHistories());
-        user.setAbilities(newInfo.getAbilities());
+        user.setWorkHistories(abilitiesMapper.mapToWorkHistoryList(newInfo.getWorkHistories()));
+        user.setEducationalHistories(abilitiesMapper.mapToEducationalHistoryList(newInfo.getEducationalHistories()));
+        user.setAbilities(abilitiesMapper.mapAbilities(newInfo.getAbilities()));
         user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
 
         var updatedUser = userRepository.save(user);
-        return mapper.map(updatedUser, UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(updatedUser);
     }
 
     @Override
@@ -194,6 +206,9 @@ public class UserServiceImpl implements UserService {
         user.setValidatedMail(true);
         user.setValidatedDocumentIdentifier(true);
         user.setPicture("");
+        user.setWorkHistories(new ArrayList<>());
+        user.setEducationalHistories(new ArrayList<>());
+        user.setAbilities(new HashSet<>());
         var admin = userRepository.save(user);
 
         return mapper.map(admin, AdminUserResponseDTO.class);
@@ -247,7 +262,7 @@ public class UserServiceImpl implements UserService {
     public List<UserResponseDTO> getAllGraduates() {
         var users = userRepository.findAllByAdmin(false);
         return users.stream()
-                .map(user -> mapper.map(user, UserResponseDTO.class))
+                .map(userMapper::mapToUserResponseDTO)
                 .collect(Collectors.toList());
     }
 
@@ -270,7 +285,7 @@ public class UserServiceImpl implements UserService {
     public List<UserResponseDTO> getPendingUsers() {
         var users = userRepository.findAllByPendingApprove(true);
         return users.stream()
-                .map(user -> mapper.map(user, UserResponseDTO.class))
+                .map(userMapper::mapToUserResponseDTO)
                 .collect(Collectors.toList());
     }
 
@@ -288,7 +303,7 @@ public class UserServiceImpl implements UserService {
         var loginResponse = loginResponseFactory.createLoginResponse(user);
         emailService.sendUserValidationDocumentEmail(user.getEmail(), user.getFullName(), loginResponse.getToken());
 
-        return mapper.map(userCreated, UserResponseDTO.class);
+        return userMapper.mapToUserResponseDTO(userCreated);
     }
 
     @Override
@@ -334,6 +349,19 @@ public class UserServiceImpl implements UserService {
 
         return credentialResponseDTO;
 
+    }
+
+    @Override
+    public void updateUniversityGraduations(String oldUniversity, String newUniversity) {
+        if (oldUniversity.isEmpty()) return;
+        var graduates = userRepository.findAllByAdmin(false);
+        graduates.forEach(graduate -> {
+            var educationalHistories = graduate.getEducationalHistories();
+            educationalHistories.stream()
+                    .filter(x -> x.getSchool().equals(oldUniversity)).findFirst()
+                    .ifPresent(graduation -> graduation.setSchool(newUniversity));
+        });
+        userRepository.saveAll(graduates);
     }
 
     @Override

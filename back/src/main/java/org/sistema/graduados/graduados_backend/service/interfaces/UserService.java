@@ -40,4 +40,5 @@ public interface UserService {
     void rejectUser(String userId, String rejectionReason);
     CredentialResponseDTO getCredential(String userId, String university);
     void updateUser(User user);
+    void updateUniversityGraduations(String oldUniversity, String newUniversity);
 }

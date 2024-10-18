@@ -3,12 +3,11 @@ package org.sistema.graduados.graduados_backend.dto.login;
 import lombok.Getter;
 import lombok.Setter;
 import org.bson.types.ObjectId;
+import org.sistema.graduados.graduados_backend.dto.user.EducationalHistoryDTO;
+import org.sistema.graduados.graduados_backend.dto.user.WorkHistoryDTO;
 import org.sistema.graduados.graduados_backend.model.Country;
-import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
-import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
 
 import java.time.LocalDate;
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
@@ -43,9 +42,9 @@ public class UserResponseDTO {
 
     private Boolean livesAbroad;
 
-    private List<EducationalHistory> educationalHistories;
+    private List<EducationalHistoryDTO> educationalHistories;
 
-    private List<WorkHistory> workHistories;
+    private List<WorkHistoryDTO> workHistories;
 
     private Boolean isValidated;
 
@@ -53,22 +52,7 @@ public class UserResponseDTO {
 
     private Set<String> abilities;
 
-    private Set<String> allAbilities = Collections.emptySet();
+    private Set<String> allAbilities;
 
     public void setId(ObjectId id) { this.id = id.toString(); }
-
-    public void calculateAllAbilities() {
-        var allAbilities = new java.util.HashSet<>(Set.copyOf(abilities));
-
-        for (var educationalHistory : educationalHistories) {
-            allAbilities.addAll(educationalHistory.getAbilities());
-        }
-
-        for (var workHistory : workHistories) {
-            allAbilities.addAll(workHistory.getAbilities());
-        }
-
-        this.allAbilities = allAbilities;
-    }
-
 }

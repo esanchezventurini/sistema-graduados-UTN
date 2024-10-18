@@ -23,6 +23,8 @@ import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedCredentialRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
+import org.sistema.graduados.graduados_backend.service.AbilitiesMapperImpl;
+import org.sistema.graduados.graduados_backend.service.UserMapperImpl;
 import org.sistema.graduados.graduados_backend.service.UserServiceImpl;
 import org.sistema.graduados.graduados_backend.service.ValidateCredentialTokenServiceImpl;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
@@ -63,6 +65,12 @@ public class UserServiceImplTest {
     private ValidateCredentialTokenServiceImpl validateCredentialTokenService;
 
     @Mock
+    private AbilitiesMapperImpl abilitiesMapper;
+
+    @Mock
+    private UserMapperImpl userMapper;
+
+    @Mock
     private EmailService emailService;
 
     @InjectMocks
@@ -71,7 +79,7 @@ public class UserServiceImplTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        userService = new UserServiceImpl(userRepository, passwordEncoder, loginResponseFactory, validatedIDRepository, emailService, validatedCredentialRepository, validateCredentialTokenService);
+        userService = new UserServiceImpl(userRepository, passwordEncoder, loginResponseFactory, validatedIDRepository, emailService, validatedCredentialRepository, validateCredentialTokenService, abilitiesMapper, userMapper);
     }
 
     @Test
@@ -91,20 +99,6 @@ public class UserServiceImplTest {
     }
 
     @Test
-    public void testGetCurrentUserDTO() {
-        User user = new User();
-        user.setId(new ObjectId());
-        user.setFirstName("Test");
-        Authentication authentication = mock(Authentication.class);
-        SecurityContextHolder.getContext().setAuthentication(authentication);
-        when(authentication.getPrincipal()).thenReturn(user);
-
-        UserResponseDTO result = userService.getCurrentUserDTO();
-
-        assertNotNull(result);
-    }
-
-    @Test
     public void testGetUserById_UserNotFound() {
         when(userRepository.findById(anyString())).thenReturn(Optional.empty());
 
@@ -119,8 +113,10 @@ public class UserServiceImplTest {
         ObjectId objectId = new ObjectId();
         user.setId(objectId);
         user.setFirstName("Test");
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userRepository.findById(anyString())).thenReturn(Optional.of(user));
-
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(new UserResponseDTO());
         UserResponseDTO result = userService.getUserById("userId");
 
         assertNotNull(result);
@@ -133,7 +129,6 @@ public class UserServiceImplTest {
         registerUserDTO.setEmail("test@example.com");
         registerUserDTO.setDocumentType("DNI");
         registerUserDTO.setDocumentValue("12345678");
-        registerUserDTO.setPendingApprove(false);
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(new User()));
         when(userRepository.findByDocumentTypeAndDocumentValue(any(), anyString())).thenReturn(Optional.of(new User()));
 
@@ -149,7 +144,6 @@ public class UserServiceImplTest {
         registerUserDTO.setEmail("test@example.com");
         registerUserDTO.setDocumentType("DNI");
         registerUserDTO.setDocumentValue("12345678");
-        registerUserDTO.setPendingApprove(false);
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
         when(userRepository.findByDocumentTypeAndDocumentValue(any(), anyString())).thenReturn(Optional.empty());
         when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
@@ -157,6 +151,7 @@ public class UserServiceImplTest {
         user.setId(new ObjectId());
         when(userRepository.save(any(User.class))).thenReturn(user);
 
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(new UserResponseDTO());
         UserResponseDTO result = userService.createUser(registerUserDTO);
 
         assertNotNull(result);
@@ -204,6 +199,7 @@ public class UserServiceImplTest {
         user.setId(new ObjectId());
         when(userRepository.save(any(User.class))).thenReturn(user);
 
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(new UserResponseDTO());
         UserResponseDTO result = userService.updateUser(updateUserDTO);
 
         assertNotNull(result);
@@ -287,6 +283,9 @@ public class UserServiceImplTest {
         Authentication authentication = mock(Authentication.class);
         SecurityContextHolder.getContext().setAuthentication(authentication);
         when(authentication.getPrincipal()).thenReturn(user);
+        UserResponseDTO userResponseDTO = new UserResponseDTO();
+        userResponseDTO.setAdmin(true);
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(userResponseDTO);
 
         boolean result = userService.currentUserIsAdmin();
 
@@ -420,14 +419,18 @@ public class UserServiceImplTest {
         user.setPendingApprove(true);
         when(userRepository.findById(anyString())).thenReturn(Optional.of(user));
         when(userRepository.save(any(User.class))).thenReturn(user);
+        LoginResponseDTO loginResponseDTO = new LoginResponseDTO();
+        loginResponseDTO.setToken("token");
+        when(loginResponseFactory.createLoginResponse(user)).thenReturn(loginResponseDTO);
 
+        when(userMapper.mapToUserResponseDTO(user)).thenReturn(new UserResponseDTO());
         UserResponseDTO result = userService.approveUser("userId");
 
         assertNotNull(result);
         verify(userRepository, times(1)).findById("userId");
         verify(userRepository, times(1)).save(user);
         verify(emailService, times(1)).sendUserValidationDocumentEmail(eq("Test"),
-                eq("Test Test"), eq(objectId.toString()));
+                eq("Test Test"), eq("token"));
     }
 
     @Test

@@ -1,83 +1,119 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
 import org.sistema.graduados.graduados_backend.service.interfaces.RedisSearcher;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Service
+@Profile("!test")
+@Slf4j
 public class RedisSearcherImpl implements RedisSearcher {
-    String ABILITIES_SET_NAME = System.getenv("ABILITIES_REDIS_SET_NAME");
-    String JOB_TITLES_SET_NAME = System.getenv("JOB_TITLES_REDIS_SET_NAME");
+    String ABILITIES_SET_NAME;
+    String JOB_TITLES_SET_NAME;
     int limit;
 
     @Value("${environment}")
     private String activeProfile;
 
     private final RedisTemplate<String, String> redisTemplate;
-    private final Logger logger;
 
     public RedisSearcherImpl(RedisTemplate<String, String> redisTemplate) {
         this.redisTemplate = redisTemplate;
-        this.logger = Logger.getLogger(RedisSearcherImpl.class.getName());
         if (System.getenv("ABILITIES_LIMIT") == null) {
             this.limit = 10;
         } else {
             this.limit = Integer.parseInt(System.getenv("ABILITIES_LIMIT"));
         }
-    }
-
-    @PostConstruct
-    public void uploadRedisAbilities() {
-        uploadSetToRedis("ABILITIES_FILE_PATH", ABILITIES_SET_NAME);
-        uploadSetToRedis("JOB_TITLE_FILE_PATH", JOB_TITLES_SET_NAME);
-    }
-
-    private void uploadSetToRedis(String filePathEnvironmentVariable, String setName) {
-        String filePath = System.getenv(filePathEnvironmentVariable);
-
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-            String line;
-
-            if (Boolean.TRUE.equals(redisTemplate.hasKey(setName))) {
-                redisTemplate.delete(setName);
-            }
-
-            while ((line = br.readLine()) != null) {
-                redisTemplate.opsForZSet().add(setName, line, 0);
-            }
-        } catch (IOException e) {
-            logger.log(java.util.logging.Level.SEVERE, "Error reading file with path: " + filePath);
-            if (!isTestEnvironment()) {
-                throw new RuntimeException("Error reading " + setName + " file.");
-            }
+        if (System.getenv("ABILITIES_REDIS_SET_NAME")!= null){
+            this.ABILITIES_SET_NAME = System.getenv("ABILITIES_REDIS_SET_NAME");
+        }
+        else {
+            this.ABILITIES_SET_NAME = "abilities";
+        }
+        if(System.getenv("JOB_TITLES_REDIS_SET_NAME")!=null){
+            this.JOB_TITLES_SET_NAME = System.getenv("JOB_TITLES_REDIS_SET_NAME");
+        }
+        else {
+            this.JOB_TITLES_SET_NAME = "job_titles";
         }
     }
 
-    public List<String> searchAbilities(String prefix) {
-        return search(prefix, ABILITIES_SET_NAME);
+    @PostConstruct
+    public void uploadRedisAbilities() throws IOException {
+       updateSetToRedisAbilities();
+       updateSetToRedisJobTitle();
     }
 
-    public List<String> searchJobTitles(String prefix) {
-        return search(prefix, JOB_TITLES_SET_NAME);
+    private void updateSetToRedisJobTitle() throws IOException {
+        InputStream excelFile = getClass().getResourceAsStream("/aptitudes.xlsx");
+        assert excelFile != null;
+        Workbook workbook = new XSSFWorkbook(excelFile);
+        Sheet sheet = workbook.getSheetAt(1); // Read the second sheet
+
+        updateSetToRedis(workbook, sheet, JOB_TITLES_SET_NAME);
     }
 
-    public List<String> search(String prefix, String setName) {
+    private void updateSetToRedisAbilities() throws IOException {
+        InputStream excelFile = getClass().getResourceAsStream("/aptitudes.xlsx");
+        assert excelFile != null;
+        Workbook workbook = new XSSFWorkbook(excelFile);
+        Sheet sheet = workbook.getSheetAt(2); // Read the second sheet
+
+        updateSetToRedis(workbook, sheet, ABILITIES_SET_NAME);
+    }
+
+    private void updateSetToRedis(Workbook workbook, Sheet sheet, String setName) throws IOException {
+        List<String> abilities = new ArrayList<>();
+        for (Row row : sheet) {
+            if (row.getRowNum() == 0) continue; // Skip header row
+            if(row.getCell(1)==null || row.getCell(1).getStringCellValue().isEmpty()){
+                break;
+            }
+            abilities.add(row.getCell(1).getStringCellValue());
+        }
+        workbook.close();
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(setName))) {
+            redisTemplate.delete(setName);
+        }
+        for (String ability : abilities) {
+            redisTemplate.opsForZSet().add(setName, ability, 0);
+        }
+    }
+
+
+    public List<String> searchAbilities(String prefix, Boolean startsWith) {
+        return search(prefix, ABILITIES_SET_NAME, startsWith);
+    }
+
+    public List<String> searchJobTitles(String prefix, Boolean startsWith) {
+        return search(prefix, JOB_TITLES_SET_NAME, startsWith);
+    }
+
+    public List<String> search(String prefix, String setName, Boolean startsWith) {
         Set<String> abilities = redisTemplate.opsForZSet().range(setName, 0, -1);
 
         assert abilities != null;
 
         return abilities.stream()
-                .filter(ability -> ability.toLowerCase().contains(prefix.toLowerCase()))
+                .filter(ability ->
+                        (startsWith && ability.toLowerCase().startsWith(prefix.toLowerCase()) ||
+                        (!startsWith && ability.toLowerCase().contains(prefix.toLowerCase()))))
                 .limit(limit)
                 .collect(Collectors.toList());
     }

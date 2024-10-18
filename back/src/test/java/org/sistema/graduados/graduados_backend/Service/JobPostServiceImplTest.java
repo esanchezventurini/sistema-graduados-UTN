@@ -7,22 +7,23 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.sistema.graduados.graduados_backend.dto.jobPosts.JobPostDTO;
+import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
+import org.sistema.graduados.graduados_backend.model.jobPosts.JobPostApplicationEmail;
 import org.sistema.graduados.graduados_backend.model.jobPosts.UserJobPost;
 import org.sistema.graduados.graduados_backend.repository.interfaces.JobPostRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.JobPostServiceImpl;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
+import org.sistema.graduados.graduados_backend.service.interfaces.MailFactory;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserService;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -43,13 +44,16 @@ public class JobPostServiceImplTest {
     @Mock
     private EmailService emailService;
 
+    @Mock
+    private MailFactory mailFactory;
+
     @InjectMocks
     private JobPostServiceImpl jobPostService;
 
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        jobPostService = new JobPostServiceImpl(jobPostRepository, userRepository, userService, emailService);
+        jobPostService = new JobPostServiceImpl(jobPostRepository, userRepository, userService, emailService, mailFactory,null);
     }
 
     @Test
@@ -79,7 +83,9 @@ public class JobPostServiceImplTest {
     @Test
     public void testGetJobPosts() {
         User user= new User();
-        user.setAbilities(Set.of(("ability")));
+        user.setAbilities(Set.of((new Ability("ability"))));
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userService.getCurrentUser()).thenReturn(user);
         JobPost jobPost = new JobPost();
         jobPost.setAbilities(Set.of("ability"));
@@ -107,7 +113,9 @@ public class JobPostServiceImplTest {
         jobPost.setAbilities(Set.of("ability"));
         when(jobPostRepository.findById(anyString())).thenReturn(Optional.of(jobPost));
         User user= new User();
-        user.setAbilities(Set.of(("ability")));
+        user.setAbilities(Set.of((new Ability("ability"))));
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userService.getCurrentUser()).thenReturn(user);
 
         UserJobPost result = jobPostService.getJobPost("jobPostId");
@@ -138,36 +146,38 @@ public class JobPostServiceImplTest {
         user.setFirstName("Test");
         user.setLastName("User");
 
-        JobApplication jobApplication = new JobApplication(2100, null);
+        JobApplication jobApplication = new JobApplication(2100,
+                new MockMultipartFile("file", new byte[0]),
+                new MockMultipartFile("file", new byte[0]));
 
         when(jobPostRepository.findById(anyString())).thenReturn(Optional.of(jobPost));
         when(userService.getCurrentUser()).thenReturn(user);
 
-        Mockito.doNothing().when(emailService).sendJobPostAppliedEmail(
-                eq("contact@example.com"),
-                any(),
-                eq("Test User"),
-                eq("Job Title")
-        );
+        var jobPostApplicationEmail = new JobPostApplicationEmail("contact@example.com",
+                new MockMultipartFile("file", new byte[0]),
+                new MockMultipartFile("file", new byte[0]),
+                "Job Title",
+                "Test User",
+                123);
+
+        when(mailFactory.createJobPostApplicationEmail(jobPost, jobApplication, user)).thenReturn(jobPostApplicationEmail);
+        Mockito.doNothing().when(emailService).sendJobPostAppliedEmail(jobPostApplicationEmail);
         Mockito.doNothing().when(userService).updateUser(user);
 
         jobPostService.applyToJob("jobPostId", jobApplication);
 
-        verify(emailService, times(1)).sendJobPostAppliedEmail(
-                eq("contact@example.com"),
-                any(),
-                eq("Test User"),
-                eq("Job Title")
-        );
+        verify(emailService, times(1)).sendJobPostAppliedEmail(jobPostApplicationEmail);
         verify(userService, times(1)).updateUser(user);
     }
     @Test
     public void testCancelApplication() {
         User user= new User();
-        user.setAbilities(Set.of(("ability")));
+        user.setAbilities(Set.of((new Ability("ability"))));
         user.setEmail("test@example.com");
         user.setFirstName("Test");
         user.setLastName("User");
+        user.setEducationalHistories(new ArrayList<>());
+        user.setWorkHistories(new ArrayList<>());
         when(userService.getCurrentUser()).thenReturn(user);
         JobPost jobPost = new JobPost();
         jobPost.setAbilities(Set.of("ability"));
