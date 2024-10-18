@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.bson.types.ObjectId;
+import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Country;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
 import org.springframework.data.annotation.Id;
@@ -15,6 +16,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Getter
 @Setter
@@ -62,7 +64,7 @@ public class User implements UserDetails {
 
     private boolean pendingApprove;
 
-    private Set<String> abilities = Collections.emptySet();
+    private Set<Ability> abilities = Collections.emptySet();
 
     private List<JobPost> jobsApplied = new ArrayList<>();
 
@@ -79,7 +81,7 @@ public class User implements UserDetails {
     public User(String firstName, String lastName, String picture, String email,DocumentType documentType,
                 String documentValue,String userLinkedInId,LocalDate dateOfBirth, String phone,
                 Country nationality, Boolean livesAbroad,List<EducationalHistory> educationalHistories,
-                List<WorkHistory> workHistories, Boolean pendingApprove, String urlUserLinkedIn, Set<String> abilities) {
+                List<WorkHistory> workHistories, Boolean pendingApprove, String urlUserLinkedIn, Set<Ability> abilities) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
@@ -138,7 +140,7 @@ public class User implements UserDetails {
             allAbilities.addAll(workHistory.getAbilities());
         }
 
-        this.allAbilities = allAbilities;
+        this.allAbilities = allAbilities.stream().map(Ability::getAbility).collect(Collectors.toSet());
     }
 
     public @Email String getEmail() {

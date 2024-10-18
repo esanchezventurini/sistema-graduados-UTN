@@ -9,7 +9,6 @@ import CustomModal from '../../containers/Modal'
 import JobPostModal from '../../components/Modal/JobPostModal'
 import TextModal from '../../components/Modal/TextModal'
 import {
-    upperCaseWords,
     dateFormatter,
     isAdmin,
     translateEnumJobPeriodToString,
@@ -31,7 +30,7 @@ interface Props {
 enum TextAction {
     DELETE = 'eliminar',
     FINISH = 'finalizar',
-    DELETE_POSTULATE = 'remover postulación',
+    DELETE_POSTULATE = 'eliminar tu postulación a',
     DEFAULT = '',
 }
 
@@ -189,8 +188,8 @@ const JobPost = ({ info, setMutate }: Props) => {
                 handleClose={() => setIsTextModalOpen(false)}
             >
                 <TextModal
-                    title={`${upperCaseWords(modalText)} Oferta Laboral`}
-                    content={`¿Estás seguro de que querés ${modalText} ${modalText === TextAction.DELETE_POSTULATE ? 'de' : ''} esta oferta laboral?`}
+                    title={`${modalText.charAt(0).toUpperCase()}${modalText.slice(1)} oferta laboral`}
+                    content={`¿Estás seguro de que querés ${modalText} esta oferta laboral?`}
                     onAction={() => {
                         handleModalAction()
                     }}

@@ -5,9 +5,12 @@ import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
 import org.sistema.graduados.graduados_backend.model.jobPosts.UserJobPost;
 
+import java.io.IOException;
 import java.util.List;
 
 public interface JobPostService {
+    void readAndSaveJobTitleFromExcel() throws IOException;
+    void deleteAllJobTitles();
     JobPost createJobPost(JobPostDTO jobPost);
     void finishJobPost(String id);
     List<UserJobPost> getJobPosts();

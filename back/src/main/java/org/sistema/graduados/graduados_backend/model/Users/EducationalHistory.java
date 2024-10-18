@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.bson.types.ObjectId;
+import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Country;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -11,6 +12,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Getter
 @Setter
@@ -32,5 +34,9 @@ public class EducationalHistory {
 
     private String areaOfStudy;
 
-    private Set<String> abilities = Collections.emptySet();
+    private Set<Ability> abilities = Collections.emptySet();
+
+    public Set<String> getAbilitiesNames() {
+        return abilities.stream().map(Ability::getAbility).collect(Collectors.toSet());
+    }
 }
