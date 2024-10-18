@@ -16,6 +16,7 @@ type DatePickerProps = {
     minValue?: dayjs.Dayjs
     disabled?: boolean
     disableManualInput?: boolean
+    onlyMonthAndYear?: boolean
 }
 
 function CustomDatePicker({
@@ -29,6 +30,7 @@ function CustomDatePicker({
     maxValue,
     minValue,
     disableManualInput = false,
+    onlyMonthAndYear = false,
 }: DatePickerProps) {
     return (
         <FormControl fullWidth>
@@ -37,6 +39,7 @@ function CustomDatePicker({
                 dateAdapter={AdapterDayjs}
             >
                 <DatePicker
+                    views={onlyMonthAndYear ? ['year', 'month'] : undefined}
                     maxDate={maxValue}
                     minDate={minValue}
                     slotProps={{

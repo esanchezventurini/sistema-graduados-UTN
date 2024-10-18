@@ -1,8 +1,8 @@
-import { dateFormatter } from '../../helpers/utils'
+import { dateFormatter, formatDateToOnlyMonthAndYear } from '../../helpers/utils'
 import { UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../../models/users'
 
 const getEndDate = (endDate: Date) => {
-    return endDate ? dateFormatter(new Date(endDate)) : 'Actualidad'
+    return endDate ? formatDateToOnlyMonthAndYear(dateFormatter(new Date(endDate))) : 'Actualidad'
 }
 
 interface ProfessionalProps {
@@ -19,7 +19,7 @@ export const UserProfessionalExperienceCard = ({ info }: ProfessionalProps) => {
                         {info.employerName}
                     </span>
                     <span className="line-clamp-1 text-xs md:text-base">
-                        {`${dateFormatter(new Date(info.startDate))} - ${getEndDate(info.endDate)}`}
+                        {`${formatDateToOnlyMonthAndYear(dateFormatter(new Date(info.startDate)))} - ${getEndDate(info.endDate)}`}
                     </span>
                     <span className="text-xs md:text-base">{info.employerCountry}</span>
                 </div>
@@ -48,7 +48,7 @@ export const UserEducationalExperienceCard = ({ info }: EducationalProps) => {
                         {info.areaOfStudy}
                     </span>
                     <span className="line-clamp-1 text-xs md:text-base">
-                        {`${dateFormatter(new Date(info.startDate))} - ${getEndDate(info.endDate)}`}
+                        {`${formatDateToOnlyMonthAndYear(dateFormatter(new Date(info.startDate)))} - ${getEndDate(info.endDate)}`}
                     </span>
                     <span className="line-clamp-1 text-xs md:text-base">{info.degree}</span>
                 </div>

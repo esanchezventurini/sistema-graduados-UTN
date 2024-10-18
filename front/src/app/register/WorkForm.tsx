@@ -69,24 +69,25 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     setValue={(job) => handleOnChange('job', job)}
                 />
                 <div className="grid grid-cols-1 md:grid-cols-3 w-full gap-2 md:gap-4">
-                    <CustomDatePicker
-                        label="Fecha de Inicio"
-                        name="startDate"
-                        value={info.startDate}
-                        onChange={handleOnChange}
-                        maxValue={dayjs(Date.now())}
-                    />
-                    <CustomDatePicker
-                        label="Fecha de Fin"
-                        name="endingDate"
-                        value={info.endingDate}
-                        onChange={handleOnChange}
-                        disabled={present || info.startDate === ''}
-                        minValue={dayjs(dateParser(info.startDate as string))}
-                        maxValue={dayjs(Date.now())}
-                        disableManualInput
-                    />
-                    <div className="flex items-center justify-center text-[#777777]">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <CustomDatePicker
+                            label="Fecha de Inicio"
+                            name="startDate"
+                            value={info.startDate}
+                            onChange={handleOnChange}
+                            maxValue={dayjs(Date.now())}
+                        />
+                        <CustomDatePicker
+                            label="Fecha de Fin"
+                            name="endingDate"
+                            value={info.endingDate}
+                            onChange={handleOnChange}
+                            disabled={present || info.startDate === ''}
+                            minValue={dayjs(dateParser(info.startDate as string))}
+                            maxValue={dayjs(Date.now())}
+                        />
+                    </div>
+                    <div className="flex md:justify-between items-center text-[#777777]">
                         <span className="text-sm md:text-base">Actualidad</span>
                         <CustomCheckbox
                             checked={present}
@@ -110,7 +111,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                 />
                 <div className="flex gap-2 items-center text-[#777777] ml-1 -my-1">
-                    <span className="text-base">Aptitudes</span>
+                    <span className="text-sm md:text-base">Aptitudes</span>
                     <CustomIconButton
                         className="h-fit text-gray"
                         icon={<EditIcon />}

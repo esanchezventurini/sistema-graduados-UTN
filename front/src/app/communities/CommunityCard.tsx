@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import CustomPaper from '../../containers/Paper'
 import { CommunityDTO } from '../../models/community'
 import { AppRoutes } from '../../helpers/routes'
@@ -34,6 +34,7 @@ const CommunityCard = ({
     const [isMembersModalOpen, setIsMembersModalOpen] = useState<boolean>(false)
     const [isRequestsModalOpen, setIsRequestsModalOpen] = useState<boolean>(false)
     const [requestSent, setRequestSent] = useState<boolean>(false)
+    const { pathname } = useLocation()
 
     const requestPending = () =>
         !userIsMember && (community.pendingMembers.some((x) => isCurrentUser(x)) || requestSent)
@@ -79,7 +80,9 @@ const CommunityCard = ({
             className={`flex gap-2 md:gap-4 overflow-hidden p-0 ${userIsMember && !singlePage ? 'cursor-pointer' : ''}`}
             onClick={() =>
                 userIsMember && !singlePage
-                    ? navigate(AppRoutes.community.replace(':communityId', community.id))
+                    ? navigate(AppRoutes.community.replace(':communityId', community.id), {
+                          state: { goBackPath: pathname },
+                      })
                     : {}
             }
         >

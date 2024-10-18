@@ -115,23 +115,26 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                 <div
                     className={`${config ? 'flex flex-col' : 'grid grid-cols-1 md:grid-cols-3 w-full'} gap-2 md:gap-4`}
                 >
-                    <CustomDatePicker
-                        label="Fecha de Inicio"
-                        name="startDate"
-                        value={info.startDate}
-                        onChange={handleOnChange}
-                        maxValue={dayjs(Date.now())}
-                    />
-                    <CustomDatePicker
-                        label="Fecha de Fin"
-                        name="endingDate"
-                        value={info.endingDate}
-                        onChange={handleOnChange}
-                        disabled={present || info.startDate === ''}
-                        minValue={dayjs(dateParser(info.startDate as string))}
-                        maxValue={dayjs(Date.now())}
-                        disableManualInput
-                    />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+                        <CustomDatePicker
+                            label="Fecha de Inicio"
+                            name="startDate"
+                            value={info.startDate}
+                            onChange={handleOnChange}
+                            maxValue={dayjs(Date.now())}
+                            onlyMonthAndYear
+                        />
+                        <CustomDatePicker
+                            label="Fecha de Fin"
+                            name="endingDate"
+                            value={info.endingDate}
+                            onChange={handleOnChange}
+                            disabled={present || info.startDate === ''}
+                            minValue={dayjs(dateParser(info.startDate as string))}
+                            maxValue={dayjs(Date.now())}
+                            onlyMonthAndYear
+                        />
+                    </div>
                     {!config && (
                         <div className="flex justify-center items-center text-[#777777]">
                             Actualidad
@@ -152,7 +155,7 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                     disabled={Boolean(config)}
                 />
                 <div className="flex gap-2 items-center text-[#777777] ml-1 -my-1">
-                    <span className="text-base">Aptitudes</span>
+                    <span className="text-sm md:text-base">Aptitudes</span>
                     <CustomIconButton
                         className="h-fit text-gray"
                         icon={<EditIcon />}
@@ -168,7 +171,7 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                         ))}
                     </div>
                 ) : (
-                    <span className="ml-1 text-[#777777]">
+                    <span className="ml-1 text-[#777777] text-xs md:text-base">
                         Seleccioná las aptitudes o habilidades que relaciones con esta experiencia
                         (opcional).
                     </span>
