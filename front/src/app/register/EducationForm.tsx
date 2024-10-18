@@ -122,6 +122,7 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                             value={info.startDate}
                             onChange={handleOnChange}
                             maxValue={dayjs(Date.now())}
+                            onlyMonthAndYear
                         />
                         <CustomDatePicker
                             label="Fecha de Fin"
@@ -131,7 +132,7 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                             disabled={present || info.startDate === ''}
                             minValue={dayjs(dateParser(info.startDate as string))}
                             maxValue={dayjs(Date.now())}
-                            disableManualInput
+                            onlyMonthAndYear
                         />
                     </div>
                     {!config && (

@@ -13,6 +13,7 @@ import { RegisterContext } from '../../context/RegisterContext'
 import { RegisterFormInfoTypes } from '../../helpers/enums'
 import { AppConfig } from '../../models/shared'
 import UtilitiesService from '../../services/UtilitiesService'
+import { formatDateToOnlyMonthAndYear } from '../../helpers/utils'
 
 interface Props<T> {
     title: string
@@ -66,7 +67,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                                     ((info as TProfessionalInfo).companyName as string) ??
                                     ((info as TEducationalInfo).school as string)
                                 }
-                                secondaryText={`${info.startDate} - ${info.endingDate !== '' ? info.endingDate : 'Actualidad'}`}
+                                secondaryText={`${formatDateToOnlyMonthAndYear(info?.startDate ?? '')} - ${info.endingDate !== '' ? formatDateToOnlyMonthAndYear(info?.endingDate ?? '') : 'Actualidad'}`}
                                 className="pointer-events-none"
                             />
                             <div className="w-fit flex gap-4">
