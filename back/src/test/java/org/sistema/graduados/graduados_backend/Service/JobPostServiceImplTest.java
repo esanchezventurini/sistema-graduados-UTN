@@ -182,6 +182,7 @@ public class JobPostServiceImplTest {
         JobPost jobPost = new JobPost();
         jobPost.setAbilities(Set.of("ability"));
         jobPost.setTitle("Job Title");
+        jobPost.setContact("test@example.com");
 
         when(jobPostRepository.findById(anyString())).thenReturn(Optional.of(jobPost));
 
