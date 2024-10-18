@@ -1,138 +1,68 @@
-import { Bar, Doughnut, Line, Pie, PolarArea, Radar } from 'react-chartjs-2'
-import CustomPaper from '../../containers/Paper'
+import CustomButton from '../../components/Button'
+import TrendingUpIcon from '@mui/icons-material/TrendingUp'
+import OnlinePredictionIcon from '@mui/icons-material/OnlinePrediction'
+import StarsIcon from '@mui/icons-material/Stars'
+import SchoolIcon from '@mui/icons-material/School'
+import { isAdmin } from '../../helpers/utils'
+import { Navigate, useNavigate } from 'react-router-dom'
+import { AppRoutes } from '../../helpers/routes'
 
 const StatisticsPage = () => {
-    const chartData = (type: string) => ({
-        labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio'],
-        datasets: [
-            {
-                label: 'Graduados registrados',
-                data: [65, 59, 80, 81, 56, 55, 40],
-                backgroundColor: [
-                    'rgba(255, 99, 132, 0.5)',
-                    'rgba(255, 159, 64, 0.5)',
-                    'rgba(255, 205, 86, 0.5)',
-                    'rgba(75, 192, 192, 0.5)',
-                    'rgba(54, 162, 235, 0.5)',
-                    'rgba(153, 102, 255, 0.5)',
-                    'rgba(201, 203, 207, 0.5)',
-                ],
-                borderColor: [
-                    'rgb(255, 99, 132)',
-                    'rgb(255, 159, 64)',
-                    'rgb(255, 205, 86)',
-                    'rgb(75, 192, 192)',
-                    'rgb(54, 162, 235)',
-                    'rgb(153, 102, 255)',
-                    'rgb(201, 203, 207)',
-                ],
-                borderWidth: 1,
-                fill: type === 'area' || type === 'radar',
-                tension: type === 'area' ? 0.3 : undefined,
-            },
-            ...(type === 'bar' || type === 'area' || type === 'line'
-                ? [
-                      {
-                          label: 'Graduados con publicaciones',
-                          data: [27, 42, 33, 66, 48, 21, 15],
-                          backgroundColor: [
-                              'rgba(255, 99, 132, 0.5)',
-                              'rgba(255, 159, 64, 0.5)',
-                              'rgba(255, 205, 86, 0.5)',
-                              'rgba(75, 192, 192, 0.5)',
-                              'rgba(54, 162, 235, 0.5)',
-                              'rgba(153, 102, 255, 0.5)',
-                              'rgba(201, 203, 207, 0.5)',
-                          ],
-                          borderColor: [
-                              'rgb(255, 99, 132)',
-                              'rgb(255, 159, 64)',
-                              'rgb(255, 205, 86)',
-                              'rgb(75, 192, 192)',
-                              'rgb(54, 162, 235)',
-                              'rgb(153, 102, 255)',
-                              'rgb(201, 203, 207)',
-                          ],
-                          borderWidth: 1,
-                          fill: type === 'area',
-                          tension: type === 'area' ? 0.3 : undefined,
-                      },
-                  ]
-                : []),
-        ],
-    })
+    const navigate = useNavigate()
+
+    const CategoryButton = ({
+        text,
+        icon,
+        path,
+    }: {
+        text: string
+        icon: JSX.Element
+        path: string
+    }) => {
+        return (
+            <CustomButton
+                className="rounded-[24px] text-4xl font-bold"
+                disableElevation
+                secondary
+                onClick={() => navigate(path)}
+            >
+                <div className="flex flex-col gap-2 items-center">
+                    {text}
+                    {icon}
+                </div>
+            </CustomButton>
+        )
+    }
 
     return (
-        <div className="text-primary flex flex-col gap-5 w-full">
-            <span className="text-2xl font-semibold">Prueba de gráficos</span>
-            <CustomPaper className="flex flex-col gap-2 h-[400px] pb-12">
-                <span className="text-lg font-semibold">Barras</span>
-                <Bar
-                    data={chartData('bar')}
-                    options={{
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                            },
-                        },
-                        maintainAspectRatio: false,
-                    }}
-                />
-            </CustomPaper>
-            <div className="grid grid-cols-2 gap-5">
-                <CustomPaper className="flex flex-col gap-2 h-[400px] pb-14">
-                    <span className="text-lg font-semibold">Torta</span>
-                    <Pie
-                        data={chartData('pie')}
-                        options={{ maintainAspectRatio: false }}
+        <>
+            {isAdmin() ? (
+                <div className="w-full h-[calc(100vh-132px)] grid grid-cols-2 gap-10">
+                    <CategoryButton
+                        text="Tendencias"
+                        path={AppRoutes.statistics.tendencies}
+                        icon={<TrendingUpIcon className="text-[120px]" />}
                     />
-                </CustomPaper>
-                <CustomPaper className="flex flex-col gap-2 h-[400px] pb-14">
-                    <span className="text-lg font-semibold">Dona</span>
-                    <Doughnut
-                        data={chartData('doughnut')}
-                        options={{ maintainAspectRatio: false }}
+                    <CategoryButton
+                        text="Áreas de éxito"
+                        path={AppRoutes.statistics.successAreas}
+                        icon={<StarsIcon className="text-[120px]" />}
                     />
-                </CustomPaper>
-            </div>
-            <CustomPaper className="flex flex-col gap-2 h-[400px] pb-12">
-                <span className="text-lg font-semibold">Líneas (en este caso rectas)</span>
-                <Line
-                    data={chartData('line')}
-                    options={{ maintainAspectRatio: false }}
-                />
-            </CustomPaper>
-            <CustomPaper className="flex flex-col gap-2 h-[400px] pb-12">
-                <span className="text-lg font-semibold">Áreas (en este caso curvas)</span>
-                <Line
-                    data={chartData('area')}
-                    options={{ maintainAspectRatio: false }}
-                />
-            </CustomPaper>
-            <div className="grid grid-cols-2 gap-5">
-                <CustomPaper className="flex flex-col gap-2 h-[400px] pb-12">
-                    <span className="text-lg font-semibold">Polar</span>
-                    <PolarArea
-                        data={chartData('polar')}
-                        options={{ maintainAspectRatio: false }}
+                    <CategoryButton
+                        text="Áreas de mejora"
+                        path={AppRoutes.statistics.improvementAreas}
+                        icon={<OnlinePredictionIcon className="text-[120px]" />}
                     />
-                </CustomPaper>
-                <CustomPaper className="flex flex-col gap-2 h-[400px] pb-12">
-                    <span className="text-lg font-semibold">Radar</span>
-                    <Radar
-                        data={chartData('radar')}
-                        options={{
-                            scales: {
-                                r: {
-                                    beginAtZero: true,
-                                },
-                            },
-                            maintainAspectRatio: false,
-                        }}
+                    <CategoryButton
+                        text="Formación académica"
+                        path={AppRoutes.statistics.academic}
+                        icon={<SchoolIcon className="text-[120px]" />}
                     />
-                </CustomPaper>
-            </div>
-        </div>
+                </div>
+            ) : (
+                <Navigate to={AppRoutes.home} />
+            )}
+        </>
     )
 }
 

@@ -42,6 +42,7 @@ import {
     Filler,
     RadialLinearScale,
 } from 'chart.js'
+import StatisticsChartsExample from './statistics/StatisticsChartsExample'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -149,8 +150,24 @@ function App() {
             element: <MessagesPage />,
         },
         {
-            path: AppRoutes.statistics,
+            path: AppRoutes.statistics.main,
             element: <StatisticsPage />,
+        },
+        {
+            path: AppRoutes.statistics.tendencies,
+            element: <StatisticsChartsExample />,
+        },
+        {
+            path: AppRoutes.statistics.successAreas,
+            element: <StatisticsChartsExample />,
+        },
+        {
+            path: AppRoutes.statistics.improvementAreas,
+            element: <StatisticsChartsExample />,
+        },
+        {
+            path: AppRoutes.statistics.academic,
+            element: <StatisticsChartsExample />,
         },
     ]
 
