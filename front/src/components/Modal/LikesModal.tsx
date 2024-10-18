@@ -14,9 +14,9 @@ const LikesModal = ({ likes, onClose }: Props) => {
     const navigate = useNavigate()
 
     return (
-        <div className="flex flex-col w-[25vw] gap-2">
+        <div className="flex flex-col w-[60vw] md:w-[25vw] gap-1 md:gap-2">
             <div className="flex items-center">
-                <label className="text-secondary font-semibold">{'Me gusta'}</label>
+                <label className="text-secondary font-semibold">Me gusta</label>
                 <IconButton
                     onClick={onClose}
                     className="ml-auto p-0 text-primary"
@@ -24,13 +24,13 @@ const LikesModal = ({ likes, onClose }: Props) => {
                     <ClearIcon />
                 </IconButton>
             </div>
-            <div className="flex flex-col gap-1 max-h-64 overflow-y-auto">
+            <div className="flex flex-col gap-1 max-h-48 md:max-h-64 overflow-y-auto">
                 {likes.map((like) => (
                     <div
                         key={like.user.email}
-                        className="flex flex-col mt-2 gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full"
+                        className="flex flex-col mt-1 md:mt-2 gap-2 md:gap-4 bg-light rounded-[20px] p-2 shadow box-border w-full"
                     >
-                        <div className="flex gap-4 items-center">
+                        <div className="flex gap-2 md:gap-4 items-center">
                             <div
                                 onClick={() =>
                                     navigate(AppRoutes.user.replace(':userId', like.user.id))

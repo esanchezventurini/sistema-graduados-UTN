@@ -46,9 +46,9 @@ const JobPage = () => {
 
     const jobPostsList = (jobPosts: JobPostDTO[], emptyMessage: ReactNode) => {
         return (
-            <div className="flex flex-col w-full gap-4 -mt-4">
+            <div className="flex flex-col w-full gap-2 md:gap-4 mt-2 md:mt-4">
                 {jobPosts.length > 0 ? (
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-2 md:gap-4">
                         {jobPosts.map((x) => (
                             <CustomPaper key={x.id}>
                                 <JobPost
@@ -68,7 +68,7 @@ const JobPage = () => {
     const tabs: CustomTab[] = [
         {
             value: 'Ofertas laborales activas',
-            label: <div className="flex gap-1 items-center">Ofertas laborales activas</div>,
+            label: <div className="flex gap-1 items-center">Ofertas activas</div>,
             content: jobPostsList(
                 activePosts,
                 <CustomPaper>
@@ -84,7 +84,7 @@ const JobPage = () => {
         },
         {
             value: 'Ofertas laborales recomendadas',
-            label: <div className="flex gap-1 items-center">Ofertas laborales recomendadas</div>,
+            label: <div className="flex gap-1 items-center">Ofertas recomendadas</div>,
             content: jobPostsList(
                 recommendedPosts,
                 <CustomPaper>
@@ -117,9 +117,9 @@ const JobPage = () => {
     ]
 
     return (
-        <div className="flex flex-col gap-4 w-full">
+        <div className="flex flex-col gap-2 md:gap-4 w-full">
             {isAdmin() ? (
-                <div className="flex flex-col gap-8">
+                <div className="flex flex-col md:gap-8">
                     {buttons.map((tab) => (
                         <CustomButton
                             key={tab.label}

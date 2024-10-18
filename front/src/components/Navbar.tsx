@@ -5,7 +5,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import AccountCircleIcon from '@mui/icons-material/AccountCircle'
 import LogoutIcon from '@mui/icons-material/Logout'
 import CustomIconButton from './IconButton'
-import { MouseEvent, useState } from 'react'
+import { MouseEvent, useContext, useState } from 'react'
 import { AuthenticatedUserData } from '../models/auth'
 import useLogout from '../hooks/useLogout'
 import { AppRoutes } from '../helpers/routes'
@@ -15,6 +15,8 @@ import { isAdmin } from '../helpers/utils'
 import SearchIcon from '@mui/icons-material/Search'
 import CustomModal from '../containers/Modal'
 import SearchGraduatesModal from './Modal/SearchGraduatesModal'
+import MenuIcon from '@mui/icons-material/Menu'
+import { PageContext } from '../context/PageContext'
 
 const Navbar = () => {
     const { pathname } = useLocation()
@@ -32,6 +34,7 @@ const Navbar = () => {
     const userData: AuthenticatedUserData | null = useAuthUser()
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
     const navigate = useNavigate()
+    const { setShowSidebar } = useContext(PageContext)
 
     const showNavbar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))
@@ -46,13 +49,21 @@ const Navbar = () => {
                 >
                     <Toolbar className="flex justify-between">
                         <div className="flex gap-4 items-center">
+                            <CustomIconButton
+                                icon={<MenuIcon />}
+                                className="text-white block md:hidden"
+                                title="Buscar graduados"
+                                onClick={() => setShowSidebar((prev) => !prev)}
+                            />
                             <img
                                 src="/logo.png"
                                 alt="logo"
                                 className="h-10 py-3"
                                 style={{ filter: 'brightness(0) invert(1)' }}
                             />
-                            <span className="text-xl">Sistema de Seguimiento de Graduados</span>
+                            <span className="text-xl hidden md:block">
+                                Sistema de Seguimiento de Graduados
+                            </span>
                         </div>
                         <div className="flex gap-6 items-center">
                             <CustomIconButton
@@ -71,7 +82,9 @@ const Navbar = () => {
                                     alt="user"
                                     className="h-10 w-10 py-3 rounded-[100%] mr-2"
                                 />
-                                <span className="text-lg">{userData?.fullName ?? 'Usuario'}</span>
+                                <span className="text-lg hidden md:block">
+                                    {userData?.fullName ?? 'Usuario'}
+                                </span>
                                 <AccountMenu />
                             </div>
                         </div>
@@ -99,6 +112,7 @@ const AccountMenu = () => {
     const openMenu = Boolean(anchorEl)
     const navigate = useNavigate()
     const logout = useLogout()
+    const { setShowSidebar } = useContext(PageContext)
 
     const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
         setAnchorEl(event.currentTarget)
@@ -114,6 +128,7 @@ const AccountMenu = () => {
         if (userInfo.status === 200) {
             const userId = (userInfo.data as UserDTO).id
             navigate(AppRoutes.user.replace(':userId', userId))
+            setShowSidebar(false)
         }
     }
 

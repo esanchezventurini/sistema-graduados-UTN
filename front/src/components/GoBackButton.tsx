@@ -1,12 +1,21 @@
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import CustomIconButton from './IconButton'
 
-const GoBackButton = ({ navigate }: { navigate: () => void }) => {
+type SizeButton = 'small' | 'medium' | 'large'
+
+const GoBackButton = ({
+    navigate,
+    size = 'medium',
+}: {
+    navigate: () => void
+    size?: SizeButton
+}) => {
     return (
         <CustomIconButton
             className="bg-white text-secondary rounded-[5px] shadow hover:bg-primary hover:text-white"
             icon={<ArrowBackIcon />}
             onClick={navigate}
+            size={size}
         />
     )
 }

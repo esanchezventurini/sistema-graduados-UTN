@@ -31,7 +31,7 @@ const RejectModal = ({ title, content, onAction, onClose, loading = false }: Pro
     }
 
     return (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col w-[60vw] md:w-fit gap-2 md:gap-4">
             <div className="flex items-center">
                 <label className="text-secondary font-semibold">{title}</label>
                 <IconButton
@@ -41,12 +41,11 @@ const RejectModal = ({ title, content, onAction, onClose, loading = false }: Pro
                     <ClearIcon />
                 </IconButton>
             </div>
-            <p>{content}</p>
+            <p className="text-sm md:text-base m-0">{content}</p>
             <CustomInput
                 type="text"
                 label="Razón de rechazo"
                 multiline
-                className="mb-4"
                 rows={2}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}

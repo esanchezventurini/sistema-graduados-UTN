@@ -105,7 +105,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
     }
 
     return (
-        <div className="flex flex-col w-[35vw] overflow-auto max-h-[80vh] px-2 gap-4 text-error">
+        <div className="flex flex-col w-[70vw] md:w-[35vw] overflow-auto max-h-[50vh] md:max-h-[80vh] md:px-2 gap-2 md:gap-4 text-error">
             <div className="flex justify-between items-center">
                 <label
                     className="text-secondary font-semibold"
@@ -166,12 +166,12 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
                 multiline
                 minRows={3}
             />
-            <div className="flex gap-4">
-                <div className="flex gap-2 ml-4 items-center text-[#777777] w-[20%]">
+            <div className="flex gap-2 md:gap-4">
+                <div className="flex gap-1 md:gap-2 ml-2 md:ml-4 items-center text-[#777777] w-[20%]">
                     Privada
                     <CustomCheckbox
                         checked={community.isPrivate}
-                        className="text-[#666666]"
+                        className="text-[#666666] p-0"
                         onChange={(e) => handleCheckbox(e.target.checked)}
                     />
                 </div>
@@ -182,7 +182,7 @@ const CommunityForm = ({ info, handleClose, mutate = false, setMutate = () => {}
                         <img
                             alt="community"
                             src={community.image}
-                            className="overflow-y-auto max-h-[250px]"
+                            className="overflow-y-auto max-h-[250px] max-w-[225px] md:max-w-full"
                         />
                     </div>
                     <IconButton

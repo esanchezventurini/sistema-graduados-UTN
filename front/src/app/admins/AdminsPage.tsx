@@ -19,23 +19,25 @@ const AdminsPage = () => {
         <div className="w-full">
             {isRootAdmin() ? (
                 <div>
-                    <CustomPaper className="flex flex-col">
-                        <div className="flex justify-between items-center  mb-4">
-                            <span className="text-2xl text-primary font-semibold">
+                    <CustomPaper className="flex flex-col p-3 md:p-5 gap-2 md:gap-0">
+                        <div className="flex justify-between items-center md:mb-4">
+                            <span className="text-lg md:text-2xl text-primary font-semibold">
                                 Administradores
                             </span>
-                            <div className="flex gap-4">
+                            <div className="flex flex-col md:flex-row gap-2 md:gap-4">
                                 <CustomButton
                                     text="Crear administrador"
                                     onClick={() => setIsNewAdminModalOpen(true)}
                                     startIcon={<AddCircleOutlineIcon />}
                                     secondary
+                                    className="text-xs md:text-base px-2 md:px-4"
                                 />
                                 <CustomButton
                                     text="Configurar universidad"
                                     onClick={() => setIsConfigModalOpen(true)}
                                     startIcon={<SettingsIcon />}
                                     secondary
+                                    className="text-xs md:text-base px-2 md:px-4"
                                 />
                             </div>
                         </div>

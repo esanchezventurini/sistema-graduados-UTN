@@ -12,6 +12,8 @@ import BarChartIcon from '@mui/icons-material/BarChart'
 import PendingActionsIcon from '@mui/icons-material/PendingActions'
 import SchoolIcon from '@mui/icons-material/School'
 import { isAdmin, isRootAdmin } from '../helpers/utils'
+import { useContext, useEffect, useState } from 'react'
+import { PageContext } from '../context/PageContext'
 
 const userTabs: Tab[] = [
     {
@@ -106,6 +108,7 @@ const Sidebar = () => {
         'pending-user',
         'validate',
     ]
+    const { showSidebar: show, setShowSidebar, smallScreen } = useContext(PageContext)
 
     const showSidebar = () => {
         return hiddenAt.every((path) => !pathname.includes(path))
@@ -120,16 +123,23 @@ const Sidebar = () => {
         <CustomButton
             key={tab.label}
             text={tab.label}
-            onClick={() => navigate(tab.route as string)}
-            className={`w-64 h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route as string)}`}
+            onClick={() => {
+                navigate(tab.route as string)
+                if (smallScreen) setShowSidebar((prev) => !prev)
+            }}
+            className={`${smallScreen ? (show ? 'w-64' : 'hidden') : 'w-64'} h-10 my-1 justify-start shadow-[2px_2px_2px_0px_rgba(38,_44,_71,_0.1)] ${tabStyle(tab.route as string)}`}
             startIcon={tab.icon}
         />
     )
 
     return (
-        <div>
+        <div className={`${smallScreen ? (show ? 'w-fit' : 'hidden') : 'w-fit'}`}>
             {showSidebar() && (
-                <aside className="sticky top-16 left-0 px-4 pt-6 pb-4 w-fit h-full bg-light shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col justify-between">
+                <aside
+                    className={`sticky top-16 left-0  pt-6 pb-4 h-full bg-light shadow-[1px_0px_16px_0px_rgba(31,_34,_50,_0.25)] flex flex-col justify-between ${
+                        smallScreen ? (show ? 'w-fit px-4' : 'hidden') : 'w-fit px-4'
+                    }`}
+                >
                     <div className="flex flex-col">
                         {isRootAdmin() && (
                             <TabButton

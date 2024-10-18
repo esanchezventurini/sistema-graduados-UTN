@@ -117,14 +117,14 @@ const LoginPage = () => {
     }, [isAuthenticated, enterPress, navigate, enqueueSnackbar])
 
     return (
-        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
+        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[450px] py-6">
             <div className="flex items-center justify-center gap-6 px-2 mb-8 w-[85%]">
                 <img
                     src="/logo.png"
                     alt="logo"
-                    className="h-[60px]"
+                    className="h-[45px] md:h-[60px]"
                 />
-                <span className="text-primary font-semibold text-xl">
+                <span className="text-primary font-semibold text-base md:text-xl">
                     Sistema de seguimiento de graduados
                 </span>
             </div>
@@ -163,9 +163,9 @@ const LoginPage = () => {
             />
             <div className="flex flex-col gap-2 mt-4">
                 <div className="flex gap-2">
-                    <span>¿Olvidaste la contraseña?</span>
+                    <span className="text-sm md:text-base">¿Olvidaste la contraseña?</span>
                     <span
-                        className="text-primary cursor-pointer underline"
+                        className="text-sm md:text-base text-primary cursor-pointer underline"
                         onClick={() => navigate('/recover-password')}
                     >
                         Recuperala acá
@@ -185,9 +185,9 @@ const LoginPage = () => {
                     startIcon={<LinkedInIcon sx={{ width: '1.5rem', height: '1.5rem' }} />}
                 />
                 <div className="flex items-center justify-center gap-2 mt-2">
-                    <span>¿Sos nuevo?</span>
+                    <span className="text-sm md:text-base">¿Sos nuevo?</span>
                     <span
-                        className="text-center text-primary cursor-pointer underline"
+                        className="text-sm md:text-base text-center text-primary cursor-pointer underline"
                         onClick={() => navigate('/register')}
                     >
                         Registrate acá

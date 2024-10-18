@@ -27,9 +27,12 @@ import BenefitsPage from './benefits/BenefitsPage'
 import CredentialPage from './credential/CredentialPage'
 import ValidateCredential from './user/ValidateCredential'
 import UserActivatedPage from './pendingUsers/UserActivatedPage'
+import { PageContext } from '../context/PageContext'
+import { useContext } from 'react'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
+    const { showSidebar, smallScreen } = useContext(PageContext)
 
     const theme = createTheme({
         typography: {
@@ -150,7 +153,7 @@ function App() {
                             <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
                                 <Sidebar />
                                 <div
-                                    className={`w-full flex justify-start items-start p-10 pt-[28px] overflow-auto`}
+                                    className={`${smallScreen ? (showSidebar ? 'w-0' : 'w-full p-5') : 'w-full p-10'} flex justify-start items-start md:pt-[28px] overflow-auto`}
                                 >
                                     <Routes>
                                         {publicRoutes.map((route) => (

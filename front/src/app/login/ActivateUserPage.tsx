@@ -47,25 +47,25 @@ const ActivateUserPage = () => {
     }, [navigate, token, enqueueSnackbar, signIn])
 
     return (
-        <div className="flex flex-col justify-center items-center w-full h-full gap-16">
+        <div className="flex flex-col justify-center items-center w-full h-full gap-8 md:gap-16">
             {loading ? (
                 <CircularProgress size={128} />
             ) : (
-                <CustomPaper className="w-[40vw] p-6 text-primary flex flex-col gap-8">
-                    <span className="w-full text-center text-4xl font-bold">
+                <CustomPaper className="w-[70vw] md:w-[40vw] p-3 md:p-6 text-primary flex flex-col gap-3 md:gap-8">
+                    <span className="w-full text-center text-xl md:text-4xl font-bold">
                         Usuario pendiente de aprobación
                     </span>
-                    <div className="flex gap-6 mx-2 items-center justify-center">
-                        <div className="flex gap-6 flex-col">
-                            <span className="text-2xl font-semibold">
+                    <div className="flex gap-2 md:gap-6 mx-2 items-center justify-center">
+                        <div className="flex gap-2 md:gap-6 flex-col">
+                            <span className="text-base md:text-2xl font-semibold">
                                 El email se validó correctamente y ahora tu usuario necesita ser
                                 aprobado por un administrador.
                             </span>
-                            <span className="text-xl">
+                            <span className="text-sm md:text-xl">
                                 Se te informará por correo cuando esto suceda.
                             </span>
                         </div>
-                        <VerifiedUserIcon className="text-[200px] text-alert" />
+                        <VerifiedUserIcon className="text-[75px] md:text-[200px] text-alert" />
                     </div>
                     <CustomButton
                         text="Volver al inicio"
