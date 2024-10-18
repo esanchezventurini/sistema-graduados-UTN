@@ -3,17 +3,13 @@ package org.sistema.graduados.graduados_backend.model.jobPosts;
 import lombok.Getter;
 import lombok.Setter;
 
+@Setter
+@Getter
 public class Salary {
-    @Getter
-    @Setter
     private Currency currency;
 
-    @Getter
-    @Setter
     private double amount;
 
-    @Getter
-    @Setter
     private JobPeriod period;
 
     public Salary() {
