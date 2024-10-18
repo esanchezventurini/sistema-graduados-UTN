@@ -51,6 +51,7 @@ public class UserServiceImpl implements UserService {
     private final EmailService emailService;
     private final AbilitiesMapper abilitiesMapper;
     private final UserMapper userMapper;
+    private final CompaniesService companiesService;
 
     @Value("${front.app.uri}")
     private String frontAppUri;
@@ -63,9 +64,10 @@ public class UserServiceImpl implements UserService {
                            EmailService emailService, ValidatedCredentialRepository validatedCredentialRepository,
                            ValidateCredentialTokenServiceImpl validateCredentialTokenService,
                            AbilitiesMapper abilitiesMapper,
-                           UserMapper userMapper) {
+                           UserMapper userMapper, CompaniesService companiesService) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
+        this.companiesService = companiesService;
         this.mapper = new ModelMapper();
         this.passwordEncoder = passwordEncoder;
         this.validatedIDRepository = validatedIDRepository;
@@ -140,6 +142,13 @@ public class UserServiceImpl implements UserService {
         if(validatedIDRepository.existsByTypeAndNumber(user.getDocumentType(),user.getDocumentValue())){
             user.setValidatedDocumentIdentifier(true);
         }
+        user.getWorkHistories().forEach(workHistory -> {
+            try {
+                companiesService.addCompany(workHistory.getEmployerName());
+            } catch (IOException e) {
+                throw new RuntimeException("Error adding company");
+            }
+        });
         var userCreated = userRepository.save(user);
         return userMapper.mapToUserResponseDTO(userCreated);
     }

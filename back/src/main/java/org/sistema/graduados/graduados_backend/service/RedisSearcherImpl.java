@@ -26,6 +26,7 @@ import java.util.stream.Collectors;
 public class RedisSearcherImpl implements RedisSearcher {
     String ABILITIES_SET_NAME;
     String JOB_TITLES_SET_NAME;
+    String COMPANIES_SET_NAME = "companies";
     int limit;
 
     @Value("${environment}")
@@ -58,6 +59,7 @@ public class RedisSearcherImpl implements RedisSearcher {
     public void uploadRedisAbilities() throws IOException {
        updateSetToRedisAbilities();
        updateSetToRedisJobTitle();
+       updateSetToRedisCompanies();
     }
 
     private void updateSetToRedisJobTitle() throws IOException {
@@ -96,13 +98,37 @@ public class RedisSearcherImpl implements RedisSearcher {
         }
     }
 
+    private void updateSetToRedisCompanies() throws IOException {
+        InputStream excelFile = getClass().getResourceAsStream("/aptitudes.xlsx");
+        assert excelFile != null;
+        Workbook workbook = new XSSFWorkbook(excelFile);
+        Sheet sheet = workbook.getSheetAt(3); // Read the Fourth sheet
+        List<String> companies = new ArrayList<>();
+        for (Row row : sheet) {
+            if (row.getRowNum() == 0) continue; // Skip header row
+            if(row.getCell(0)==null || row.getCell(0).getStringCellValue().isEmpty()){
+                break;
+            }
+            companies.add(row.getCell(0).getStringCellValue());
+        }
+        workbook.close();
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(COMPANIES_SET_NAME))) {
+            redisTemplate.delete(COMPANIES_SET_NAME);
+        }
+        for (String company : companies) {
+            redisTemplate.opsForZSet().add(COMPANIES_SET_NAME, company, 0);
+        }
 
+    }
     public List<String> searchAbilities(String prefix, Boolean startsWith) {
         return search(prefix, ABILITIES_SET_NAME, startsWith);
     }
 
     public List<String> searchJobTitles(String prefix, Boolean startsWith) {
         return search(prefix, JOB_TITLES_SET_NAME, startsWith);
+    }
+    public List<String> searchCompanies(String prefix, Boolean startsWith) {
+        return search(prefix, COMPANIES_SET_NAME, startsWith);
     }
 
     public List<String> search(String prefix, String setName, Boolean startsWith) {
