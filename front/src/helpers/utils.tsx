@@ -4,7 +4,7 @@ import { SnackbarKey, useSnackbar } from 'notistack'
 import { AuthToken } from '../models/auth'
 import { UserDTO, UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../models/users'
 import { TEducationalInfo, TProfessionalInfo } from '../hooks/useFormRegister'
-import { JobPeriod } from '../models/post'
+import { JobPeriod, Modality } from '../models/post'
 import { months } from './enums'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
@@ -191,6 +191,32 @@ export const scrollToChildInsideParent = (parentId: string, childId: string) => 
         childPosition.top <= parentPosition.top + parentViewableArea.height
 
     if (!isViewable) parent.scrollTop = childPosition.top + parent.scrollTop - parentPosition.top
+}
+
+export const translateStringToEnumModality = (input: string): string => {
+    switch (input) {
+        case 'Presencial':
+            return Modality.IN_PERSON
+        case 'Remoto':
+            return Modality.REMOTE
+        case 'Híbrido':
+            return Modality.HYBRID
+        default:
+            return ''
+    }
+}
+
+export const translateEnumModalityToString = (modality: Modality): string => {
+    switch (modality) {
+        case Modality.IN_PERSON:
+            return 'Presencial'
+        case Modality.REMOTE:
+            return 'Remoto'
+        case Modality.HYBRID:
+            return 'Híbrido'
+        default:
+            return ''
+    }
 }
 
 export const translateEnumJobPeriodToString = (jobPeriod: JobPeriod): string => {

@@ -76,6 +76,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                             value={info.startDate}
                             onChange={handleOnChange}
                             maxValue={dayjs(Date.now())}
+                            onlyMonthAndYear
                         />
                         <CustomDatePicker
                             label="Fecha de Fin"
@@ -85,6 +86,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                             disabled={present || info.startDate === ''}
                             minValue={dayjs(dateParser(info.startDate as string))}
                             maxValue={dayjs(Date.now())}
+                            onlyMonthAndYear
                         />
                     </div>
                     <div className="flex justify-between items-center text-[#777777]">

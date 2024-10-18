@@ -11,7 +11,9 @@ import CustomDatePicker from '../DatePicker'
 import {
     dateFormatter,
     translateEnumJobPeriodToString,
+    translateEnumModalityToString,
     translateStringToEnumJobPeriod,
+    translateStringToEnumModality,
     validateEmail,
     validateNumber,
 } from '../../helpers/utils'
@@ -63,7 +65,9 @@ const currencyOptions = [Currency.ARS, Currency.BRL, Currency.EUR, Currency.MXN,
 const workTypeOptions = [JobPeriod.INTERNSHIP, JobPeriod.PART_TIME, JobPeriod.FULL_TIME].map(
     (job) => translateEnumJobPeriodToString(job),
 )
-const modalityOptions = [Modality.IN_PERSON, Modality.REMOTE, Modality.HYBRID]
+const modalityOptions = [Modality.IN_PERSON, Modality.REMOTE, Modality.HYBRID].map((modality) =>
+    translateEnumModalityToString(modality),
+)
 
 const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
     const [post, setPost] = useState<SimpleJobPostDTO>(DEFAULT_POST)
@@ -119,11 +123,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
             title: post.title === '' ? 'Completá este campo' : '',
             description: post.description === '' ? 'Completá este campo' : '',
             amount:
-                post.amount === ''
-                    ? 'Completá este campo'
-                    : validateNumber(post.amount)
-                      ? ''
-                      : 'El monto no es válido',
+                post.amount !== '' && !validateNumber(post.amount) ? 'El monto no es válido' : '',
             finishDate: post.finishDate === '' ? 'Completá este campo' : '',
             abilities: post.abilities.length === 0 ? 'Completá este campo' : '',
             contact:
@@ -262,8 +262,13 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         className="col-span-1"
                         label="Modalidad"
                         name="modality"
-                        value={post.modality ?? ''}
-                        onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
+                        value={translateEnumModalityToString(post.modality) ?? ''}
+                        onChange={(e) =>
+                            handleOnChange(
+                                e.target.name,
+                                translateStringToEnumModality(e.target.value as string),
+                            )
+                        }
                         data={modalityOptions}
                     />
                     <CustomDatePicker
@@ -285,7 +290,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                     />
                     <CustomInput
                         className="w-full border col-span-2"
-                        label="Monto"
+                        label="Salario aproximado (opcional)"
                         name="amount"
                         onChange={(e) => {
                             handleOnChange(e.target.name, e.target.value)

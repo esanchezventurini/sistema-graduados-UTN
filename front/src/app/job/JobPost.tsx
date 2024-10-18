@@ -155,7 +155,10 @@ const JobPost = ({ info, setMutate }: Props) => {
                         Fecha Límite: {dateFormatter(new Date(info.finishDate))}
                     </span>
                     <span className={`block break-words max-w-full`}>
-                        Pago: {info.salary.amount.toLocaleString()} {info.salary.currency}
+                        Salario aproximado:{' '}
+                        {!!info.salary.amount
+                            ? `${info.salary.amount.toLocaleString()} ${info.salary.currency}`
+                            : 'Sin especificar'}
                     </span>
                     <span className={`block break-words max-w-full`}>
                         Jornada Laboral: {translateEnumJobPeriodToString(info.salary.period)}
