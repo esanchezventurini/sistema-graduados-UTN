@@ -103,5 +103,6 @@ export const ApiRoutes = {
         getAppConfig: '/api/appConfig',
         getAbilities: '/api/abilities',
         getJobTitles: '/api/jobTitles',
+        getCompanies: '/api/abilities/companies',
     },
 }

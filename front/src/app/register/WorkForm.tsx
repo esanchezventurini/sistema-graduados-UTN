@@ -16,6 +16,7 @@ import SearchAbilitiesModal from '../../components/Modal/SearchAbilitiesModal'
 import CustomModal from '../../containers/Modal'
 import { Chip } from '@mui/material'
 import JobTitleFinder from './JobTitleFinder'
+import CompanyFinder from './CompanyFinder'
 
 interface Props {
     handleClose: () => void
@@ -57,12 +58,16 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
         <CustomPaper className="flex flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] py-6 text-primary">
             <span className="text-xl">Información Profesional</span>
             <div className="grid gap-4 mt-4">
-                <CustomInput
+                {/* <CustomInput
                     type="text"
                     label="Empresa"
                     name="companyName"
                     value={info.companyName}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value)}
+                /> */}
+                <CompanyFinder
+                    value={info.companyName ?? ''}
+                    setValue={(companyName) => handleOnChange('companyName', companyName)}
                 />
                 <JobTitleFinder
                     value={info.job ?? ''}
