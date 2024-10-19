@@ -6,6 +6,7 @@ import SchoolIcon from '@mui/icons-material/School'
 import { isAdmin } from '../../helpers/utils'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
+import StatisticsHeader from './StatisticsHeader'
 
 const StatisticsPage = () => {
     const navigate = useNavigate()
@@ -37,27 +38,30 @@ const StatisticsPage = () => {
     return (
         <>
             {isAdmin() ? (
-                <div className="w-full h-[calc(100vh-132px)] grid grid-cols-2 gap-10">
-                    <CategoryButton
-                        text="Tendencias"
-                        path={AppRoutes.statistics.tendencies}
-                        icon={<TrendingUpIcon className="text-[120px]" />}
-                    />
-                    <CategoryButton
-                        text="Áreas de éxito"
-                        path={AppRoutes.statistics.successAreas}
-                        icon={<StarsIcon className="text-[120px]" />}
-                    />
-                    <CategoryButton
-                        text="Áreas de mejora"
-                        path={AppRoutes.statistics.improvementAreas}
-                        icon={<OnlinePredictionIcon className="text-[120px]" />}
-                    />
-                    <CategoryButton
-                        text="Formación académica"
-                        path={AppRoutes.statistics.academic}
-                        icon={<SchoolIcon className="text-[120px]" />}
-                    />
+                <div className="w-full h-[calc(100vh-200px)] ">
+                    <StatisticsHeader />
+                    <div className="grid grid-cols-2 gap-10 h-full mt-5">
+                        <CategoryButton
+                            text="Tendencias"
+                            path={AppRoutes.statistics.tendencies}
+                            icon={<TrendingUpIcon className="text-[120px]" />}
+                        />
+                        <CategoryButton
+                            text="Áreas de éxito"
+                            path={AppRoutes.statistics.successAreas}
+                            icon={<StarsIcon className="text-[120px]" />}
+                        />
+                        <CategoryButton
+                            text="Áreas de mejora"
+                            path={AppRoutes.statistics.improvementAreas}
+                            icon={<OnlinePredictionIcon className="text-[120px]" />}
+                        />
+                        <CategoryButton
+                            text="Formación académica"
+                            path={AppRoutes.statistics.academic}
+                            icon={<SchoolIcon className="text-[120px]" />}
+                        />
+                    </div>
                 </div>
             ) : (
                 <Navigate to={AppRoutes.home} />

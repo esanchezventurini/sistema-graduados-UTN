@@ -1,12 +1,8 @@
 import { Bar, Doughnut, Line, Pie, PolarArea, Radar } from 'react-chartjs-2'
 import CustomPaper from '../../containers/Paper'
-import GoBackButton from '../../components/GoBackButton'
-import { AppRoutes } from '../../helpers/routes'
-import { useNavigate } from 'react-router-dom'
+import StatisticsHeader from './StatisticsHeader'
 
 const StatisticsChartsExample = () => {
-    const navigate = useNavigate()
-
     const chartData = (type: string) => ({
         labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio'],
         datasets: [
@@ -69,10 +65,7 @@ const StatisticsChartsExample = () => {
 
     return (
         <div className="text-primary flex flex-col gap-5 w-full">
-            <div className="flex gap-4 items-center">
-                <GoBackButton navigate={() => navigate(AppRoutes.statistics.main)} />
-                <span className="text-2xl font-semibold">Prueba de gráficos</span>
-            </div>
+            <StatisticsHeader goBackButton />
             <CustomPaper className="flex flex-col gap-2 h-[400px] pb-12">
                 <span className="text-lg font-semibold">Barras</span>
                 <Bar

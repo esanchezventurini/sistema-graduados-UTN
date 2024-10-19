@@ -45,6 +45,7 @@ import {
 import StatisticsChartsExample from './statistics/StatisticsChartsExample'
 import { PageContext } from '../context/PageContext'
 import { useContext } from 'react'
+import StatisticsProvider from '../context/StatisticsContext'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -198,44 +199,46 @@ function App() {
                     action={snackbarAction}
                 >
                     <AuthProvider>
-                        <BrowserRouter>
-                            <Navbar />
-                            <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
-                                <Sidebar />
-                                <div
-                                    className={`${smallScreen ? (showSidebar ? 'w-0' : 'w-full p-5') : 'w-full p-10'} flex justify-start items-start md:pt-[28px] overflow-auto`}
-                                >
-                                    <Routes>
-                                        {publicRoutes.map((route) => (
-                                            <Route
-                                                key={route.path}
-                                                path={route.path}
-                                                element={route.element}
-                                            />
-                                        ))}
-                                        <Route element={<AuthOutlet fallbackPath="/login" />}>
-                                            {privateRoutes.map((route) => (
+                        <StatisticsProvider>
+                            <BrowserRouter>
+                                <Navbar />
+                                <div className={`flex min-h-[calc(100vh-64px)] h-dvh`}>
+                                    <Sidebar />
+                                    <div
+                                        className={`${smallScreen ? (showSidebar ? 'w-0' : 'w-full p-5') : 'w-full p-10'} flex justify-start items-start md:pt-[28px] overflow-auto`}
+                                    >
+                                        <Routes>
+                                            {publicRoutes.map((route) => (
                                                 <Route
                                                     key={route.path}
                                                     path={route.path}
-                                                    element={
-                                                        <div
-                                                            className={`w-full flex justify-start items-start ${navbarHeight}`}
-                                                        >
-                                                            {route.element}
-                                                        </div>
-                                                    }
+                                                    element={route.element}
                                                 />
                                             ))}
-                                        </Route>
-                                        <Route
-                                            path="*"
-                                            element={<Navigate to={AppRoutes.home} />}
-                                        />
-                                    </Routes>
+                                            <Route element={<AuthOutlet fallbackPath="/login" />}>
+                                                {privateRoutes.map((route) => (
+                                                    <Route
+                                                        key={route.path}
+                                                        path={route.path}
+                                                        element={
+                                                            <div
+                                                                className={`w-full flex justify-start items-start ${navbarHeight}`}
+                                                            >
+                                                                {route.element}
+                                                            </div>
+                                                        }
+                                                    />
+                                                ))}
+                                            </Route>
+                                            <Route
+                                                path="*"
+                                                element={<Navigate to={AppRoutes.home} />}
+                                            />
+                                        </Routes>
+                                    </div>
                                 </div>
-                            </div>
-                        </BrowserRouter>
+                            </BrowserRouter>
+                        </StatisticsProvider>
                     </AuthProvider>
                 </SnackbarProvider>
             </ThemeProvider>
