@@ -66,6 +66,8 @@ export const ApiRoutes = {
         newsAndEvents: '/newsAndEvents',
         events: '/events',
         benefits: '/benefits',
+        myPending: '/pending/me',
+        me: '/me',
     },
     admin: {
         getAll: '',
