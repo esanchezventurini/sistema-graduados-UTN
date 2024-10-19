@@ -1,6 +1,5 @@
 import { useContext, useState } from 'react'
 import CustomInput from '../../components/TextInput'
-import CustomPaper from '../../containers/Paper'
 import { RegisterContext } from '../../context/RegisterContext'
 import CustomButton from '../../components/Button'
 import { dateParser, validateFormInfo } from '../../helpers/utils'
@@ -68,8 +67,8 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     value={info.job ?? ''}
                     setValue={(job) => handleOnChange('job', job)}
                 />
-                <div className="grid grid-cols-1 md:grid-cols-3 w-full gap-2 md:gap-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-[auto_120px] gap-4">
+                    <div className="grid grid-cols-2 gap-4">
                         <CustomDatePicker
                             label="Fecha de Inicio"
                             name="startDate"
@@ -89,8 +88,8 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                             onlyMonthAndYear
                         />
                     </div>
-                    <div className="flex md:justify-between items-center text-[#777777]">
-                        <span className="text-sm md:text-base">Actualidad</span>
+                    <div className="flex justify-between items-center text-[#777777]">
+                        Actualidad
                         <CustomCheckbox
                             checked={present}
                             className="text-[#666666]"

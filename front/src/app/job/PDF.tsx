@@ -27,7 +27,7 @@ const PDF = ({ user }: Props) => {
                 <View style={tw('flex flex-col px-4 gap-4')}>
                     <View style={tw('flex flex-row pt-4 gap-4')}>
                         <Image
-                            src={user.picture}
+                            src={!!user.picture ? user.picture : '/adminPhoto.png'}
                             style={tw('w-[100px] h-[100px]')}
                         />
                         <Text style={tw('text-4xl mt-12')}>

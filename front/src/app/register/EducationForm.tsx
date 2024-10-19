@@ -1,6 +1,5 @@
 import { useContext, useState } from 'react'
 import { RegisterContext } from '../../context/RegisterContext'
-import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { dateParser, validateFormInfo } from '../../helpers/utils'
