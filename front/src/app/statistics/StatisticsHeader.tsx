@@ -8,7 +8,7 @@ import GoBackButton from '../../components/GoBackButton'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 
-const StatisticsHeader = ({ goBackButton = false }: { goBackButton?: boolean }) => {
+const StatisticsHeader = ({ category }: { category?: string }) => {
     const navigate = useNavigate()
     const { startDate, setStartDate, endDate, setEndDate, carreer, setCarreer, allCarreers } =
         useContext(StatisticsContext)
@@ -16,10 +16,15 @@ const StatisticsHeader = ({ goBackButton = false }: { goBackButton?: boolean }) 
     return (
         <div className="flex justify-between items-center -mt-2">
             <div className="flex gap-4 items-center">
-                {goBackButton && (
+                {!!category && (
                     <GoBackButton navigate={() => navigate(AppRoutes.statistics.main)} />
                 )}
-                <span className="text-3xl font-semibold text-primary">Estadísticas</span>
+                <div className="flex gap-2 items-end">
+                    <span className="text-3xl font-semibold text-primary">Estadísticas</span>
+                    <span className="text-2xl font-semibold text-primary">
+                        {category ? '/ ' + category : ''}
+                    </span>
+                </div>
             </div>
             <div className="flex gap-5 items-center">
                 <div className="min-w-[400px] flex flex-col mt-1">

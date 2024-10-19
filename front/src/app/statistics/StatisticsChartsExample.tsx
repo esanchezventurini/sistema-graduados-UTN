@@ -65,7 +65,7 @@ const StatisticsChartsExample = () => {
 
     return (
         <div className="text-primary flex flex-col gap-5 w-full">
-            <StatisticsHeader goBackButton />
+            <StatisticsHeader category="Ejemplos" />
             <CustomPaper className="flex flex-col gap-2 h-[400px] pb-12">
                 <span className="text-lg font-semibold">Barras</span>
                 <Bar
