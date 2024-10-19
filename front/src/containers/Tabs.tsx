@@ -83,6 +83,7 @@ const CustomTabs = ({
                                     }}
                                     secondary={tab.value !== value}
                                     disableElevation
+                                    className="h-fit overflow-hidden whitespace-normal break-words md:whitespace-nowrap text-sm"
                                 >
                                     {tab.label}
                                 </CustomButton>
@@ -94,7 +95,7 @@ const CustomTabs = ({
                     <TabPanel
                         key={tab.value}
                         value={tab.value}
-                        className="px-0"
+                        className="p-0"
                     >
                         {tab.content}
                     </TabPanel>

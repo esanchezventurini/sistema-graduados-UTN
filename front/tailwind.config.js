@@ -31,6 +31,11 @@ module.exports = {
                 linkedin: '#0A66C2',
                 hoverLinkedin: '#085a9c',
             },
+            screens: {
+                xs: '480px',
+                sm: '640px',
+                md: '768px',
+            },
         },
     },
     plugins: [require('tailwindcss-unimportant')({ important: '#root' })],

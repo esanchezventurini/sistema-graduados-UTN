@@ -45,14 +45,13 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
     }
 
     return (
-        <div className="w-[24vw] px-4 pt-1">
-            <div className="order-none mb-4 flex-none flex-grow-0 text-xl font-medium text-secondary sm:text-2xl">
+        <div className="w-[50vw] md:w-[24vw] h-fit md:px-4 md:pt-1">
+            <div className="order-none mb-4 flex-none flex-grow-0 text-base md:text-xl font-medium text-secondary">
                 Subir imagen
             </div>
-
-            <div className="h-[140px]">
-                <div className="flex items-center gap-6 h-full text-secondary">
-                    <div className="ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px]">
+            <div className="h-[70px] md:h-[140px]">
+                <div className="flex items-center gap-3 md:gap-6 h-full text-secondary">
+                    <div className="md:ml-2 h-2/3 md:h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px]">
                         {image ? (
                             <div className={styles.canvas}>
                                 <AvatarEditor
@@ -72,22 +71,22 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
                             <AvatarPlaceholder />
                         )}
                     </div>
-                    <div className="flex flex-col gap-4 w-full">
+                    <div className="flex flex-col gap-2 md:gap-4 w-full">
                         <CustomButton
-                            className="flex h-fit w-fit"
-                            startIcon={<ImageOutlined />}
+                            className="flex h-fit w-fit text-xs md:text-base"
+                            startIcon={window.innerWidth >= 768 && <ImageOutlined />}
                             text="Cargar imagen"
                             onClick={() => {
                                 fileRef.current?.click()
                             }}
                             secondary={Boolean(image)}
                         />
-                        <div className="font-medium text-secondary">
+                        <div className="font-medium text-secondary hidden md:block">
                             Podés arrastrar la imagen y acercarla para lograr un buen encuadre.
                         </div>
                         {image && (
                             <div className="w-[96%]">
-                                <div className="font-medium text-secondary">Acercamiento</div>
+                                <div className="font-medium text-secondary  ">Acercamiento</div>
                                 <CustomSlider
                                     className="text-primary mx-1"
                                     marks={false}
@@ -106,7 +105,7 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
                     </div>
                 </div>
             </div>
-            {error ? <div className="mt-2">{error}</div> : null}
+            {error ? <div className="mt-2 text-xs md:text-base">{error}</div> : null}
             <input
                 ref={fileRef}
                 accept="image/*"

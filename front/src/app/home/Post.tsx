@@ -21,7 +21,7 @@ import LikesModal from '../../components/Modal/LikesModal'
 import { FetchResponse } from '../../models/shared'
 import ClearIcon from '@mui/icons-material/Clear'
 import AtteendeesModal from '../../components/Modal/AttendeesModal'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import SinglePostComments from '../posts/SinglePostComments'
 import VisibilityIcon from '@mui/icons-material/Visibility'
@@ -51,6 +51,7 @@ const Post = ({
     const [isLikesPostOpen, setIsLikesPostOpen] = useState<boolean>(false)
     const [loading, setLoading] = useState<boolean>(false)
     const navigate = useNavigate()
+    const location = useLocation()
 
     const isLikedByCurrentUser = isAdmin()
         ? false
@@ -170,9 +171,9 @@ const Post = ({
 
     return (
         <>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2 md:gap-4">
                 {handleClose && (
-                    <div className="flex gap-4 justify-between items-center relative">
+                    <div className="flex gap-2 md:gap-4 justify-between items-center relative">
                         <label className="text-secondary font-semibold">{'Detalle'}</label>
                         <div className="absolute right-0 top-0">
                             <IconButton
@@ -184,8 +185,8 @@ const Post = ({
                         </div>
                     </div>
                 )}
-                <div className="flex gap-4 justify-between">
-                    <div className="flex gap-4 items-center">
+                <div className="flex gap-2 md:gap-4 justify-between">
+                    <div className="flex gap-2 md:gap-4 items-center">
                         <div
                             onClick={() =>
                                 !info.createdByAdmin &&
@@ -208,9 +209,11 @@ const Post = ({
                         {info.createdByAdmin ? (
                             <span
                                 onClick={() =>
-                                    navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                    navigate(AppRoutes.singlePost.replace(':postId', info.id), {
+                                        state: { goBackPath: location?.pathname },
+                                    })
                                 }
-                                className={'text-sm cursor-pointer hover:underline'}
+                                className={'text-xs md:text-sm cursor-pointer hover:underline'}
                             >
                                 {getDate(info.dateCreated)}
                             </span>
@@ -220,15 +223,17 @@ const Post = ({
                                     onClick={() =>
                                         navigate(AppRoutes.user.replace(':userId', info.author.id))
                                     }
-                                    className={`cursor-pointer hover:underline`}
+                                    className={`text-sm md:text-base cursor-pointer hover:underline`}
                                 >
                                     {info.author.firstName + ' ' + info.author.lastName}
                                 </span>
                                 <span
                                     onClick={() =>
-                                        navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                        navigate(AppRoutes.singlePost.replace(':postId', info.id), {
+                                            state: { goBackPath: location?.pathname },
+                                        })
                                     }
-                                    className="text-xs cursor-pointer hover:underline"
+                                    className="text-[10px] md:text-xs cursor-pointer hover:underline"
                                 >
                                     {getDate(info.dateCreated)}
                                 </span>
@@ -241,20 +246,24 @@ const Post = ({
                         <MenuDropdown options={onlyDeleteOption} />
                     )}
                 </div>
-                <span className={`block break-words max-w-full text-2xl`}>{info.title}</span>
+                <span className={`block break-words max-w-full text-xl md:text-2xl`}>
+                    {info.title}
+                </span>
                 <span
-                    className={`block break-words max-w-full whitespace-pre-line ${!single ? 'max-h-[36vh] overflow-auto pr-2' : ''}`}
+                    className={`block break-words max-w-full whitespace-pre-line text-sm md:text-base ${!single ? 'max-h-[20vh] md:max-h-[36vh] overflow-auto pr-2' : ''}`}
                 >
                     {info.content}
                 </span>
                 {info.benefit && !!info.link && (
                     <div className="flex gap-2">
-                        <span className="font-semibold">Enlace al beneficio: </span>
+                        <span className="font-semibold text-sm md:text-base">
+                            Enlace al beneficio:{' '}
+                        </span>
                         <a
                             href={`${info.link.startsWith('http') ? '' : '///'}${info.link}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-primary cursor-pointer underline"
+                            className="text-primary text-sm md:text-base cursor-pointer underline"
                         >
                             Click acá
                         </a>
@@ -262,25 +271,29 @@ const Post = ({
                 )}
                 {info.event && (
                     <div className="flex gap-2">
-                        <span className="font-semibold">Fecha y hora:</span>
-                        <span>{dateTimeFormatter(new Date(info.dayOfTheEvent))}</span>
+                        <span className="font-semibold text-sm md:text-base">Fecha y hora:</span>
+                        <span className="text-sm md:text-base">
+                            {dateTimeFormatter(new Date(info.dayOfTheEvent))}
+                        </span>
                     </div>
                 )}
                 {info.image && (
-                    <div>
+                    <div className="flex">
                         <img
                             alt="Post"
                             src={info.image}
-                            className="overflow-y-auto max-h-[400px]"
+                            className="overflow-y-auto max-h-[250px] md:max-h-[400px]"
                         />
                     </div>
                 )}
                 {(!isAdmin() || info.createdByAdmin) && (
-                    <div className="flex gap-4">
+                    <div className="flex gap-2 md:gap-4">
                         {!single && (
                             <IconButton
                                 onClick={() =>
-                                    navigate(AppRoutes.singlePost.replace(':postId', info.id))
+                                    navigate(AppRoutes.singlePost.replace(':postId', info.id), {
+                                        state: { goBackPath: location?.pathname },
+                                    })
                                 }
                                 title="Ver más"
                             >
@@ -305,7 +318,9 @@ const Post = ({
                                     info.likes.length > 0 && setIsLikesPostOpen(true)
                                 }}
                             >
-                                {info.likes.length} Me gusta
+                                {info.likes.length}
+                                {'  '}
+                                <span className="hidden md:inline">Me gusta</span>
                             </span>
                         </div>
                         <div className={`flex items-center ${single ? 'pointer-events-none' : ''}`}>
@@ -326,7 +341,8 @@ const Post = ({
                                         : ''
                                 }
                             >
-                                {info.comments.length} Comentarios
+                                {info.comments.length}{' '}
+                                <span className="hidden md:inline">Comentarios</span>
                             </span>
                         </div>
                         {info.event && (
@@ -348,7 +364,8 @@ const Post = ({
                                             : ''
                                     }
                                 >
-                                    {info.attendees.length} Asistentes
+                                    {info.attendees.length}{' '}
+                                    <span className="hidden md:inline">Asistentes</span>
                                 </span>
                             </div>
                         )}

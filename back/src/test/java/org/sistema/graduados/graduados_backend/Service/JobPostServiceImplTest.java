@@ -9,10 +9,8 @@ import org.mockito.MockitoAnnotations;
 import org.sistema.graduados.graduados_backend.dto.jobPosts.JobPostDTO;
 import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Users.User;
-import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
-import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
-import org.sistema.graduados.graduados_backend.model.jobPosts.JobPostApplicationEmail;
-import org.sistema.graduados.graduados_backend.model.jobPosts.UserJobPost;
+import org.sistema.graduados.graduados_backend.model.jobPosts.*;
+import org.sistema.graduados.graduados_backend.model.jobPosts.Currency;
 import org.sistema.graduados.graduados_backend.repository.interfaces.JobPostRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.JobPostServiceImpl;
@@ -146,7 +144,7 @@ public class JobPostServiceImplTest {
         user.setFirstName("Test");
         user.setLastName("User");
 
-        JobApplication jobApplication = new JobApplication(2100,
+        JobApplication jobApplication = new JobApplication(new Salary(Currency.ARS, 1000, JobPeriod.FULL_TIME),
                 new MockMultipartFile("file", new byte[0]),
                 new MockMultipartFile("file", new byte[0]));
 
@@ -158,7 +156,7 @@ public class JobPostServiceImplTest {
                 new MockMultipartFile("file", new byte[0]),
                 "Job Title",
                 "Test User",
-                123);
+                new Salary(Currency.ARS, 1000, JobPeriod.FULL_TIME));
 
         when(mailFactory.createJobPostApplicationEmail(jobPost, jobApplication, user)).thenReturn(jobPostApplicationEmail);
         Mockito.doNothing().when(emailService).sendJobPostAppliedEmail(jobPostApplicationEmail);
@@ -182,6 +180,7 @@ public class JobPostServiceImplTest {
         JobPost jobPost = new JobPost();
         jobPost.setAbilities(Set.of("ability"));
         jobPost.setTitle("Job Title");
+        jobPost.setContact("test@example.com");
 
         when(jobPostRepository.findById(anyString())).thenReturn(Optional.of(jobPost));
 

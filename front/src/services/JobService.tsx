@@ -49,15 +49,17 @@ class JobService {
         })
     }
 
-    postulateJob = async (postId: string, files: { profile: File; cv: File }, salary: string) => {
+    postulateJob = async (
+        postId: string,
+        files: { profile: File; cv: File },
+        salary: string,
+        currency: string,
+    ) => {
         const formData = new FormData()
-
-        if (salary) {
-            formData.append('pretendedSalary', salary)
-        }
-
         formData.append('cv', files.cv)
         formData.append('profile', files.profile)
+        formData.append('salaryAmount', !!salary ? salary : '0')
+        formData.append('salaryCurrency', currency)
 
         return fetchApi(`${baseUrl}/${postId}${ApiRoutes.jobPosts.candidates}`, {
             method: 'POST',

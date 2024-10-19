@@ -13,6 +13,7 @@ import { RegisterContext } from '../../context/RegisterContext'
 import { RegisterFormInfoTypes } from '../../helpers/enums'
 import { AppConfig } from '../../models/shared'
 import UtilitiesService from '../../services/UtilitiesService'
+import { formatDateToOnlyMonthAndYear } from '../../helpers/utils'
 
 interface Props<T> {
     title: string
@@ -51,14 +52,14 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
     }
 
     return (
-        <>
-            <span className="mt-4 text-xl">{title}</span>
+        <div className="flex flex-col gap-2 md:gap-0">
+            <span className="md:mt-4 text-base md:text-xl">{title}</span>
             {infoArray.length > 0 && (
                 <>
                     {infoArray.map((info, index) => (
                         <div
                             key={`${type}${info.id}`}
-                            className={`grid ${type !== RegisterFormInfoTypes.Educational || index > 0 ? 'grid-cols-[auto_100px]' : 'grid-cols-[auto_50px]'} gap-6 mt-3 items-center`}
+                            className={`grid ${type !== RegisterFormInfoTypes.Educational || index > 0 ? 'grid-cols-[auto_60px] md:grid-cols-[auto_100px]' : 'grid-cols-[auto_25px] md:grid-cols-[auto_50px]'} gap-3 md:gap-6 md:mt-3 items-center`}
                         >
                             <CustomOutput
                                 key={info.id}
@@ -66,19 +67,19 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                                     ((info as TProfessionalInfo).companyName as string) ??
                                     ((info as TEducationalInfo).school as string)
                                 }
-                                secondaryText={`${info.startDate} - ${info.endingDate !== '' ? info.endingDate : 'Actualidad'}`}
+                                secondaryText={`${formatDateToOnlyMonthAndYear(info?.startDate ?? '')} - ${info.endingDate !== '' ? formatDateToOnlyMonthAndYear(info?.endingDate ?? '') : 'Actualidad'}`}
                                 className="pointer-events-none"
                             />
-                            <div className="w-fit flex gap-4">
+                            <div className="w-fit flex md:gap-4">
                                 <IconButton
-                                    className="p-2"
+                                    className="p-1 md:p-2"
                                     onClick={() => handleEditItem(info.id)}
                                 >
                                     <EditIcon />
                                 </IconButton>
                                 {(type !== RegisterFormInfoTypes.Educational || index > 0) && (
                                     <IconButton
-                                        className="p-2"
+                                        className="p-1 md:p-2"
                                         onClick={() => deleteInfo(type, info.id)}
                                     >
                                         <DeleteIcon />
@@ -91,7 +92,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
             )}
             <CustomButton
                 text={`Agregar ${title}`}
-                className="w-full mt-3 h-[36px]"
+                className="w-full md:mt-3 h-[36px] text-xs md:text-base"
                 onClick={handleAddItem}
                 startIcon={<AddCircleOutlineIcon />}
                 secondary
@@ -116,7 +117,7 @@ function FormList<T extends TProfessionalInfo | TEducationalInfo>({
                     />
                 )}
             </CustomModal>
-        </>
+        </div>
     )
 }
 

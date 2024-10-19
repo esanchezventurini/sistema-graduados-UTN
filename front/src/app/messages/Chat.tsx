@@ -86,13 +86,13 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
             <>
                 {message.recipientId === 'aux' ? (
                     <div className="flex items-center justify-center gap-3 my-3">
-                        <Divider className="flex w-[46%]" />
+                        <Divider className="flex w-[35%] md:w-[46%]" />
                         <span className="text-xs text-gray">{message.timestamp}</span>
-                        <Divider className="flex w-[46%]" />
+                        <Divider className="flex w-[35%] md:w-[46%]" />
                     </div>
                 ) : (
                     <div
-                        className={`w-fit max-w-[47%] break-words ${extraStyles} rounded-[20px] py-2 px-3 flex gap-2 items-end`}
+                        className={`w-fit max-w-[100%] md:max-w-[47%] break-words ${extraStyles} rounded-[20px] py-2 px-3 flex gap-2 items-end text-sm md:text-base`}
                     >
                         {message.content}
                         <span className="text-[13px] text-gray">
@@ -129,14 +129,14 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
     return (
         <div className="h-full w-[75%] flex flex-col">
             <div className="w-full">
-                <div className="flex gap-4 px-6 py-4 items-center">
+                <div className="flex gap-2 md:gap-4 px-3 md:px-6 py-2 md:py-4 items-center">
                     <img
                         src={!!recipient.picture ? recipient.picture : '/adminPhoto.png'}
                         alt="chatter"
-                        className="h-12 w-12 rounded-[100%] outline outline-primary outline-1"
+                        className="h-10 md:h-12 w-10 md:w-12 rounded-[100%] outline outline-primary outline-1"
                     />
                     <span
-                        className="text-lg cursor-pointer hover:underline"
+                        className="text-base md:text-lg cursor-pointer hover:underline"
                         onClick={() => navigate(AppRoutes.user.replace(':userId', recipient.id))}
                     >
                         {recipient.firstName + ' ' + recipient.lastName}
@@ -145,11 +145,11 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
                 <Divider />
             </div>
             <div
-                className="h-full pt-3 px-4 pr-1 overflow-y-auto"
+                className="h-full pt-1 md:pt-3 px-2 md:px-4 pr-1 overflow-y-auto"
                 id="messageList"
             >
-                <div className="flex flex-col gap-4">
-                    <div className="flex flex-col gap-[6px] overflow-y-auto px-4">
+                <div className="flex flex-col gap-2 md:gap-4">
+                    <div className="flex flex-col gap-[6px] overflow-y-auto px-2 md:px-4">
                         {messages ? (
                             addDateDividers(
                                 messages.sort((x, y) =>
@@ -162,7 +162,7 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
                             ))
                         ) : (
                             <CircularProgress
-                                className="m-5 text-primary"
+                                className="m-2 md:m-5 text-primary"
                                 size={64}
                             />
                         )}
@@ -170,7 +170,7 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
                 </div>
                 <div id="lastMessage" />
             </div>
-            <div className="flex p-4 pl-5 pr-2 gap-2">
+            <div className="flex p-2 md:p-4 md:pl-5 md:pr-2 gap-1 md:gap-2">
                 <CustomInput
                     placeholder="Ingresá un mensaje"
                     className="w-full"
@@ -180,7 +180,7 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
                 />
                 <CustomIconButton
                     icon={<SendIcon />}
-                    className="px-4"
+                    className="px-2 md:px-4"
                     onClick={sendMessage}
                 />
             </div>

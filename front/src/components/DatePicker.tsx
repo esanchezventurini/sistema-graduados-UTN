@@ -3,7 +3,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers/DatePicker'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import dayjs from 'dayjs'
-import 'dayjs/locale/en-gb'
+import 'dayjs/locale/es-mx'
 
 type DatePickerProps = {
     name?: string
@@ -16,6 +16,7 @@ type DatePickerProps = {
     minValue?: dayjs.Dayjs
     disabled?: boolean
     disableManualInput?: boolean
+    onlyMonthAndYear?: boolean
 }
 
 function CustomDatePicker({
@@ -29,14 +30,16 @@ function CustomDatePicker({
     maxValue,
     minValue,
     disableManualInput = false,
+    onlyMonthAndYear = false,
 }: DatePickerProps) {
     return (
         <FormControl fullWidth>
             <LocalizationProvider
-                adapterLocale="en-gb"
+                adapterLocale="es-mx"
                 dateAdapter={AdapterDayjs}
             >
                 <DatePicker
+                    views={onlyMonthAndYear ? ['year', 'month'] : undefined}
                     maxDate={maxValue}
                     minDate={minValue}
                     slotProps={{

@@ -18,11 +18,11 @@ function PendingUserFormList<T extends TProfessionalInfo | TEducationalInfo>({
         <div>
             {infoArray.length > 0 && (
                 <>
-                    <span className="mt-4 text-xl">{title}</span>
+                    <span className="md:mt-4 text-base md:text-xl">{title}</span>
                     {infoArray.map((info) => (
                         <div
                             key={`${type}${info.id}`}
-                            className="grid grid-cols-[auto_100px] gap-6 mt-3 items-center"
+                            className="gap-2 md:gap-6 mt-1 md:mt-3 items-center"
                         >
                             <CustomOutput
                                 key={info.id}
@@ -31,7 +31,7 @@ function PendingUserFormList<T extends TProfessionalInfo | TEducationalInfo>({
                                     ((info as TEducationalInfo).school as string)
                                 }
                                 secondaryText={`${info.startDate} - ${info.endingDate !== '' ? info.endingDate : 'Actualidad'}`}
-                                className="pointer-events-none"
+                                className="w-full pointer-events-none"
                             />
                         </div>
                     ))}

@@ -4,7 +4,8 @@ import { SnackbarKey, useSnackbar } from 'notistack'
 import { AuthToken } from '../models/auth'
 import { UserDTO, UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../models/users'
 import { TEducationalInfo, TProfessionalInfo } from '../hooks/useFormRegister'
-import { JobPeriod } from '../models/post'
+import { JobPeriod, Modality } from '../models/post'
+import { months } from './enums'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
     Object.keys(object).find((key) => object[key as keyof typeof object] === value)
@@ -92,7 +93,7 @@ export const validatePassword = (password: string) => {
 }
 
 export const validateNumber = (value: string) => {
-    return !isNaN(parseInt(value)) || !isNaN(parseFloat(value))
+    return /^\d+$/.test(value) && (!isNaN(parseInt(value)) || !isNaN(parseFloat(value)))
 }
 
 export const normalizeString = (input: string) =>
@@ -192,6 +193,32 @@ export const scrollToChildInsideParent = (parentId: string, childId: string) => 
     if (!isViewable) parent.scrollTop = childPosition.top + parent.scrollTop - parentPosition.top
 }
 
+export const translateStringToEnumModality = (input: string): string => {
+    switch (input) {
+        case 'Presencial':
+            return Modality.IN_PERSON
+        case 'Remoto':
+            return Modality.REMOTE
+        case 'Híbrido':
+            return Modality.HYBRID
+        default:
+            return ''
+    }
+}
+
+export const translateEnumModalityToString = (modality: Modality): string => {
+    switch (modality) {
+        case Modality.IN_PERSON:
+            return 'Presencial'
+        case Modality.REMOTE:
+            return 'Remoto'
+        case Modality.HYBRID:
+            return 'Híbrido'
+        default:
+            return ''
+    }
+}
+
 export const translateEnumJobPeriodToString = (jobPeriod: JobPeriod): string => {
     switch (jobPeriod) {
         case JobPeriod.FULL_TIME:
@@ -236,4 +263,8 @@ export const lowerCaseWords = (str: string) => {
     })
 
     return capitalizedWords.join(' ')
+}
+
+export const formatDateToOnlyMonthAndYear = (dateDDMMYYYY: string) => {
+    return `${months[Number(dateDDMMYYYY.slice(3, 5)) as keyof typeof months]} ${dateDDMMYYYY.slice(6, 10)}`
 }

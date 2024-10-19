@@ -147,6 +147,17 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
+    public void cancelMembershipRequest(String communityId) {
+        var community = getCommunityById(communityId);
+
+        var currentUser = userService.getCurrentUser();
+
+        removePendingMember(community, currentUser.getId().toString());
+
+        communityRepository.save(community);
+    }
+
+    @Override
     public List<CommunityResponseDTO> getMyCommunities() {
         var currentUser = userService.getCurrentUser();
 
