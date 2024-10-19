@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .image {
+        @apply w-12 h-12 md:w-16 md:h-16;
+    }
+}

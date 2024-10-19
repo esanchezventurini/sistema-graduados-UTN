@@ -66,7 +66,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
     const isThisUserFounder = (user: UserDTO) => communityAux.founder!.id === user.id
 
     return (
-        <div className="flex flex-col w-[25vw] gap-2">
+        <div className="flex flex-col w-[60vw] md:w-[25vw] gap-1 md:gap-2">
             <div className="flex items-center">
                 <label className="text-secondary font-semibold">
                     Miembros de "{community.name}"
@@ -78,13 +78,13 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                     <ClearIcon />
                 </IconButton>
             </div>
-            <div className="flex flex-col gap-1 max-h-64 overflow-y-auto">
+            <div className="flex flex-col gap-1 max-h-48 md:max-h-64 overflow-y-auto">
                 {members.map((user) => (
                     <div
                         key={user.email}
-                        className="flex mt-2 justify-between bg-light rounded-[20px] p-2 shadow box-border -:w-full"
+                        className="flex mt-1 md:mt-2 justify-between bg-light rounded-[20px] p-2 shadow box-border w-full"
                     >
-                        <div className="flex gap-4 items-center">
+                        <div className="flex gap-2 md:gap-4 items-center">
                             <div
                                 onClick={() => navigate(AppRoutes.user.replace(':userId', user.id))}
                                 className="cursor-pointer"
@@ -116,14 +116,14 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                                             setSelectedMember(user.id)
                                             setIsModalOpen(true)
                                         }}
-                                        className="px-[10px]"
+                                        className="px-[5px] md:px-[10px]"
                                     />
                                 )}
                             {isThisUserFounder(user) && (
                                 <CustomIconButton
                                     icon={<StarIcon />}
                                     title="Fundador"
-                                    className="px-[10px]"
+                                    className="px-[5px] md:px-[10px]"
                                 />
                             )}
                             {isCurrentUser(community.founder!) &&
@@ -132,7 +132,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                                     <CustomIconButton
                                         icon={<RemoveModeratorIcon />}
                                         title="Quitar administrador"
-                                        className="px-[10px]"
+                                        className="px-[5px] md:px-[10px]"
                                         onClick={() => removeAdmin(user.id)}
                                     />
                                 )}
@@ -142,7 +142,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                                     <CustomIconButton
                                         icon={<AddModeratorIcon />}
                                         title="Hacer administrador"
-                                        className="px-[10px]"
+                                        className="px-[5px] md:px-[10px]"
                                         onClick={() => addAdmin(user)}
                                     />
                                 )}
@@ -152,7 +152,7 @@ const MembersModal = ({ community, handleClose, isCommunityAdmin, mutate, setMut
                                     <CustomIconButton
                                         icon={<ShieldIcon />}
                                         title="Administrador"
-                                        className="px-[10px]"
+                                        className="px-[5px] md:px-[10px]"
                                     />
                                 )}
                         </div>

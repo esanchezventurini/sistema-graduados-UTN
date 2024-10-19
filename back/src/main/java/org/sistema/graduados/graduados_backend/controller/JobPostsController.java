@@ -1,10 +1,7 @@
 package org.sistema.graduados.graduados_backend.controller;
 
 import org.sistema.graduados.graduados_backend.dto.jobPosts.JobPostDTO;
-import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
-import org.sistema.graduados.graduados_backend.model.jobPosts.JobPost;
-import org.sistema.graduados.graduados_backend.model.jobPosts.Salary;
-import org.sistema.graduados.graduados_backend.model.jobPosts.UserJobPost;
+import org.sistema.graduados.graduados_backend.model.jobPosts.*;
 import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -69,9 +66,11 @@ public class JobPostsController {
 
     @PostMapping("/{id}/candidates")
     void addCandidateToJobPost(@PathVariable String id,
-                               @RequestParam(value = "pretendedSalary", required = false) Salary pretendedSalary,
+                               @RequestParam(value = "salaryAmount", required = false) double salaryAmount,
+                               @RequestParam(value = "salaryCurrency") String salaryCurrency,
                                @RequestParam("cv") MultipartFile resume,
-                               @RequestParam("profile") MultipartFile systemCreatedResume) {
+                               @RequestParam(value = "profile", required = false) MultipartFile systemCreatedResume) {
+        var pretendedSalary = salaryAmount > 0 ? new Salary(Currency.valueOf(salaryCurrency), salaryAmount, JobPeriod.FULL_TIME) : null;
         var jobApplication = new JobApplication(pretendedSalary, resume, systemCreatedResume);
 
         jobPostService.applyToJob(id, jobApplication);

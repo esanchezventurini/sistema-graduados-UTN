@@ -9,11 +9,32 @@ interface Props {
     className?: string
     disabled?: boolean
 }
+
+const radioButtonStyles = {
+    '& .MuiSvgIcon-root': {
+        fontSize: '18px',
+        '@media (min-width: 768px)': {
+            fontSize: '24px',
+        },
+    },
+}
+
+const labelStyles = {
+    '& .MuiFormControlLabel-label': {
+        fontSize: '12px',
+        marginLeft: '-5px',
+        '@media (min-width: 768px)': {
+            fontSize: '16px',
+            marginLeft: '0px',
+        },
+    },
+}
+
 const CustomRadioButton = ({ label, value, onChange, name, className, disabled }: Props) => {
     return (
-        <div className={`flex items-center gap-4 ${className}`}>
+        <div className={`flex items-center gap-2 md:gap-4 ${className}`}>
             <span>{label}</span>
-            <div className="min-w-[130px]">
+            <div className="min-w-[100px] md:min-w-[130px]">
                 <FormControl>
                     <RadioGroup
                         row
@@ -23,15 +44,27 @@ const CustomRadioButton = ({ label, value, onChange, name, className, disabled }
                     >
                         <FormControlLabel
                             value={true}
-                            control={<Radio className="text-primary" />}
+                            control={
+                                <Radio
+                                    sx={radioButtonStyles}
+                                    className="text-primary"
+                                />
+                            }
                             label="Sí"
                             disabled={disabled}
+                            sx={labelStyles}
                         />
                         <FormControlLabel
                             value={false}
-                            control={<Radio className="text-primary" />}
+                            control={
+                                <Radio
+                                    sx={radioButtonStyles}
+                                    className="text-primary"
+                                />
+                            }
                             label="No"
                             disabled={disabled}
+                            sx={labelStyles}
                         />
                     </RadioGroup>
                 </FormControl>

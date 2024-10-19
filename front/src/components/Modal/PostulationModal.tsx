@@ -90,7 +90,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
     const disableSubmit = () => files.cv === null || files.profile === null
 
     return (
-        <div className="flex flex-col w-[35vw] overflow-auto max-h-[65vh] px-2 gap-4 text-error">
+        <div className="flex flex-col w-[60vw] md:w-[35vw] overflow-auto max-h-[50vh] md:max-h-[65vh] px-1 md:px-2 gap-2 md:gap-4 text-error">
             <div className="flex justify-between items-center">
                 <label
                     className="text-secondary font-semibold"
@@ -107,7 +107,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                     </IconButton>
                 </div>
             </div>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2 md:gap-4">
                 <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-1">
                         <input
@@ -157,19 +157,21 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                         />
                         <label
                             htmlFor="profile-upload"
-                            className="px-2 py-2 bg-primary text-white rounded cursor-pointer items-center"
+                            className="px-2 py-2 bg-primary text-white text-sm md:text-base rounded cursor-pointer items-center whitespace-nowrap"
                         >
                             Subir perfil
                         </label>
                         <span
                             id="file-name"
-                            className={`${fileName.profile === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-sm ml-3`}
+                            className={`${fileName.profile === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-xs md:text-sm ml-1 md:ml-3`}
                         >
                             {fileName.profile}
                         </span>
                     </div>
-                    {errors.profile !== '' && <span className="text-error">{errors.profile}</span>}
-                    <span className="text-primary text-sm">
+                    {errors.profile !== '' && (
+                        <span className="text-error text-sm md:text-base">{errors.profile}</span>
+                    )}
+                    <span className="text-primary text-xs md:text-sm">
                         {
                             '(Podés descargar tu información cargada en la aplicación desde tu perfil)'
                         }

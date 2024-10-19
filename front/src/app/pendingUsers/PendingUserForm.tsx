@@ -18,9 +18,9 @@ interface Props {
 
 const PendingUserForm = ({ info, handleClose }: Props) => {
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2 md:gap-4">
             <div className="flex items-center">
-                <span className="my-3 text-xl">Información personal</span>
+                <span className="md:my-3 text-base md:text-xl">Información personal</span>
                 <IconButton
                     onClick={handleClose}
                     className="ml-auto p-0 text-primary"
@@ -28,9 +28,8 @@ const PendingUserForm = ({ info, handleClose }: Props) => {
                     <ClearIcon />
                 </IconButton>
             </div>
-
-            <div className="h-[140px]">
-                <div className="flex items-center gap-4 h-full">
+            <div className="h-[115px] md:h-[140px]">
+                <div className="flex items-center gap-2 md:gap-4 h-full">
                     <div
                         className={`ml-2 h-full aspect-square rounded-full outline outline-primary -outline-offset-1 outline-[2px]`}
                     >
@@ -42,7 +41,7 @@ const PendingUserForm = ({ info, handleClose }: Props) => {
                             className="rounded-full"
                         />
                     </div>
-                    <div className="flex flex-col gap-4 w-full">
+                    <div className="flex flex-col gap-2 md:gap-4 w-full">
                         <CustomInput
                             type="text"
                             label="Nombres"
@@ -58,7 +57,7 @@ const PendingUserForm = ({ info, handleClose }: Props) => {
                     </div>
                 </div>
             </div>
-            <div className="grid grid-cols-2 gap-4 mt-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 mt-1 md:mt-3">
                 <CustomInput
                     label="Teléfono"
                     value={info.phone}

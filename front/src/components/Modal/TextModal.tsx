@@ -12,9 +12,9 @@ interface Props {
 
 const TextModal = ({ title, content, onAction, onClose, loading = false }: Props) => {
     return (
-        <div className="flex flex-col gap-2">
-            <div className="flex items-center">
-                <label className="text-secondary font-semibold">{title}</label>
+        <div className="w-[60vw] md:w-fit flex flex-col gap-2 md:gap-4">
+            <div className="flex items-center gap-2">
+                <label className="text-secondary font-semibold text-sm md:text-base">{title}</label>
                 <IconButton
                     onClick={onClose}
                     className="ml-auto p-0 text-primary"
@@ -22,7 +22,7 @@ const TextModal = ({ title, content, onAction, onClose, loading = false }: Props
                     <ClearIcon />
                 </IconButton>
             </div>
-            <p>{content}</p>
+            <p className="text-sm md:text-base m-0">{content}</p>
             <CustomButton
                 onClick={onAction}
                 className="h-[36px]"
