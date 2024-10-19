@@ -1,6 +1,6 @@
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table'
 import CustomTable from '../../containers/Table'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { UserDTO } from '../../models/users'
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever'
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser'
@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom'
 import CustomModal from '../../containers/Modal'
 import ConfirmationModal from '../../components/Modal/ConfirmationModal'
 import { ROOT_ADMIN_EMAIL } from '../../helpers/utils'
+import { PageContext } from '../../context/PageContext'
 
 const AdminsTable = () => {
     const [adminToDelete, setAdminToDelete] = useState<string>('')
@@ -20,10 +21,12 @@ const AdminsTable = () => {
     const { enqueueSnackbar } = useSnackbar()
     const [loading, setLoading] = useState<boolean>(false)
     const navigate = useNavigate()
+    const { smallScreen } = useContext(PageContext)
 
     useEffect(() => {
         new AdminService().getAll().then((response) => {
             if (response.status !== 200) return
+            console.log(response.data)
             setAdmins(response.data)
         })
     }, [])
@@ -47,50 +50,83 @@ const AdminsTable = () => {
 
     const columnHelper = createColumnHelper<UserDTO>()
     const columns: ColumnDef<UserDTO, any>[] = [
-        columnHelper.accessor('firstName', {
-            header: 'Nombre',
-            cell: ({ getValue }) => (
-                <div className="text-sm text-secondary w-[200px]">{getValue<string>()}</div>
-            ),
-        }),
-        columnHelper.accessor('lastName', {
-            header: 'Apellido',
-            cell: ({ getValue }) => (
-                <div className="text-sm text-secondary w-[200px]">{getValue<string>()}</div>
-            ),
-        }),
         columnHelper.accessor('email', {
             header: 'Email',
             cell: ({ getValue }) => (
                 <div className="text-sm text-secondary w-[200px]">{getValue<string>()}</div>
             ),
         }),
-        columnHelper.accessor('id', {
-            header: '',
-            cell: ({ row }) => (
-                <div className="w-4">
-                    {row.original.email !== ROOT_ADMIN_EMAIL ? (
-                        <CustomIconButton
-                            icon={<DeleteForeverIcon />}
-                            onClick={() => {
-                                setAdminToDelete(row.original.id)
-                                setIsDeleteModalOpen(true)
-                            }}
-                        />
-                    ) : (
-                        <Tooltip
-                            title="Administrador principal"
-                            placement="left"
-                        >
-                            <div>
-                                <CustomIconButton icon={<VerifiedUserIcon />} />
-                            </div>
-                        </Tooltip>
-                    )}
-                </div>
-            ),
-        }),
     ]
+
+    if (!smallScreen) {
+        columns.push(
+            columnHelper.accessor('firstName', {
+                header: 'Nombre',
+                cell: ({ getValue }) => (
+                    <div className="text-sm text-secondary w-[200px]">{getValue<string>()}</div>
+                ),
+            }),
+            columnHelper.accessor('lastName', {
+                header: 'Apellido',
+                cell: ({ getValue }) => (
+                    <div className="text-sm text-secondary w-[200px]">{getValue<string>()}</div>
+                ),
+            }),
+            columnHelper.accessor('id', {
+                header: '',
+                cell: ({ row }) => (
+                    <div className="w-4">
+                        {row.original.email !== ROOT_ADMIN_EMAIL ? (
+                            <CustomIconButton
+                                icon={<DeleteForeverIcon />}
+                                onClick={() => {
+                                    setAdminToDelete(row.original.id)
+                                    setIsDeleteModalOpen(true)
+                                }}
+                            />
+                        ) : (
+                            <Tooltip
+                                title="Administrador principal"
+                                placement="left"
+                            >
+                                <div>
+                                    <CustomIconButton icon={<VerifiedUserIcon />} />
+                                </div>
+                            </Tooltip>
+                        )}
+                    </div>
+                ),
+            }),
+        )
+    } else {
+        columns.push(
+            columnHelper.accessor('id', {
+                header: '',
+                cell: ({ row }) => (
+                    <div className="w-4">
+                        {row.original.email !== ROOT_ADMIN_EMAIL ? (
+                            <CustomIconButton
+                                icon={<DeleteForeverIcon />}
+                                onClick={() => {
+                                    setAdminToDelete(row.original.id)
+                                    setIsDeleteModalOpen(true)
+                                }}
+                            />
+                        ) : (
+                            <Tooltip
+                                title="Administrador principal"
+                                placement="left"
+                            >
+                                <div>
+                                    <CustomIconButton icon={<VerifiedUserIcon />} />
+                                </div>
+                            </Tooltip>
+                        )}
+                    </div>
+                ),
+            }),
+        )
+    }
 
     return (
         <div>
@@ -103,7 +139,7 @@ const AdminsTable = () => {
                 />
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="my-2 md:my-5 text-primary w-full flex justify-center"
                     size={64}
                 />
             )}

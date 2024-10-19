@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import UtilitiesService from '../../services/UtilitiesService'
 import CustomAutocomplete from '../../components/Autocomplete'
 import CustomSwitch from '../../components/Switch'
+import { normalizeString } from '../../helpers/utils'
 
 interface Props {
     value: string
@@ -36,11 +37,26 @@ const CompanyFinder = ({ value, setValue }: Props) => {
                 value={value}
                 inputValue={filter}
                 options={
-                    companies ??
-                    (!!filter
-                        ? ['Buscando...']
-                        : ['Comenzá a buscar, se mostrarán los primeros 10 resultados'])
+                    companies
+                        ? companies.length > 0
+                            ? companies
+                            : [filter]
+                        : !!filter
+                          ? ['Buscando...']
+                          : ['Comenzá a buscar, o podés agregarla si no se encuentra.']
                 }
+                filterOptions={(options) => {
+                    return options.filter(
+                        (x) =>
+                            (startsWith
+                                ? normalizeString(x.toLowerCase()).startsWith(
+                                      normalizeString(filter.toLowerCase()),
+                                  )
+                                : normalizeString(x.toLowerCase()).includes(
+                                      normalizeString(filter.toLowerCase()),
+                                  )) || x === filter,
+                    )
+                }}
                 renderInput={(params) => (
                     <TextField
                         {...params}
@@ -49,12 +65,26 @@ const CompanyFinder = ({ value, setValue }: Props) => {
                 )}
                 getOptionDisabled={(option) =>
                     option === 'Buscando...' ||
-                    option === 'Comenzá a buscar, se mostrarán los primeros 10 resultados'
+                    option === 'Comenzá a buscar, o podés agregarla si no se encuentra.'
                 }
+                renderOption={(props, option) => {
+                    const { ...optionProps } = props
+                    return (
+                        <li
+                            key={option}
+                            {...optionProps}
+                        >
+                            {option === filter && companies!.length === 0
+                                ? `Agregar "${filter}"`
+                                : option}
+                        </li>
+                    )
+                }}
                 onInputChange={(e, input) => setFilter(input)}
                 onChange={(e, company) => setValue(company ?? '')}
                 noOptionsText={companies ? 'No hay resultados' : 'Buscando...'}
                 className="mr-2 w-full"
+                selectOnFocus
             />
             <CustomSwitch
                 value={startsWith}

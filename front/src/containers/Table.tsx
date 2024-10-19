@@ -21,6 +21,7 @@ type Props<T> = {
     headerless?: boolean
     highlightedRow?: number
     withSorting?: boolean
+    classname?: string
 }
 
 function CustomTable<T>({

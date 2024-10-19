@@ -1,6 +1,6 @@
 import { Autocomplete, AutocompleteProps, createTheme, ThemeProvider } from '@mui/material'
 
-interface Props extends AutocompleteProps<string, false, false, false, 'div'> {
+interface Props extends AutocompleteProps<string, false, false, boolean, 'div'> {
     className?: string
 }
 const CustomAutocomplete = ({ className, ...restOfProps }: Props) => {

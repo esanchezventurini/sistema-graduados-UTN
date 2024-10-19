@@ -5,13 +5,13 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Getter
 public class JobApplication {
-    private Integer pretendedSalary;
+    private final Salary pretendedSalary;
 
-    private MultipartFile resume;
+    private final MultipartFile resume;
 
-    private MultipartFile systemCreatedResume;
+    private final MultipartFile systemCreatedResume;
 
-    public JobApplication(Integer pretendedSalary, MultipartFile resume, MultipartFile systemCreatedResume) {
+    public JobApplication(Salary pretendedSalary, MultipartFile resume, MultipartFile systemCreatedResume) {
         this.pretendedSalary = pretendedSalary;
         this.resume = resume;
         this.systemCreatedResume = systemCreatedResume;
