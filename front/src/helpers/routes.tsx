@@ -77,6 +77,7 @@ export const ApiRoutes = {
     communities: {
         getAll: '',
         getById: '/:id',
+        getByUserId: '/users/:userId',
         getPublic: '/public',
         getMine: '/communities/me',
         getMyPendingRequests: '/communities/pending/me',
