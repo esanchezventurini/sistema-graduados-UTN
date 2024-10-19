@@ -213,6 +213,17 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
+    public List<CommunityResponseDTO> getCommunitiesByUser(String userId) {
+        var user = userService.findById(userId);
+
+        List<Community> communities=communityRepository.findByMembersContaining(user);
+        if( !communities.isEmpty()){
+            return communities.stream().map(community -> mapper.map(community, CommunityResponseDTO.class)).toList();
+        }
+        return new ArrayList<>();
+    }
+
+    @Override
     public void validateUserIsCommunityMember(Community community, User user) {
         if(!community.isMember(user.getId())) {
             throw new NotACommunityMemberException("The user is not a member of the community");
