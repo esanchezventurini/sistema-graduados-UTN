@@ -30,6 +30,8 @@ const CredentialPage = () => {
     const [user, setUser] = useState<UserDTO>()
     const [userCredential, setUserCredential] = useState<UserCredential>()
     const [config, setConfig] = useState<AppConfig>()
+    const [image, setImage] = useState<Blob>()
+    const [downloading, setDownloading] = useState<boolean>(false)
 
     useEffect(() => {
         new UserService().getCurrentUser().then((response) => {
@@ -46,17 +48,27 @@ const CredentialPage = () => {
         if (!user || !config) return
         new UserService().getCredential(user.id, config.university).then((response) => {
             if (response.status !== 200) setUserCredential(DEFAULT_CREDENTIAL)
-            else setUserCredential(response.data)
+            else {
+                const imageUrl = !!response?.data ? response.data.image : '/adminPhoto.png'
+                fetch(imageUrl)
+                    .then((res) => res.blob())
+                    .then((imageBlob) => setImage(imageBlob))
+                setUserCredential(response.data)
+            }
         })
     }, [user, config])
 
     const handleDownload = async () => {
-        const credential = document.getElementById('credencial')
-        if (!credential) return
+        setDownloading(true)
+        setTimeout(async () => {
+            const credential = document.getElementById('credencial')
+            if (!credential) return
 
-        const canvas = await html2canvas(credential)
-        const dataURL = canvas.toDataURL('image/png')
-        downloadjs(dataURL, 'credencial_de_graduado.png', 'image/png')
+            const canvas = await html2canvas(credential)
+            const dataURL = canvas.toDataURL('image/png')
+            downloadjs(dataURL, 'credencial_de_graduado.png', 'image/png')
+            setDownloading(false)
+        }, 100)
     }
 
     return (
@@ -79,82 +91,86 @@ const CredentialPage = () => {
                                         Descargar
                                     </CustomButton>
                                 </div>
-                                <CustomPaper
-                                    className="min-w-[550px] max-w-[45vw] h-fit p-0 overflow-hidden"
+                                <div
                                     id="credencial"
+                                    className="p-10 bg-light"
                                 >
-                                    <div className="bg-primary h-8 w-full" />
-                                    <div className="flex flex-col p-8 h-full">
-                                        <div className="flex justify-between items-center">
-                                            <div className="flex gap-6 items-center">
-                                                <img
-                                                    src={
-                                                        !!userCredential.image
-                                                            ? userCredential.image
-                                                            : '/adminPhoto.png'
-                                                    }
-                                                    alt="user"
-                                                    className="h-32 rounded-[100%] outline outline-1 outline-secondary"
-                                                />
-                                                <div className="flex flex-col justify-center gap-2">
-                                                    <span className="text-3xl font-bold">{`${userCredential.firstName} ${userCredential.lastName}`}</span>
-                                                    <span className="text-xl">{`${userCredential.documentType} ${userCredential.documentValue}`}</span>
-                                                </div>
-                                            </div>
-                                            {!!config?.logo ? (
-                                                <img
-                                                    src={config.logo}
-                                                    alt="logo"
-                                                    className="h-20"
-                                                />
-                                            ) : (
-                                                <div className="flex gap-4 items-center">
+                                    <div
+                                        className={`min-w-[550px] max-w-[45vw] h-fit p-0 overflow-hidden bg-white rounded-default ${downloading ? 'border border-1 border-solid border-disabled' : 'shadow'}`}
+                                    >
+                                        <div className="bg-primary h-8 w-full" />
+                                        <div className="flex flex-col p-8 h-full">
+                                            <div className="flex justify-between items-center">
+                                                <div className="flex gap-6 items-center">
                                                     <img
-                                                        src="/logo.png"
-                                                        alt="logo"
-                                                        className="h-16"
+                                                        src={
+                                                            image
+                                                                ? URL.createObjectURL(image)
+                                                                : '/adminPhoto.png'
+                                                        }
+                                                        alt="user"
+                                                        className="h-32 rounded-[100%] outline outline-1 outline-secondary"
                                                     />
-                                                    <span className="text-5xl font-bold">
-                                                        SiSeG
+                                                    <div className="flex flex-col justify-center gap-2">
+                                                        <span className="text-3xl font-bold">{`${userCredential.firstName} ${userCredential.lastName}`}</span>
+                                                        <span className="text-xl">{`${userCredential.documentType} ${userCredential.documentValue}`}</span>
+                                                    </div>
+                                                </div>
+                                                {!!config?.logo ? (
+                                                    <img
+                                                        src={config.logo}
+                                                        alt="logo"
+                                                        className="h-20"
+                                                    />
+                                                ) : (
+                                                    <div className="flex gap-4 items-center">
+                                                        <img
+                                                            src="/logo.png"
+                                                            alt="logo"
+                                                            className="h-16"
+                                                        />
+                                                        <span className="text-5xl font-bold">
+                                                            SiSeG
+                                                        </span>
+                                                    </div>
+                                                )}
+                                            </div>
+                                            <div className="flex justify-between items-center">
+                                                <div className="flex flex-col gap-3 text-xl">
+                                                    <span>
+                                                        <b>Institución: </b>
+                                                        {userCredential.university}
+                                                    </span>
+                                                    <span>
+                                                        <b>Carrera: </b>
+                                                        {userCredential.career}
+                                                    </span>
+                                                    <span>
+                                                        <b>Fecha de graduación: </b>
+                                                        {dateFormatter(
+                                                            new Date(userCredential.dayOfGraduated),
+                                                        )}
                                                     </span>
                                                 </div>
-                                            )}
-                                        </div>
-                                        <div className="flex justify-between items-center">
-                                            <div className="flex flex-col gap-3 text-xl">
-                                                <span>
-                                                    <b>Institución: </b>
-                                                    {userCredential.university}
+                                                <img
+                                                    src={`data:image/png;base64,${userCredential.qrCodeImage}`}
+                                                    alt="qr"
+                                                    className="h-44"
+                                                />
+                                            </div>
+                                            <div className="flex flex-col gap-1 mt-3">
+                                                <span className="text-sm">
+                                                    <b>Código de validación: </b>
+                                                    {userCredential.token}
                                                 </span>
-                                                <span>
-                                                    <b>Carrera: </b>
-                                                    {userCredential.career}
-                                                </span>
-                                                <span>
-                                                    <b>Fecha de graduación: </b>
-                                                    {dateFormatter(
-                                                        new Date(userCredential.dayOfGraduated),
-                                                    )}
+                                                <span className="text-sm">
+                                                    {`Esta credencial puede ser validada ingresando a ${process.env.REACT_APP_BASE_URL}${AppRoutes.validateCredential} y completando el código de validación, o bien escaneando el QR, que ya tiene al código precargado.`}
                                                 </span>
                                             </div>
-                                            <img
-                                                src={`data:image/png;base64,${userCredential.qrCodeImage}`}
-                                                alt="qr"
-                                                className="h-44"
-                                            />
                                         </div>
-                                        <div className="flex flex-col gap-1 mt-3">
-                                            <span className="text-sm">
-                                                <b>Código de validación: </b>
-                                                {userCredential.token}
-                                            </span>
-                                            <span className="text-sm">
-                                                {`Esta credencial puede ser validada ingresando a ${process.env.REACT_APP_BASE_URL}${AppRoutes.validateCredential} y completando el código de validación, o bien escaneando el QR, que ya tiene al código precargado.`}
-                                            </span>
-                                        </div>
+                                        <div className="bg-primary h-8 w-full" />
                                     </div>
-                                    <div className="bg-primary h-8 w-full" />
-                                </CustomPaper>
+                                </div>
                             </>
                         ) : (
                             <CustomPaper className="w-[50vw] flex flex-col gap-4">

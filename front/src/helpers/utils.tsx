@@ -93,7 +93,7 @@ export const validatePassword = (password: string) => {
 }
 
 export const validateNumber = (value: string) => {
-    return !isNaN(parseInt(value)) || !isNaN(parseFloat(value))
+    return /^\d+$/.test(value) && (!isNaN(parseInt(value)) || !isNaN(parseFloat(value)))
 }
 
 export const normalizeString = (input: string) =>

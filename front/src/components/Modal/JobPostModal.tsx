@@ -112,7 +112,7 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
     }
 
     const disableSubmit = () =>
-        Object.entries(post).some((x) => x[1] === '' || x[1] === null) ||
+        Object.entries(post).some((x) => x[0] !== 'amount' && (x[1] === '' || x[1] === null)) ||
         post.abilities.length === 0
 
     const validateInfo = () => {

@@ -146,7 +146,9 @@ const JobPost = ({ info, setMutate }: Props) => {
                     )}
                 </div>
                 <span className={`block break-words max-w-full text-2xl`}>{info.title}</span>
-                <span className={`block break-words max-w-full`}>{info.description}</span>
+                <span className={`whitespace-pre-line block break-words max-w-full`}>
+                    {info.description}
+                </span>
                 <div className="grid grid-cols-2 gap-4">
                     <span className={`block break-words max-w-full`}>
                         Modalidad: {lowerCaseWords(info.modality)}
