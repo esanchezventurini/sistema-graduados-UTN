@@ -68,7 +68,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     value={info.job ?? ''}
                     setValue={(job) => handleOnChange('job', job)}
                 />
-                <div className="grid grid-cols-1 md:grid-cols-3 w-full gap-2 md:gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-[auto_120px] w-full gap-2 md:gap-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <CustomDatePicker
                             label="Fecha de Inicio"
@@ -87,7 +87,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                             maxValue={dayjs(Date.now())}
                         />
                     </div>
-                    <div className="flex md:justify-between items-center text-[#777777]">
+                    <div className="flex items-center text-[#777777]">
                         <span className="text-sm md:text-base">Actualidad</span>
                         <CustomCheckbox
                             checked={present}
