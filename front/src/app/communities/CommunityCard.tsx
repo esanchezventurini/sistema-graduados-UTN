@@ -20,6 +20,7 @@ interface Props {
     userIsCommunityAdmin?: boolean
     mutate?: boolean
     setMutate?: (arg: boolean) => void
+    request?: boolean
 }
 const CommunityCard = ({
     community,
@@ -28,6 +29,7 @@ const CommunityCard = ({
     userIsCommunityAdmin = false,
     mutate = false,
     setMutate = () => {},
+    request = true,
 }: Props) => {
     const navigate = useNavigate()
     const [isEditFormOpen, setIsEditFormOpen] = useState<boolean>(false)
@@ -122,21 +124,23 @@ const CommunityCard = ({
                     </span>
                 </span>
             </div>
-            {getRequestsButton() !== null && (
-                <div className="w-fit flex flex-col items-end gap-2 p-5">
-                    {getRequestsButton()}
-                    {singlePage && userIsCommunityAdmin && (
-                        <CustomButton
-                            startIcon={<EditIcon />}
-                            secondary
-                            className="w-fit"
-                            onClick={() => setIsEditFormOpen(true)}
-                        >
-                            Editar
-                        </CustomButton>
-                    )}
-                </div>
-            )}
+            {request
+                ? getRequestsButton() !== null && (
+                      <div className="w-fit flex flex-col items-end gap-2 p-5">
+                          {getRequestsButton()}
+                          {singlePage && userIsCommunityAdmin && (
+                              <CustomButton
+                                  startIcon={<EditIcon />}
+                                  secondary
+                                  className="w-fit"
+                                  onClick={() => setIsEditFormOpen(true)}
+                              >
+                                  Editar
+                              </CustomButton>
+                          )}
+                      </div>
+                  )
+                : null}
             <CustomModal
                 isOpen={isEditFormOpen}
                 handleClose={() => setIsEditFormOpen(false)}

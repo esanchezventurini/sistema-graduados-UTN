@@ -229,13 +229,6 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                     size={64}
                 />
             )}
-            <Tooltip
-                anchorSelect=".tooltip"
-                place="right"
-                className="shadow-custom bg-secondary text-white rounded-md w-[300px]"
-            >
-                <PasswordTooltip />
-            </Tooltip>
         </>
     )
 }

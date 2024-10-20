@@ -21,6 +21,9 @@ import NoResults from '../../containers/NoResults'
 import { Chip, CircularProgress } from '@mui/material'
 import UtilitiesService from '../../services/UtilitiesService'
 import { AppConfig } from '../../models/shared'
+import CommunitiesService from '../../services/CommunitiesService'
+import { CommunityDTO } from '../../models/community'
+import CommunityCard from '../communities/CommunityCard'
 
 const UserPage = () => {
     const { userId } = useParams<{ userId: string }>()
@@ -30,11 +33,14 @@ const UserPage = () => {
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
     const [config, setConfig] = useState<AppConfig>()
+    const [communities, setCommunities] = useState<CommunityDTO[]>()
+    const [mutateCommunity, setMutateCommunity] = useState<boolean>(false)
 
     useEffect(() => {
         const userService = new UserService()
         userService.getUserById(userId!).then((response) => {
             if (response.status !== 200) return
+            console.log(response.data)
             setUser(response.data)
         })
         userService.getCurrentUser().then((response) => {
@@ -53,6 +59,16 @@ const UserPage = () => {
             else if (response.status === 404) setPosts([])
         })
     }, [userId, mutate])
+
+    useEffect(() => {
+        new CommunitiesService().getCommunitiesByUser(userId as string).then((response) => {
+            if (response.status !== 200) return
+            setCommunities(response.data)
+        })
+    }, [userId, mutateCommunity])
+
+    const userIsMember = (community: CommunityDTO) =>
+        community.members.some((user) => isCurrentUser(user))
 
     return (
         <RegisterProvider>
@@ -117,6 +133,46 @@ const UserPage = () => {
                                 ))}
                             </div>
                         </CustomPaper>
+                        <div className="flex gap-3 md:gap-6 md:mt-2">
+                            <span className="text-xl md:text-3xl font-semibold">Comunidades</span>
+                        </div>
+                        {communities ? (
+                            <div
+                                className={`grid ${communities.length > 0 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'} gap-2 md:gap-4`}
+                            >
+                                {communities.length > 0 ? (
+                                    communities?.map((community) => (
+                                        <CommunityCard
+                                            community={community}
+                                            userIsMember={userIsMember(community)}
+                                            mutate={mutate}
+                                            setMutate={setMutateCommunity}
+                                            request={false}
+                                        />
+                                    ))
+                                ) : (
+                                    <CustomPaper>
+                                        <NoResults
+                                            title={
+                                                isCurrentUser(user)
+                                                    ? 'No pertenecés a ninguna comunidad'
+                                                    : 'El usuario no es miembro de ninguna comunidad'
+                                            }
+                                            subtitle={
+                                                isCurrentUser(user)
+                                                    ? '¡Podés crear una desde la sección de comunidades!'
+                                                    : 'Acá aparecerán todas las comunidades a las que pertenece'
+                                            }
+                                        />
+                                    </CustomPaper>
+                                )}
+                            </div>
+                        ) : (
+                            <CircularProgress
+                                className="m-5 text-primary flex w-full justify-center"
+                                size={64}
+                            />
+                        )}
                         <div className="flex gap-3 md:gap-6 md:mt-2 items-center">
                             <span className="text-xl md:text-3xl font-semibold">Publicaciones</span>
                             {isCurrentUser(user) && (
@@ -159,7 +215,7 @@ const UserPage = () => {
                             </div>
                         ) : (
                             <CircularProgress
-                                className="m-5 text-primary"
+                                className="m-5 text-primary flex w-full justify-center"
                                 size={64}
                             />
                         )}
