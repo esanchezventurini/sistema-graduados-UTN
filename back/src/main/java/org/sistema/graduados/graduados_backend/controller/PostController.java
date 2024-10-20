@@ -206,19 +206,19 @@ public class PostController {
         return ResponseEntity.ok(benefit);
     }
 
-    @GetMapping("/pending/{userId}")
-    ResponseEntity<List<PostResponseDTO>> getPendingPostsByUserId(@PathVariable String userId) {
-        log.info("Request to get pending posts by user with id {}", userId);
-        var pendingPosts = postService.getPostsByStatusAndByUser(PostStatus.PENDING, userId);
-        log.info("Pending posts obtained successfully by user with id {}", userId);
+    @GetMapping("/pending/me")
+    ResponseEntity<List<PostResponseDTO>> getPendingPostsByUserId() {
+        log.info("Request to get pending posts by current user");
+        var pendingPosts = postService.getPostsByStatusAndByCurrentUser(PostStatus.PENDING);
+        log.info("Pending posts obtained successfully by current user");
         return ResponseEntity.ok(pendingPosts);
     }
 
-    @GetMapping("/posts/{userId}")
-    ResponseEntity<List<PostResponseDTO>> getPostsByUserId(@PathVariable String userId) {
-        log.info("Request to get posts by user with id {}", userId);
-        var pendingPosts = postService.getPostsByStatusAndByUser(PostStatus.PUBLISHED, userId);
-        log.info("Posts obtained successfully by user with id {}", userId);
+    @GetMapping("/posts/me")
+    ResponseEntity<List<PostResponseDTO>> getPostsByUserId() {
+        log.info("Request to get posts by current user");
+        var pendingPosts = postService.getPostsByStatusAndByCurrentUser(PostStatus.PUBLISHED);
+        log.info("Posts obtained successfully by current user");
         return ResponseEntity.ok(pendingPosts);
     }
 }
