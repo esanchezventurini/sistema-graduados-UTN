@@ -7,7 +7,6 @@ import { PostDTO } from '../../models/post'
 import PostService from '../../services/PostService'
 import Post from './Post'
 import { ReactNode, useEffect, useState } from 'react'
-import { Tab } from '../../components/Sidebar'
 import { Navigate } from 'react-router-dom'
 import { isAdmin } from '../../helpers/utils'
 import { AppRoutes } from '../../helpers/routes'
@@ -28,12 +27,12 @@ const HomePage = () => {
         postsService.getPublishedPosts().then((response) => {
             setPosts(response.data ?? [])
         })
-        /* postsService.getMyPosts().then((response) => {
+        postsService.getMyPosts().then((response) => {
             setMyPosts(response.data ?? [])
         })
         postsService.getMyPendingPosts().then((response) => {
             setPendingPosts(response.data ?? [])
-        }) */
+        })
     }, [mutate])
 
     const postsList = (posts: PostDTO[], emptyMessage: ReactNode) => {
@@ -151,7 +150,10 @@ const HomePage = () => {
                         isOpen={isNewPostOpen}
                         handleClose={() => setIsNewPostOpen(false)}
                     >
-                        <PostModal handleClose={() => setIsNewPostOpen(false)} />
+                        <PostModal
+                            handleClose={() => setIsNewPostOpen(false)}
+                            setMutate={setMutate}
+                        />
                     </CustomModal>
                 </>
             )}

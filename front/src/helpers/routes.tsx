@@ -67,7 +67,7 @@ export const ApiRoutes = {
         events: '/events',
         benefits: '/benefits',
         myPending: '/pending/me',
-        me: '/me',
+        me: '/posts/me',
     },
     admin: {
         getAll: '',
