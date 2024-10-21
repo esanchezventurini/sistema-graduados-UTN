@@ -6,6 +6,8 @@ import CustomButton from '../Button'
 import JobService from '../../services/JobService'
 import { useSnackbar } from 'notistack'
 import { validateNumber } from '../../helpers/utils'
+import CustomDropdown from '../Dropdown'
+import { Currency } from '../../models/post'
 
 interface Props {
     postId: string
@@ -17,6 +19,7 @@ const DEFAULT_FILE_NAME = 'Ningún archivo seleccionado (únicamente PDF)'
 
 const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
     const [salary, setSalary] = useState<string>()
+    const [currency, setCurrency] = useState<Currency>(Currency.ARS)
     const [fileName, setFileName] = useState({
         profile: DEFAULT_FILE_NAME,
         cv: DEFAULT_FILE_NAME,
@@ -62,6 +65,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
             postId,
             files as { cv: File; profile: File },
             salary as string,
+            currency as string,
         )
 
         setPending(false)
@@ -108,6 +112,37 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                     <div className="flex items-center gap-1">
                         <input
                             type="file"
+                            name="cv"
+                            id="cv-upload"
+                            accept="application/pdf"
+                            onChange={(e) => {
+                                const files = e.target.files
+                                if (files && files.length > 0) {
+                                    handleFileChange(e.target.name, e.target.value, files[0])
+                                }
+                            }}
+                            hidden
+                            className="hidden"
+                        />
+                        <label
+                            htmlFor="cv-upload"
+                            className="px-2 py-2 bg-primary text-white rounded cursor-pointer items-center"
+                        >
+                            Subir CV
+                        </label>
+                        <span
+                            id="file-name"
+                            className={`${fileName.cv === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-sm ml-3`}
+                        >
+                            {fileName.cv}
+                        </span>
+                    </div>
+                    {errors.profile !== '' && <span className="text-error">{errors.profile}</span>}
+                </div>
+                <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-1">
+                        <input
+                            type="file"
                             name="profile"
                             id="profile-upload"
                             accept="application/pdf"
@@ -142,47 +177,31 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                         }
                     </span>
                 </div>
-                <div className="flex flex-col gap-1">
-                    <div className="flex items-center gap-1">
-                        <input
-                            type="file"
-                            name="cv"
-                            id="cv-upload"
-                            accept="application/pdf"
-                            onChange={(e) => {
-                                const files = e.target.files
-                                if (files && files.length > 0) {
-                                    handleFileChange(e.target.name, e.target.value, files[0])
-                                }
-                            }}
-                            hidden
-                            className="hidden"
-                        />
-                        <label
-                            htmlFor="cv-upload"
-                            className="px-2 py-2 bg-primary text-white text-sm md:text-base rounded cursor-pointer items-center whitespace-nowrap"
-                        >
-                            Subir CV
-                        </label>
-                        <span
-                            id="file-name"
-                            className={`${fileName.cv === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-xs md:text-sm ml-1 md:ml-3`}
-                        >
-                            {fileName.cv}
-                        </span>
-                    </div>
-                    {errors.profile !== '' && (
-                        <span className="text-error text-sm md:text-base">{errors.profile}</span>
-                    )}
+                <div className="grid grid-cols-3 mt-3">
+                    <CustomDropdown
+                        className="col-span-1 w-[200px]"
+                        label="Tipo de Moneda"
+                        name="currency"
+                        value={currency ?? ''}
+                        onChange={(e) => setCurrency(e.target.value as Currency)}
+                        data={[
+                            Currency.ARS,
+                            Currency.BRL,
+                            Currency.EUR,
+                            Currency.MXN,
+                            Currency.USD,
+                        ]}
+                    />
+                    <CustomInput
+                        label="Salario pretendido (opcional)"
+                        placeholder="Ingresá un monto pretendido"
+                        name="salary"
+                        className="w-full col-span-2"
+                        onChange={(e) => setSalary(e.target.value)}
+                        value={salary}
+                        errorText={errors.salary}
+                    />
                 </div>
-                <CustomInput
-                    label="Salario (opcional)"
-                    placeholder="Ingresá un monto pretendido"
-                    name="salary"
-                    onChange={(e) => setSalary(e.target.value)}
-                    value={salary}
-                    errorText={errors.salary}
-                />
                 <CustomButton
                     onClick={handleSubmit}
                     disabled={disableSubmit() || pending}

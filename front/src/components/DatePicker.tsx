@@ -3,7 +3,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers/DatePicker'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import dayjs from 'dayjs'
-import 'dayjs/locale/en-gb'
+import 'dayjs/locale/es-mx'
 
 type DatePickerProps = {
     name?: string
@@ -35,7 +35,7 @@ function CustomDatePicker({
     return (
         <FormControl fullWidth>
             <LocalizationProvider
-                adapterLocale="en-gb"
+                adapterLocale="es-mx"
                 dateAdapter={AdapterDayjs}
             >
                 <DatePicker

@@ -5,19 +5,19 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Getter
 public class JobPostApplicationEmail {
-    private String to;
-    private MultipartFile resume;
-    private MultipartFile systemCreatedResume;
-    private String jobPostTitle;
-    private String applicantFullName;
-    private Integer pretendedSalary;
+    private final String to;
+    private final MultipartFile resume;
+    private final MultipartFile systemCreatedResume;
+    private final String jobPostTitle;
+    private final String applicantFullName;
+    private final Salary pretendedSalary;
 
     public JobPostApplicationEmail(String to,
                                    MultipartFile resume,
                                    MultipartFile systemCreatedResume,
                                    String jobPostTitle,
                                    String applicantFullName,
-                                   Integer pretendedSalary) {
+                                   Salary pretendedSalary) {
         this.to = to;
         this.resume = resume;
         this.systemCreatedResume = systemCreatedResume;

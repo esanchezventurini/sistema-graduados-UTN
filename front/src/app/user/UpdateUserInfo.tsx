@@ -211,9 +211,7 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
         <div className="w-full min-h-full flex justify-center items-center">
             <div className="flex flex-col w-[65vw] md:w-[50vw] max-h-[50vh] md:max-h-[75vh] gap-2 md:gap-0 px-2 md:px-3 md:pb-2 text-primary overflow-auto">
                 <span className="text-lg md:text-2xl">Actualizar información</span>
-                <span className="mb-1 md:mb-0 md:my-3 text-base md:text-xl">
-                    Información personal
-                </span>
+                <span className="mb-1 md:my-3 text-base md:text-xl">Información personal</span>
                 <div className="h-fit md:h-[140px]">
                     <div className="flex items-center gap-2 md:gap-4 h-full">
                         <div

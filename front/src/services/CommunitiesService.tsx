@@ -74,6 +74,12 @@ class CommunitiesService {
         })
     }
 
+    removeRequest = async (id: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.communities.requestJoin.replace(':id', id)}`, {
+            method: 'DELETE',
+        })
+    }
+
     addMember = async (userId: string, communityId: string) => {
         return fetchApi(
             `${baseUrl}${ApiRoutes.communities.addMember.replace(':id', communityId)}`,

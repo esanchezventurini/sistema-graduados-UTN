@@ -11,6 +11,7 @@ import JobPostModal from '../../components/Modal/JobPostModal'
 import CustomTabs, { CustomTab } from '../../containers/Tabs'
 import CustomPaper from '../../containers/Paper'
 import NoResults from '../../containers/NoResults'
+import { CircularProgress } from '@mui/material'
 
 const buttons: Tab[] = [
     {
@@ -21,9 +22,9 @@ const buttons: Tab[] = [
 ]
 
 const JobPage = () => {
-    const [activePosts, setActivePosts] = useState<JobPostDTO[]>([])
-    const [recommendedPosts, setRecommendedPosts] = useState<JobPostDTO[]>([])
-    const [pendingPosts, setPendingPosts] = useState<JobPostDTO[]>([])
+    const [activePosts, setActivePosts] = useState<JobPostDTO[]>()
+    const [recommendedPosts, setRecommendedPosts] = useState<JobPostDTO[]>()
+    const [pendingPosts, setPendingPosts] = useState<JobPostDTO[]>()
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
     const [selectedTab, setSelectedTab] = useState<string>('Ofertas laborales activas')
@@ -69,14 +70,21 @@ const JobPage = () => {
         {
             value: 'Ofertas laborales activas',
             label: <div className="flex gap-1 items-center">Ofertas activas</div>,
-            content: jobPostsList(
-                activePosts,
-                <CustomPaper>
-                    <NoResults
-                        title="No hay ofertas laborales activas"
-                        subtitle="Mantenete atento, pronto habrá más propuestas"
-                    />
-                </CustomPaper>,
+            content: activePosts ? (
+                jobPostsList(
+                    activePosts,
+                    <CustomPaper>
+                        <NoResults
+                            title="No hay ofertas laborales activas"
+                            subtitle="Mantenete atento, pronto habrá más propuestas"
+                        />
+                    </CustomPaper>,
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
             ),
             onChange: () => {
                 setMutate((prevMutate) => !prevMutate)
@@ -85,14 +93,21 @@ const JobPage = () => {
         {
             value: 'Ofertas laborales recomendadas',
             label: <div className="flex gap-1 items-center">Ofertas recomendadas</div>,
-            content: jobPostsList(
-                recommendedPosts,
-                <CustomPaper>
-                    <NoResults
-                        title="No hay recomendaciones"
-                        subtitle="Pronto aparecerán ofertas que se ajusten a tu perfil"
-                    />
-                </CustomPaper>,
+            content: recommendedPosts ? (
+                jobPostsList(
+                    recommendedPosts,
+                    <CustomPaper>
+                        <NoResults
+                            title="No hay recomendaciones"
+                            subtitle="Pronto aparecerán ofertas que se ajusten a tu perfil"
+                        />
+                    </CustomPaper>,
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
             ),
             onChange: () => {
                 setMutate((prevMutate) => !prevMutate)
@@ -101,14 +116,21 @@ const JobPage = () => {
         {
             value: 'Solicitudes pendientes',
             label: <div className="flex gap-1 items-center">Solicitudes pendientes</div>,
-            content: jobPostsList(
-                pendingPosts,
-                <CustomPaper>
-                    <NoResults
-                        title="No tenés solicitudes pendientes"
-                        subtitle="Buscá entre las ofertas disponibles para postularte"
-                    />
-                </CustomPaper>,
+            content: pendingPosts ? (
+                jobPostsList(
+                    pendingPosts,
+                    <CustomPaper>
+                        <NoResults
+                            title="No tenés solicitudes pendientes"
+                            subtitle="Buscá entre las ofertas disponibles para postularte"
+                        />
+                    </CustomPaper>,
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary"
+                    size={64}
+                />
             ),
             onChange: () => {
                 setMutate((prevMutate) => !prevMutate)
@@ -130,14 +152,21 @@ const JobPage = () => {
                             secondary
                         />
                     ))}
-                    {jobPostsList(
-                        activePosts,
-                        <CustomPaper>
-                            <NoResults
-                                title="No hay propuestas laborales"
-                                subtitle="¡Podés crear cuantas quieras!"
-                            />
-                        </CustomPaper>,
+                    {activePosts ? (
+                        jobPostsList(
+                            activePosts,
+                            <CustomPaper>
+                                <NoResults
+                                    title="No hay propuestas laborales"
+                                    subtitle="¡Podés crear cuantas quieras!"
+                                />
+                            </CustomPaper>,
+                        )
+                    ) : (
+                        <CircularProgress
+                            className="m-5 text-primary"
+                            size={64}
+                        />
                     )}
                 </div>
             ) : (

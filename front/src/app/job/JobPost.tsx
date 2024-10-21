@@ -150,7 +150,9 @@ const JobPost = ({ info, setMutate }: Props) => {
                 <span className={`block break-words max-w-full text-xl md:text-2xl`}>
                     {info.title}
                 </span>
-                <span className={`block break-words max-w-full text-sm md:text-base`}>
+                <span
+                    className={`whitespace-pre-line block break-words max-w-full text-sm md:text-base`}
+                >
                     {info.description}
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
@@ -161,7 +163,10 @@ const JobPost = ({ info, setMutate }: Props) => {
                         Fecha Límite: {dateFormatter(new Date(info.finishDate))}
                     </span>
                     <span className={`block break-words max-w-full text-sm md:text-base`}>
-                        Pago: {info.salary.amount.toLocaleString()} {info.salary.currency}
+                        Salario aproximado:{' '}
+                        {!!info.salary.amount
+                            ? `${info.salary.amount.toLocaleString()} ${info.salary.currency}`
+                            : 'Sin especificar'}
                     </span>
                     <span className={`block break-words max-w-full text-sm md:text-base`}>
                         Jornada Laboral: {translateEnumJobPeriodToString(info.salary.period)}

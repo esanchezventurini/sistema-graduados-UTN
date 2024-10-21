@@ -12,6 +12,7 @@ import GroupAddIcon from '@mui/icons-material/GroupAdd'
 import { isCurrentUser } from '../../helpers/utils'
 import CommunitiesService from '../../services/CommunitiesService'
 import RequestsModal from './RequestsModal'
+import GroupRemoveIcon from '@mui/icons-material/GroupRemove'
 
 interface Props {
     community: CommunityDTO
@@ -42,24 +43,31 @@ const CommunityCard = ({
         !userIsMember && (community.pendingMembers.some((x) => isCurrentUser(x)) || requestSent)
 
     const requestJoin = () => {
-        new CommunitiesService().requestJoin(community.id).then((response) => {
-            if (response.status !== 200) return
-            setRequestSent(true)
-            setMutate(!mutate)
-        })
+        if (!requestPending()) {
+            new CommunitiesService().requestJoin(community.id).then((response) => {
+                if (response.status !== 200) return
+                setRequestSent(true)
+                setMutate(!mutate)
+            })
+        } else {
+            new CommunitiesService().removeRequest(community.id).then((response) => {
+                if (response.status !== 200) return
+                setRequestSent(false)
+                setMutate(!mutate)
+            })
+        }
     }
 
     const getRequestsButton = () => {
         if (!userIsMember) {
             return (
                 <CustomButton
-                    startIcon={<GroupAddIcon />}
+                    startIcon={requestPending() ? <GroupRemoveIcon /> : <GroupAddIcon />}
                     secondary
-                    className={requestPending() ? 'w-[176px]' : 'w-[166px]'}
-                    disabled={requestPending()}
+                    className={requestPending() ? 'w-[172px] !bg-disabled' : 'w-[166px]'}
                     onClick={requestJoin}
                 >
-                    {requestPending() ? 'Ingreso solicitado' : 'Solicitar ingreso'}
+                    {requestPending() ? 'Eliminar solicitud' : 'Solicitar ingreso'}
                 </CustomButton>
             )
         } else if (singlePage && userIsCommunityAdmin && community.pendingMembers.length > 0) {

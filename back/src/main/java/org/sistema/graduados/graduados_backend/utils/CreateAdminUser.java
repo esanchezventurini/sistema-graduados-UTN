@@ -4,6 +4,7 @@ import org.sistema.graduados.graduados_backend.dto.admin.CreateAdminUserDTO;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.UserServiceImpl;
 import org.sistema.graduados.graduados_backend.service.interfaces.AbilitiesService;
+import org.sistema.graduados.graduados_backend.service.interfaces.CompaniesService;
 import org.sistema.graduados.graduados_backend.service.interfaces.JobPostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -23,13 +24,16 @@ public class CreateAdminUser implements CommandLineRunner {
 
     AbilitiesService abilitiesService;
 
+    CompaniesService companiesService;
+
     @Autowired
     public CreateAdminUser(UserServiceImpl userService, UserRepository userRepository, JobPostService jobPostService,
-                           AbilitiesService abilitiesService) {
+                           AbilitiesService abilitiesService,CompaniesService companiesService) {
         this.userService = userService;
         this.userRepository = userRepository;
         this.jobPostService = jobPostService;
         this.abilitiesService = abilitiesService;
+        this.companiesService = companiesService;
     }
 
 
@@ -46,5 +50,7 @@ public class CreateAdminUser implements CommandLineRunner {
         jobPostService.readAndSaveJobTitleFromExcel();
         abilitiesService.deleteAllAbilities();
         abilitiesService.readAndSaveAbilitiesFromExcel();
+        companiesService.deleteAllCompanies();
+        companiesService.readAndSaveCompaniesFromExcel();
     }
 }
