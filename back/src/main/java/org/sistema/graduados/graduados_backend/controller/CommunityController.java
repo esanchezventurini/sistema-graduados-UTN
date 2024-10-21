@@ -125,6 +125,14 @@ public class CommunityController {
         return ResponseEntity.ok(communities);
     }
 
+    @GetMapping("/users/{userId}")
+    ResponseEntity<List<CommunityResponseDTO>> getCommunitiesByUserId(@PathVariable String userId) {
+        log.info("Request to get communities for user with id " + userId);
+        var communities = communityService.getCommunitiesByUser(userId);
+        log.info("Communities for user with id " + userId + " obtained successfully");
+        return ResponseEntity.ok(communities);
+    }
+
     @GetMapping("/communities/pending/me")
     ResponseEntity<List<CommunityResponseDTO>> getMyPendingCommunities() {
         log.info("Request to get my pending communities");
