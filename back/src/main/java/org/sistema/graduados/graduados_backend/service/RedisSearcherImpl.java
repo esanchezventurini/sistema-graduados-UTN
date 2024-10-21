@@ -7,7 +7,10 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import org.sistema.graduados.graduados_backend.model.Companies.Companies;
+import org.sistema.graduados.graduados_backend.repository.interfaces.CompaniesRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.RedisSearcher;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -26,6 +29,7 @@ import java.util.stream.Collectors;
 public class RedisSearcherImpl implements RedisSearcher {
     String ABILITIES_SET_NAME;
     String JOB_TITLES_SET_NAME;
+    String COMPANIES_SET_NAME = "companies";
     int limit;
 
     @Value("${environment}")
@@ -33,8 +37,12 @@ public class RedisSearcherImpl implements RedisSearcher {
 
     private final RedisTemplate<String, String> redisTemplate;
 
-    public RedisSearcherImpl(RedisTemplate<String, String> redisTemplate) {
+    @Autowired
+    private final CompaniesRepository companiesRepository;
+
+    public RedisSearcherImpl(RedisTemplate<String, String> redisTemplate, CompaniesRepository companiesRepository) {
         this.redisTemplate = redisTemplate;
+        this.companiesRepository = companiesRepository;
         if (System.getenv("ABILITIES_LIMIT") == null) {
             this.limit = 10;
         } else {
@@ -58,6 +66,7 @@ public class RedisSearcherImpl implements RedisSearcher {
     public void uploadRedisAbilities() throws IOException {
        updateSetToRedisAbilities();
        updateSetToRedisJobTitle();
+       updateSetToRedisCompanies();
     }
 
     private void updateSetToRedisJobTitle() throws IOException {
@@ -96,13 +105,26 @@ public class RedisSearcherImpl implements RedisSearcher {
         }
     }
 
+    @Override
+    public void updateSetToRedisCompanies(){
+        List<Companies> companies = companiesRepository.findAll();
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(COMPANIES_SET_NAME))) {
+            redisTemplate.delete(COMPANIES_SET_NAME);
+        }
+        for (Companies company : companies) {
+            redisTemplate.opsForZSet().add(COMPANIES_SET_NAME, company.getName(), 0);
+        }
 
+    }
     public List<String> searchAbilities(String prefix, Boolean startsWith) {
         return search(prefix, ABILITIES_SET_NAME, startsWith);
     }
 
     public List<String> searchJobTitles(String prefix, Boolean startsWith) {
         return search(prefix, JOB_TITLES_SET_NAME, startsWith);
+    }
+    public List<String> searchCompanies(String prefix, Boolean startsWith) {
+        return search(prefix, COMPANIES_SET_NAME, startsWith);
     }
 
     public List<String> search(String prefix, String setName, Boolean startsWith) {
