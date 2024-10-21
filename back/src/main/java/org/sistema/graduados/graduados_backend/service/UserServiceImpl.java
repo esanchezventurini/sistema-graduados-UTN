@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import com.google.zxing.WriterException;
+import org.bson.types.ObjectId;
 import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.CredentialResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.admin.AdminUserResponseDTO;
@@ -9,6 +10,8 @@ import org.sistema.graduados.graduados_backend.dto.login.LoginResponseDTO;
 import org.sistema.graduados.graduados_backend.dto.login.RegisterUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UpdateUserDTO;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.user.EducationalHistoryDTO;
+import org.sistema.graduados.graduados_backend.dto.user.WorkHistoryDTO;
 import org.sistema.graduados.graduados_backend.dto.verifyAccountExistence.VerifyAccountExistenceResponse;
 import org.sistema.graduados.graduados_backend.exception.Post.UserUnauthorizedException;
 import org.sistema.graduados.graduados_backend.exception.QR.FailToGenerateQRException;
@@ -16,6 +19,7 @@ import org.sistema.graduados.graduados_backend.exception.User.EducationHistoryNo
 import org.sistema.graduados.graduados_backend.exception.User.UserAlreadyExistsException;
 import org.sistema.graduados.graduados_backend.exception.User.UserIsAlreadyApproveException;
 import org.sistema.graduados.graduados_backend.exception.User.UserNotFoundException;
+import org.sistema.graduados.graduados_backend.model.Country;
 import org.sistema.graduados.graduados_backend.model.Tokens.CredentialToken;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentIdentifier;
 import org.sistema.graduados.graduados_backend.model.Users.DocumentType;
@@ -25,6 +29,7 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.UserReposit
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedCredentialRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.ValidatedIDRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.*;
+import org.sistema.graduados.graduados_backend.utils.RandomGeneratorHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
@@ -33,10 +38,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -384,5 +386,64 @@ public class UserServiceImpl implements UserService {
     @Override
     public void updateUser(User user) {
         userRepository.save(user);
+    }
+
+    @Override
+    public void createExampleGraduates() {
+        RandomGeneratorHelper randomHelper = new RandomGeneratorHelper();
+        Random generator = new Random();
+        List<User> users = new ArrayList<>();
+
+        var firstNames = new String[] { "Martín", "Lucas", "Joaquín", "Santiago", "Matías", "Agustín", "Federico", "Tomás", "Nicolás", "Franco", "Juan", "Facundo", "Lautaro", "Iván", "Gonzalo", "Emiliano", "Nahuel", "Leandro", "Bruno", "Maximiliano" };
+        var lastNames = new String[] { "Fernández", "Martínez", "González", "Pérez", "Rodríguez", "Gómez", "López", "Díaz", "Sosa", "Álvarez", "Romero", "Torres", "Ruiz", "Ramírez", "Flores", "Acosta", "Benítez", "Molina", "Silva", "Castro" };
+        var abilitiesIT = new String[] { "DevOps", "CI/CD (Integración y entrega continua)", "Administración de sistemas (Linux)", "Administración de sistemas (Windows)", "Administración de bases de datos en la nube", "Programación en Java", "Programación en React", "Programación en Python", "Ingeniería de calidad de software", "Desarrollo Full Stack", "Orquestación de contenedores (Kubernetes)", "AWS (Amazon Web Services)", "Google Cloud Platform", "Manejo de bases de datos relacionales (SQL)", "Manejo de bases de datos NoSQL", "Arquitectura de microservicios", "Automatización de procesos", "GitHub", "Programación en .NET", "Networking en la nube" };
+        var abilitiesCivil = new String[] { "Análisis financiero de proyectos de construcción", "Diseño estructural", "Gestión de proyectos de infraestructura pública", "Ingeniería estructural", "Planificación de obras civiles", "Control de calidad en la construcción", "Supervisión de obras", "Evaluación de impacto ambiental", "Construcción sostenible", "Gestión de licencias de construcción" };
+        var abilitiesIndustrial = new String[] { "Gestión de la calidad total (TQM)", "Optimización de procesos", "Lean manufacturing en ingeniería", "Gestión de proyectos de construcción", "Mantenimiento predictivo", "Ingeniería de procesos de alimentos", "Control de calidad en manufactura", "Programación de PLC", "Simulación de líneas de producción", "Logística y distribución" };
+        var jobTitlesIT = new String[] { "Administrador de Sistemas", "Analista de Sistemas", "Ingeniero de Seguridad", "Desarrollador Backend", "Desarrollador Frontend", "Ingeniero de Software", "Especialista en Ciberseguridad", "Programador Web Senior", "Técnico en Soporte Técnico", "Auditor de Seguridad", "Coordinador de Proyectos IT", "Jefe de Desarrollo de Software", "Líder de Desarrollo de Software", "Responsable de Tecnología", "Gerente de Desarrollo de Software", "Gerente de Ciberseguridad", "Gerente de Tecnología", "Director de Tecnología (CTO)", "Project Manager IT", "Product Owner" };
+        var jobTitlesCivil = new String[] { "Especialista en Estructuras de Concreto", "Técnico en Construcción de Edificios", "Operario", "Especialista en Seguridad de Obras", "Técnico en Obras Civiles", "Coordinador de Proyectos Urbanos", "Jefe de Obras Civiles", "Supervisor de Construcción", "Gerente de Construcción", "Director de Obras Civiles" };
+        var jobTitlesIndustrial = new String[] { "Consultor de Procesos Industriales", "Especialista de Mejora de Procesos", "Operador de CNC (Control Numérico Computarizado)", "Técnico en Automatización", "Inspector de Calidad", "Coordinador de Producción", "Jefe de Mantenimiento", "Supervisor de Calidad", "Gerente de Ingeniería Industrial", "Director de Operaciones Industriales" };
+        var companies = new String[] { "Mercado Libre", "Globant", "Atlassian", "Cisco", "Google", "Hitachi", "IBM", "Uber", "Accenture", "JP Morgan" };
+
+        for(int i=0; i<50; i++) {
+            var firstName = randomHelper.getRandomStringsFromArray(firstNames, 1)[0];
+            var lastName = randomHelper.getRandomStringsFromArray(lastNames, 1)[0];
+            var birthdate = randomHelper.generateRandomLocalDateBetweenStringDates("1970-01-01", "1990-12-31");
+            var graduationStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(birthdate.plusYears(18), birthdate.plusYears(22));
+            var graduationEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(graduationStartDate.plusYears(5), graduationStartDate.plusYears(10));
+            var currentJob = generator.nextInt(1, 10) < 8;
+            var firstJobStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(graduationStartDate, graduationEndDate);
+            var firstJobEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(firstJobStartDate.plusYears(1), firstJobStartDate.plusYears(3));
+            var secondJobStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(firstJobEndDate, firstJobEndDate.plusYears(1));
+
+            var abilities = i < 30 ? new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(abilitiesIT, 3))) :
+                            i < 40 ? new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(abilitiesCivil, 3))) :
+                            new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(abilitiesIndustrial, 3)));
+
+            List<EducationalHistoryDTO> educational = Arrays.asList(
+                new EducationalHistoryDTO(null, "Universitario", "Universidad Tecnológica Nacional", graduationStartDate, graduationEndDate, Country.Argentina, i < 30 ? "Ingeniería en Sistemas de Información" : i < 40 ? "Ingeniería Civil" : "Ingeniería Industrial", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3)))),
+                generator.nextBoolean() ? new EducationalHistoryDTO(ObjectId.get(),  "Posgrado", "MIT", graduationEndDate.plusYears(1), graduationEndDate.plusMonths(18), generator.nextInt(1, 10) > 7 ? Country.EstadosUnidos : Country.Argentina, "Posgrado MIT", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3))))
+                                        : new EducationalHistoryDTO(ObjectId.get(),  "Secundario", "Escuela N°15", birthdate.plusYears(12), birthdate.plusYears(17), Country.Argentina, "Estudios secundarios obligatorios", new HashSet<>()));
+
+            List<WorkHistoryDTO> works = Arrays.asList(
+                new WorkHistoryDTO(ObjectId.get(), randomHelper.getRandomStringsFromArray(companies, 1)[0], randomHelper.getRandomStringsFromArray(i < 30 ? jobTitlesIT : i < 40 ? jobTitlesCivil : jobTitlesIndustrial, 1)[0], firstJobStartDate, firstJobEndDate, false, generator.nextInt(1, 10) > 7 ? Country.EstadosUnidos : Country.Argentina, "responsabilidades", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 1)))),
+                new WorkHistoryDTO(ObjectId.get(), randomHelper.getRandomStringsFromArray(companies, 1)[0], randomHelper.getRandomStringsFromArray(i < 30 ? jobTitlesIT : i < 40 ? jobTitlesCivil : jobTitlesIndustrial, 1)[0], secondJobStartDate, currentJob ? null : randomHelper.generateRandomLocalDateBetweenLocalDates(secondJobStartDate.plusYears(1), secondJobStartDate.plusYears(3)), currentJob, generator.nextInt(1, 10) > 7 ? Country.EstadosUnidos : Country.Argentina, "responsabilidades",new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3))))
+            );
+
+            var dto = new RegisterUserDTO(firstName, lastName, (firstName + lastName + i + "@gmail.com").toLowerCase(), "password", "DNI", String.valueOf(generator.nextInt(10000000, 99999999)),
+                "", birthdate, "541111111111", Country.Argentina, generator.nextInt(1, 10) > 7, abilities, educational, works, "www.linkedin.com");
+
+            User user = mapper.map(dto, User.class);
+            user.setAdmin(false);
+            user.setPassword(passwordEncoder.encode(dto.getPassword()));
+            user.setAbilities(abilitiesMapper.mapAbilities(dto.getAbilities()));
+            user.setWorkHistories(abilitiesMapper.mapToWorkHistoryList(dto.getWorkHistories()));
+            user.setEducationalHistories(abilitiesMapper.mapToEducationalHistoryList(dto.getEducationalHistories()));
+            user.setValidatedMail(true);
+            user.setPendingApprove(false);
+
+            users.add(user);
+        }
+
+        userRepository.saveAll(users);
     }
 }

@@ -21,6 +21,13 @@ export const AppRoutes = {
     graduates: '/graduates',
     jobs: '/jobs',
     validateCredential: '/validate/credential',
+    statistics: {
+        main: '/statistics',
+        tendencies: '/statistics/tendencies',
+        successAreas: '/statistics/successAreas',
+        improvementAreas: '/statistics/improvementAreas',
+        academic: '/statistics/academic',
+    },
 }
 
 export const ApiRoutes = {
