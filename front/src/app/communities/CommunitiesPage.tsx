@@ -88,7 +88,7 @@ const CommunitiesPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             ),
@@ -108,7 +108,7 @@ const CommunitiesPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             ),
@@ -128,7 +128,7 @@ const CommunitiesPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             ),
