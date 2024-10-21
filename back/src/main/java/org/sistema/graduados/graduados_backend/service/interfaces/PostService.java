@@ -12,6 +12,7 @@ import java.util.List;
 public interface PostService {
     List<PostResponseDTO> getPostsByStatus(PostStatus status);
     List<PostResponseDTO> getPostsByStatusAndByUser(PostStatus status, String userId);
+    List<PostResponseDTO> getPostsByStatusAndByCurrentUser(PostStatus status);
     void editPost(String postId, EditPostDTO editPost);
     void deletePostOrEvent(String postId);
     void approvePost(String postId);

@@ -5,12 +5,19 @@ import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
-import { validatePassword } from '../../helpers/utils'
+import {
+    containsLowercase,
+    containsNotBlankSpace,
+    containsNumber,
+    containsSpecialCharacter,
+    containsUppercase,
+    validatePassword,
+} from '../../helpers/utils'
 import { useSnackbar } from 'notistack'
 import RecoverPasswordService from '../../services/RecoverPasswordService'
 import useRecoverPassword from '../../hooks/useRecoverPassword'
 import { Tooltip } from 'react-tooltip'
-import { PasswordTooltip } from '../../components/Tooltip'
+import { CheckRules, DEFAULT_CHECKS, PasswordTooltip } from '../../components/Tooltip'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 
@@ -34,6 +41,32 @@ const NewPassword = () => {
         password: false,
         confirmedPassword: false,
     })
+    const [checkedRules, setCheckedRules] = useState<CheckRules>(DEFAULT_CHECKS)
+
+    const handleCheckPassword = (password: string) => {
+        setCheckedRules((prev) => ({
+            ...prev,
+            lowerCase: containsLowercase(password),
+            upperCase: containsUppercase(password),
+            number: containsNumber(password),
+            specialCharacter: containsSpecialCharacter(password),
+            long: password.length >= 8,
+            notBlankSpace: containsNotBlankSpace(password),
+        }))
+    }
+
+    const handleOnChangePassword = (event: ChangeEvent<HTMLInputElement>) => {
+        handleCheckPassword(event.target.value as string)
+        setInfo((prev) => ({ ...prev, newPassword: event.target.value }))
+    }
+
+    const handleOnChangeRepeatPassword = (event: ChangeEvent<HTMLInputElement>) => {
+        setCheckedRules((prev) => ({
+            ...prev,
+            samePassword: event.target.value === info.newPassword,
+        }))
+        setInfo((prev) => ({ ...prev, confirmedPassword: event.target.value }))
+    }
 
     const validateInfo = () => {
         const newErrors = {
@@ -74,13 +107,6 @@ const NewPassword = () => {
         }
     }
 
-    const handleInput = (event: ChangeEvent<HTMLInputElement>) => {
-        setInfo((prev) => ({
-            ...prev,
-            [event.target.name]: event.target.value,
-        }))
-    }
-
     return (
         <>
             <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[450px] py-6">
@@ -103,7 +129,7 @@ const NewPassword = () => {
                         placeholder="Ingresá una nueva contraseña"
                         name="newPassword"
                         value={info.newPassword}
-                        onChange={handleInput}
+                        onChange={handleOnChangePassword}
                         errorText={errors.newPassword}
                         error={errors.newPassword !== ''}
                         className="tooltip"
@@ -124,7 +150,7 @@ const NewPassword = () => {
                         placeholder="Confirmá la nueva contraseña"
                         name="confirmedPassword"
                         value={info.confirmedPassword}
-                        onChange={handleInput}
+                        onChange={handleOnChangeRepeatPassword}
                         errorText={errors.confirmedPassword}
                         error={errors.confirmedPassword !== ''}
                         className="tooltip"
@@ -155,7 +181,7 @@ const NewPassword = () => {
                 place="right"
                 className="shadow-custom bg-secondary text-white rounded-md w-[260px]"
             >
-                <PasswordTooltip />
+                <PasswordTooltip checked={checkedRules} />
             </Tooltip>
         </>
     )

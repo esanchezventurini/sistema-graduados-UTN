@@ -32,7 +32,7 @@ const CompanyFinder = ({ value, setValue }: Props) => {
     }, [filter, startsWith])
 
     return (
-        <div className="w-full flex gap-2 items-center">
+        <div className="w-full flex gap-1 md:gap-2 items-center">
             <CustomAutocomplete
                 value={value}
                 inputValue={filter}
@@ -86,11 +86,15 @@ const CompanyFinder = ({ value, setValue }: Props) => {
                 className="mr-2 w-full"
                 selectOnFocus
             />
-            <CustomSwitch
-                value={startsWith}
-                onChange={(e) => setStartsWith(e.target.checked)}
-            />
-            <span className="whitespace-nowrap text-[#777777] mr-1">Búsqueda textual</span>
+            <div className="flex flex-col md:flex-row gap-1 md:gap-2 items-center">
+                <CustomSwitch
+                    value={startsWith}
+                    onChange={(e) => setStartsWith(e.target.checked)}
+                />
+                <span className="whitespace-nowrap text-[#777777] ml-2 md:ml-0 md:mr-1 text-xs md:text-base">
+                    Búsqueda textual
+                </span>
+            </div>
         </div>
     )
 }

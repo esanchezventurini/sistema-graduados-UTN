@@ -66,6 +66,8 @@ export const ApiRoutes = {
         newsAndEvents: '/newsAndEvents',
         events: '/events',
         benefits: '/benefits',
+        myPending: '/pending/me',
+        me: '/posts/me',
     },
     admin: {
         getAll: '',
@@ -75,6 +77,7 @@ export const ApiRoutes = {
     communities: {
         getAll: '',
         getById: '/:id',
+        getByUserId: '/users/:userId',
         getPublic: '/public',
         getMine: '/communities/me',
         getMyPendingRequests: '/communities/pending/me',

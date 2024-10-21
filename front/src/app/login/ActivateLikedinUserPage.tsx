@@ -52,7 +52,12 @@ const ActivateLikedinUserPage = () => {
         const queryString = window.location.search
         const urlParams = new URLSearchParams(queryString)
         const code = urlParams.get('code')
-        if (code) handleLogin(code)
+        const error = urlParams.get('error')
+        if (code) {
+            handleLogin(code)
+        } else if (error) {
+            navigate(AppRoutes.login)
+        }
     }, [handleLogin])
 
     useEffect(() => {

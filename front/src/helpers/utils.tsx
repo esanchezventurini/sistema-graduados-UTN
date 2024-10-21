@@ -92,6 +92,26 @@ export const validatePassword = (password: string) => {
     return regex.test(password) && noSpaces.test(password)
 }
 
+export const containsLowercase = (str: string) => {
+    return /[a-z]/.test(str)
+}
+
+export const containsUppercase = (str: string) => {
+    return /[A-Z]/.test(str)
+}
+
+export const containsNumber = (str: string) => {
+    return /\d/.test(str)
+}
+
+export const containsSpecialCharacter = (str: string) => {
+    return /[!@#$%^&*]/.test(str)
+}
+
+export const containsNotBlankSpace = (str: string) => {
+    return !/\s/.test(str)
+}
+
 export const validateNumber = (value: string) => {
     return /^\d+$/.test(value) && (!isNaN(parseInt(value)) || !isNaN(parseFloat(value)))
 }

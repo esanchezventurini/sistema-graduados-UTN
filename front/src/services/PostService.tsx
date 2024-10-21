@@ -24,6 +24,18 @@ class PostService {
         })
     }
 
+    getMyPendingPosts = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.myPending}`, {
+            method: 'GET',
+        })
+    }
+
+    getMyPosts = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.posts.me}`, {
+            method: 'GET',
+        })
+    }
+
     getRejectedPosts = async () => {
         return fetchApi(`${baseUrl}${ApiRoutes.posts.rejected}`, {
             method: 'GET',

@@ -3,7 +3,15 @@ import { CircularProgress, Divider, SelectChangeEvent } from '@mui/material'
 import CustomPaper from '../../containers/Paper'
 import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
-import { validateEmail, validatePassword } from '../../helpers/utils'
+import {
+    containsLowercase,
+    containsNotBlankSpace,
+    containsNumber,
+    containsSpecialCharacter,
+    containsUppercase,
+    validateEmail,
+    validatePassword,
+} from '../../helpers/utils'
 import { RegisterContext } from '../../context/RegisterContext'
 import { RegisterFormInfoTypes } from '../../helpers/enums'
 import AuthService from '../../services/AuthService'
@@ -11,7 +19,7 @@ import { useSnackbar } from 'notistack'
 import { VerifyExistenceResponse } from '../../models/auth'
 import { UserDTO } from '../../models/users'
 import { Tooltip } from 'react-tooltip'
-import { PasswordTooltip } from '../../components/Tooltip'
+import { CheckRules, DEFAULT_CHECKS, PasswordTooltip } from '../../components/Tooltip'
 import CustomDropdown from '../../components/Dropdown'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
@@ -30,6 +38,7 @@ interface Props {
     handleContinue: () => void
     linkedInUser?: UserDTO
 }
+
 const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
     const [pending, setPending] = useState<boolean>(false)
     const [errors, setErrors] = useState(DEFAULT_ERRORS)
@@ -39,6 +48,38 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
         repeteadPassword: false,
     })
     const { enqueueSnackbar } = useSnackbar()
+    const [checkedRules, setCheckedRules] = useState<CheckRules>(DEFAULT_CHECKS)
+
+    const handleCheckPassword = (password: string) => {
+        setCheckedRules((prev) => ({
+            ...prev,
+            lowerCase: containsLowercase(password),
+            upperCase: containsUppercase(password),
+            number: containsNumber(password),
+            specialCharacter: containsSpecialCharacter(password),
+            long: password.length >= 8,
+            notBlankSpace: containsNotBlankSpace(password),
+        }))
+    }
+
+    const handleOnChangePassword = (
+        event: ChangeEvent<HTMLInputElement> | SelectChangeEvent<string | Array<string>>,
+    ) => {
+        handleCheckPassword(event.target.value as string)
+        const newInfo = { ...registerInfo, password: event.target.value }
+        saveInfo(RegisterFormInfoTypes.Register, newInfo)
+    }
+
+    const handleOnChangeRepeatPassword = (
+        event: ChangeEvent<HTMLInputElement> | SelectChangeEvent<string | Array<string>>,
+    ) => {
+        setCheckedRules((prev) => ({
+            ...prev,
+            samePassword: event.target.value === registerInfo.password,
+        }))
+        const newInfo = { ...registerInfo, repeatPassword: event.target.value }
+        saveInfo(RegisterFormInfoTypes.Register, newInfo)
+    }
 
     const handleOnChange = (
         event: ChangeEvent<HTMLInputElement> | SelectChangeEvent<string | Array<string>>,
@@ -191,7 +232,9 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                                 placeholder="Ingresá tu contraseña"
                                 name="password"
                                 value={registerInfo.password}
-                                onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
+                                onChange={(e) =>
+                                    handleOnChangePassword(e as ChangeEvent<HTMLInputElement>)
+                                }
                                 errorText={errors.password}
                                 className="tooltip"
                                 iconButtons={[
@@ -215,7 +258,9 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
                                 placeholder="Repetí tu contraseña"
                                 name="repeatPassword"
                                 value={registerInfo.repeatPassword}
-                                onChange={(e) => handleOnChange(e as ChangeEvent<HTMLInputElement>)}
+                                onChange={(e) =>
+                                    handleOnChangeRepeatPassword(e as ChangeEvent<HTMLInputElement>)
+                                }
                                 errorText={errors.repeatPassword}
                                 className="tooltip"
                                 iconButtons={[
@@ -254,9 +299,9 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
             <Tooltip
                 anchorSelect=".tooltip"
                 place="right"
-                className="shadow-custom bg-secondary text-white rounded-md w-[260px]"
+                className="shadow-custom bg-secondary text-white rounded-md w-[265px]"
             >
-                <PasswordTooltip />
+                <PasswordTooltip checked={checkedRules} />
             </Tooltip>
         </>
     )

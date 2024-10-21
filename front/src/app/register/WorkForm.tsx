@@ -65,8 +65,8 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     value={info.job ?? ''}
                     setValue={(job) => handleOnChange('job', job)}
                 />
-                <div className="grid grid-cols-[auto_120px] gap-4">
-                    <div className="grid grid-cols-2 gap-4">
+                <div className="grid gird-cols-1 md:grid-cols-[auto_120px] gap-2 md:gap-4 w-full">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 w-full">
                         <CustomDatePicker
                             label="Fecha de Inicio"
                             name="startDate"
@@ -86,8 +86,8 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                             onlyMonthAndYear
                         />
                     </div>
-                    <div className="flex justify-between items-center text-[#777777]">
-                        Actualidad
+                    <div className="flex items-center text-[#777777]">
+                        <span className="text-sm md:text-base">Actualidad</span>
                         <CustomCheckbox
                             checked={present}
                             className="text-[#666666]"

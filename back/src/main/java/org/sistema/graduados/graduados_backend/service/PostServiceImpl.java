@@ -87,6 +87,19 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    public List<PostResponseDTO> getPostsByStatusAndByCurrentUser(PostStatus status) {
+        var currentUser = userService.getCurrentUser();
+        List<Post> posts =postRepository.findByStatusAndAuthorAndBenefitAndCommunity_IdOrderByDateCreatedDesc
+                (status.getValue(),currentUser,false, null);
+            if (!posts.isEmpty()) {
+                return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
+            }
+            else {
+                throw new NoPostFindByUserException("No posts found for the user with id: " + currentUser.getId());
+            }
+    }
+
+    @Override
     public void deletePostOrEvent(String postId) {
         validatePostExistenceAndAuthor(postId);
 

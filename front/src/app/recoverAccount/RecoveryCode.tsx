@@ -33,8 +33,12 @@ const RecoveryCode = ({ handleContinue }: Props) => {
 
         const response = await new RecoverPasswordService().resetPassword(email, userCode)
         if (response.status === 200) {
-            setCode(userCode)
-            handleContinue(RecoverAccountPage.NEW_PASSWORD)
+            if (!response.data) {
+                setError('El código no es válido')
+            } else {
+                setCode(userCode)
+                handleContinue(RecoverAccountPage.NEW_PASSWORD)
+            }
         } else {
             enqueueSnackbar('Error inesperado', {
                 variant: 'error',
