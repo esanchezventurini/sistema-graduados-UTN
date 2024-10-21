@@ -19,7 +19,9 @@ public enum Area {
     RecursosHumanos,
     SaludYMedicina,
     SoftSkills,
-    TecnologiaDeLaInformacion
+    TecnologiaDeLaInformacion,
+    Idiomas,
+    NuevasPo
 
 
 
