@@ -10,5 +10,5 @@ public interface CompaniesService {
     void deleteAllCompanies();
     Boolean companyExist(String companyName);
     void addCompany(String companyName) throws IOException;
-    public List<Companies> getAllCompanies();
+    List<Companies> getAllCompanies();
 }

@@ -26,4 +26,9 @@ public class RedisSearcherTestImpl implements RedisSearcher {
         return List.of();
     }
 
+    @Override
+    public void updateSetToRedisCompanies() {
+        // Do nothing
+    }
+
 }

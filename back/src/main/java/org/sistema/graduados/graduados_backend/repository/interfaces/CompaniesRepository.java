@@ -5,9 +5,10 @@ import org.sistema.graduados.graduados_backend.model.Companies.Companies;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
 
 
 @Repository
 public interface CompaniesRepository extends MongoRepository<Companies, ObjectId> {
-   Boolean findByName(String name);
+   Optional<Companies> findByName(String name);
 }

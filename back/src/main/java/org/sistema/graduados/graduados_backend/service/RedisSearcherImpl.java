@@ -7,7 +7,10 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import org.sistema.graduados.graduados_backend.model.Companies.Companies;
+import org.sistema.graduados.graduados_backend.repository.interfaces.CompaniesRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.RedisSearcher;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -34,8 +37,12 @@ public class RedisSearcherImpl implements RedisSearcher {
 
     private final RedisTemplate<String, String> redisTemplate;
 
-    public RedisSearcherImpl(RedisTemplate<String, String> redisTemplate) {
+    @Autowired
+    private final CompaniesRepository companiesRepository;
+
+    public RedisSearcherImpl(RedisTemplate<String, String> redisTemplate, CompaniesRepository companiesRepository) {
         this.redisTemplate = redisTemplate;
+        this.companiesRepository = companiesRepository;
         if (System.getenv("ABILITIES_LIMIT") == null) {
             this.limit = 10;
         } else {
@@ -98,25 +105,14 @@ public class RedisSearcherImpl implements RedisSearcher {
         }
     }
 
-    private void updateSetToRedisCompanies() throws IOException {
-        InputStream excelFile = getClass().getResourceAsStream("/aptitudes.xlsx");
-        assert excelFile != null;
-        Workbook workbook = new XSSFWorkbook(excelFile);
-        Sheet sheet = workbook.getSheetAt(3); // Read the Fourth sheet
-        List<String> companies = new ArrayList<>();
-        for (Row row : sheet) {
-            if (row.getRowNum() == 0) continue; // Skip header row
-            if(row.getCell(0)==null || row.getCell(0).getStringCellValue().isEmpty()){
-                break;
-            }
-            companies.add(row.getCell(0).getStringCellValue());
-        }
-        workbook.close();
+    @Override
+    public void updateSetToRedisCompanies(){
+        List<Companies> companies = companiesRepository.findAll();
         if (Boolean.TRUE.equals(redisTemplate.hasKey(COMPANIES_SET_NAME))) {
             redisTemplate.delete(COMPANIES_SET_NAME);
         }
-        for (String company : companies) {
-            redisTemplate.opsForZSet().add(COMPANIES_SET_NAME, company, 0);
+        for (Companies company : companies) {
+            redisTemplate.opsForZSet().add(COMPANIES_SET_NAME, company.getName(), 0);
         }
 
     }
