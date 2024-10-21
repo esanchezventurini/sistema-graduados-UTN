@@ -299,7 +299,7 @@ const RegisterForm = ({ handleContinue, linkedInUser }: Props) => {
             <Tooltip
                 anchorSelect=".tooltip"
                 place="right"
-                className="shadow-custom bg-secondary text-white rounded-md w-[260px]"
+                className="shadow-custom bg-secondary text-white rounded-md w-[265px]"
             >
                 <PasswordTooltip checked={checkedRules} />
             </Tooltip>

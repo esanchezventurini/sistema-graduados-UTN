@@ -69,7 +69,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                     setValue={(job) => handleOnChange('job', job)}
                 />
                 <div className="grid grid-cols-1 md:grid-cols-[auto_120px] w-full gap-2 md:gap-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
                         <CustomDatePicker
                             label="Fecha de Inicio"
                             name="startDate"
