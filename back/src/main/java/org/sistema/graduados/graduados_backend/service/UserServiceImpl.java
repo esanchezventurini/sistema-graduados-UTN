@@ -191,6 +191,14 @@ public class UserServiceImpl implements UserService {
         user.setAbilities(abilitiesMapper.mapAbilities(newInfo.getAbilities()));
         user.setUrlUserLinkedIn(newInfo.getUrlUserLinkedIn());
 
+        user.getWorkHistories().forEach(workHistory -> {
+            try {
+                companiesService.addCompany(workHistory.getEmployerName());
+            } catch (IOException e) {
+                throw new RuntimeException("Error adding company");
+            }
+        });
+
         var updatedUser = userRepository.save(user);
         return userMapper.mapToUserResponseDTO(updatedUser);
     }
