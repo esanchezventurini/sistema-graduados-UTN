@@ -1,0 +1,88 @@
+package org.sistema.graduados.graduados_backend.service;
+
+import lombok.AllArgsConstructor;
+import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
+import org.sistema.graduados.graduados_backend.model.Users.User;
+import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
+import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
+import org.sistema.graduados.graduados_backend.service.interfaces.AppConfigService;
+import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@AllArgsConstructor
+@Service
+public class StatisticsServiceImpl implements StatisticsService {
+
+    private UserRepository userRepository;
+
+    private AppConfigService appConfigService;
+
+
+    @Override
+    public List<HierarchicalPositionsResponseDto> getHierarchicalPositions(String startYear, String endYear, String career) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto = new ArrayList<>();
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+
+        users.forEach(user -> setHierarchicalPositions(user, hierarchicalPositionsResponseDto,startYear,endYear));
+        return hierarchicalPositionsResponseDto;
+    }
+
+    private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
+                                          String startYear, String endYear) {
+
+        List<WorkHistory> workHistories = user.getWorkHistories();
+        if(startYear !=null){
+            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
+            workHistories = filterByStartedDate(workHistories, startDate);
+        }
+        if(endYear !=null){
+            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
+            workHistories = filterByEndDate(workHistories, endDate);
+        }
+        if(workHistories.isEmpty()){
+            return;
+        }
+        setHierarchicalPositionsPerWorkHistory(workHistories.getLast(), hierarchicalPositionsResponseDto);
+    }
+
+    private List<User> filterByCareer(List<User> users, String career) {
+        String university = appConfigService.getCurrentConfig().getUniversity();
+        return users.stream().filter(user -> user.getEducationalHistories().stream().anyMatch(
+                educationalHistory -> educationalHistory.getAreaOfStudy().equals(career)
+                        && educationalHistory.getSchool().equals(university)) ).toList();
+    }
+    private List<WorkHistory> filterByStartedDate(List<WorkHistory> workHistories, LocalDate startDate) {
+        return workHistories.stream().filter(workHistory -> workHistory.getStartDate().isAfter(startDate)).toList();
+    }
+    private List<WorkHistory> filterByEndDate(List<WorkHistory> workHistories, LocalDate endDate) {
+        workHistories.forEach(workHistory -> {
+            if(workHistory.getCurrentJob()){
+                workHistory.setEndDate(LocalDate.now());
+            }
+        });
+        return workHistories.stream().filter(workHistory -> workHistory.getEndDate().isBefore(endDate)).toList();
+    }
+
+    private void setHierarchicalPositionsPerWorkHistory(WorkHistory workHistory, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto) {
+        Optional<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto1 =
+                hierarchicalPositionsResponseDto.stream().filter(hierarchicalPositionsResponseDto2 ->
+                        hierarchicalPositionsResponseDto2.getResponsibility().
+                                equals(workHistory.getJobTitle().getResponsibilityLevel())).findFirst();
+        if (hierarchicalPositionsResponseDto1.isPresent()) {
+            hierarchicalPositionsResponseDto1.get().setCount(hierarchicalPositionsResponseDto1.get().getCount() + 1);
+        } else {
+            HierarchicalPositionsResponseDto hierarchicalPositionsResponseDto2 = new HierarchicalPositionsResponseDto();
+            hierarchicalPositionsResponseDto2.setResponsibility(workHistory.getJobTitle().getResponsibilityLevel());
+            hierarchicalPositionsResponseDto2.setCount(1);
+            hierarchicalPositionsResponseDto.add(hierarchicalPositionsResponseDto2);
+        }
+    }
+}
