@@ -4,6 +4,7 @@ import { useContext, useEffect, useState } from 'react'
 import StatisticsService from '../../../services/StatisticsService'
 import { StatisticsContext } from '../../../context/StatisticsContext'
 import { CircularProgress } from '@mui/material'
+import { statisticsColors } from '../StatisticsPage'
 
 interface DataType {
     responsibility: string
@@ -35,24 +36,8 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
                         data?.find((x) => x.responsibility === 'Gerencial')?.count ?? 0,
                         data?.find((x) => x.responsibility === 'Directivo')?.count ?? 0,
                     ],
-                    backgroundColor:
-                        type === 'bar'
-                            ? '#3d488a99'
-                            : [
-                                  'rgba(255, 99, 132, 0.5)',
-                                  'rgba(255, 159, 64, 0.5)',
-                                  'rgba(255, 205, 86, 0.5)',
-                                  'rgba(75, 192, 192, 0.5)',
-                              ],
-                    borderColor:
-                        type === 'bar'
-                            ? '#3d488a'
-                            : [
-                                  'rgba(255, 99, 132)',
-                                  'rgba(255, 159, 64)',
-                                  'rgba(255, 205, 86)',
-                                  'rgba(75, 192, 192)',
-                              ],
+                    backgroundColor: statisticsColors.background,
+                    borderColor: statisticsColors.border,
                     borderWidth: 1,
                 },
             ],
