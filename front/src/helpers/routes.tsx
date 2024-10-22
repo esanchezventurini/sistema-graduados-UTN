@@ -115,4 +115,7 @@ export const ApiRoutes = {
         getJobTitles: '/api/jobTitles',
         getCompanies: '/api/abilities/companies',
     },
+    statistics: {
+        hierarchicalPositions: '/hierarchicalPositions',
+    },
 }

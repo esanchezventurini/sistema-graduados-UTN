@@ -17,6 +17,8 @@ type DatePickerProps = {
     disabled?: boolean
     disableManualInput?: boolean
     onlyMonthAndYear?: boolean
+    onlyYear?: boolean
+    clearable?: boolean
 }
 
 function CustomDatePicker({
@@ -31,6 +33,8 @@ function CustomDatePicker({
     minValue,
     disableManualInput = false,
     onlyMonthAndYear = false,
+    onlyYear = false,
+    clearable = false,
 }: DatePickerProps) {
     return (
         <FormControl fullWidth>
@@ -39,7 +43,7 @@ function CustomDatePicker({
                 dateAdapter={AdapterDayjs}
             >
                 <DatePicker
-                    views={onlyMonthAndYear ? ['year', 'month'] : undefined}
+                    views={onlyYear ? ['year'] : onlyMonthAndYear ? ['year', 'month'] : undefined}
                     maxDate={maxValue}
                     minDate={minValue}
                     slotProps={{
@@ -60,7 +64,11 @@ function CustomDatePicker({
                                 readOnly: disableManualInput,
                             },
                         },
+                        field: { clearable: clearable },
                         inputAdornment: { sx: { marginRight: '1.5%' } },
+                        desktopPaper: onlyYear
+                            ? { sx: { maxHeight: '292px', paddingTop: '10px' } }
+                            : {},
                     }}
                     sx={{
                         '& .MuiOutlinedInput-root': {
@@ -86,10 +94,10 @@ function CustomDatePicker({
                     label={label}
                     value={value ? dayjs(value, 'DD-MM-YYYY') : null}
                     onChange={(newValue) => {
-                        newValue &&
+                        ;(newValue || clearable) &&
                             onChange &&
                             name &&
-                            onChange(name, newValue?.format('DD/MM/YYYY'))
+                            onChange(name, newValue?.format('DD/MM/YYYY') ?? '')
                     }}
                     disabled={disabled}
                     className={disabled ? 'pointer-events-none' : ''}

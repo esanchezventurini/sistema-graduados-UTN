@@ -26,7 +26,6 @@ const AdminsTable = () => {
     useEffect(() => {
         new AdminService().getAll().then((response) => {
             if (response.status !== 200) return
-            console.log(response.data)
             setAdmins(response.data)
         })
     }, [])

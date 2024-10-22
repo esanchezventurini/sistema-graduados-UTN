@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,6 +40,7 @@ public class StatisticsServiceImpl implements StatisticsService {
                                           String startYear, String endYear) {
 
         List<WorkHistory> workHistories = user.getWorkHistories();
+        workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
         if(startYear !=null){
             LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
             workHistories = filterByStartedDate(workHistories, startDate);
@@ -60,15 +62,15 @@ public class StatisticsServiceImpl implements StatisticsService {
                         && educationalHistory.getSchool().equals(university)) ).toList();
     }
     private List<WorkHistory> filterByStartedDate(List<WorkHistory> workHistories, LocalDate startDate) {
-        return workHistories.stream().filter(workHistory -> workHistory.getStartDate().isAfter(startDate)).toList();
-    }
-    private List<WorkHistory> filterByEndDate(List<WorkHistory> workHistories, LocalDate endDate) {
         workHistories.forEach(workHistory -> {
             if(workHistory.getCurrentJob()){
                 workHistory.setEndDate(LocalDate.now());
             }
         });
-        return workHistories.stream().filter(workHistory -> workHistory.getEndDate().isBefore(endDate)).toList();
+        return workHistories.stream().filter(workHistory -> workHistory.getEndDate().isAfter(startDate)).toList();
+    }
+    private List<WorkHistory> filterByEndDate(List<WorkHistory> workHistories, LocalDate endDate) {
+        return workHistories.stream().filter(workHistory -> workHistory.getStartDate().isBefore(endDate)).toList();
     }
 
     private void setHierarchicalPositionsPerWorkHistory(WorkHistory workHistory, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto) {
