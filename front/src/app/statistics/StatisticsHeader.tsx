@@ -19,9 +19,9 @@ const StatisticsHeader = ({ category }: { category?: string }) => {
                 {!!category && (
                     <GoBackButton navigate={() => navigate(AppRoutes.statistics.main)} />
                 )}
-                <div className="flex gap-2 items-end">
+                <div className="flex gap-2 items-end flex-nowrap">
                     <span className="text-3xl font-semibold text-primary">Estadísticas</span>
-                    <span className="text-2xl font-semibold text-primary">
+                    <span className="text-2xl font-semibold text-primary whitespace-nowrap">
                         {category ? '/ ' + category : ''}
                     </span>
                 </div>
@@ -32,31 +32,38 @@ const StatisticsHeader = ({ category }: { category?: string }) => {
                         label="Carrera"
                         name="carrer"
                         value={carreer ?? ''}
-                        onChange={(e) => setCarreer(e.target.value as string)}
-                        data={allCarreers}
+                        onChange={(e) =>
+                            setCarreer(
+                                e.target.value === 'Limpiar' ? '' : (e.target.value as string),
+                            )
+                        }
+                        data={['Limpiar', ...allCarreers]}
                     />
                 </div>
                 <div className="w-[220px] flex flex-col">
                     <CustomDatePicker
                         name="startDate"
-                        label="Fecha límite inferior"
+                        label="Año límite inferior"
                         value={startDate}
                         onChange={(_, value) => setStartDate(value)}
-                        onlyMonthAndYear
+                        onlyYear
+                        minValue={dayjs('1980-06-06')}
                         maxValue={endDate ? dayjs(formatDateStringToLocalDate(endDate)) : dayjs()}
+                        clearable
                     />
                 </div>
                 <div className="w-[220px] flex flex-col">
                     <CustomDatePicker
                         name="endDate"
-                        label="Fecha límite superior"
+                        label="Año límite superior"
                         value={endDate}
                         onChange={(_, value) => setEndDate(value)}
-                        onlyMonthAndYear
+                        onlyYear
                         minValue={
                             startDate ? dayjs(formatDateStringToLocalDate(startDate)) : undefined
                         }
                         maxValue={dayjs()}
+                        clearable
                     />
                 </div>
             </div>
