@@ -38,6 +38,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -399,10 +400,22 @@ public class UserServiceImpl implements UserService {
         var abilitiesIT = new String[] { "DevOps", "CI/CD (Integración y entrega continua)", "Administración de sistemas (Linux)", "Administración de sistemas (Windows)", "Administración de bases de datos en la nube", "Programación en Java", "Programación en React", "Programación en Python", "Ingeniería de calidad de software", "Desarrollo Full Stack", "Orquestación de contenedores (Kubernetes)", "AWS (Amazon Web Services)", "Google Cloud Platform", "Manejo de bases de datos relacionales (SQL)", "Manejo de bases de datos NoSQL", "Arquitectura de microservicios", "Automatización de procesos", "GitHub", "Programación en .NET", "Networking en la nube" };
         var abilitiesCivil = new String[] { "Análisis financiero de proyectos de construcción", "Diseño estructural", "Gestión de proyectos de infraestructura pública", "Ingeniería estructural", "Planificación de obras civiles", "Control de calidad en la construcción", "Supervisión de obras", "Evaluación de impacto ambiental", "Construcción sostenible", "Gestión de licencias de construcción" };
         var abilitiesIndustrial = new String[] { "Gestión de la calidad total (TQM)", "Optimización de procesos", "Lean manufacturing en ingeniería", "Gestión de proyectos de construcción", "Mantenimiento predictivo", "Ingeniería de procesos de alimentos", "Control de calidad en manufactura", "Programación de PLC", "Simulación de líneas de producción", "Logística y distribución" };
-        var jobTitlesIT = new String[] { "Administrador de Sistemas", "Analista de Sistemas", "Ingeniero de Seguridad", "Desarrollador Backend", "Desarrollador Frontend", "Ingeniero de Software", "Especialista en Ciberseguridad", "Programador Web Senior", "Técnico en Soporte Técnico", "Auditor de Seguridad", "Coordinador de Proyectos IT", "Jefe de Desarrollo de Software", "Líder de Desarrollo de Software", "Responsable de Tecnología", "Gerente de Desarrollo de Software", "Gerente de Ciberseguridad", "Gerente de Tecnología", "Director de Tecnología (CTO)", "Project Manager IT", "Product Owner" };
-        var jobTitlesCivil = new String[] { "Especialista en Estructuras de Concreto", "Técnico en Construcción de Edificios", "Operario", "Especialista en Seguridad de Obras", "Técnico en Obras Civiles", "Coordinador de Proyectos Urbanos", "Jefe de Obras Civiles", "Supervisor de Construcción", "Gerente de Construcción", "Director de Obras Civiles" };
-        var jobTitlesIndustrial = new String[] { "Consultor de Procesos Industriales", "Especialista de Mejora de Procesos", "Operador de CNC (Control Numérico Computarizado)", "Técnico en Automatización", "Inspector de Calidad", "Coordinador de Producción", "Jefe de Mantenimiento", "Supervisor de Calidad", "Gerente de Ingeniería Industrial", "Director de Operaciones Industriales" };
         var companies = new String[] { "Mercado Libre", "Globant", "Atlassian", "Cisco", "Google", "Hitachi", "IBM", "Uber", "Accenture", "JP Morgan" };
+
+        var jobTitlesIT_Operativo = new String[] { "Administrador de Redes", "Analista de Seguridad Informática", "Desarrollador de Software", "Ingeniero de Seguridad en Redes", "Ingeniero DevOps", "Analista de Ciberseguridad", "Ingeniero de Datos", "Desarrollador Fullstack", "Ingeniero de Infraestructura", "Programador Backend" };
+        var jobTitlesIT_Liderazgo = new String[] { "Líder Técnico", "Líder de Desarrollo de Software", "Scrum Master", "Arquitecto de Software", "Jefe de Seguridad de la Información" };
+        var jobTitlesIT_Gerencial = new String[] { "Gerente de Desarrollo de Software", "Gerente de Ciberseguridad", "Gerente de Proyectos IT" };
+        var jobTitlesIT_Directivo = new String[] { "Chief Technology Officer (CTO)" };
+
+        var jobTitlesCivil_Operativo = new String[] { "Analista en Sostenibilidad Urbana", "Urbanista", "Especialista en Construcción Urbana", "Especialista en Diseño Urbano", "Especialista en Infraestructuras Urbanas", "Especialista en Planificación Territorial", "Operario", "Técnico en Gestión de Espacios Públicos", "Técnico en Instalaciones Eléctricas", "Técnico en Obras Civiles" };
+        var jobTitlesCivil_Liderazgo = new String[] { "Coordinador de Infraestructuras Urbanas", "Coordinador de Proyectos Urbanos", "Jefe de Obras Civiles", "Jefe de Proyectos Urbanísticos", "Supervisor de Construcción" };
+        var jobTitlesCivil_Gerencial = new String[] { "Gerente de Construcción", "Gerente de Obras Civiles", "Gerente de Proyectos Urbanos" };
+        var jobTitlesCivil_Directivo = new String[] { "Vicepresidente de Obras Civiles" };
+
+        var jobTitlesIndustrial_Operativo = new String[] { "Consultor de Procesos Industriales", "Especialista de Mantenimiento", "Especialista en Lean Manufacturing", "Inspector de Calidad", "Operador de CNC (Control Numérico Computarizado)", "Operador de Maquinaria Industrial", "Operario de Producción", "Técnico de Mantenimiento", "Técnico en Control de Calidad", "Técnico en Automatización" };
+        var jobTitlesIndustrial_Liderazgo = new String[] { "Coordinador de Producción", "Jefe de Mantenimiento", "Jefe de Planta de Procesos Industriales", "Líder de Proyectos Industriales", "Supervisor de Calidad" };
+        var jobTitlesIndustrial_Gerencial = new String[] { "Gerente de Operaciones", "Gerente de Planta", "Gerente de Calidad" };
+        var jobTitlesIndustrial_Directivo = new String[] { "Director de Innovación Tecnológica" };
 
         for(int i=0; i<50; i++) {
             var firstName = randomHelper.getRandomStringsFromArray(firstNames, 1)[0];
@@ -410,10 +423,6 @@ public class UserServiceImpl implements UserService {
             var birthdate = randomHelper.generateRandomLocalDateBetweenStringDates("1970-01-01", "1990-12-31");
             var graduationStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(birthdate.plusYears(18), birthdate.plusYears(22));
             var graduationEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(graduationStartDate.plusYears(5), graduationStartDate.plusYears(10));
-            var currentJob = generator.nextInt(1, 10) < 8;
-            var firstJobStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(graduationStartDate, graduationEndDate);
-            var firstJobEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(firstJobStartDate.plusYears(1), firstJobStartDate.plusYears(3));
-            var secondJobStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(firstJobEndDate, firstJobEndDate.plusYears(1));
 
             var abilities = i < 30 ? new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(abilitiesIT, 3))) :
                             i < 40 ? new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(abilitiesCivil, 3))) :
@@ -421,16 +430,38 @@ public class UserServiceImpl implements UserService {
 
             List<EducationalHistoryDTO> educational = Arrays.asList(
                 new EducationalHistoryDTO(null, "Universitario", "Universidad Tecnológica Nacional", graduationStartDate, graduationEndDate, Country.Argentina, i < 30 ? "Ingeniería en Sistemas de Información" : i < 40 ? "Ingeniería Civil" : "Ingeniería Industrial", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3)))),
-                generator.nextBoolean() ? new EducationalHistoryDTO(ObjectId.get(),  "Posgrado", "MIT", graduationEndDate.plusYears(1), graduationEndDate.plusMonths(18), generator.nextInt(1, 10) > 7 ? Country.EstadosUnidos : Country.Argentina, "Posgrado MIT", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3))))
+                generator.nextBoolean() ? new EducationalHistoryDTO(ObjectId.get(),  "Posgrado", "MIT", graduationEndDate.plusYears(1), graduationEndDate.plusMonths(18), generator.nextInt(1, 11) > 8 ? Country.EstadosUnidos : Country.Argentina, "Posgrado MIT", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3))))
                                         : new EducationalHistoryDTO(ObjectId.get(),  "Secundario", "Escuela N°15", birthdate.plusYears(12), birthdate.plusYears(17), Country.Argentina, "Estudios secundarios obligatorios", new HashSet<>()));
 
-            List<WorkHistoryDTO> works = Arrays.asList(
-                new WorkHistoryDTO(ObjectId.get(), randomHelper.getRandomStringsFromArray(companies, 1)[0], randomHelper.getRandomStringsFromArray(i < 30 ? jobTitlesIT : i < 40 ? jobTitlesCivil : jobTitlesIndustrial, 1)[0], firstJobStartDate, firstJobEndDate, false, generator.nextInt(1, 10) > 7 ? Country.EstadosUnidos : Country.Argentina, "responsabilidades", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 1)))),
-                new WorkHistoryDTO(ObjectId.get(), randomHelper.getRandomStringsFromArray(companies, 1)[0], randomHelper.getRandomStringsFromArray(i < 30 ? jobTitlesIT : i < 40 ? jobTitlesCivil : jobTitlesIndustrial, 1)[0], secondJobStartDate, currentJob ? null : randomHelper.generateRandomLocalDateBetweenLocalDates(secondJobStartDate.plusYears(1), secondJobStartDate.plusYears(3)), currentJob, generator.nextInt(1, 10) > 7 ? Country.EstadosUnidos : Country.Argentina, "responsabilidades",new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3))))
-            );
+            List<WorkHistoryDTO> works = new ArrayList<>();
+            var firstJobStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(graduationStartDate, graduationEndDate);
+            var firstJobEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(firstJobStartDate.plusYears(1), firstJobStartDate.plusYears(3));
+            works.add(new WorkHistoryDTO(ObjectId.get(), randomHelper.getRandomStringsFromArray(companies, 1)[0], randomHelper.getRandomStringsFromArray(i < 30 ? jobTitlesIT_Operativo : i < 40 ? jobTitlesCivil_Operativo : jobTitlesIndustrial_Operativo, 1)[0], firstJobStartDate, firstJobEndDate, false, generator.nextInt(1, 11) > 8 ? Country.EstadosUnidos : Country.Argentina, "responsabilidades", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 1)))));
+            if (generator.nextInt(1, 11) > 6) {
+                var secondJobStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(firstJobEndDate, firstJobEndDate.plusYears(1));
+                var secondJobEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(secondJobStartDate.plusYears(1), secondJobStartDate.plusYears(3));
+                works.add(new WorkHistoryDTO(ObjectId.get(), randomHelper.getRandomStringsFromArray(companies, 1)[0], randomHelper.getRandomStringsFromArray(i < 30 ? jobTitlesIT_Liderazgo : i < 40 ? jobTitlesCivil_Liderazgo : jobTitlesIndustrial_Liderazgo, 1)[0], secondJobStartDate, secondJobEndDate, false, generator.nextInt(1, 11) > 8 ? Country.EstadosUnidos : Country.Argentina, "responsabilidades", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 1)))));
+                if (generator.nextInt(1, 11) > 7) {
+                    var thirdJobStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(secondJobEndDate, secondJobEndDate.plusYears(1));
+                    var thirdJobEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(thirdJobStartDate.plusYears(1), thirdJobStartDate.plusYears(3));
+                    works.add(new WorkHistoryDTO(ObjectId.get(), randomHelper.getRandomStringsFromArray(companies, 1)[0], randomHelper.getRandomStringsFromArray(i < 30 ? jobTitlesIT_Gerencial : i < 40 ? jobTitlesCivil_Gerencial : jobTitlesIndustrial_Gerencial, 1)[0], thirdJobStartDate, thirdJobEndDate, false, generator.nextInt(1, 11) > 8 ? Country.EstadosUnidos : Country.Argentina, "responsabilidades", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 1)))));
+                    if (generator.nextInt(1, 11) > 7) {
+                        var fourthJobStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(thirdJobEndDate, thirdJobEndDate.plusYears(1));
+                        var fourthJobEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(fourthJobStartDate.plusYears(1), fourthJobStartDate.plusYears(3));
+                        works.add(new WorkHistoryDTO(ObjectId.get(), randomHelper.getRandomStringsFromArray(companies, 1)[0], randomHelper.getRandomStringsFromArray(i < 30 ? jobTitlesIT_Directivo : i < 40 ? jobTitlesCivil_Directivo : jobTitlesIndustrial_Directivo, 1)[0], fourthJobStartDate, fourthJobEndDate, false, generator.nextInt(1, 11) > 8 ? Country.EstadosUnidos : Country.Argentina, "responsabilidades", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 1)))));
+                    }
+                }
+            }
+            if (generator.nextInt(1, 11) > 9) {
+                var lastJob = works.getLast();
+                lastJob.setCurrentJob(true);
+                lastJob.setEndDate(null);
+                works.removeLast();
+                works.add(lastJob);
+            }
 
             var dto = new RegisterUserDTO(firstName, lastName, (firstName + lastName + i + "@gmail.com").toLowerCase(), "password", "DNI", String.valueOf(generator.nextInt(10000000, 99999999)),
-                "", birthdate, "541111111111", Country.Argentina, generator.nextInt(1, 10) > 7, abilities, educational, works, "www.linkedin.com");
+                "", birthdate, "541111111111", Country.Argentina, generator.nextInt(1, 11) > 8, abilities, educational, works, "www.linkedin.com/exampleGraduate");
 
             User user = mapper.map(dto, User.class);
             user.setAdmin(false);

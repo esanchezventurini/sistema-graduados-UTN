@@ -23,7 +23,7 @@ public class RandomGeneratorHelper {
         Random generator = new Random();
         var result = new String[quantity];
         for (int i = 0; i < quantity; i++) {
-            result[i] = array[generator.nextInt(array.length)];
+            result[i] = array[generator.nextInt(0, array.length)];
         }
         return result;
     }
