@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
+import org.sistema.graduados.graduados_backend.dto.statistics.CommonsRolesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +30,20 @@ public class statisticsController {
                                                                                     @RequestParam(required = false) String endYear,
                                                                                     @RequestParam(required = false) String career) {
         return ResponseEntity.ok(statisticsService.getHierarchicalPositions(startYear, endYear,career));
+    }
+
+    @GetMapping("/commonsRoles")
+    ResponseEntity<List<CommonsRolesResponseDto>> getTheMostCommonsRoles(@RequestParam(required = false) String startYear,
+                                                                         @RequestParam(required = false) String endYear,
+                                                                         @RequestParam(required = false) String career,
+                                                                         @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getTheMostCommonsRoles(startYear, endYear,career,amount));
+    }
+
+    @GetMapping("/daysToReachHierarchicalPosition")
+    ResponseEntity<Integer> daysToReachHierarchicalPosition(@RequestParam(required = false) String career,
+                                                            @RequestParam String hierarchicalPosition) {
+        return ResponseEntity.ok(statisticsService.daysToReachHierarchicalPosition(career, hierarchicalPosition));
     }
 
 

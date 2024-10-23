@@ -1,7 +1,9 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import lombok.AllArgsConstructor;
+import org.sistema.graduados.graduados_backend.dto.statistics.CommonsRolesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
+import org.sistema.graduados.graduados_backend.model.Abilities.Responsibility;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
@@ -34,6 +36,31 @@ public class StatisticsServiceImpl implements StatisticsService {
 
         users.forEach(user -> setHierarchicalPositions(user, hierarchicalPositionsResponseDto,startYear,endYear));
         return hierarchicalPositionsResponseDto;
+    }
+
+    @Override
+    public List<CommonsRolesResponseDto> getTheMostCommonsRoles(String startYear, String endYear, String career,Integer amount) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        List<CommonsRolesResponseDto> commonsRolesResponseDto = new ArrayList<>();
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        users.forEach(user -> setCommonsRoles(user, commonsRolesResponseDto,startYear,endYear));
+        if(amount == null){
+            amount = 10;
+        }
+        return commonsRolesResponseDto.stream().sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount())).limit(amount).toList();
+    }
+
+    @Override
+    public Integer daysToReachHierarchicalPosition(String career, String hierarchicalPosition) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        users = users.stream().filter(user-> filterUsersWithPromotions(user, hierarchicalPosition)).toList();
+
+        return users.stream().mapToInt(user -> getDifferenceInDays(user, hierarchicalPosition)).sum()/users.size();
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
@@ -87,4 +114,62 @@ public class StatisticsServiceImpl implements StatisticsService {
             hierarchicalPositionsResponseDto.add(hierarchicalPositionsResponseDto2);
         }
     }
+
+    private void setCommonsRoles(User user, List<CommonsRolesResponseDto> commonsRolesResponseDto,
+                                 String startYear, String endYear) {
+        List<WorkHistory> workHistories = user.getWorkHistories();
+        if(startYear !=null){
+            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
+            workHistories = filterByStartedDate(workHistories, startDate);
+        }
+        if(endYear !=null){
+            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
+            workHistories = filterByEndDate(workHistories, endDate);
+        }
+        if(workHistories.isEmpty()){
+            return;
+        }
+        setCommonsRolesPerWorkHistory(workHistories.getLast(), commonsRolesResponseDto);
+    }
+
+    private void setCommonsRolesPerWorkHistory(WorkHistory workHistory, List<CommonsRolesResponseDto> commonsRolesResponseDto) {
+        Optional<CommonsRolesResponseDto> commonsRolesResponseDto1 =
+                commonsRolesResponseDto.stream().filter(commonsRolesResponseDto2 ->
+                        commonsRolesResponseDto2.getJobTitle().equals(workHistory.getJobTitle().getSector())).findFirst();
+        if (commonsRolesResponseDto1.isPresent()) {
+            commonsRolesResponseDto1.get().setCount(commonsRolesResponseDto1.get().getCount() + 1);
+        } else {
+            CommonsRolesResponseDto commonsRolesResponseDto2 = new CommonsRolesResponseDto();
+            commonsRolesResponseDto2.setJobTitle(workHistory.getJobTitle().getSector());
+            commonsRolesResponseDto2.setCount(1);
+            commonsRolesResponseDto.add(commonsRolesResponseDto2);
+        }
+
+
+    }
+
+    private Integer getDifferenceInDays(User user, String hierarchicalPosition) {
+        WorkHistory workHistories = user.getWorkHistories().stream().filter(
+                workHistory -> workHistory.getJobTitle().getResponsibilityLevel()
+                        .equals(Responsibility.valueOf(hierarchicalPosition))).toList().getFirst();
+        WorkHistory workHistories2 = user.getWorkHistories().stream().filter(
+                workHistory -> workHistory.getJobTitle().getResponsibilityLevel()
+                        .equals(Responsibility.Operativo)).toList().getFirst();
+        return (int) (workHistories.getStartDate().toEpochDay() - workHistories2.getStartDate().toEpochDay());
+    }
+
+    private Boolean filterUsersWithPromotions(User user, String hierarchicalPosition) {
+        if(user.getWorkHistories().size()<2 || user.getWorkHistories().stream().noneMatch(
+                workHistory -> workHistory.getJobTitle().getResponsibilityLevel()
+                        .equals(Responsibility.valueOf(hierarchicalPosition)))) return false;
+        WorkHistory workHistories = user.getWorkHistories().stream().filter(
+                workHistory -> workHistory.getJobTitle().getResponsibilityLevel()
+                        .equals(Responsibility.valueOf(hierarchicalPosition))).toList().getFirst();
+        Optional<WorkHistory> workHistories2 = user.getWorkHistories().stream().filter(
+                workHistory -> workHistory.getJobTitle().getResponsibilityLevel()
+                        .equals(Responsibility.Operativo)).findFirst();
+        return workHistories2.isPresent() && workHistories.getStartDate().isAfter(workHistories2.get().getStartDate());
+
+    }
+
 }
