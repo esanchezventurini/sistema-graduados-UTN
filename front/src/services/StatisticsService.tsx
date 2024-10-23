@@ -26,6 +26,21 @@ class StatisticsService {
             },
         )
     }
+
+    getDaysToReachHierarchicalPosition = async (
+        position: string,
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        const positionParam = new URLSearchParams({ hierarchicalPosition: position }).toString()
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.daysToReachHierarchicalPosition}?${getStatisticsFilters(carreer, startDate, endDate)}&${positionParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
 }
 
 export default StatisticsService

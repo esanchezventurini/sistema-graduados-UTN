@@ -117,5 +117,6 @@ export const ApiRoutes = {
     },
     statistics: {
         hierarchicalPositions: '/hierarchicalPositions',
+        daysToReachHierarchicalPosition: '/daysToReachHierarchicalPosition',
     },
 }
