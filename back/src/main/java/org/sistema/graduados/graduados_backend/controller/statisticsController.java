@@ -40,5 +40,11 @@ public class statisticsController {
         return ResponseEntity.ok(statisticsService.getTheMostCommonsRoles(startYear, endYear,career,amount));
     }
 
+    @GetMapping("/daysToReachHierarchicalPosition")
+    ResponseEntity<Integer> daysToReachHierarchicalPosition(@RequestParam(required = false) String career,
+                                                            @RequestParam String hierarchicalPosition) {
+        return ResponseEntity.ok(statisticsService.daysToReachHierarchicalPosition(career, hierarchicalPosition));
+    }
+
 
 }
