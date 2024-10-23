@@ -69,6 +69,21 @@ export const isDateToday = (date: Date) => {
     return date.setHours(0, 0, 0, 0) === new Date().setHours(0, 0, 0, 0)
 }
 
+export const formatDaysToYearsAndMonths = (days: number) => {
+    const years = Math.floor(days / 365)
+    const daysMinusYears = days % 365
+    const months = Math.floor(daysMinusYears / 30)
+    const daysMinusMonths = daysMinusYears % 30
+
+    const parts: string[] = []
+    if (years > 0) parts.push(`${years} ${years === 1 ? 'año' : 'años'}`)
+    if (months > 0) parts.push(`${months} ${months === 1 ? 'mes' : 'meses'}`)
+    if (daysMinusMonths > 0)
+        parts.push(`${daysMinusMonths} ${daysMinusMonths === 1 ? 'día' : 'días'}`)
+
+    return parts.join(', ').replace(/, ([^,]*)$/, ' y $1')
+}
+
 export const validateEmail = (email: string) =>
     email
         .toLowerCase()
