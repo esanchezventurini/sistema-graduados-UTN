@@ -61,7 +61,7 @@ const CommonRoles = ({ type }: { type: 'bar' | 'pie' }) => {
                 : undefined,
         maintainAspectRatio: false,
         plugins: {
-            legend: { display: type === 'pie' },
+            legend: { display: type === 'pie', labels: { boxWidth: 13 } },
             tooltip: {
                 callbacks: {
                     label(context: any) {

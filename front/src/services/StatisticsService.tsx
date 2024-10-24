@@ -119,6 +119,21 @@ class StatisticsService {
             },
         )
     }
+
+    getCommonCompanies = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.commonCompanies}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
 }
 
 export default StatisticsService

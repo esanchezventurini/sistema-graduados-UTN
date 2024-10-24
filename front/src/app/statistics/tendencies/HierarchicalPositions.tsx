@@ -1,4 +1,4 @@
-import { Bar, Pie } from 'react-chartjs-2'
+import { Doughnut, Line } from 'react-chartjs-2'
 import CustomPaper from '../../../containers/Paper'
 import { useContext, useEffect, useState } from 'react'
 import StatisticsService from '../../../services/StatisticsService'
@@ -38,7 +38,11 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
                     ],
                     backgroundColor: statisticsColors.background,
                     borderColor: statisticsColors.border,
-                    borderWidth: 1,
+                    borderWidth: 2,
+                    pointRadius: 8,
+                    pointHoverRadius: 12,
+                    tension: 0.3,
+                    fill: true,
                 },
             ],
         }
@@ -87,12 +91,12 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
             <div className="flex-1 flex justify-center items-center">
                 {data ? (
                     type === 'bar' ? (
-                        <Bar
+                        <Line
                             data={getChartData()}
                             options={options}
                         />
                     ) : (
-                        <Pie
+                        <Doughnut
                             data={getChartData()}
                             options={options}
                         />

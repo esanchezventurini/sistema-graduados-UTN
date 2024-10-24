@@ -16,8 +16,8 @@ const StatisticsTendenciesPage = () => {
     return (
         <div className="w-full flex flex-col gap-6">
             <StatisticsHeader category="Tendencias" />
-            <div className="grid grid-cols-3 gap-8">
-                <div className="col-span-2">
+            <div className="grid grid-cols-2 gap-8">
+                <div className="col-span-1">
                     <CommonRoles type="bar" />
                 </div>
                 <div className="col-span-1">
