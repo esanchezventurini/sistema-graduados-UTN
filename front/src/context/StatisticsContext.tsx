@@ -22,6 +22,8 @@ export const StatisticsContext = createContext({
     carreer: '',
     setCarreer: () => {},
     allCarreers: [],
+    roleNumbers: '',
+    setRoleNumbers: () => {},
 } as {
     startDate: string
     setStartDate: Dispatch<SetStateAction<string>>
@@ -30,6 +32,8 @@ export const StatisticsContext = createContext({
     carreer: string
     setCarreer: Dispatch<SetStateAction<string>>
     allCarreers: string[]
+    roleNumbers: string
+    setRoleNumbers: Dispatch<SetStateAction<string>>
 })
 
 const StatisticsProvider = ({ children }: Props) => {
@@ -37,6 +41,7 @@ const StatisticsProvider = ({ children }: Props) => {
     const [endDate, setEndDate] = useState<string>('')
     const [carreer, setCarreer] = useState<string>('')
     const [allCarreers, setAllCarreers] = useState<string[]>([])
+    const [roleNumbers, setRoleNumbers] = useState<string>('10')
 
     useEffect(() => {
         new UtilitiesService().getAppConfig().then((response) => {
@@ -55,8 +60,20 @@ const StatisticsProvider = ({ children }: Props) => {
             carreer,
             setCarreer,
             allCarreers,
+            roleNumbers,
+            setRoleNumbers,
         }),
-        [startDate, setStartDate, endDate, setEndDate, carreer, setCarreer, allCarreers],
+        [
+            startDate,
+            setStartDate,
+            endDate,
+            setEndDate,
+            carreer,
+            setCarreer,
+            allCarreers,
+            roleNumbers,
+            setRoleNumbers,
+        ],
     )
 
     return (

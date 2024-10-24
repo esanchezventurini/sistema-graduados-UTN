@@ -1,6 +1,7 @@
 import CustomPaper from '../../../containers/Paper'
 import StatisticsHeader from '../StatisticsHeader'
 import DaysToReachHierarchicalPosition from './DaysToReachHierarchicalPosition'
+import CommonRoles from './CommonRoles'
 import HierarchicalPositions from './HierarchicalPositions'
 
 const StatisticsTendenciesPage = () => {
@@ -23,6 +24,11 @@ const StatisticsTendenciesPage = () => {
                 </div>
                 <div className="col-span-2">
                     <DaysToReachHierarchicalPosition />
+                </div>
+            </div>
+            <div className="grid grid-cols-3 gap-8">
+                <div className="col-span-2">
+                    <CommonRoles />
                 </div>
             </div>
         </div>
