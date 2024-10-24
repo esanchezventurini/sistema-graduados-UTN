@@ -49,7 +49,7 @@ const CredentialPage = () => {
         new UserService().getCredential(user.id, config.university).then((response) => {
             if (response.status !== 200) setUserCredential(DEFAULT_CREDENTIAL)
             else {
-                const imageUrl = !!response?.data ? response.data.image : '/adminPhoto.png'
+                const imageUrl = !!response?.data?.image ? response.data.image : '/adminPhoto.png'
                 fetch(imageUrl)
                     .then((res) => res.blob())
                     .then((imageBlob) => setImage(imageBlob))
@@ -104,7 +104,7 @@ const CredentialPage = () => {
                                                 <div className="flex gap-3 md:gap-6 items-center">
                                                     <img
                                                         src={
-                                                            image
+                                                            !!image
                                                                 ? URL.createObjectURL(image)
                                                                 : '/adminPhoto.png'
                                                         }

@@ -132,23 +132,21 @@ const CommunityCard = ({
                     </span>
                 </span>
             </div>
-            {request
-                ? getRequestsButton() !== null && (
-                      <div className="w-fit flex flex-col items-end gap-2 p-5">
-                          {getRequestsButton()}
-                          {singlePage && userIsCommunityAdmin && (
-                              <CustomButton
-                                  startIcon={<EditIcon />}
-                                  secondary
-                                  className="w-fit"
-                                  onClick={() => setIsEditFormOpen(true)}
-                              >
-                                  Editar
-                              </CustomButton>
-                          )}
-                      </div>
-                  )
-                : null}
+            {request ? (
+                <div className="w-fit flex flex-col items-end gap-2 p-5">
+                    {getRequestsButton()}
+                    {singlePage && userIsCommunityAdmin && (
+                        <CustomButton
+                            startIcon={<EditIcon />}
+                            secondary
+                            className="w-fit"
+                            onClick={() => setIsEditFormOpen(true)}
+                        >
+                            Editar
+                        </CustomButton>
+                    )}
+                </div>
+            ) : null}
             <CustomModal
                 isOpen={isEditFormOpen}
                 handleClose={() => setIsEditFormOpen(false)}
