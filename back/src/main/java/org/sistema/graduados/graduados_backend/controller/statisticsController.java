@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
+import org.sistema.graduados.graduados_backend.dto.statistics.CommonsAbilitiesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.CommonsRolesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
@@ -46,5 +47,17 @@ public class statisticsController {
         return ResponseEntity.ok(statisticsService.daysToReachHierarchicalPosition(career, hierarchicalPosition));
     }
 
+    @GetMapping("/commonAbilities")
+    ResponseEntity<List<CommonsAbilitiesResponseDto>> getCommonAbilities(@RequestParam(required = false) String career,
+                                                                         @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getCommonAbilities(career, amount));
+    }
 
+    @GetMapping("/commonWorkAbilities")
+    ResponseEntity<List<CommonsAbilitiesResponseDto>> getCommonWorkAbilities(@RequestParam(required = false) String career,
+                                                                             @RequestParam(required = false) Integer amount,
+                                                                             @RequestParam(required = false) String startYear,
+                                                                             @RequestParam(required = false) String endYear) {
+        return ResponseEntity.ok(statisticsService.getCommonWorkAbilities(career, amount, startYear, endYear));
+    }
 }

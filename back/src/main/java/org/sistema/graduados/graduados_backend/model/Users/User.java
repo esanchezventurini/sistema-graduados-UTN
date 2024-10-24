@@ -143,6 +143,36 @@ public class User implements UserDetails {
         this.allAbilities = allAbilities.stream().map(Ability::getAbility).collect(Collectors.toSet());
     }
 
+    public List<WorkHistory> getWorkHistoriesFilteredByYear(String startYear, String endYear) {
+        var filteredWorkHistories = workHistories;
+
+        filteredWorkHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
+
+        if(startYear !=null){
+            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
+            filteredWorkHistories = filterByStartedDate(filteredWorkHistories, startDate);
+        }
+
+        if(endYear !=null){
+            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
+            filteredWorkHistories = filterByEndDate(filteredWorkHistories, endDate);
+        }
+
+        return filteredWorkHistories;
+    }
+
+    public Set<String> getWorkAbilities(String startYear, String endYear) {
+        var workAbilities = new java.util.HashSet<Ability>();
+
+        var filteredWorkHistories = getWorkHistoriesFilteredByYear(startYear, endYear);
+
+        for (var workHistory : filteredWorkHistories) {
+            workAbilities.addAll(workHistory.getAbilities());
+        }
+
+        return workAbilities.stream().map(Ability::getAbility).collect(Collectors.toSet());
+    }
+
     public @Email String getEmail() {
         return email;
     }
@@ -207,5 +237,18 @@ public class User implements UserDetails {
 
     public boolean containsJobApplied(JobPost jobPost) {
         return this.jobsApplied.stream().anyMatch(jobApplied -> jobApplied.getId().equals(jobPost.getId()));
+    }
+
+    private List<WorkHistory> filterByStartedDate(List<WorkHistory> workHistories, LocalDate startDate) {
+        workHistories.forEach(workHistory -> {
+            if(workHistory.getCurrentJob()){
+                workHistory.setEndDate(LocalDate.now());
+            }
+        });
+        return workHistories.stream().filter(workHistory -> workHistory.getEndDate().isAfter(startDate)).toList();
+    }
+
+    private List<WorkHistory> filterByEndDate(List<WorkHistory> workHistories, LocalDate endDate) {
+        return workHistories.stream().filter(workHistory -> workHistory.getStartDate().isBefore(endDate)).toList();
     }
 }

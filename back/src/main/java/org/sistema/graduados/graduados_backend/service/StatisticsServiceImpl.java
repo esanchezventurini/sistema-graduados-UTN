@@ -1,6 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import lombok.AllArgsConstructor;
+import org.sistema.graduados.graduados_backend.dto.statistics.CommonsAbilitiesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.CommonsRolesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
 import org.sistema.graduados.graduados_backend.model.Abilities.Responsibility;
@@ -12,10 +13,7 @@ import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsServ
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @AllArgsConstructor
 @Service
@@ -63,19 +61,65 @@ public class StatisticsServiceImpl implements StatisticsService {
         return users.stream().mapToInt(user -> getDifferenceInDays(user, hierarchicalPosition)).sum()/users.size();
     }
 
+    @Override
+    public List<CommonsAbilitiesResponseDto> getCommonAbilities(String career, Integer amount) {
+        var users = getUsersFilteredByCarreer(career);
+
+        amount = getAmountOrDefault(amount);
+
+        users.forEach(User::calculateAllAbilities);
+
+        var allAbilities = users.stream().map(User::getAllAbilities).flatMap(Set::stream).toList();
+
+        return getCommonsAbilitiesResponseDto(amount, allAbilities);
+    }
+
+    @Override
+    public List<CommonsAbilitiesResponseDto> getCommonWorkAbilities(String career, Integer amount, String startYear, String endYear) {
+        var users = getUsersFilteredByCarreer(career);
+
+        amount = getAmountOrDefault(amount);
+
+        var allAbilities = users.stream().map(x -> x.getWorkAbilities(startYear, endYear)).flatMap(Set::stream).toList();
+
+        return getCommonsAbilitiesResponseDto(amount, allAbilities);
+    }
+
+    private List<CommonsAbilitiesResponseDto> getCommonsAbilitiesResponseDto(Integer amount, List<String> allAbilities) {
+        Map<String, Integer> abilityCountMap = new HashMap<>();
+        allAbilities.forEach(ability -> abilityCountMap.merge(ability, 1, Integer::sum));
+
+        return abilityCountMap.entrySet().stream()
+                .map(entry -> {
+                    CommonsAbilitiesResponseDto dto = new CommonsAbilitiesResponseDto();
+                    dto.setJobTitle(entry.getKey());
+                    dto.setCount(entry.getValue());
+                    return dto;
+                })
+                .sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount()))
+                .limit(amount)
+                .toList();
+    }
+
+    private List<User> getUsersFilteredByCarreer(String career) {
+        List<User> users = userRepository.findAllByAdmin(false);
+
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+
+        return users;
+    }
+
+    private Integer getAmountOrDefault(Integer amount) {
+        return amount == null ? 10 : amount;
+    }
+
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
                                           String startYear, String endYear) {
 
-        List<WorkHistory> workHistories = user.getWorkHistories();
-        workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
-        if(startYear !=null){
-            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
-            workHistories = filterByStartedDate(workHistories, startDate);
-        }
-        if(endYear !=null){
-            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
-            workHistories = filterByEndDate(workHistories, endDate);
-        }
+        List<WorkHistory> workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
+
         if(workHistories.isEmpty()){
             return;
         }
@@ -87,17 +131,6 @@ public class StatisticsServiceImpl implements StatisticsService {
         return users.stream().filter(user -> user.getEducationalHistories().stream().anyMatch(
                 educationalHistory -> educationalHistory.getAreaOfStudy().equals(career)
                         && educationalHistory.getSchool().equals(university)) ).toList();
-    }
-    private List<WorkHistory> filterByStartedDate(List<WorkHistory> workHistories, LocalDate startDate) {
-        workHistories.forEach(workHistory -> {
-            if(workHistory.getCurrentJob()){
-                workHistory.setEndDate(LocalDate.now());
-            }
-        });
-        return workHistories.stream().filter(workHistory -> workHistory.getEndDate().isAfter(startDate)).toList();
-    }
-    private List<WorkHistory> filterByEndDate(List<WorkHistory> workHistories, LocalDate endDate) {
-        return workHistories.stream().filter(workHistory -> workHistory.getStartDate().isBefore(endDate)).toList();
     }
 
     private void setHierarchicalPositionsPerWorkHistory(WorkHistory workHistory, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto) {
@@ -117,15 +150,8 @@ public class StatisticsServiceImpl implements StatisticsService {
 
     private void setCommonsRoles(User user, List<CommonsRolesResponseDto> commonsRolesResponseDto,
                                  String startYear, String endYear) {
-        List<WorkHistory> workHistories = user.getWorkHistories();
-        if(startYear !=null){
-            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
-            workHistories = filterByStartedDate(workHistories, startDate);
-        }
-        if(endYear !=null){
-            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
-            workHistories = filterByEndDate(workHistories, endDate);
-        }
+        List<WorkHistory> workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
+
         if(workHistories.isEmpty()){
             return;
         }
