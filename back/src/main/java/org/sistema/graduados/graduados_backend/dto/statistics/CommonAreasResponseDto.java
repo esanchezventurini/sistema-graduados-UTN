@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class CommonsRolesResponseDto {
+public class CommonAreasResponseDto {
     private String jobTitle;
     private Integer count;
 }
