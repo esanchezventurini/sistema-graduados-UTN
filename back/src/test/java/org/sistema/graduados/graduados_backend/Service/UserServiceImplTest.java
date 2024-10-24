@@ -79,7 +79,8 @@ public class UserServiceImplTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        userService = new UserServiceImpl(userRepository, passwordEncoder, loginResponseFactory, validatedIDRepository, emailService, validatedCredentialRepository, validateCredentialTokenService, abilitiesMapper, userMapper);
+        userService = new UserServiceImpl(userRepository, passwordEncoder, loginResponseFactory, validatedIDRepository, emailService, validatedCredentialRepository,
+                validateCredentialTokenService, abilitiesMapper, userMapper,null);
     }
 
     @Test

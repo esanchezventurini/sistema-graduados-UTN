@@ -40,6 +40,13 @@ class UtilitiesService {
             method: 'GET',
         })
     }
+
+    getCompanies = async (text: string, startsWith: boolean) => {
+        const params = new URLSearchParams({ text, startsWith: startsWith.toString() })
+        return fetchApi(`${baseUrl}${ApiRoutes.utilities.getCompanies}?${params}`, {
+            method: 'GET',
+        })
+    }
 }
 
 export default UtilitiesService

@@ -6,32 +6,131 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import { PostDTO } from '../../models/post'
 import PostService from '../../services/PostService'
 import Post from './Post'
-import { useEffect, useState } from 'react'
-import { Tab } from '../../components/Sidebar'
+import { ReactNode, useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { isAdmin } from '../../helpers/utils'
 import { AppRoutes } from '../../helpers/routes'
 import NoResults from '../../containers/NoResults'
 import { CircularProgress } from '@mui/material'
-
-const tabs: Tab[] = [
-    {
-        label: 'Crear Publicación',
-        icon: <AddCircleOutlineIcon />,
-        id: 1,
-    },
-]
+import CustomTabs, { CustomTab } from '../../containers/Tabs'
 
 const HomePage = () => {
-    const [posts, setPosts] = useState<PostDTO[]>()
+    const [posts, setPosts] = useState<PostDTO[]>([])
+    const [myPosts, setMyPosts] = useState<PostDTO[]>([])
+    const [pendingPosts, setPendingPosts] = useState<PostDTO[]>([])
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
+    const [selectedTab, setSelectedTab] = useState<string>('Generales')
 
     useEffect(() => {
-        new PostService().getPublishedPosts().then((response) => {
-            setPosts(response.data)
+        const postsService = new PostService()
+        postsService.getPublishedPosts().then((response) => {
+            setPosts(response.data ?? [])
+        })
+        postsService.getMyPosts().then((response) => {
+            setMyPosts(response.data ?? [])
+        })
+        postsService.getMyPendingPosts().then((response) => {
+            setPendingPosts(response.data ?? [])
         })
     }, [mutate])
+
+    const postsList = (posts: PostDTO[], emptyMessage: ReactNode) => {
+        return (
+            <div className="flex flex-col w-full gap-4 mt-2 md:mt-4">
+                <CustomButton
+                    startIcon={<AddCircleOutlineIcon />}
+                    className="w-fit"
+                    secondary
+                    onClick={() => setIsNewPostOpen(true)}
+                >
+                    Crear publicación
+                </CustomButton>
+                {posts.length > 0 ? (
+                    <div className="flex flex-col gap-4">
+                        {posts.map((x) => (
+                            <div key={x.id}>
+                                <CustomPaper
+                                    id={x.id}
+                                    key={x.id}
+                                >
+                                    <Post
+                                        info={x}
+                                        setMutate={setMutate}
+                                    />
+                                </CustomPaper>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    emptyMessage
+                )}
+            </div>
+        )
+    }
+
+    const tabs: CustomTab[] = [
+        {
+            value: 'Generales',
+            label: <div className="flex gap-1 items-center">Generales</div>,
+            content: posts ? (
+                postsList(
+                    posts,
+                    <CustomPaper>
+                        <NoResults
+                            title="No se encontraron publicaciones"
+                            subtitle="¡Sé el primero en crear una!"
+                        />
+                    </CustomPaper>,
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary flex w-full justify-center"
+                    size={64}
+                />
+            ),
+        },
+        {
+            value: 'Propias',
+            label: <div className="flex gap-1 items-center">Propias</div>,
+            content: myPosts ? (
+                postsList(
+                    myPosts,
+                    <CustomPaper>
+                        <NoResults
+                            title="No tenés niguna publicación"
+                            subtitle="Podés crear una nueva"
+                        />
+                    </CustomPaper>,
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary flex w-full justify-center"
+                    size={64}
+                />
+            ),
+        },
+        {
+            value: 'Pendientes',
+            label: <div className="flex gap-1 items-center">Pendientes</div>,
+            content: pendingPosts ? (
+                postsList(
+                    pendingPosts,
+                    <CustomPaper>
+                        <NoResults
+                            title="No tenés publicaciones pendientes"
+                            subtitle="Podés crear una o ver las demás"
+                        />
+                    </CustomPaper>,
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary flex w-full justify-center"
+                    size={64}
+                />
+            ),
+        },
+    ]
 
     return (
         <div className="flex flex-col gap-4 w-full">
@@ -39,48 +138,22 @@ const HomePage = () => {
                 <Navigate to={AppRoutes.news} />
             ) : (
                 <>
-                    {tabs.map((tab) => (
-                        <CustomButton
-                            key={tab.label}
-                            text={tab.label}
-                            onClick={() => setIsNewPostOpen(true)}
-                            className={`w-full h-[36px] bg-secondary text-white`}
-                            startIcon={tab.icon}
-                            secondary
-                        />
-                    ))}
-                    {posts ? (
-                        posts.length > 0 ? (
-                            posts.map((post) => (
-                                <CustomPaper
-                                    id={post.id}
-                                    key={post.id}
-                                >
-                                    <Post
-                                        info={post}
-                                        setMutate={setMutate}
-                                    />
-                                </CustomPaper>
-                            ))
-                        ) : (
-                            <CustomPaper>
-                                <NoResults
-                                    title="No se encontraron publicaciones"
-                                    subtitle="¡Sé el primero en crear una!"
-                                />
-                            </CustomPaper>
-                        )
-                    ) : (
-                        <CircularProgress
-                            className="my-5 text-primary w-full flex justify-center"
-                            size={64}
-                        />
-                    )}
+                    <CustomTabs
+                        tabs={tabs}
+                        value={selectedTab}
+                        setValue={setSelectedTab}
+                        gap={4}
+                        type="buttons"
+                        fullWidth
+                    />
                     <CustomModal
                         isOpen={isNewPostOpen}
                         handleClose={() => setIsNewPostOpen(false)}
                     >
-                        <PostModal handleClose={() => setIsNewPostOpen(false)} />
+                        <PostModal
+                            handleClose={() => setIsNewPostOpen(false)}
+                            setMutate={setMutate}
+                        />
                     </CustomModal>
                 </>
             )}

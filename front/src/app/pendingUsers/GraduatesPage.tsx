@@ -17,6 +17,7 @@ import PendingUserForm from './PendingUserForm'
 import NoResults from '../../containers/NoResults'
 import { CircularProgress } from '@mui/material'
 import { PageContext } from '../../context/PageContext'
+import { dateFormatter } from '../../helpers/utils'
 
 const GraduatesPage = () => {
     const [users, setUsers] = useState<UserDTO[]>()
@@ -94,7 +95,9 @@ const GraduatesPage = () => {
             columnHelper.accessor('dateOfBirth', {
                 header: 'Fecha de nacimiento',
                 cell: ({ getValue }) => (
-                    <div className="text-sm text-secondary">{getValue<string>()}</div>
+                    <div className="text-sm text-secondary">
+                        {dateFormatter(new Date(getValue<string>()))}
+                    </div>
                 ),
             }),
             columnHelper.accessor('documentType', {
@@ -207,7 +210,7 @@ const GraduatesPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             )}

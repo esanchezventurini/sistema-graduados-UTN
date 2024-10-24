@@ -24,6 +24,15 @@ class CommunitiesService {
         })
     }
 
+    getCommunitiesByUser = async (userId: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.communities.getByUserId.replace(':userId', userId)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
     getMyCommunities = async () => {
         return fetchApi(`${baseUrl}${ApiRoutes.communities.getMine}`, {
             method: 'GET',

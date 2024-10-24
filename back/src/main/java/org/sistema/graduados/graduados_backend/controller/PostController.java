@@ -205,4 +205,20 @@ public class PostController {
         log.info("Benefit with id {} obtained successfully", benefitId);
         return ResponseEntity.ok(benefit);
     }
+
+    @GetMapping("/pending/me")
+    ResponseEntity<List<PostResponseDTO>> getPendingPostsByUserId() {
+        log.info("Request to get pending posts by current user");
+        var pendingPosts = postService.getPostsByStatusAndByCurrentUser(PostStatus.PENDING);
+        log.info("Pending posts obtained successfully by current user");
+        return ResponseEntity.ok(pendingPosts);
+    }
+
+    @GetMapping("/posts/me")
+    ResponseEntity<List<PostResponseDTO>> getPostsByUserId() {
+        log.info("Request to get posts by current user");
+        var pendingPosts = postService.getPostsByStatusAndByCurrentUser(PostStatus.PUBLISHED);
+        log.info("Posts obtained successfully by current user");
+        return ResponseEntity.ok(pendingPosts);
+    }
 }

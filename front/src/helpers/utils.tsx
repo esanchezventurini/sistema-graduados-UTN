@@ -69,6 +69,21 @@ export const isDateToday = (date: Date) => {
     return date.setHours(0, 0, 0, 0) === new Date().setHours(0, 0, 0, 0)
 }
 
+export const formatDaysToYearsAndMonths = (days: number) => {
+    const years = Math.floor(days / 365)
+    const daysMinusYears = days % 365
+    const months = Math.floor(daysMinusYears / 30)
+    const daysMinusMonths = daysMinusYears % 30
+
+    const parts: string[] = []
+    if (years > 0) parts.push(`${years} ${years === 1 ? 'año' : 'años'}`)
+    if (months > 0) parts.push(`${months} ${months === 1 ? 'mes' : 'meses'}`)
+    if (daysMinusMonths > 0)
+        parts.push(`${daysMinusMonths} ${daysMinusMonths === 1 ? 'día' : 'días'}`)
+
+    return parts.join(', ').replace(/, ([^,]*)$/, ' y $1')
+}
+
 export const validateEmail = (email: string) =>
     email
         .toLowerCase()
@@ -90,6 +105,26 @@ export const validatePassword = (password: string) => {
     const noSpaces = /^\S*$/
 
     return regex.test(password) && noSpaces.test(password)
+}
+
+export const containsLowercase = (str: string) => {
+    return /[a-z]/.test(str)
+}
+
+export const containsUppercase = (str: string) => {
+    return /[A-Z]/.test(str)
+}
+
+export const containsNumber = (str: string) => {
+    return /\d/.test(str)
+}
+
+export const containsSpecialCharacter = (str: string) => {
+    return /[!@#$%^&*]/.test(str)
+}
+
+export const containsNotBlankSpace = (str: string) => {
+    return !/\s/.test(str)
 }
 
 export const validateNumber = (value: string) => {
