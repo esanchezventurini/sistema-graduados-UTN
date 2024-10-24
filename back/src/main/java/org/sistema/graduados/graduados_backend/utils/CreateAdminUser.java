@@ -46,6 +46,9 @@ public class CreateAdminUser implements CommandLineRunner {
             var adminUser = new CreateAdminUserDTO("Root", "Admin", email, password);
             userService.createAdminUser(adminUser);
             userService.createExampleGraduates();
+            userService.createExampleGraduates();
+            userService.createExampleGraduates();
+
         }
         jobPostService.deleteAllJobTitles();
         jobPostService.readAndSaveJobTitleFromExcel();
