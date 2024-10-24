@@ -1,10 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
-import org.sistema.graduados.graduados_backend.dto.statistics.CommonAreasResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.CommonRolesResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.CommonsAbilitiesResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.WorkPlaceResponseDto;
+import org.sistema.graduados.graduados_backend.dto.statistics.*;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -83,5 +79,13 @@ public class statisticsController {
                                                                              @RequestParam(required = false) String startYear,
                                                                              @RequestParam(required = false) String endYear) {
         return ResponseEntity.ok(statisticsService.getCommonWorkAbilities(career, amount, startYear, endYear));
+    }
+
+    @GetMapping("/commonCompanies")
+    ResponseEntity<List<CommonCompaniesResponseDto>> getCommonCompanies(@RequestParam(required = false) String career,
+                                                                        @RequestParam(required = false) Integer amount,
+                                                                        @RequestParam(required = false) String startYear,
+                                                                        @RequestParam(required = false) String endYear) {
+        return ResponseEntity.ok(statisticsService.getCommonCompanies(startYear, endYear, career, amount));
     }
 }
