@@ -28,10 +28,7 @@ const CommonAreas = ({ type }: { type: 'bar' | 'pie' }) => {
 
     const getChartData = () => {
         return {
-            labels:
-                type === 'bar'
-                    ? data?.map((x) => x.jobTitle)
-                    : data?.map((x) => x.jobTitle).slice(0, 10),
+            labels: data?.map((x) => x.jobTitle),
             datasets: [
                 {
                     label: 'Roles según su popularidad',

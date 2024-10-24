@@ -28,8 +28,7 @@ const CommonRoles = ({ type }: { type: 'bar' | 'pie' }) => {
 
     const getChartData = () => {
         return {
-            labels:
-                type === 'bar' ? data?.map((x) => x.role) : data?.map((x) => x.role).slice(0, 10),
+            labels: data?.map((x) => x.role),
             datasets: [
                 {
                     label: 'Roles según su popularidad',
