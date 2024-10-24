@@ -3,6 +3,7 @@ package org.sistema.graduados.graduados_backend.service;
 import lombok.AllArgsConstructor;
 import org.sistema.graduados.graduados_backend.dto.statistics.CommonsRolesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
+import org.sistema.graduados.graduados_backend.dto.statistics.WorkPlaceResponseDto;
 import org.sistema.graduados.graduados_backend.model.Abilities.Responsibility;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
@@ -61,6 +62,52 @@ public class StatisticsServiceImpl implements StatisticsService {
         users = users.stream().filter(user-> filterUsersWithPromotions(user, hierarchicalPosition)).toList();
 
         return users.stream().mapToInt(user -> getDifferenceInDays(user, hierarchicalPosition)).sum()/users.size();
+    }
+
+
+    @Override
+    public Integer averageTimeInCompany(String startYear,String endYear,String career) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        return (int) users.stream().mapToDouble(user -> getAverageTimeInCompany(user, startYear, endYear)).average()
+                .orElse(0);
+    }
+
+    @Override
+    public List<WorkPlaceResponseDto> getWorkPlace(String startYear, String endYear, String career) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        List<WorkPlaceResponseDto> workPlaceResponseDto = new ArrayList<>();
+        workPlaceResponseDto.add(new WorkPlaceResponseDto("Argentina",0));
+        workPlaceResponseDto.add(new WorkPlaceResponseDto("Exterior",0));
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        users.forEach(user -> setWorkPlace(user, workPlaceResponseDto,startYear,endYear));
+        return workPlaceResponseDto;
+    }
+
+    private void setWorkPlace(User user, List<WorkPlaceResponseDto> workPlaceResponseDto,
+                                          String startYear, String endYear) {
+        List<WorkHistory> workHistories = user.getWorkHistories();
+        if(startYear !=null){
+            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
+            workHistories = filterByStartedDate(workHistories, startDate);
+        }
+        if(endYear !=null){
+            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
+            workHistories = filterByEndDate(workHistories, endDate);
+        }
+        if(workHistories.isEmpty()){
+            return;
+        }
+        WorkHistory workHistory = workHistories.getLast();
+        if (workHistory.getEmployerCountry().toString().equals("Argentina")) {
+            workPlaceResponseDto.getFirst().setAmount(workPlaceResponseDto.getFirst().getAmount() + 1);
+        } else {
+            workPlaceResponseDto.getLast().setAmount(workPlaceResponseDto.getLast().getAmount() + 1);
+        }
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
@@ -172,4 +219,25 @@ public class StatisticsServiceImpl implements StatisticsService {
 
     }
 
+    private Double getAverageTimeInCompany(User user, String startYear, String endYear) {
+        List<WorkHistory> workHistories = user.getWorkHistories();
+        if(startYear !=null){
+            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
+            workHistories = filterByStartedDate(workHistories, startDate);
+        }
+        if(endYear !=null){
+            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
+            workHistories = filterByEndDate(workHistories, endDate);
+        }
+        if(workHistories.isEmpty()){
+            return 0.0;
+        }
+        workHistories.forEach(workHistory -> {
+            if(workHistory.getCurrentJob()){
+                workHistory.setEndDate(LocalDate.now());
+            }
+        });
+        return workHistories.stream().mapToLong(workHistory ->
+                workHistory.getEndDate().toEpochDay() - workHistory.getStartDate().toEpochDay()).average().orElse(0.0);
+    }
 }

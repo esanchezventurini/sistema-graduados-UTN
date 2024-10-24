@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.controller;
 
 import org.sistema.graduados.graduados_backend.dto.statistics.CommonsRolesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
+import org.sistema.graduados.graduados_backend.dto.statistics.WorkPlaceResponseDto;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -44,6 +45,20 @@ public class statisticsController {
     ResponseEntity<Integer> daysToReachHierarchicalPosition(@RequestParam(required = false) String career,
                                                             @RequestParam String hierarchicalPosition) {
         return ResponseEntity.ok(statisticsService.daysToReachHierarchicalPosition(career, hierarchicalPosition));
+    }
+
+    @GetMapping("/averageTimeInCompany")
+    ResponseEntity<Integer> averageTimeInCompany(@RequestParam(required = false) String startYear,
+                                                @RequestParam(required = false) String endYear,
+                                                @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.averageTimeInCompany(startYear, endYear, career));
+    }
+
+    @GetMapping("/workPlace")
+    ResponseEntity<List<WorkPlaceResponseDto>> getWorkPlace(@RequestParam(required = false) String startYear,
+                                                            @RequestParam(required = false) String endYear,
+                                                            @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getWorkPlace(startYear, endYear, career));
     }
 
 
