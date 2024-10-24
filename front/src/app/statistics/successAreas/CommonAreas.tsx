@@ -31,7 +31,7 @@ const CommonAreas = ({ type }: { type: 'bar' | 'pie' }) => {
             labels: data?.map((x) => x.jobTitle),
             datasets: [
                 {
-                    label: 'Roles según su popularidad',
+                    label: type === 'bar' ? 'Cantidad de graduados' : 'Porcentaje de graduados',
                     data: data?.map((x) => x.count ?? 0),
                     backgroundColor: statisticsColors.background,
                     borderColor: statisticsColors.border,

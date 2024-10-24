@@ -31,7 +31,7 @@ const CommonRoles = ({ type }: { type: 'bar' | 'pie' }) => {
             labels: data?.map((x) => x.role),
             datasets: [
                 {
-                    label: 'Roles según su popularidad',
+                    label: type === 'bar' ? 'Cantidad de graduados' : 'Porcentaje de graduados',
                     data: data?.map((x) => x.amount ?? 0),
                     backgroundColor: statisticsColors.background,
                     borderColor: statisticsColors.border,
