@@ -19,6 +19,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -103,6 +104,18 @@ public class EmailServiceImpl implements EmailService {
             List<Map<String, String>> valuesToReplace = new ArrayList<>();
             valuesToReplace.add(Map.of("fullName", fullName));
             valuesToReplace.add(Map.of("jobTitle", jobPostApplicationEmail.getJobPostTitle()));
+
+            var pretendedSalary = jobPostApplicationEmail.getPretendedSalary();
+
+            if(pretendedSalary != null){
+                var df = new DecimalFormat("#.00");
+                var pretendedSalaryText = " El salario pretendido por el postulante es de " + df.format(pretendedSalary.getAmount()) + " " + pretendedSalary.getCurrency() + ".";
+                valuesToReplace.add(Map.of("pretendedSalary", pretendedSalaryText));
+            }
+            else {
+                valuesToReplace.add(Map.of("pretendedSalary", ""));
+
+            }
 
             MimeMessage message = mailSender.createMimeMessage();
 

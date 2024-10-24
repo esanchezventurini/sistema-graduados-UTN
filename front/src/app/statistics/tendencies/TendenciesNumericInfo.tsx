@@ -1,0 +1,85 @@
+import CustomPaper from '../../../containers/Paper'
+import AccessTimeIcon from '@mui/icons-material/AccessTime'
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined'
+import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined'
+import { useContext, useEffect, useState } from 'react'
+import { CircularProgress } from '@mui/material'
+import { StatisticsContext } from '../../../context/StatisticsContext'
+import StatisticsService from '../../../services/StatisticsService'
+import { formatDaysToYearsAndMonths } from '../../../helpers/utils'
+
+interface PlaceDataType {
+    employerCountry: string
+    amount: number
+}
+
+const TendenciesNumericInfo = () => {
+    const { startDate, endDate, carreer } = useContext(StatisticsContext)
+    const [averageTime, setAverageTime] = useState<number>()
+    const [placeInfo, setPlaceInfo] = useState<PlaceDataType[]>()
+    const [freelance, setFreelance] = useState<number | undefined>(0)
+
+    useEffect(() => {
+        const service = new StatisticsService()
+        service.getAverageTimeInCompany(carreer, startDate, endDate).then((response) => {
+            if (response.status !== 200) return
+            setAverageTime(response.data)
+        })
+        service.getWorkPlacePercentage(carreer, startDate, endDate).then((response) => {
+            if (response.status !== 200) return
+            setPlaceInfo(response.data)
+        })
+    }, [carreer, startDate, endDate])
+
+    return (
+        <CustomPaper className="h-full flex flex-col gap-1 text-primary">
+            <span className="flex justify-center font-semibold text-2xl">Otros datos</span>
+            {averageTime && placeInfo && freelance !== undefined ? (
+                <div className="flex flex-col justify-around h-full">
+                    <div className="flex flex-col gap-1">
+                        <span className="text-secondary text-lg flex items-center gap-1">
+                            <AccessTimeIcon />
+                            Tiempo medio de permanencia en un empleo:
+                        </span>
+                        <span className="text-lg font-semibold">
+                            {formatDaysToYearsAndMonths(averageTime)}
+                        </span>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <span className="text-secondary text-lg flex items-center gap-1">
+                            <PlaceOutlinedIcon />
+                            Lugar de trabajo (Argentina o el exterior):
+                        </span>
+                        <span className="text-lg font-semibold">
+                            Empleos en Argentina:{' '}
+                            {placeInfo.find((info) => info.employerCountry === 'Argentina')
+                                ?.amount ?? 0}
+                            <br />
+                            Empleos en el exterior:{' '}
+                            {placeInfo.find((info) => info.employerCountry === 'Exterior')
+                                ?.amount ?? 0}
+                        </span>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <span className="text-secondary text-lg flex items-center gap-1">
+                            <LightbulbOutlinedIcon className="text-secondary" />
+                            Graduados emprendedores o freelance:
+                        </span>
+                        <span className="text-lg font-semibold">
+                            {freelance} graduados son emprendedores o freelance
+                        </span>
+                    </div>
+                </div>
+            ) : (
+                <div className="w-full h-full flex justify-center items-center">
+                    <CircularProgress
+                        className="m-5 text-primary"
+                        size={64}
+                    />
+                </div>
+            )}
+        </CustomPaper>
+    )
+}
+
+export default TendenciesNumericInfo

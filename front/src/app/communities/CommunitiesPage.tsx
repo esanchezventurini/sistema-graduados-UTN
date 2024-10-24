@@ -43,7 +43,7 @@ const CommunitiesPage = () => {
             community.members.some((user) => isCurrentUser(user))
 
         return (
-            <div className="flex flex-col w-full gap-4 -mt-4">
+            <div className="flex flex-col w-full gap-4 mt-2 md:mt-4">
                 <CustomButton
                     startIcon={<AddCircleOutlineIcon />}
                     className="w-fit"
@@ -88,7 +88,7 @@ const CommunitiesPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             ),
@@ -108,7 +108,7 @@ const CommunitiesPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             ),
@@ -128,7 +128,7 @@ const CommunitiesPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             ),

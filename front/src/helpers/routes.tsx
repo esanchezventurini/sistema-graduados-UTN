@@ -21,6 +21,13 @@ export const AppRoutes = {
     graduates: '/graduates',
     jobs: '/jobs',
     validateCredential: '/validate/credential',
+    statistics: {
+        main: '/statistics',
+        tendencies: '/statistics/tendencies',
+        successAreas: '/statistics/successAreas',
+        improvementAreas: '/statistics/improvementAreas',
+        academic: '/statistics/academic',
+    },
 }
 
 export const ApiRoutes = {
@@ -66,6 +73,8 @@ export const ApiRoutes = {
         newsAndEvents: '/newsAndEvents',
         events: '/events',
         benefits: '/benefits',
+        myPending: '/pending/me',
+        me: '/posts/me',
     },
     admin: {
         getAll: '',
@@ -75,6 +84,7 @@ export const ApiRoutes = {
     communities: {
         getAll: '',
         getById: '/:id',
+        getByUserId: '/users/:userId',
         getPublic: '/public',
         getMine: '/communities/me',
         getMyPendingRequests: '/communities/pending/me',
@@ -103,5 +113,17 @@ export const ApiRoutes = {
         getAppConfig: '/api/appConfig',
         getAbilities: '/api/abilities',
         getJobTitles: '/api/jobTitles',
+        getCompanies: '/api/abilities/companies',
+    },
+    statistics: {
+        hierarchicalPositions: '/hierarchicalPositions',
+        daysToReachHierarchicalPosition: '/daysToReachHierarchicalPosition',
+        workPlace: '/workPlace',
+        commonRoles: '/commonRoles',
+        commonAreas: '/commonAreas',
+        commonCompanies: '/commonCompanies',
+        commonAbilities: '/commonAbilities',
+        commonWorkAbilities: '/commonWorkAbilities',
+        averageTimeInCompany: '/averageTimeInCompany',
     },
 }

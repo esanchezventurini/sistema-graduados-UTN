@@ -110,11 +110,26 @@ public class CommunityController {
         return ResponseEntity.ok().build();
     }
 
+    @DeleteMapping("/{communityId}/pendingMembers")
+    void cancelRequestMembership(@PathVariable String communityId) {
+        log.info("Request to cancel request membership to community {}",communityId);
+        communityService.cancelMembershipRequest(communityId);
+        log.info("Membership request to community cancelled successfully {}",communityId);
+    }
+
     @GetMapping("/communities/me")
     ResponseEntity<List<CommunityResponseDTO>> getMyCommunities() {
         log.info("Request to get my communities");
         var communities = communityService.getMyCommunities();
         log.info("My communities obtained successfully");
+        return ResponseEntity.ok(communities);
+    }
+
+    @GetMapping("/users/{userId}")
+    ResponseEntity<List<CommunityResponseDTO>> getCommunitiesByUserId(@PathVariable String userId) {
+        log.info("Request to get communities for user with id " + userId);
+        var communities = communityService.getCommunitiesByUser(userId);
+        log.info("Communities for user with id " + userId + " obtained successfully");
         return ResponseEntity.ok(communities);
     }
 

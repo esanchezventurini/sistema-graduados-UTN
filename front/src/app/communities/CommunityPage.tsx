@@ -1,6 +1,6 @@
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { CommunityDTO } from '../../models/community'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import CommunitiesService from '../../services/CommunitiesService'
 import { isAdmin, isCurrentUser } from '../../helpers/utils'
 import { AppRoutes } from '../../helpers/routes'
@@ -15,6 +15,7 @@ import PostModal from '../../components/Modal/PostModal'
 import NoResults from '../../containers/NoResults'
 import { CircularProgress } from '@mui/material'
 import GoBackButton from '../../components/GoBackButton'
+import { PageContext } from '../../context/PageContext'
 
 const CommunityPage = () => {
     const { state } = useLocation()
@@ -27,6 +28,7 @@ const CommunityPage = () => {
     const userIsCommunityAdmin = () =>
         community && community.administrators.some((user) => isCurrentUser(user))
     const navigate = useNavigate()
+    const { smallScreen } = useContext(PageContext)
 
     useEffect(() => {
         if (!communityId) return
@@ -48,14 +50,17 @@ const CommunityPage = () => {
                 <div className="flex flex-col gap-2 w-full">
                     {state?.goBackPath && (
                         <div className="w-fit flex gap-2 items-center">
-                            <GoBackButton navigate={() => navigate(state?.goBackPath)} />
-                            <span className="text-xl font-semibold text-secondary">
+                            <GoBackButton
+                                size={smallScreen ? 'small' : 'medium'}
+                                navigate={() => navigate(state?.goBackPath)}
+                            />
+                            <span className="text-lg md:text-xl font-semibold text-secondary">
                                 Volver atrás
                             </span>
                         </div>
                     )}
                     {!isAdmin() ? (
-                        <div className="flex flex-col gap-4 w-full">
+                        <div className="flex flex-col gap-2 md:gap-4 w-full">
                             <CommunityCard
                                 community={community}
                                 userIsCommunityAdmin={userIsCommunityAdmin()}
@@ -66,8 +71,8 @@ const CommunityPage = () => {
                             />
                             {mutate !== undefined && userIsMember() && (
                                 <>
-                                    <div className="flex gap-6 mt-2 items-center">
-                                        <span className="text-2xl">Publicaciones</span>
+                                    <div className="flex gap-3 md:gap-6 mt-1 md:mt-2 justify-between items-center">
+                                        <span className="text-xl md:text-2xl">Publicaciones</span>
                                         <CustomButton
                                             text="Crear Publicación"
                                             className="h-[36px]"
@@ -99,7 +104,7 @@ const CommunityPage = () => {
                                         </div>
                                     ) : (
                                         <CircularProgress
-                                            className="m-5 text-primary"
+                                            className="m-5 text-primary flex w-full justify-center"
                                             size={64}
                                         />
                                     )}
@@ -127,7 +132,7 @@ const CommunityPage = () => {
                 </div>
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             )}

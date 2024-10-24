@@ -51,21 +51,21 @@ const ForgotPassword = ({ handleContinue }: Props) => {
     }
 
     return (
-        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] py-6">
-            <div className="flex items-center justify-center gap-6 px-2 mb-8 w-[85%]">
+        <CustomPaper className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[450px] py-6">
+            <div className="flex items-center justify-center gap-3 md:gap-6 px-2 mb-4 md:mb-8 w-[85%]">
                 <img
                     src="/logo.png"
                     alt="logo"
-                    className="h-[60px]"
+                    className="h-[45px] md:h-[60px]"
                 />
-                <span className="text-primary font-semibold text-xl">
+                <span className="text-primary font-semibold text-base md:text-xl">
                     Sistema de seguimiento de graduados
                 </span>
             </div>
-            <span className="text-secondary text-xl">Recuperar Contraseña</span>
+            <span className="text-secondary text-base md:text-xl">Recuperar Contraseña</span>
             <Divider />
-            <div className="flex flex-col gap-6 mt-8">
-                <span className="text-primary text-base">
+            <div className="flex flex-col gap-3 md:gap-6 mt-4 md:mt-8">
+                <span className="text-primary text-sm md:text-base">
                     Ingresá tu dirección de correo electrónico para que podamos enviarte un código
                 </span>
                 <CustomInput
@@ -79,7 +79,7 @@ const ForgotPassword = ({ handleContinue }: Props) => {
                 />
             </div>
             <CustomButton
-                className="w-full mt-6"
+                className="w-full mt-3 md:mt-6"
                 onClick={handleRecoverPassword}
                 disabled={userEmail.length === 0 || pending}
             >

@@ -147,6 +147,17 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
+    public void cancelMembershipRequest(String communityId) {
+        var community = getCommunityById(communityId);
+
+        var currentUser = userService.getCurrentUser();
+
+        removePendingMember(community, currentUser.getId().toString());
+
+        communityRepository.save(community);
+    }
+
+    @Override
     public List<CommunityResponseDTO> getMyCommunities() {
         var currentUser = userService.getCurrentUser();
 
@@ -199,6 +210,17 @@ public class CommunityServiceImpl implements CommunityService {
         community.setAdministrators(updatedAdmins);
 
         communityRepository.save(community);
+    }
+
+    @Override
+    public List<CommunityResponseDTO> getCommunitiesByUser(String userId) {
+        var user = userService.findById(userId);
+
+        List<Community> communities=communityRepository.findByMembersContaining(user);
+        if( !communities.isEmpty()){
+            return communities.stream().map(community -> mapper.map(community, CommunityResponseDTO.class)).toList();
+        }
+        return new ArrayList<>();
     }
 
     @Override

@@ -4,7 +4,7 @@ import { SnackbarKey, useSnackbar } from 'notistack'
 import { AuthToken } from '../models/auth'
 import { UserDTO, UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../models/users'
 import { TEducationalInfo, TProfessionalInfo } from '../hooks/useFormRegister'
-import { JobPeriod } from '../models/post'
+import { JobPeriod, Modality } from '../models/post'
 import { months } from './enums'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
@@ -69,6 +69,21 @@ export const isDateToday = (date: Date) => {
     return date.setHours(0, 0, 0, 0) === new Date().setHours(0, 0, 0, 0)
 }
 
+export const formatDaysToYearsAndMonths = (days: number) => {
+    const years = Math.floor(days / 365)
+    const daysMinusYears = days % 365
+    const months = Math.floor(daysMinusYears / 30)
+    const daysMinusMonths = daysMinusYears % 30
+
+    const parts: string[] = []
+    if (years > 0) parts.push(`${years} ${years === 1 ? 'año' : 'años'}`)
+    if (months > 0) parts.push(`${months} ${months === 1 ? 'mes' : 'meses'}`)
+    if (daysMinusMonths > 0)
+        parts.push(`${daysMinusMonths} ${daysMinusMonths === 1 ? 'día' : 'días'}`)
+
+    return parts.join(', ').replace(/, ([^,]*)$/, ' y $1')
+}
+
 export const validateEmail = (email: string) =>
     email
         .toLowerCase()
@@ -92,8 +107,28 @@ export const validatePassword = (password: string) => {
     return regex.test(password) && noSpaces.test(password)
 }
 
+export const containsLowercase = (str: string) => {
+    return /[a-z]/.test(str)
+}
+
+export const containsUppercase = (str: string) => {
+    return /[A-Z]/.test(str)
+}
+
+export const containsNumber = (str: string) => {
+    return /\d/.test(str)
+}
+
+export const containsSpecialCharacter = (str: string) => {
+    return /[!@#$%^&*]/.test(str)
+}
+
+export const containsNotBlankSpace = (str: string) => {
+    return !/\s/.test(str)
+}
+
 export const validateNumber = (value: string) => {
-    return !isNaN(parseInt(value)) || !isNaN(parseFloat(value))
+    return /^\d+$/.test(value) && (!isNaN(parseInt(value)) || !isNaN(parseFloat(value)))
 }
 
 export const normalizeString = (input: string) =>
@@ -191,6 +226,32 @@ export const scrollToChildInsideParent = (parentId: string, childId: string) => 
         childPosition.top <= parentPosition.top + parentViewableArea.height
 
     if (!isViewable) parent.scrollTop = childPosition.top + parent.scrollTop - parentPosition.top
+}
+
+export const translateStringToEnumModality = (input: string): string => {
+    switch (input) {
+        case 'Presencial':
+            return Modality.IN_PERSON
+        case 'Remoto':
+            return Modality.REMOTE
+        case 'Híbrido':
+            return Modality.HYBRID
+        default:
+            return ''
+    }
+}
+
+export const translateEnumModalityToString = (modality: Modality): string => {
+    switch (modality) {
+        case Modality.IN_PERSON:
+            return 'Presencial'
+        case Modality.REMOTE:
+            return 'Remoto'
+        case Modality.HYBRID:
+            return 'Híbrido'
+        default:
+            return ''
+    }
 }
 
 export const translateEnumJobPeriodToString = (jobPeriod: JobPeriod): string => {

@@ -19,8 +19,10 @@ public interface CommunityService {
     CommunityResponseDTO removeMember(String communityId, String userId);
     void rejectMember(String communityId, String userId);
     void requestMembership(String communityId);
+    void cancelMembershipRequest(String communityId);
     List<CommunityResponseDTO> getMyCommunities();
     List<CommunityResponseDTO> getMyPendingCommunities();
     void addAdmin(String communityId, String userId);
     void removeAdmin(String communityId, String userId);
+    List<CommunityResponseDTO> getCommunitiesByUser(String userId);
 }

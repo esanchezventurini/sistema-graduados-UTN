@@ -24,6 +24,15 @@ class CommunitiesService {
         })
     }
 
+    getCommunitiesByUser = async (userId: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.communities.getByUserId.replace(':userId', userId)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
     getMyCommunities = async () => {
         return fetchApi(`${baseUrl}${ApiRoutes.communities.getMine}`, {
             method: 'GET',
@@ -62,6 +71,12 @@ class CommunitiesService {
     requestJoin = async (id: string) => {
         return fetchApi(`${baseUrl}${ApiRoutes.communities.requestJoin.replace(':id', id)}`, {
             method: 'POST',
+        })
+    }
+
+    removeRequest = async (id: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.communities.requestJoin.replace(':id', id)}`, {
+            method: 'DELETE',
         })
     }
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import CustomPaper from '../../containers/Paper'
 import CustomTable from '../../containers/Table'
 import CustomModal from '../../containers/Modal'
@@ -14,9 +14,10 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import RejectModal from '../../components/Modal/RejectModal'
 import PendingUserForm from './PendingUserForm'
-import { dateFormatter } from '../../helpers/utils'
 import NoResults from '../../containers/NoResults'
 import { CircularProgress } from '@mui/material'
+import { PageContext } from '../../context/PageContext'
+import { dateFormatter } from '../../helpers/utils'
 
 const GraduatesPage = () => {
     const [users, setUsers] = useState<UserDTO[]>()
@@ -27,6 +28,7 @@ const GraduatesPage = () => {
     const [isApproveUserOpen, setIsApproveUserOpen] = useState<boolean>(false)
     const [isRejectUserOpen, setIsRejectUserOpen] = useState<boolean>(false)
     const { enqueueSnackbar } = useSnackbar()
+    const { smallScreen } = useContext(PageContext)
 
     useEffect(() => {
         new UserService().getPendingUsers().then((response) => {
@@ -68,81 +70,125 @@ const GraduatesPage = () => {
 
     const columnHelper = createColumnHelper<UserDTO>()
     const columns: ColumnDef<UserDTO, any>[] = [
-        columnHelper.accessor('firstName', {
-            header: 'Nombre',
-            cell: ({ getValue }) => (
-                <div className="text-sm text-secondary">{getValue<string>()}</div>
-            ),
-        }),
-        columnHelper.accessor('lastName', {
-            header: 'Apellido',
-            cell: ({ getValue }) => (
-                <div className="text-sm text-secondary">{getValue<string>()}</div>
-            ),
-        }),
         columnHelper.accessor('email', {
             header: 'Email',
             cell: ({ getValue }) => (
                 <div className="text-sm text-secondary">{getValue<string>()}</div>
             ),
         }),
-        columnHelper.accessor('dateOfBirth', {
-            header: 'Fecha de nacimiento',
-            cell: ({ getValue }) => (
-                <div className="text-sm text-secondary">
-                    {dateFormatter(new Date(getValue<string>()))}
-                </div>
-            ),
-        }),
-        columnHelper.accessor('documentType', {
-            header: 'Tipo de documento',
-            cell: ({ getValue }) => (
-                <div className="text-sm text-secondary">{getValue<string>()}</div>
-            ),
-        }),
-        columnHelper.accessor('documentValue', {
-            header: 'Número de documento',
-            cell: ({ getValue }) => (
-                <div className="text-sm text-secondary">{getValue<string>()}</div>
-            ),
-        }),
-        columnHelper.accessor('id', {
-            header: 'Acciones',
-            cell: ({ row }) => (
-                <div className="flex justify-center w-[100px]">
-                    <CustomIconButton
-                        icon={<VisibilityIcon />}
-                        onClick={() => {
-                            const selected = users?.find((user) => user.id === row.original.id)
-                            setSelectedUser(selected)
-                            setIsUserModalOpen(true)
-                        }}
-                        title="Ver detalles"
-                    />
-                    <CustomIconButton
-                        icon={<CheckCircleIcon />}
-                        onClick={() => {
-                            const selected = users?.find((user) => user.id === row.original.id)
-                            setSelectedUser(selected)
-                            setIsApproveUserOpen(true)
-                        }}
-                        title="Aprobar"
-                        className="text-success"
-                    />
-                    <CustomIconButton
-                        icon={<CancelIcon />}
-                        onClick={() => {
-                            const selected = users?.find((user) => user.id === row.original.id)
-                            setSelectedUser(selected)
-                            setIsRejectUserOpen(true)
-                        }}
-                        title="Rechazar"
-                        className="text-error"
-                    />
-                </div>
-            ),
-        }),
     ]
+
+    if (!smallScreen) {
+        columns.push(
+            columnHelper.accessor('firstName', {
+                header: 'Nombre',
+                cell: ({ getValue }) => (
+                    <div className="text-sm text-secondary">{getValue<string>()}</div>
+                ),
+            }),
+            columnHelper.accessor('lastName', {
+                header: 'Apellido',
+                cell: ({ getValue }) => (
+                    <div className="text-sm text-secondary">{getValue<string>()}</div>
+                ),
+            }),
+            columnHelper.accessor('dateOfBirth', {
+                header: 'Fecha de nacimiento',
+                cell: ({ getValue }) => (
+                    <div className="text-sm text-secondary">
+                        {dateFormatter(new Date(getValue<string>()))}
+                    </div>
+                ),
+            }),
+            columnHelper.accessor('documentType', {
+                header: 'Tipo de documento',
+                cell: ({ getValue }) => (
+                    <div className="text-sm text-secondary">{getValue<string>()}</div>
+                ),
+            }),
+            columnHelper.accessor('documentValue', {
+                header: 'Número de documento',
+                cell: ({ getValue }) => (
+                    <div className="text-sm text-secondary">{getValue<string>()}</div>
+                ),
+            }),
+            columnHelper.accessor('id', {
+                header: 'Acciones',
+                cell: ({ row }) => (
+                    <div className="flex justify-center w-[100px]">
+                        <CustomIconButton
+                            icon={<VisibilityIcon />}
+                            onClick={() => {
+                                const selected = users?.find((user) => user.id === row.original.id)
+                                setSelectedUser(selected)
+                                setIsUserModalOpen(true)
+                            }}
+                            title="Ver detalles"
+                        />
+                        <CustomIconButton
+                            icon={<CheckCircleIcon />}
+                            onClick={() => {
+                                const selected = users?.find((user) => user.id === row.original.id)
+                                setSelectedUser(selected)
+                                setIsApproveUserOpen(true)
+                            }}
+                            title="Aprobar"
+                            className="text-success"
+                        />
+                        <CustomIconButton
+                            icon={<CancelIcon />}
+                            onClick={() => {
+                                const selected = users?.find((user) => user.id === row.original.id)
+                                setSelectedUser(selected)
+                                setIsRejectUserOpen(true)
+                            }}
+                            title="Rechazar"
+                            className="text-error"
+                        />
+                    </div>
+                ),
+            }),
+        )
+    } else {
+        columns.push(
+            columnHelper.accessor('id', {
+                header: 'Acciones',
+                cell: ({ row }) => (
+                    <div className="flex justify-center w-[100px]">
+                        <CustomIconButton
+                            icon={<VisibilityIcon />}
+                            onClick={() => {
+                                const selected = users?.find((user) => user.id === row.original.id)
+                                setSelectedUser(selected)
+                                setIsUserModalOpen(true)
+                            }}
+                            title="Ver detalles"
+                        />
+                        <CustomIconButton
+                            icon={<CheckCircleIcon />}
+                            onClick={() => {
+                                const selected = users?.find((user) => user.id === row.original.id)
+                                setSelectedUser(selected)
+                                setIsApproveUserOpen(true)
+                            }}
+                            title="Aprobar"
+                            className="text-success"
+                        />
+                        <CustomIconButton
+                            icon={<CancelIcon />}
+                            onClick={() => {
+                                const selected = users?.find((user) => user.id === row.original.id)
+                                setSelectedUser(selected)
+                                setIsRejectUserOpen(true)
+                            }}
+                            title="Rechazar"
+                            className="text-error"
+                        />
+                    </div>
+                ),
+            }),
+        )
+    }
 
     return (
         <div className="flex flex-col gap-4 w-full">
@@ -164,7 +210,7 @@ const GraduatesPage = () => {
                 )
             ) : (
                 <CircularProgress
-                    className="m-5 text-primary"
+                    className="m-5 text-primary flex w-full justify-center"
                     size={64}
                 />
             )}
@@ -172,7 +218,7 @@ const GraduatesPage = () => {
                 isOpen={isUserModalOpen}
                 handleClose={() => setIsUserModalOpen(false)}
             >
-                <div className="w-[500px] max-h-80">
+                <div className="w-[65vw] md:w-[500px] max-h-[50vh] md:max-h-80">
                     <PendingUserForm
                         info={selectedUser as UserDTO}
                         handleClose={() => setIsUserModalOpen(false)}

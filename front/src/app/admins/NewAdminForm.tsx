@@ -2,13 +2,21 @@ import { ChangeEvent, useState } from 'react'
 import { CircularProgress } from '@mui/material'
 import CustomInput from '../../components/TextInput'
 import CustomButton from '../../components/Button'
-import { validateEmail, validatePassword } from '../../helpers/utils'
+import {
+    containsLowercase,
+    containsNotBlankSpace,
+    containsNumber,
+    containsSpecialCharacter,
+    containsUppercase,
+    validateEmail,
+    validatePassword,
+} from '../../helpers/utils'
 import { TRegisterInfo } from '../../hooks/useFormRegister'
 import AuthService from '../../services/AuthService'
 import { useSnackbar } from 'notistack'
 import { VerifyExistenceResponse } from '../../models/auth'
 import { Tooltip } from 'react-tooltip'
-import { PasswordTooltip } from '../../components/Tooltip'
+import { CheckRules, DEFAULT_CHECKS, PasswordTooltip } from '../../components/Tooltip'
 import AdminService from '../../services/AdminService'
 import { useNavigate } from 'react-router-dom'
 
@@ -36,6 +44,32 @@ const NewAdminForm = ({ handleClose }: Props) => {
     const [errors, setErrors] = useState<typeof DEFAULT_ERRORS>(DEFAULT_ERRORS)
     const { enqueueSnackbar } = useSnackbar()
     const navigate = useNavigate()
+    const [checkedRules, setCheckedRules] = useState<CheckRules>(DEFAULT_CHECKS)
+
+    const handleCheckPassword = (password: string) => {
+        setCheckedRules((prev) => ({
+            ...prev,
+            lowerCase: containsLowercase(password),
+            upperCase: containsUppercase(password),
+            number: containsNumber(password),
+            specialCharacter: containsSpecialCharacter(password),
+            long: password.length >= 8,
+            notBlankSpace: containsNotBlankSpace(password),
+        }))
+    }
+
+    const handleOnChangePassword = (event: ChangeEvent<HTMLInputElement>) => {
+        handleCheckPassword(event.target.value)
+        setInfo((prev) => ({ ...prev, password: event.target.value }))
+    }
+
+    const handleOnChangeRepeatPassword = (event: ChangeEvent<HTMLInputElement>) => {
+        setCheckedRules((prev) => ({
+            ...prev,
+            samePassword: event.target.value === info.password,
+        }))
+        setInfo((prev) => ({ ...prev, repeatPassword: event.target.value }))
+    }
 
     const handleOnChange = (event: ChangeEvent<HTMLInputElement>) => {
         setInfo((prev) => ({ ...prev, [event.target.name]: event.target.value }))
@@ -103,10 +137,10 @@ const NewAdminForm = ({ handleClose }: Props) => {
 
     return (
         <>
-            <div className="w-[30vw] flex flex-col gap-4">
+            <div className="w-[65vw] md:w-[30vw] flex flex-col gap-2 md:gap-4">
                 <span className="text-primary text-xl">Crear administrador</span>
-                <div className="flex flex-col gap-4">
-                    <div className="grid grid-cols-2 gap-4">
+                <div className="flex flex-col gap-2 md:gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
                         <CustomInput
                             type="text"
                             label="Nombre"
@@ -139,7 +173,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
                         placeholder="Ingresá la contraseña"
                         name="password"
                         value={info.password}
-                        onChange={handleOnChange}
+                        onChange={handleOnChangePassword}
                         errorText={errors.password}
                         className="tooltip"
                     />
@@ -149,7 +183,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
                         placeholder="Repetí la contraseña"
                         name="repeatPassword"
                         value={info.repeatPassword}
-                        onChange={handleOnChange}
+                        onChange={handleOnChangeRepeatPassword}
                         errorText={errors.repeatPassword}
                         className="tooltip"
                     />
@@ -182,7 +216,7 @@ const NewAdminForm = ({ handleClose }: Props) => {
                 place="right"
                 className="shadow-custom bg-secondary text-white rounded-md w-[300px]"
             >
-                <PasswordTooltip />
+                <PasswordTooltip checked={checkedRules} />
             </Tooltip>
         </>
     )

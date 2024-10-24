@@ -71,6 +71,8 @@ public class AbilitiesServiceImpl implements AbilitiesService {
             case "Recursos Humanos" -> Area.RecursosHumanos;
             case "Salud y Medicina" -> Area.SaludYMedicina;
             case "Tecnología de la Información (IT)" -> Area.TecnologiaDeLaInformacion;
+            case "Idiomas" -> Area.Idiomas;
+            case "Nuevas PO" -> Area.NuevasPo;
             default -> null;
         };
     }

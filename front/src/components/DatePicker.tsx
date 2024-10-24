@@ -3,7 +3,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers/DatePicker'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import dayjs from 'dayjs'
-import 'dayjs/locale/en-gb'
+import 'dayjs/locale/es-mx'
 
 type DatePickerProps = {
     name?: string
@@ -17,6 +17,8 @@ type DatePickerProps = {
     disabled?: boolean
     disableManualInput?: boolean
     onlyMonthAndYear?: boolean
+    onlyYear?: boolean
+    clearable?: boolean
 }
 
 function CustomDatePicker({
@@ -31,15 +33,17 @@ function CustomDatePicker({
     minValue,
     disableManualInput = false,
     onlyMonthAndYear = false,
+    onlyYear = false,
+    clearable = false,
 }: DatePickerProps) {
     return (
         <FormControl fullWidth>
             <LocalizationProvider
-                adapterLocale="en-gb"
+                adapterLocale="es-mx"
                 dateAdapter={AdapterDayjs}
             >
                 <DatePicker
-                    views={onlyMonthAndYear ? ['year', 'month'] : undefined}
+                    views={onlyYear ? ['year'] : onlyMonthAndYear ? ['year', 'month'] : undefined}
                     maxDate={maxValue}
                     minDate={minValue}
                     slotProps={{
@@ -60,7 +64,11 @@ function CustomDatePicker({
                                 readOnly: disableManualInput,
                             },
                         },
+                        field: { clearable: clearable },
                         inputAdornment: { sx: { marginRight: '1.5%' } },
+                        desktopPaper: onlyYear
+                            ? { sx: { maxHeight: '292px', paddingTop: '10px' } }
+                            : {},
                     }}
                     sx={{
                         '& .MuiOutlinedInput-root': {
@@ -86,10 +94,10 @@ function CustomDatePicker({
                     label={label}
                     value={value ? dayjs(value, 'DD-MM-YYYY') : null}
                     onChange={(newValue) => {
-                        newValue &&
+                        ;(newValue || clearable) &&
                             onChange &&
                             name &&
-                            onChange(name, newValue?.format('DD/MM/YYYY'))
+                            onChange(name, newValue?.format('DD/MM/YYYY') ?? '')
                     }}
                     disabled={disabled}
                     className={disabled ? 'pointer-events-none' : ''}

@@ -52,7 +52,12 @@ const ActivateLikedinUserPage = () => {
         const queryString = window.location.search
         const urlParams = new URLSearchParams(queryString)
         const code = urlParams.get('code')
-        if (code) handleLogin(code)
+        const error = urlParams.get('error')
+        if (code) {
+            handleLogin(code)
+        } else if (error) {
+            navigate(AppRoutes.login)
+        }
     }, [handleLogin])
 
     useEffect(() => {
@@ -60,28 +65,30 @@ const ActivateLikedinUserPage = () => {
     }, [handleLinkedInCallback])
 
     return (
-        <div className="flex flex-col justify-center items-center w-full h-full gap-16">
+        <div className="flex flex-col justify-center items-center w-full h-full gap-8 md:gap-16">
             {loading ? (
                 <>
-                    <span className="text-2xl">Sincronizando con LinkedIn...</span>
+                    <span className="w-full text-center text-2xl">
+                        Sincronizando con LinkedIn...
+                    </span>
                     <CircularProgress size={128} />
                 </>
             ) : (
-                <CustomPaper className="w-[35vw] p-6 text-primary flex flex-col gap-8">
-                    <span className="w-full text-center text-4xl font-bold">
+                <CustomPaper className="w-[70vw] md:w-[35vw] p-3 md:p-6 text-primary flex flex-col gap-3 md:gap-8">
+                    <span className="w-full text-center text-xl md:text-4xl font-bold">
                         Usuario pendiente de aprobación
                     </span>
-                    <div className="flex gap-6 mx-2 items-center justify-center">
-                        <div className="flex gap-6 flex-col">
-                            <span className="text-2xl font-semibold">
+                    <div className="flex gap-2 md:gap-6 mx-2 items-center justify-center">
+                        <div className="flex gap-2 md:gap-6 flex-col">
+                            <span className="text-base md:text-2xl font-semibold">
                                 El usuario se creó correctamente y ahora necesita ser aprobado por
                                 un administrador.
                             </span>
-                            <span className="text-xl">
+                            <span className="text-sm md:text-xl">
                                 Se te informará por correo cuando esto suceda.
                             </span>
                         </div>
-                        <VerifiedUserIcon className="text-[200px] text-alert" />
+                        <VerifiedUserIcon className="text-[75px] md:text-[200px] text-alert" />
                     </div>
                     <CustomButton
                         text="Volver al inicio"
