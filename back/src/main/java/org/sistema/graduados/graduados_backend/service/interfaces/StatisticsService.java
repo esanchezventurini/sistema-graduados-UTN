@@ -1,10 +1,6 @@
 package org.sistema.graduados.graduados_backend.service.interfaces;
 
-import org.sistema.graduados.graduados_backend.dto.statistics.CommonsAbilitiesResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.CommonAreasResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.CommonRolesResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.WorkPlaceResponseDto;
+import org.sistema.graduados.graduados_backend.dto.statistics.*;
 
 import java.util.List;
 
@@ -17,4 +13,5 @@ public interface StatisticsService {
     Integer averageTimeInCompany(String startYear,String endYear,String career);
     List<WorkPlaceResponseDto> getWorkPlace(String startYear, String endYear, String career);
     List<CommonRolesResponseDto> getTheMostCommonRoles(String startYear, String endYear, String career, Integer amount);
+    List<CommonCompaniesResponseDto> getCommonCompanies(String startYear, String endYear, String career, Integer amount);
 }
