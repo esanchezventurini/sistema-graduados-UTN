@@ -1,7 +1,6 @@
 package org.sistema.graduados.graduados_backend.controller;
 
-import org.sistema.graduados.graduados_backend.dto.statistics.CommonsRolesResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
+import org.sistema.graduados.graduados_backend.dto.statistics.*;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -32,12 +31,12 @@ public class statisticsController {
         return ResponseEntity.ok(statisticsService.getHierarchicalPositions(startYear, endYear,career));
     }
 
-    @GetMapping("/commonsRoles")
-    ResponseEntity<List<CommonsRolesResponseDto>> getTheMostCommonsRoles(@RequestParam(required = false) String startYear,
-                                                                         @RequestParam(required = false) String endYear,
-                                                                         @RequestParam(required = false) String career,
-                                                                         @RequestParam(required = false) Integer amount) {
-        return ResponseEntity.ok(statisticsService.getTheMostCommonsRoles(startYear, endYear,career,amount));
+    @GetMapping("/commonAreas")
+    ResponseEntity<List<CommonAreasResponseDto>> getTheMostCommonsAreas(@RequestParam(required = false) String startYear,
+                                                                        @RequestParam(required = false) String endYear,
+                                                                        @RequestParam(required = false) String career,
+                                                                        @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getTheMostCommonAreas(startYear, endYear,career,amount));
     }
 
     @GetMapping("/daysToReachHierarchicalPosition")
@@ -46,5 +45,47 @@ public class statisticsController {
         return ResponseEntity.ok(statisticsService.daysToReachHierarchicalPosition(career, hierarchicalPosition));
     }
 
+    @GetMapping("/averageTimeInCompany")
+    ResponseEntity<Integer> averageTimeInCompany(@RequestParam(required = false) String startYear,
+                                                @RequestParam(required = false) String endYear,
+                                                @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.averageTimeInCompany(startYear, endYear, career));
+    }
 
+    @GetMapping("/workPlace")
+    ResponseEntity<List<WorkPlaceResponseDto>> getWorkPlace(@RequestParam(required = false) String startYear,
+                                                            @RequestParam(required = false) String endYear,
+                                                            @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getWorkPlace(startYear, endYear, career));
+    }
+
+    @GetMapping("/commonRoles")
+    ResponseEntity<List<CommonRolesResponseDto>> getTheMostCommonRoles(@RequestParam(required = false) String startYear,
+                                                                       @RequestParam(required = false) String endYear,
+                                                                       @RequestParam(required = false) String career,
+                                                                       @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getTheMostCommonRoles(startYear, endYear,career,amount));
+    }
+
+    @GetMapping("/commonAbilities")
+    ResponseEntity<List<CommonsAbilitiesResponseDto>> getCommonAbilities(@RequestParam(required = false) String career,
+                                                                         @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getCommonAbilities(career, amount));
+    }
+
+    @GetMapping("/commonWorkAbilities")
+    ResponseEntity<List<CommonsAbilitiesResponseDto>> getCommonWorkAbilities(@RequestParam(required = false) String career,
+                                                                             @RequestParam(required = false) Integer amount,
+                                                                             @RequestParam(required = false) String startYear,
+                                                                             @RequestParam(required = false) String endYear) {
+        return ResponseEntity.ok(statisticsService.getCommonWorkAbilities(career, amount, startYear, endYear));
+    }
+
+    @GetMapping("/commonCompanies")
+    ResponseEntity<List<CommonCompaniesResponseDto>> getCommonCompanies(@RequestParam(required = false) String career,
+                                                                        @RequestParam(required = false) Integer amount,
+                                                                        @RequestParam(required = false) String startYear,
+                                                                        @RequestParam(required = false) String endYear) {
+        return ResponseEntity.ok(statisticsService.getCommonCompanies(startYear, endYear, career, amount));
+    }
 }

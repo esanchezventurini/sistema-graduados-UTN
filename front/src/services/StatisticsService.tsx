@@ -42,7 +42,7 @@ class StatisticsService {
         )
     }
 
-    getCommonsRoles = async (
+    getCommonRoles = async (
         carreer?: string,
         startDate?: string,
         endDate?: string,
@@ -50,7 +50,85 @@ class StatisticsService {
     ) => {
         const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
         return fetchApi(
-            `${baseUrl}${ApiRoutes.statistics.commonsRoles}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            `${baseUrl}${ApiRoutes.statistics.commonRoles}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getCommonAreas = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.commonAreas}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getWorkPlacePercentage = async (carreer?: string, startDate?: string, endDate?: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.workPlace}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getCommonAbilities = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.commonAbilities}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getCommonWorkAbilities = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.commonWorkAbilities}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getAverageTimeInCompany = async (carreer?: string, startDate?: string, endDate?: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.averageTimeInCompany}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getCommonCompanies = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.commonCompanies}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
             {
                 method: 'GET',
             },

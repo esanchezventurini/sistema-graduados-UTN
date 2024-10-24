@@ -59,7 +59,7 @@ const StatisticsPage = () => {
     return (
         <>
             {isAdmin() ? (
-                <div className="w-full h-[calc(100vh-200px)] ">
+                <div className="w-full h-[calc(100vh-256px)] ">
                     <StatisticsHeader />
                     <div className="grid grid-cols-2 gap-10 h-full mt-5">
                         <CategoryButton

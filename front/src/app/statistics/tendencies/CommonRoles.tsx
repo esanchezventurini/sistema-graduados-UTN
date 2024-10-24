@@ -3,23 +3,23 @@ import { StatisticsContext } from '../../../context/StatisticsContext'
 import StatisticsService from '../../../services/StatisticsService'
 import { statisticsColors } from '../StatisticsPage'
 import CustomPaper from '../../../containers/Paper'
-import { Pie } from 'react-chartjs-2'
+import { Bar, Pie } from 'react-chartjs-2'
 import { CircularProgress } from '@mui/material'
 import CustomDropdown from '../../../components/Dropdown'
 
 interface DataType {
-    jobTitle: string
-    count: number
+    role: string
+    amount: number
 }
 
-const CommonRoles = () => {
+const CommonRoles = ({ type }: { type: 'bar' | 'pie' }) => {
     const { startDate, endDate, carreer, roleNumbers, setRoleNumbers } =
         useContext(StatisticsContext)
     const [data, setData] = useState<DataType[]>()
 
     useEffect(() => {
         new StatisticsService()
-            .getCommonsRoles(carreer, startDate, endDate, roleNumbers)
+            .getCommonRoles(carreer, startDate, endDate, roleNumbers)
             .then((response) => {
                 if (response.status !== 200) return
                 setData(response.data)
@@ -28,11 +28,11 @@ const CommonRoles = () => {
 
     const getChartData = () => {
         return {
-            labels: data?.map((x) => x.jobTitle),
+            labels: data?.map((x) => x.role),
             datasets: [
                 {
-                    label: 'Roles según su popularidad',
-                    data: data?.map((x) => x.count ?? 0),
+                    label: type === 'bar' ? 'Cantidad de graduados' : 'Porcentaje de graduados',
+                    data: data?.map((x) => x.amount ?? 0),
                     backgroundColor: statisticsColors.background,
                     borderColor: statisticsColors.border,
                     borderWidth: 1,
@@ -42,9 +42,26 @@ const CommonRoles = () => {
     }
 
     const options = {
+        scales:
+            type === 'bar'
+                ? {
+                      y: {
+                          beginAtZero: true,
+                          ticks: { stepSize: 5 },
+                      },
+                      x: {
+                          ticks: {
+                              callback: function (index: any) {
+                                  const label = data?.at(index)?.role ?? ''
+                                  return label.length > 15 ? label.slice(0, 12) + '...' : label
+                              },
+                          },
+                      },
+                  }
+                : undefined,
         maintainAspectRatio: false,
         plugins: {
-            legend: { display: true },
+            legend: { display: type === 'pie', labels: { boxWidth: 13 } },
             tooltip: {
                 callbacks: {
                     label(context: any) {
@@ -53,10 +70,12 @@ const CommonRoles = () => {
                         const percentage = Number(
                             (
                                 (100 * value) /
-                                data!.map((x) => x.count).reduce((a, b) => a + b, 0)
+                                data!.map((x) => x.amount).reduce((a, b) => a + b, 0)
                             ).toFixed(1),
                         )
-                        return `${label}: ${percentage}% (${value})`
+                        return type === 'bar'
+                            ? `${label}: ${value} (${percentage}%)`
+                            : `${label}: ${percentage}% (${value})`
                     },
                 },
             },
@@ -65,13 +84,15 @@ const CommonRoles = () => {
 
     return (
         <CustomPaper className={`flex flex-col gap-2 h-[400px] text-primary`}>
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between">
                 <span className="text-lg font-semibold">
-                    Distribución de los roles su popularidad
+                    {type === 'bar'
+                        ? 'Cargos y roles con mayor cantidad de graduados'
+                        : 'Distribución por cargo o rol'}
                 </span>
                 <CustomDropdown
-                    className="w-[150px]"
-                    label="Cantidad de roles"
+                    className="w-[150px] h-[40px]"
+                    label="Cantidad"
                     value={roleNumbers}
                     onChange={(e) => setRoleNumbers(e.target.value as string)}
                     data={['5', '10', '15', '20']}
@@ -79,10 +100,17 @@ const CommonRoles = () => {
             </div>
             <div className="flex-1 flex justify-center items-center">
                 {data ? (
-                    <Pie
-                        data={getChartData()}
-                        options={options}
-                    />
+                    type === 'bar' ? (
+                        <Bar
+                            data={getChartData()}
+                            options={options}
+                        />
+                    ) : (
+                        <Pie
+                            data={getChartData()}
+                            options={options}
+                        />
+                    )
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
