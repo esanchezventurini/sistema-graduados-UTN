@@ -1,9 +1,7 @@
 package org.sistema.graduados.graduados_backend.service;
 
 import lombok.AllArgsConstructor;
-import org.sistema.graduados.graduados_backend.dto.statistics.CommonsRolesResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
-import org.sistema.graduados.graduados_backend.dto.statistics.WorkPlaceResponseDto;
+import org.sistema.graduados.graduados_backend.dto.statistics.*;
 import org.sistema.graduados.graduados_backend.model.Abilities.Responsibility;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
@@ -40,17 +38,17 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public List<CommonsRolesResponseDto> getTheMostCommonsRoles(String startYear, String endYear, String career,Integer amount) {
+    public List<CommonAreasResponseDto> getTheMostCommonAreas(String startYear, String endYear, String career, Integer amount) {
         List<User> users = userRepository.findAllByAdmin(false);
-        List<CommonsRolesResponseDto> commonsRolesResponseDto = new ArrayList<>();
+        List<CommonAreasResponseDto> commonAreasResponseDto = new ArrayList<>();
         if (career != null) {
             users = filterByCareer(users, career);
         }
-        users.forEach(user -> setCommonsRoles(user, commonsRolesResponseDto,startYear,endYear));
+        users.forEach(user -> setCommonAreas(user, commonAreasResponseDto,startYear,endYear));
         if(amount == null){
             amount = 10;
         }
-        return commonsRolesResponseDto.stream().sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount())).limit(amount).toList();
+        return commonAreasResponseDto.stream().sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount())).limit(amount).toList();
     }
 
     @Override
@@ -88,27 +86,20 @@ public class StatisticsServiceImpl implements StatisticsService {
         return workPlaceResponseDto;
     }
 
-    private void setWorkPlace(User user, List<WorkPlaceResponseDto> workPlaceResponseDto,
-                                          String startYear, String endYear) {
-        List<WorkHistory> workHistories = user.getWorkHistories();
-        if(startYear !=null){
-            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
-            workHistories = filterByStartedDate(workHistories, startDate);
+    @Override
+    public List<CommonRolesResponseDto> getTheMostCommonRoles(String startYear, String endYear, String career, Integer amount) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        List<CommonRolesResponseDto> commonRolesResponseDto = new ArrayList<>();
+        if (career != null) {
+            users = filterByCareer(users, career);
         }
-        if(endYear !=null){
-            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
-            workHistories = filterByEndDate(workHistories, endDate);
+        users.forEach(user -> setCommonRoles(user, commonRolesResponseDto,startYear,endYear));
+        if(amount == null){
+            amount = 10;
         }
-        if(workHistories.isEmpty()){
-            return;
-        }
-        WorkHistory workHistory = workHistories.getLast();
-        if (workHistory.getEmployerCountry().toString().equals("Argentina")) {
-            workPlaceResponseDto.getFirst().setAmount(workPlaceResponseDto.getFirst().getAmount() + 1);
-        } else {
-            workPlaceResponseDto.getLast().setAmount(workPlaceResponseDto.getLast().getAmount() + 1);
-        }
+        return commonRolesResponseDto.stream().sorted((o1, o2) -> o2.getAmount().compareTo(o1.getAmount())).limit(amount).toList();
     }
+
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
                                           String startYear, String endYear) {
@@ -162,8 +153,8 @@ public class StatisticsServiceImpl implements StatisticsService {
         }
     }
 
-    private void setCommonsRoles(User user, List<CommonsRolesResponseDto> commonsRolesResponseDto,
-                                 String startYear, String endYear) {
+    private void setCommonAreas(User user, List<CommonAreasResponseDto> commonAreasResponseDto,
+                                String startYear, String endYear) {
         List<WorkHistory> workHistories = user.getWorkHistories();
         if(startYear !=null){
             LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
@@ -176,20 +167,20 @@ public class StatisticsServiceImpl implements StatisticsService {
         if(workHistories.isEmpty()){
             return;
         }
-        setCommonsRolesPerWorkHistory(workHistories.getLast(), commonsRolesResponseDto);
+        setCommonAreasPerWorkHistory(workHistories.getLast(), commonAreasResponseDto);
     }
 
-    private void setCommonsRolesPerWorkHistory(WorkHistory workHistory, List<CommonsRolesResponseDto> commonsRolesResponseDto) {
-        Optional<CommonsRolesResponseDto> commonsRolesResponseDto1 =
-                commonsRolesResponseDto.stream().filter(commonsRolesResponseDto2 ->
-                        commonsRolesResponseDto2.getJobTitle().equals(workHistory.getJobTitle().getSector())).findFirst();
+    private void setCommonAreasPerWorkHistory(WorkHistory workHistory, List<CommonAreasResponseDto> commonAreasResponseDto) {
+        Optional<CommonAreasResponseDto> commonsRolesResponseDto1 =
+                commonAreasResponseDto.stream().filter(commonAreasResponseDto2 ->
+                        commonAreasResponseDto2.getJobTitle().equals(workHistory.getJobTitle().getSector())).findFirst();
         if (commonsRolesResponseDto1.isPresent()) {
             commonsRolesResponseDto1.get().setCount(commonsRolesResponseDto1.get().getCount() + 1);
         } else {
-            CommonsRolesResponseDto commonsRolesResponseDto2 = new CommonsRolesResponseDto();
-            commonsRolesResponseDto2.setJobTitle(workHistory.getJobTitle().getSector());
-            commonsRolesResponseDto2.setCount(1);
-            commonsRolesResponseDto.add(commonsRolesResponseDto2);
+            CommonAreasResponseDto commonAreasResponseDto2 = new CommonAreasResponseDto();
+            commonAreasResponseDto2.setJobTitle(workHistory.getJobTitle().getSector());
+            commonAreasResponseDto2.setCount(1);
+            commonAreasResponseDto.add(commonAreasResponseDto2);
         }
 
 
@@ -239,5 +230,57 @@ public class StatisticsServiceImpl implements StatisticsService {
         });
         return workHistories.stream().mapToLong(workHistory ->
                 workHistory.getEndDate().toEpochDay() - workHistory.getStartDate().toEpochDay()).average().orElse(0.0);
+    }
+
+    private void setWorkPlace(User user, List<WorkPlaceResponseDto> workPlaceResponseDto,
+                              String startYear, String endYear) {
+        List<WorkHistory> workHistories = user.getWorkHistories();
+        if(startYear !=null){
+            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
+            workHistories = filterByStartedDate(workHistories, startDate);
+        }
+        if(endYear !=null){
+            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
+            workHistories = filterByEndDate(workHistories, endDate);
+        }
+        if(workHistories.isEmpty()){
+            return;
+        }
+        WorkHistory workHistory = workHistories.getLast();
+        if (workHistory.getEmployerCountry().toString().equals("Argentina")) {
+            workPlaceResponseDto.getFirst().setAmount(workPlaceResponseDto.getFirst().getAmount() + 1);
+        } else {
+            workPlaceResponseDto.getLast().setAmount(workPlaceResponseDto.getLast().getAmount() + 1);
+        }
+    }
+
+    private void setCommonRoles(User user, List<CommonRolesResponseDto> commonRolesResponseDto,
+                                String startYear, String endYear) {
+        List<WorkHistory> workHistories = user.getWorkHistories();
+        if(startYear !=null){
+            LocalDate startDate = LocalDate.of(Integer.parseInt(startYear), 1, 1);
+            workHistories = filterByStartedDate(workHistories, startDate);
+        }
+        if(endYear !=null){
+            LocalDate endDate = LocalDate.of(Integer.parseInt(endYear), 12, 31);
+            workHistories = filterByEndDate(workHistories, endDate);
+        }
+        if(workHistories.isEmpty()){
+            return;
+        }
+        setCommonRolesPerWorkHistory(workHistories.getLast(), commonRolesResponseDto);
+    }
+    private void setCommonRolesPerWorkHistory(WorkHistory workHistory, List<CommonRolesResponseDto> commonRolesResponseDto) {
+        Optional<CommonRolesResponseDto> commonsRolesResponseDto1 =
+                commonRolesResponseDto.stream().filter(commonRolesResponseDto2 ->
+                        commonRolesResponseDto2.getRole().equals(workHistory.getJobTitle().getPosition())).findFirst();
+        if (commonsRolesResponseDto1.isPresent()) {
+            commonsRolesResponseDto1.get().setAmount(commonsRolesResponseDto1.get().getAmount() + 1);
+        } else {
+            CommonRolesResponseDto commonRolesResponseDto2 = new CommonRolesResponseDto();
+            commonRolesResponseDto2.setRole(workHistory.getJobTitle().getPosition());
+            commonRolesResponseDto2.setAmount(1);
+            commonRolesResponseDto.add(commonRolesResponseDto2);
+        }
     }
 }
