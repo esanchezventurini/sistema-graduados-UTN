@@ -7,6 +7,7 @@ import org.sistema.graduados.graduados_backend.dto.statistics.*;
 import org.sistema.graduados.graduados_backend.model.Abilities.Responsibility;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
+import org.sistema.graduados.graduados_backend.model.statistics.UserCompany;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.AppConfigService;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @AllArgsConstructor
 @Service
@@ -153,6 +155,28 @@ public class StatisticsServiceImpl implements StatisticsService {
         return commonRolesResponseDto.stream().sorted((o1, o2) -> o2.getAmount().compareTo(o1.getAmount())).limit(amount).toList();
     }
 
+    @Override
+    public List<CommonCompaniesResponseDto> getCommonCompanies(String startYear, String endYear, String career, Integer amount) {
+        var users = getUsersFilteredByCarreer(career);
+
+        amount = getAmountOrDefault(amount);
+
+        var userCompanies = users.stream().map(user -> user.getUserCompaniesFilteredByYear(startYear, endYear)).flatMap(List::stream).toList();
+
+        List<CommonCompaniesResponseDto> commonCompaniesResponseDto = new ArrayList<>();
+
+        var userCompaniesGroupedByEmployer = userCompanies.stream().collect(Collectors.groupingBy(UserCompany::getCompanyName));
+
+        for (var entry : userCompaniesGroupedByEmployer.entrySet()) {
+            var groupedUserCompany = entry.getValue();
+            var amountOfTimes = groupedUserCompany.size();
+            var timeInCompany = (int) (groupedUserCompany.stream().mapToLong(UserCompany::getTimeInCompany).sum()) / amountOfTimes;
+
+            commonCompaniesResponseDto.add(new CommonCompaniesResponseDto(entry.getKey(), amountOfTimes, timeInCompany));
+        }
+
+        return commonCompaniesResponseDto.stream().sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount())).limit(amount).toList();
+    }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
                                           String startYear, String endYear) {
