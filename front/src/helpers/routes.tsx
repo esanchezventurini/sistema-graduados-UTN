@@ -118,5 +118,12 @@ export const ApiRoutes = {
     statistics: {
         hierarchicalPositions: '/hierarchicalPositions',
         daysToReachHierarchicalPosition: '/daysToReachHierarchicalPosition',
+        workPlace: '/workPlace',
+        commonRoles: '/commonRoles',
+        commonAreas: '/commonAreas',
+        commonCompanies: '/commonCompanies',
+        commonAbilities: '/commonAbilities',
+        commonWorkAbilities: '/commonWorkAbilities',
+        averageTimeInCompany: '/averageTimeInCompany',
     },
 }

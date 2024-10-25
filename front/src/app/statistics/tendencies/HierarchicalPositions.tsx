@@ -1,4 +1,4 @@
-import { Bar, Pie } from 'react-chartjs-2'
+import { Doughnut, Line } from 'react-chartjs-2'
 import CustomPaper from '../../../containers/Paper'
 import { useContext, useEffect, useState } from 'react'
 import StatisticsService from '../../../services/StatisticsService'
@@ -38,7 +38,11 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
                     ],
                     backgroundColor: statisticsColors.background,
                     borderColor: statisticsColors.border,
-                    borderWidth: 1,
+                    borderWidth: 2,
+                    pointRadius: 8,
+                    pointHoverRadius: 12,
+                    tension: 0.3,
+                    fill: true,
                 },
             ],
         }
@@ -78,34 +82,34 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
     }
 
     return (
-        <CustomPaper
-            className={`flex flex-col gap-2 h-[400px] ${type === 'bar' ? 'pb-12' : 'pb-14'} text-primary`}
-        >
+        <CustomPaper className={`flex flex-col gap-2 h-[400px] text-primary`}>
             <span className="text-lg font-semibold">
                 {type === 'bar'
                     ? 'Cantidad de graduados por nivel jerárquico'
                     : 'Distribución de los graduados según jerarquía'}
             </span>
-            {data ? (
-                type === 'bar' ? (
-                    <Bar
-                        data={getChartData()}
-                        options={options}
-                    />
+            <div className="flex-1 flex justify-center items-center">
+                {data ? (
+                    type === 'bar' ? (
+                        <Line
+                            data={getChartData()}
+                            options={options}
+                        />
+                    ) : (
+                        <Doughnut
+                            data={getChartData()}
+                            options={options}
+                        />
+                    )
                 ) : (
-                    <Pie
-                        data={getChartData()}
-                        options={options}
-                    />
-                )
-            ) : (
-                <div className="w-full h-full flex justify-center items-center">
-                    <CircularProgress
-                        className="m-5 text-primary"
-                        size={64}
-                    />
-                </div>
-            )}
+                    <div className="w-full h-full flex justify-center items-center">
+                        <CircularProgress
+                            className="m-5 text-primary"
+                            size={64}
+                        />
+                    </div>
+                )}
+            </div>
         </CustomPaper>
     )
 }

@@ -14,7 +14,7 @@ const StatisticsHeader = ({ category }: { category?: string }) => {
         useContext(StatisticsContext)
 
     return (
-        <div className="flex justify-between items-center -mt-2">
+        <div className="flex flex-col gap-2">
             <div className="flex gap-4 items-center">
                 {!!category && (
                     <GoBackButton navigate={() => navigate(AppRoutes.statistics.main)} />
