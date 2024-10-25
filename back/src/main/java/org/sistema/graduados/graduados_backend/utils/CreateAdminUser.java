@@ -41,6 +41,12 @@ public class CreateAdminUser implements CommandLineRunner {
     public void run(String... args) throws IOException {
         String email="admin@gmail.com";
         String password= "admin";
+        jobPostService.deleteAllJobTitles();
+        jobPostService.readAndSaveJobTitleFromExcel();
+        abilitiesService.deleteAllAbilities();
+        abilitiesService.readAndSaveAbilitiesFromExcel();
+        companiesService.deleteAllCompanies();
+        companiesService.readAndSaveCompaniesFromExcel();
         var userMailExists = userRepository.findByEmail(email);
         if (userMailExists.isEmpty()) {
             var adminUser = new CreateAdminUserDTO("Root", "Admin", email, password);
@@ -50,11 +56,5 @@ public class CreateAdminUser implements CommandLineRunner {
             userService.createExampleGraduates();
 
         }
-        jobPostService.deleteAllJobTitles();
-        jobPostService.readAndSaveJobTitleFromExcel();
-        abilitiesService.deleteAllAbilities();
-        abilitiesService.readAndSaveAbilitiesFromExcel();
-        companiesService.deleteAllCompanies();
-        companiesService.readAndSaveCompaniesFromExcel();
     }
 }
