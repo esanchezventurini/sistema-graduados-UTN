@@ -19,6 +19,7 @@ const CommunitiesPage = () => {
     const [myCommunities, setMyCommunities] = useState<CommunityDTO[]>()
     const [myPendingRequests, setMyPendingRequests] = useState<CommunityDTO[]>()
     const [publicCommunities, setPublicCommunities] = useState<CommunityDTO[]>()
+    const [privateCommunities, setPrivateCommunities] = useState<CommunityDTO[]>()
     const [isCommunityFormOpen, setIsCommunityFormOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
 
@@ -35,6 +36,10 @@ const CommunitiesPage = () => {
         communitiesService.getPublicCommunities().then((response) => {
             if (response.status !== 200) return
             setPublicCommunities(response.data ?? [])
+        })
+        communitiesService.getPrivateCommunities().then((response) => {
+            if (response.status !== 200) return
+            setPrivateCommunities(response.data ?? [])
         })
     }, [mutate])
 
@@ -75,34 +80,18 @@ const CommunitiesPage = () => {
     const tabs: CustomTab[] = [
         {
             value: 'Mis comunidades',
-            label: <div className="flex gap-1 items-center">Mis comunidades</div>,
+            label: (
+                <div className="flex gap-1 items-center text-[10px] md:text-base">
+                    Mis comunidades
+                </div>
+            ),
             content: myCommunities ? (
                 communitiesList(
                     myCommunities,
                     <CustomPaper>
                         <NoResults
                             title="No pertenecés a comunidades aún"
-                            subtitle="Podés crear una nueva, unirte a una comunidad pública o ser invitado a una comunidad privada"
-                        />
-                    </CustomPaper>,
-                )
-            ) : (
-                <CircularProgress
-                    className="m-5 text-primary flex w-full justify-center"
-                    size={64}
-                />
-            ),
-        },
-        {
-            value: 'Solicitudes pendientes',
-            label: <div className="flex gap-1 items-center">Solicitudes pendientes</div>,
-            content: myPendingRequests ? (
-                communitiesList(
-                    myPendingRequests,
-                    <CustomPaper>
-                        <NoResults
-                            title="No tenés solicitudes de ingreso pendientes"
-                            subtitle="Si querés ingresar a una comunidad deberás solicitar ingreso primero"
+                            subtitle="Podés crear una nueva, unirte a una comunidad pública o solicitar ingreso a una comunidad privada"
                         />
                     </CustomPaper>,
                 )
@@ -115,7 +104,11 @@ const CommunitiesPage = () => {
         },
         {
             value: 'Comunidades públicas',
-            label: <div className="flex gap-1 items-center">Comunidades públicas</div>,
+            label: (
+                <div className="flex gap-1 items-center text-[10px] md:text-base">
+                    Comunidades públicas
+                </div>
+            ),
             content: publicCommunities ? (
                 communitiesList(
                     publicCommunities,
@@ -123,6 +116,54 @@ const CommunitiesPage = () => {
                         <NoResults
                             title="No se encontraron comunidades públicas"
                             subtitle="¡Sé el primero en crear una!"
+                        />
+                    </CustomPaper>,
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary flex w-full justify-center"
+                    size={64}
+                />
+            ),
+        },
+        {
+            value: 'Comunidades privadas',
+            label: (
+                <div className="flex gap-1 items-center text-[10px] md:text-base">
+                    Comunidades privadas
+                </div>
+            ),
+            content: privateCommunities ? (
+                communitiesList(
+                    privateCommunities,
+                    <CustomPaper>
+                        <NoResults
+                            title="No se encontraron comunidades privadas"
+                            subtitle="¡Sé el primero en crear una!"
+                        />
+                    </CustomPaper>,
+                )
+            ) : (
+                <CircularProgress
+                    className="m-5 text-primary flex w-full justify-center"
+                    size={64}
+                />
+            ),
+        },
+        {
+            value: 'Solicitudes pendientes',
+            label: (
+                <div className="flex gap-1 items-center text-[10px] md:text-base">
+                    Solicitudes pendientes
+                </div>
+            ),
+            content: myPendingRequests ? (
+                communitiesList(
+                    myPendingRequests,
+                    <CustomPaper>
+                        <NoResults
+                            title="No tenés solicitudes de ingreso pendientes"
+                            subtitle="Si querés ingresar a una comunidad deberás solicitar ingreso primero"
                         />
                     </CustomPaper>,
                 )

@@ -43,19 +43,31 @@ const CommunityCard = ({
         !userIsMember && (community.pendingMembers.some((x) => isCurrentUser(x)) || requestSent)
 
     const requestJoin = () => {
+        const communitiesService = new CommunitiesService()
         if (!requestPending()) {
-            new CommunitiesService().requestJoin(community.id).then((response) => {
+            communitiesService.requestJoin(community.id).then((response) => {
                 if (response.status !== 200) return
-                setRequestSent(true)
                 setMutate(!mutate)
+                if (community.isPrivate) {
+                    setRequestSent(true)
+                } else {
+                    navigate(AppRoutes.community.replace(':communityId', community.id), {
+                        state: { goBackPath: pathname },
+                    })
+                }
             })
         } else {
-            new CommunitiesService().removeRequest(community.id).then((response) => {
+            communitiesService.removeRequest(community.id).then((response) => {
                 if (response.status !== 200) return
                 setRequestSent(false)
                 setMutate(!mutate)
             })
         }
+    }
+
+    const getButtonText = () => {
+        if (requestPending()) return 'Eliminar solicitud'
+        return community.isPrivate ? 'Solicitar ingreso' : 'Unirse'
     }
 
     const getRequestsButton = () => {
@@ -64,10 +76,14 @@ const CommunityCard = ({
                 <CustomButton
                     startIcon={requestPending() ? <GroupRemoveIcon /> : <GroupAddIcon />}
                     secondary
-                    className={requestPending() ? 'w-[172px] !bg-disabled' : 'w-[166px]'}
+                    className={
+                        requestPending()
+                            ? 'w-fit md:w-[172px] !bg-disabled text-[8px] md:text-base px-2 md:px-4'
+                            : 'w-fit md:w-[166px] text-[8px] md:text-base px-2 md:px-4'
+                    }
                     onClick={requestJoin}
                 >
-                    {requestPending() ? 'Eliminar solicitud' : 'Solicitar ingreso'}
+                    {getButtonText()}
                 </CustomButton>
             )
         } else if (singlePage && userIsCommunityAdmin && community.pendingMembers.length > 0) {
@@ -75,7 +91,7 @@ const CommunityCard = ({
                 <CustomButton
                     startIcon={<GroupAddIcon />}
                     secondary
-                    className="w-[216px]"
+                    className="w-fit md:w-[216px] text-xs md:text-base"
                     onClick={() => setIsRequestsModalOpen(true)}
                 >
                     {community.pendingMembers.length}{' '}
@@ -134,7 +150,7 @@ const CommunityCard = ({
             </div>
             {request
                 ? getRequestsButton() !== null && (
-                      <div className="w-fit flex flex-col items-end gap-2 p-5">
+                      <div className="w-fit flex flex-col items-end gap-2 p-3 md:p-5">
                           {getRequestsButton()}
                           {singlePage && userIsCommunityAdmin && (
                               <CustomButton

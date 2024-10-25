@@ -35,7 +35,6 @@ const SearchAbilitiesModal = ({
         const timeout = setTimeout(() => {
             new UtilitiesService().getAbilities(filter, startsWith).then((response) => {
                 if (response.status !== 200) return
-                console.log(response.data)
                 setAbilities(response.data)
             })
         }, 1500)

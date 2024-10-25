@@ -40,7 +40,6 @@ const UserPage = () => {
         const userService = new UserService()
         userService.getUserById(userId!).then((response) => {
             if (response.status !== 200) return
-            console.log(response.data)
             setUser(response.data)
         })
         userService.getCurrentUser().then((response) => {

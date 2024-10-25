@@ -29,6 +29,7 @@ import ValidateCredential from './user/ValidateCredential'
 import UserActivatedPage from './pendingUsers/UserActivatedPage'
 import { PageContext } from '../context/PageContext'
 import { useContext } from 'react'
+import PendingPostsPage from './communities/PendingPostsPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -115,6 +116,10 @@ function App() {
         {
             path: AppRoutes.community,
             element: <CommunityPage />,
+        },
+        {
+            path: AppRoutes.pendingPosts,
+            element: <PendingPostsPage />,
         },
         {
             path: AppRoutes.graduates,
