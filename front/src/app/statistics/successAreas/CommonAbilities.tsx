@@ -13,9 +13,9 @@ interface DataType {
 }
 
 const CommonAbilities = () => {
-    const { startDate, endDate, carreer, roleNumbers, setRoleNumbers } =
-        useContext(StatisticsContext)
+    const { startDate, endDate, carreer } = useContext(StatisticsContext)
     const [data, setData] = useState<DataType[]>()
+    const [roleNumbers, setRoleNumbers] = useState<string>('10')
 
     useEffect(() => {
         new StatisticsService()
