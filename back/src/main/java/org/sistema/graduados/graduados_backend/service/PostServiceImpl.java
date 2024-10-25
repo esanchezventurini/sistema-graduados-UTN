@@ -156,6 +156,20 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    public void approveCommunityPost(String communityId, String postId) {
+        validateUserIsCommunityAdmin(communityId);
+
+        approvePost(postId);
+    }
+
+    @Override
+    public void rejectCommunityPost(String communityId, String postId, String rejectionReason) {
+        validateUserIsCommunityAdmin(communityId);
+
+        rejectPost(postId, rejectionReason);
+    }
+
+    @Override
     public PostResponseDTO createPost(CreatePostDTO postDTO, String communityId) {
         var currentUser = userService.getCurrentUser();
 
@@ -163,17 +177,22 @@ public class PostServiceImpl implements PostService {
 
         if(communityId != null) {
             community = communityService.getCommunityById(communityId);
+
             communityService.validateUserIsCommunityMember(community, currentUser);
         }
 
         PostStatus postStatus;
 
-        if(currentUser.getAdmin() || communityId != null) {
+        if(communityId != null){
+            if(community.isAdmin(currentUser.getId()))
+                postStatus = PostStatus.PUBLISHED;
+            else
+                postStatus = PostStatus.PENDING;
+        }
+        else if(currentUser.getAdmin())
             postStatus = PostStatus.PUBLISHED;
-        }
-        else {
+        else
             postStatus = PostStatus.PENDING;
-        }
 
         var post = new Post(postDTO.getTitle(),
                 postDTO.getContent(),
@@ -311,12 +330,14 @@ public class PostServiceImpl implements PostService {
 
         communityService.validateUserIsCommunityMember(community, currentUser);
 
+        if(status == PostStatus.PENDING)
+            communityService.validateUserIsCommunityAdmin(community, currentUser);
+
         List<Post> posts=postRepository.findByCommunity_IdAndBenefitAndStatusOrderByDateCreatedDesc(communityId, false,status.getValue());
         if (!posts.isEmpty()) {
             return posts.stream().map(post -> mapper.map(post, PostResponseDTO.class)).collect(Collectors.toList());
         }
         return new ArrayList<>();
-
     }
 
     @Override
@@ -517,4 +538,11 @@ public class PostServiceImpl implements PostService {
         return mapper.map(benefit, PostResponseDTO.class);
     }
 
+    private void validateUserIsCommunityAdmin(String communityId) {
+        var currentUser = userService.getCurrentUser();
+
+        var community = communityService.getCommunityById(communityId);
+
+        communityService.validateUserIsCommunityAdmin(community, currentUser);
+    }
 }
