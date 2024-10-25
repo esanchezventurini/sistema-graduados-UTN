@@ -124,6 +124,7 @@ public class RedisSearcherImpl implements RedisSearcher {
         return search(prefix, JOB_TITLES_SET_NAME, startsWith);
     }
     public List<String> searchCompanies(String prefix, Boolean startsWith) {
+        updateSetToRedisCompanies();
         return search(prefix, COMPANIES_SET_NAME, startsWith);
     }
 
