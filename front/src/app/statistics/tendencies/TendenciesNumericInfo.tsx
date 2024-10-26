@@ -7,6 +7,8 @@ import { CircularProgress } from '@mui/material'
 import { StatisticsContext } from '../../../context/StatisticsContext'
 import StatisticsService from '../../../services/StatisticsService'
 import { formatDaysToYearsAndMonths } from '../../../helpers/utils'
+import CustomIconButton from '../../../components/IconButton'
+import DownloadIcon from '@mui/icons-material/Download'
 
 interface PlaceDataType {
     employerCountry: string
@@ -33,7 +35,13 @@ const TendenciesNumericInfo = () => {
 
     return (
         <CustomPaper className="h-full flex flex-col gap-1 text-primary">
-            <span className="flex justify-center font-semibold text-2xl">Otros datos</span>
+            <div className="flex justify-center gap-2 font-semibold text-2xl">
+                Otros datos
+                <CustomIconButton
+                    icon={<DownloadIcon />}
+                    className="-mt-[2px]"
+                />
+            </div>
             {averageTime && placeInfo && freelance !== undefined ? (
                 <div className="flex flex-col justify-around h-full">
                     <div className="flex flex-col gap-1">
