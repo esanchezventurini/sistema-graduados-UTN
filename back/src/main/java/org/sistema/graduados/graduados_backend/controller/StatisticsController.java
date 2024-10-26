@@ -88,4 +88,12 @@ public class StatisticsController {
                                                                         @RequestParam(required = false) String endYear) {
         return ResponseEntity.ok(statisticsService.getCommonCompanies(startYear, endYear, career, amount));
     }
+
+    @GetMapping("/mostCommonSectorsHierarchicalPosition")
+    ResponseEntity<List<CommonSectorsPerResponsabilityLevelDto>> getMostCommonSectorHierarchicalPosition(@RequestParam(required = false) String career,
+                                                                                                         @RequestParam(required = false) Integer amount,
+                                                                                                         @RequestParam(required = false) String startYear,
+                                                                                                         @RequestParam(required = false) String endYear) {
+        return ResponseEntity.ok(statisticsService.getMostCommonSectorHierarchicalPosition(career, amount, startYear, endYear));
+    }
 }
