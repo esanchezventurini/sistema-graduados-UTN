@@ -1,13 +1,16 @@
 package org.sistema.graduados.graduados_backend.dto.statistics;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
+
+import java.util.List;
 
 @Getter
-@Setter
-@AllArgsConstructor
 public class WorkPlaceResponseDto {
-    private String employerCountry;
-    private Integer amount;
+    private final List<WorkPlaceCount> workPlaceCount;
+    private final List<WorkingAbroadUser> workingAbroadUsers;
+
+    public WorkPlaceResponseDto(List<WorkPlaceCount> workPlaceCount, List<WorkingAbroadUser> workingAbroadUsers) {
+        this.workPlaceCount = workPlaceCount;
+        this.workingAbroadUsers = workingAbroadUsers;
+    }
 }

@@ -129,16 +129,24 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public List<WorkPlaceResponseDto> getWorkPlace(String startYear, String endYear, String career) {
+    public WorkPlaceResponseDto getWorkPlace(String startYear, String endYear, String career) {
         List<User> users = userRepository.findAllByAdmin(false);
-        List<WorkPlaceResponseDto> workPlaceResponseDto = new ArrayList<>();
-        workPlaceResponseDto.add(new WorkPlaceResponseDto("Argentina",0));
-        workPlaceResponseDto.add(new WorkPlaceResponseDto("Exterior",0));
+        List<WorkPlaceCount> workPlaceCount = new ArrayList<>();
+
         if (career != null) {
             users = filterByCareer(users, career);
         }
-        users.forEach(user -> setWorkPlace(user, workPlaceResponseDto,startYear,endYear));
-        return workPlaceResponseDto;
+
+        ArrayList<WorkingAbroadUser> workingAbroadUsers = new ArrayList<>();
+
+        users.forEach(user -> setWorkPlace(user, startYear, endYear, workingAbroadUsers));
+
+        var workingAbroadUsersCount = workingAbroadUsers.size();
+
+        workPlaceCount.add(new WorkPlaceCount("Exterior", workingAbroadUsersCount));
+        workPlaceCount.add(new WorkPlaceCount("Argentina", users.size() - workingAbroadUsersCount));
+
+        return new WorkPlaceResponseDto(workPlaceCount, workingAbroadUsers);
     }
 
     @Override
@@ -273,18 +281,21 @@ public class StatisticsServiceImpl implements StatisticsService {
                 workHistory.getEndDate().toEpochDay() - workHistory.getStartDate().toEpochDay()).average().orElse(0.0);
     }
 
-    private void setWorkPlace(User user, List<WorkPlaceResponseDto> workPlaceResponseDto,
-                              String startYear, String endYear) {
+    private void setWorkPlace(User user, String startYear, String endYear, ArrayList<WorkingAbroadUser> workingAbroadUsers) {
         var workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
 
         if(workHistories.isEmpty()){
             return;
         }
         WorkHistory workHistory = workHistories.getLast();
-        if (workHistory.getEmployerCountry().toString().equals("Argentina")) {
-            workPlaceResponseDto.getFirst().setAmount(workPlaceResponseDto.getFirst().getAmount() + 1);
-        } else {
-            workPlaceResponseDto.getLast().setAmount(workPlaceResponseDto.getLast().getAmount() + 1);
+
+        if (!workHistory.getEmployerCountry().toString().equals("Argentina")) {
+            workingAbroadUsers.add(new WorkingAbroadUser(user.getFirstName(),
+                    user.getLastName(),
+                    workHistory.getEmployerCountry().toString(),
+                    user.getPhone(),
+                    user.getEmail(),
+                    workHistory.getEmployerName()));
         }
     }
 
