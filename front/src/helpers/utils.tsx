@@ -303,3 +303,12 @@ export const lowerCaseWords = (str: string) => {
 export const formatDateToOnlyMonthAndYear = (dateDDMMYYYY: string) => {
     return `${months[Number(dateDDMMYYYY.slice(3, 5)) as keyof typeof months]} ${dateDDMMYYYY.slice(6, 10)}`
 }
+
+export const splitArrayIntoChunks = (array: any[], size: number) => {
+    const result: any[] = []
+    for (let i = 0; i < array.length; i += size) {
+        const chunk = array.slice(i, i + size)
+        result.push(chunk)
+    }
+    return result
+}

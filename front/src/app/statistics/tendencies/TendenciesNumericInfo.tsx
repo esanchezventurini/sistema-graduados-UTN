@@ -9,17 +9,29 @@ import StatisticsService from '../../../services/StatisticsService'
 import { formatDaysToYearsAndMonths } from '../../../helpers/utils'
 import CustomIconButton from '../../../components/IconButton'
 import DownloadIcon from '@mui/icons-material/Download'
+import { PDFDownloadLink } from '@react-pdf/renderer'
+import TendenciesNumericInfoPDF from './TendenciesNumericInfoPDF'
 
-interface PlaceDataType {
+interface WorkPlaceCountType {
     employerCountry: string
     amount: number
+}
+
+export interface WorkingAbroadUserType {
+    firstName: string
+    lastName: string
+    country: string
+    phone: string
+    email: string
+    currentEmployer: string
 }
 
 const TendenciesNumericInfo = () => {
     const { startDate, endDate, carreer } = useContext(StatisticsContext)
     const [averageTime, setAverageTime] = useState<number>()
-    const [placeInfo, setPlaceInfo] = useState<PlaceDataType[]>()
     const [freelance, setFreelance] = useState<number | undefined>(0)
+    const [placeInfo, setPlaceInfo] = useState<WorkPlaceCountType[]>()
+    const [abroadusers, setAbroadusers] = useState<WorkingAbroadUserType[]>()
 
     useEffect(() => {
         const service = new StatisticsService()
@@ -29,18 +41,36 @@ const TendenciesNumericInfo = () => {
         })
         service.getWorkPlacePercentage(carreer, startDate, endDate).then((response) => {
             if (response.status !== 200) return
-            setPlaceInfo(response.data)
+            setPlaceInfo(response.data.workPlaceCount)
+            setAbroadusers(response.data.workingAbroadUsers)
         })
     }, [carreer, startDate, endDate])
+
+    const downloadReport = () => {
+        console.log(abroadusers)
+    }
 
     return (
         <CustomPaper className="h-full flex flex-col gap-1 text-primary">
             <div className="flex justify-center gap-2 font-semibold text-2xl">
                 Otros datos
-                <CustomIconButton
-                    icon={<DownloadIcon />}
-                    className="-mt-[2px]"
-                />
+                {abroadusers && (
+                    <PDFDownloadLink
+                        document={
+                            <TendenciesNumericInfoPDF
+                                abroadUsers={abroadusers}
+                                freelanceUsers={abroadusers}
+                            />
+                        }
+                        fileName="Reporte_Graduados_Particulares.pdf"
+                    >
+                        <CustomIconButton
+                            icon={<DownloadIcon />}
+                            className="-mt-[2px]"
+                            onClick={() => downloadReport()}
+                        />
+                    </PDFDownloadLink>
+                )}
             </div>
             {averageTime && placeInfo && freelance !== undefined ? (
                 <div className="flex flex-col justify-around h-full">
