@@ -78,8 +78,8 @@ const CredentialPage = () => {
                     {userCredential && user && config ? (
                         userCredential.token !== '' ? (
                             <>
-                                <div className="flex gap-5 absolute top-0 bottom-0 w-full h-fit text-start items-center">
-                                    <span className="text-4xl font-semibold">
+                                <div className="flex gap-2 md:gap-5 absolute top-0 bottom-0 w-full h-fit text-start items-center">
+                                    <span className="text-2xl md:text-4xl font-semibold">
                                         Credencial de graduado
                                     </span>
                                     <CustomButton
@@ -92,11 +92,11 @@ const CredentialPage = () => {
                                     </CustomButton>
                                 </div>
                                 <div
-                                    className="bg-light p-10"
+                                    className="bg-light md:p-10"
                                     id="credencial"
                                 >
                                     <div
-                                        className={`md:min-w-[550px] md:max-w-[45vw] h-fit p-0 overflow-hidden bg-white rounded-default ${downloading ? 'border border-1 border-solid border-disabled' : 'shadow'}`}
+                                        className={`min-w-[350px] md:min-w-[550px] md:max-w-[45vw] h-fit p-0 overflow-hidden bg-white rounded-default ${downloading ? 'border border-1 border-solid border-disabled' : 'shadow'}`}
                                     >
                                         <div className="bg-primary h-4 md:h-8 w-full" />
                                         <div className="flex flex-col p-4 md:p-8 h-full">
