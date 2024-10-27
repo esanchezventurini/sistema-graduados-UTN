@@ -186,6 +186,43 @@ public class StatisticsServiceImpl implements StatisticsService {
         return commonCompaniesResponseDto.stream().sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount())).limit(amount).toList();
     }
 
+    @Override
+    public List<CommonSectorsPerResponsabilityLevelDto> getMostCommonSectorHierarchicalPosition(String career, Integer amount, String startYear, String endYear) {
+        List<User> users = userRepository.findAllByAdmin(false);
+
+        List<CommonSectorsPerResponsabilityLevelDto> commonAreasPerResponsabilityLevelDtos = new ArrayList<>();
+
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+
+        Integer finalAmount = getAmountOrDefault(amount);
+
+        var works = users.stream().map(x -> x.getWorkHistoriesFilteredByYear(startYear, endYear)).flatMap(List::stream).toList();
+
+        works.stream().collect(Collectors.groupingBy(workHistory -> workHistory.getJobTitle().getResponsibilityLevel().toString()))
+                .forEach((responsibilityLevel, workHistories) -> {
+                    if(responsibilityLevel != Responsibility.Operativo.toString()) {
+                        var commonAreasPerResponsabilityLevelDto = new CommonSectorsPerResponsabilityLevelDto(responsibilityLevel);
+
+                        workHistories.stream().collect(Collectors.groupingBy(workHistory -> workHistory.getJobTitle().getSector().toString()))
+                                .forEach((sector, workHistoriesBySector) -> {
+                                    var commonSectorDto = new CommonSectorDto(sector, workHistoriesBySector.size());
+                                    commonAreasPerResponsabilityLevelDto.getMostCommonSector().add(commonSectorDto);
+                                });
+
+                        commonAreasPerResponsabilityLevelDto.setMostCommonSector(commonAreasPerResponsabilityLevelDto.getMostCommonSector().stream()
+                                .sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount()))
+                                .limit(finalAmount)
+                                .toList());
+
+                        commonAreasPerResponsabilityLevelDtos.add(commonAreasPerResponsabilityLevelDto);
+                    }
+                });
+
+        return commonAreasPerResponsabilityLevelDtos;
+    }
+
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
                                           String startYear, String endYear) {
 
