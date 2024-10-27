@@ -13,6 +13,7 @@ import {
     isAdmin,
     translateEnumJobPeriodToString,
     lowerCaseWords,
+    translateEnumFrequencyToString,
 } from '../../helpers/utils'
 import JobService from '../../services/JobService'
 import { enqueueSnackbar } from 'notistack'
@@ -170,6 +171,9 @@ const JobPost = ({ info, setMutate }: Props) => {
                     </span>
                     <span className={`block break-words max-w-full text-sm md:text-base`}>
                         Jornada Laboral: {translateEnumJobPeriodToString(info.salary.period)}
+                    </span>
+                    <span className={`block break-words max-w-full text-sm md:text-base`}>
+                        Frecuencia de Pago: {translateEnumFrequencyToString(info.salary.frequency)}
                     </span>
                 </div>
                 <div className="flex gap-1 items-center flex-wrap">
