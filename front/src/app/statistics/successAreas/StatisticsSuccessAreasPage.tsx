@@ -1,13 +1,14 @@
 import StatisticsHeader from '../StatisticsHeader'
 import CommonAbilities from './CommonAbilities'
 import CommonAreas from './CommonAreas'
+import CommonAreasByHierarchy from './CommonAreasByHierarchy'
 import CommonCompanies from './CommonCompanies'
 import WorkAbilities from './WorkAbilities'
 
 const StatisticsSuccessAreasPage = () => {
     /*
     Distribución de los graduados en los diferentes rubros o áreas tecnológicas. LISTO
-    Sectores y áreas con mayor porcentaje de graduados en puestos jerárquicos. FALTA
+    Sectores y áreas con mayor porcentaje de graduados en puestos jerárquicos. LISTO
     Tecnologías, técnicas y herramientas más utilizadas por los graduados 
         y valoradas por sus empleadores en su día a día profesional. LISTO
     Empresas o empleadores con mayor cantidad de empleados y ex-empleados provenientes 
@@ -40,6 +41,7 @@ const StatisticsSuccessAreasPage = () => {
                     <CommonCompanies type="time" />
                 </div>
             </div>
+            <CommonAreasByHierarchy />
         </div>
     )
 }

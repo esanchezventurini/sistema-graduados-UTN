@@ -124,6 +124,7 @@ export const ApiRoutes = {
         commonCompanies: '/commonCompanies',
         commonAbilities: '/commonAbilities',
         commonWorkAbilities: '/commonWorkAbilities',
+        commonAreasByHierarchy: '/mostCommonSectorsHierarchicalPosition',
         averageTimeInCompany: '/averageTimeInCompany',
     },
 }
