@@ -11,7 +11,8 @@ public interface StatisticsService {
     List<CommonsAbilitiesResponseDto> getCommonAbilities(String career, Integer amount);
     List<CommonsAbilitiesResponseDto> getCommonWorkAbilities(String career, Integer amount, String startYear, String endYear);
     Integer averageTimeInCompany(String startYear,String endYear,String career);
-    List<WorkPlaceResponseDto> getWorkPlace(String startYear, String endYear, String career);
+    WorkPlaceResponseDto getWorkPlace(String startYear, String endYear, String career);
     List<CommonRolesResponseDto> getTheMostCommonRoles(String startYear, String endYear, String career, Integer amount);
     List<CommonCompaniesResponseDto> getCommonCompanies(String startYear, String endYear, String career, Integer amount);
+    List<CommonSectorsPerResponsabilityLevelDto> getMostCommonSectorHierarchicalPosition(String career, Integer amount, String startYear, String endYear);
 }

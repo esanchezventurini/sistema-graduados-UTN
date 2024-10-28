@@ -109,7 +109,13 @@ public class EmailServiceImpl implements EmailService {
 
             if(pretendedSalary != null){
                 var df = new DecimalFormat("#.00");
-                var pretendedSalaryText = " El salario pretendido por el postulante es de " + df.format(pretendedSalary.getAmount()) + " " + pretendedSalary.getCurrency() + ".";
+                var pretendedSalaryText = " El salario pretendido por el postulante es de "
+                        + df.format(pretendedSalary.getAmount())
+                        + " "
+                        + pretendedSalary.getCurrency()
+                        + " "
+                        + pretendedSalary.getFrequency().getTranslation()
+                        + ".";
                 valuesToReplace.add(Map.of("pretendedSalary", pretendedSalaryText));
             }
             else {

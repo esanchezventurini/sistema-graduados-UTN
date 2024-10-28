@@ -1,15 +1,18 @@
 import { TextField } from '@mui/material'
-import { useEffect, useState } from 'react'
+import { Dispatch, SetStateAction, useEffect, useState } from 'react'
 import UtilitiesService from '../../services/UtilitiesService'
 import CustomAutocomplete from '../../components/Autocomplete'
 import CustomSwitch from '../../components/Switch'
 import { normalizeString } from '../../helpers/utils'
+import CustomCheckbox from '../../components/Checkbox'
 
 interface Props {
     value: string
     setValue: (jobTitle: string) => void
+    checked: { freelance: boolean; entrepreneur: boolean }
+    setChecked: Dispatch<SetStateAction<{ freelance: boolean; entrepreneur: boolean }>>
 }
-const CompanyFinder = ({ value, setValue }: Props) => {
+const CompanyFinder = ({ value, setValue, checked, setChecked }: Props) => {
     const [companies, setCompanies] = useState<string[] | null>()
     const [filter, setFilter] = useState<string>('')
     const [startsWith, setStartsWith] = useState<boolean>(false)
@@ -31,10 +34,26 @@ const CompanyFinder = ({ value, setValue }: Props) => {
         return () => clearTimeout(timeout)
     }, [filter, startsWith])
 
+    const handleChecked = (name: string) => {
+        setValue('')
+        if (name === 'freelance') {
+            setChecked((prev) => ({
+                entrepreneur: prev.entrepreneur ? false : prev.entrepreneur,
+                freelance: prev.freelance ? false : true,
+            }))
+        } else {
+            setChecked((prev) => ({
+                entrepreneur: prev.entrepreneur ? false : true,
+                freelance: prev.freelance ? false : prev.freelance,
+            }))
+        }
+    }
+
     return (
-        <div className="w-full flex gap-1 md:gap-2 items-center">
+        <div className="w-full flex flex-col md:flex-row gap-1 md:gap-2 items-center">
             <CustomAutocomplete
                 value={value}
+                disabled={checked.entrepreneur || checked.freelance}
                 inputValue={filter}
                 options={
                     companies
@@ -83,17 +102,40 @@ const CompanyFinder = ({ value, setValue }: Props) => {
                 onInputChange={(e, input) => setFilter(input)}
                 onChange={(e, company) => setValue(company ?? '')}
                 noOptionsText={companies ? 'No hay resultados' : 'Buscando...'}
-                className="mr-2 w-full"
+                className="md:mr-2 w-full"
                 selectOnFocus
             />
-            <div className="flex flex-col md:flex-row gap-1 md:gap-2 items-center">
-                <CustomSwitch
-                    value={startsWith}
-                    onChange={(e) => setStartsWith(e.target.checked)}
-                />
-                <span className="whitespace-nowrap text-[#777777] ml-2 md:ml-0 md:mr-1 text-xs md:text-base">
-                    Búsqueda textual
-                </span>
+            <div className="flex flex-row md:flex-col gap-1 md:gap-2 items-center">
+                <div className="flex flex-col md:flex-row gap-1 md:gap-2 items-center">
+                    <CustomSwitch
+                        value={startsWith}
+                        onChange={(e) => setStartsWith(e.target.checked)}
+                        disabled={checked.entrepreneur || checked.freelance}
+                    />
+                    <span className="whitespace-nowrap text-[#777777] ml-2 md:ml-0 md:mr-1 text-xs md:text-base">
+                        Búsqueda textual
+                    </span>
+                </div>
+                <div className="flex flex-col md:flex-row gap-2 md:gap-4 items-end md:items-start">
+                    <div className="flex gap-1 items-center">
+                        <span className="text-[#777777] text-xs md:text-base">Emprendedor</span>
+                        <CustomCheckbox
+                            className="p-0 text-[#777777]"
+                            name="entrepreneur"
+                            checked={checked.entrepreneur}
+                            onChange={(e) => handleChecked(e.target.name)}
+                        />
+                    </div>
+                    <div className="flex gap-1 items-center">
+                        <span className="text-[#777777] text-xs md:text-base">Freelance</span>
+                        <CustomCheckbox
+                            className="p-0 text-[#777777]"
+                            name="freelance"
+                            checked={checked.freelance}
+                            onChange={(e) => handleChecked(e.target.name)}
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     )

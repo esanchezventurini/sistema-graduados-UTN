@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react'
 import CustomPaper from '../../../containers/Paper'
 import { StatisticsContext } from '../../../context/StatisticsContext'
 import StatisticsService from '../../../services/StatisticsService'
-import { Bar } from 'react-chartjs-2'
+import { Line } from 'react-chartjs-2'
 import { CircularProgress } from '@mui/material'
 import { statisticsColors } from '../StatisticsPage'
 import { formatDaysToYearsAndMonths } from '../../../helpers/utils'
@@ -53,7 +53,9 @@ const DaysToReachHierarchicalPosition = () => {
                     ],
                     backgroundColor: statisticsColors.background.slice(1),
                     borderColor: statisticsColors.border.slice(1),
-                    borderWidth: 1,
+                    borderWidth: 2,
+                    pointRadius: 8,
+                    pointHoverRadius: 12,
                 },
             ],
         }
@@ -86,7 +88,7 @@ const DaysToReachHierarchicalPosition = () => {
                 Tiempo medio para llegar a puestos jerárquicos (en días)
             </span>
             {leadershipData && directiveData && managementData ? (
-                <Bar
+                <Line
                     data={getChartData()}
                     options={options}
                 />

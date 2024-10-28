@@ -32,19 +32,35 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
     const [info, setInfo] = useState<TProfessionalInfo>(
         id ? professionalInfo[index] : DEFAULT_PROFESSIONAL_INFO,
     )
+    const [checked, setChecked] = useState<{ freelance: boolean; entrepreneur: boolean }>({
+        freelance: id ? info.companyName === 'Freelance' : false,
+        entrepreneur: id ? info.companyName === 'Emprendedor' : false,
+    })
 
     const handleOnChange = (name: string, value: string) => {
         setInfo((prev) => ({ ...prev, [name]: value }))
     }
 
     const validateForm = () => {
-        return validateFormInfo(info) && (info.endingDate !== '' || present)
+        return (
+            validateFormInfo(info) &&
+            (info.endingDate !== '' || present) &&
+            (info.companyName !== '' || checked.entrepreneur || checked.freelance)
+        )
     }
 
     const handleSubmit = (info: TProfessionalInfo, id: string | undefined) => {
         if (!validateForm()) return
 
-        saveInfo(RegisterFormInfoTypes.Professional, info, id)
+        let newInfo = info
+        if (checked.entrepreneur) {
+            newInfo = { ...info, companyName: 'Emprendedor' }
+        } else if (checked.freelance) {
+            newInfo = { ...info, companyName: 'Freelance' }
+        }
+        setInfo(newInfo)
+
+        saveInfo(RegisterFormInfoTypes.Professional, newInfo, id)
         handleClose()
     }
 
@@ -60,6 +76,8 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
                 <CompanyFinder
                     value={info.companyName ?? ''}
                     setValue={(companyName) => handleOnChange('companyName', companyName)}
+                    checked={checked}
+                    setChecked={setChecked}
                 />
                 <JobTitleFinder
                     value={info.job ?? ''}

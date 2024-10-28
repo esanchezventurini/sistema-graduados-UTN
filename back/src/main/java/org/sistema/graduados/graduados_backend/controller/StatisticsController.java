@@ -15,12 +15,12 @@ import java.util.List;
 @RequestMapping(
         path = "/api/statistics"
 )
-public class statisticsController {
+public class StatisticsController {
 
     StatisticsService statisticsService;
 
     @Autowired
-    public statisticsController(StatisticsService statisticsService) {
+    public StatisticsController(StatisticsService statisticsService) {
         this.statisticsService = statisticsService;
     }
 
@@ -53,9 +53,9 @@ public class statisticsController {
     }
 
     @GetMapping("/workPlace")
-    ResponseEntity<List<WorkPlaceResponseDto>> getWorkPlace(@RequestParam(required = false) String startYear,
-                                                            @RequestParam(required = false) String endYear,
-                                                            @RequestParam(required = false) String career) {
+    ResponseEntity<WorkPlaceResponseDto> getWorkPlace(@RequestParam(required = false) String startYear,
+                                                      @RequestParam(required = false) String endYear,
+                                                      @RequestParam(required = false) String career) {
         return ResponseEntity.ok(statisticsService.getWorkPlace(startYear, endYear, career));
     }
 
@@ -87,5 +87,13 @@ public class statisticsController {
                                                                         @RequestParam(required = false) String startYear,
                                                                         @RequestParam(required = false) String endYear) {
         return ResponseEntity.ok(statisticsService.getCommonCompanies(startYear, endYear, career, amount));
+    }
+
+    @GetMapping("/mostCommonSectorsHierarchicalPosition")
+    ResponseEntity<List<CommonSectorsPerResponsabilityLevelDto>> getMostCommonSectorHierarchicalPosition(@RequestParam(required = false) String career,
+                                                                                                         @RequestParam(required = false) Integer amount,
+                                                                                                         @RequestParam(required = false) String startYear,
+                                                                                                         @RequestParam(required = false) String endYear) {
+        return ResponseEntity.ok(statisticsService.getMostCommonSectorHierarchicalPosition(career, amount, startYear, endYear));
     }
 }

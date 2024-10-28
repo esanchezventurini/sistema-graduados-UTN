@@ -41,16 +41,20 @@ public class CreateAdminUser implements CommandLineRunner {
     public void run(String... args) throws IOException {
         String email="admin@gmail.com";
         String password= "admin";
-        var userMailExists = userRepository.findByEmail(email);
-        if (userMailExists.isEmpty()) {
-            var adminUser = new CreateAdminUserDTO("Root", "Admin", email, password);
-            userService.createAdminUser(adminUser);
-        }
         jobPostService.deleteAllJobTitles();
         jobPostService.readAndSaveJobTitleFromExcel();
         abilitiesService.deleteAllAbilities();
         abilitiesService.readAndSaveAbilitiesFromExcel();
         companiesService.deleteAllCompanies();
         companiesService.readAndSaveCompaniesFromExcel();
+        var userMailExists = userRepository.findByEmail(email);
+        if (userMailExists.isEmpty()) {
+            var adminUser = new CreateAdminUserDTO("Root", "Admin", email, password);
+            userService.createAdminUser(adminUser);
+            userService.createExampleGraduates();
+            userService.createExampleGraduates();
+            userService.createExampleGraduates();
+
+        }
     }
 }

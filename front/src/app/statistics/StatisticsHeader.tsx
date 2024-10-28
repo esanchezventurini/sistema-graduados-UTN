@@ -14,7 +14,7 @@ const StatisticsHeader = ({ category }: { category?: string }) => {
         useContext(StatisticsContext)
 
     return (
-        <div className="flex justify-between items-center -mt-2">
+        <div className="flex flex-col gap-2">
             <div className="flex gap-4 items-center">
                 {!!category && (
                     <GoBackButton navigate={() => navigate(AppRoutes.statistics.main)} />
@@ -27,19 +27,21 @@ const StatisticsHeader = ({ category }: { category?: string }) => {
                 </div>
             </div>
             <div className="flex gap-5 items-center">
-                <div className="min-w-[400px] flex flex-col mt-1">
-                    <CustomDropdown
-                        label="Carrera"
-                        name="carrer"
-                        value={carreer ?? ''}
-                        onChange={(e) =>
-                            setCarreer(
-                                e.target.value === 'Limpiar' ? '' : (e.target.value as string),
-                            )
-                        }
-                        data={['Limpiar', ...allCarreers]}
-                    />
-                </div>
+                {!!allCarreers && allCarreers.length > 1 && (
+                    <div className="min-w-[400px] flex flex-col mt-1">
+                        <CustomDropdown
+                            label="Carrera"
+                            name="carrer"
+                            value={carreer ?? ''}
+                            onChange={(e) =>
+                                setCarreer(
+                                    e.target.value === 'Limpiar' ? '' : (e.target.value as string),
+                                )
+                            }
+                            data={['Limpiar', ...allCarreers]}
+                        />
+                    </div>
+                )}
                 <div className="w-[220px] flex flex-col">
                     <CustomDatePicker
                         name="startDate"

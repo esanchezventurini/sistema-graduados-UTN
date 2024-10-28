@@ -47,6 +47,7 @@ import { PageContext } from '../context/PageContext'
 import { useContext } from 'react'
 import StatisticsProvider from '../context/StatisticsContext'
 import StatisticsTendenciesPage from './statistics/tendencies/StatisticsTendenciesPage'
+import StatisticsSuccessAreasPage from './statistics/successAreas/StatisticsSuccessAreasPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -164,7 +165,7 @@ function App() {
         },
         {
             path: AppRoutes.statistics.successAreas,
-            element: <StatisticsChartsExample />,
+            element: <StatisticsSuccessAreasPage />,
         },
         {
             path: AppRoutes.statistics.improvementAreas,
