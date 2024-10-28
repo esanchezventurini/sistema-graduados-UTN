@@ -6,14 +6,27 @@ import java.util.List;
 
 public interface StatisticsService {
     List<HierarchicalPositionsResponseDto> getHierarchicalPositions(String startYear, String endYear, String career);
+
     List<CommonAreasResponseDto> getTheMostCommonAreas(String startYear, String endYear, String career, Integer amount);
+
     Integer daysToReachHierarchicalPosition(String career, String hierarchicalPosition);
+
     List<CommonsAbilitiesResponseDto> getCommonAbilities(String career, Integer amount);
+
     List<CommonsAbilitiesResponseDto> getCommonWorkAbilities(String career, Integer amount, String startYear, String endYear);
-    Integer averageTimeInCompany(String startYear,String endYear,String career);
+
+    Integer averageTimeInCompany(String startYear, String endYear, String career);
+
     WorkPlaceResponseDto getWorkPlace(String startYear, String endYear, String career);
+
     List<CommonRolesResponseDto> getTheMostCommonRoles(String startYear, String endYear, String career, Integer amount);
+
     List<CommonCompaniesResponseDto> getCommonCompanies(String startYear, String endYear, String career, Integer amount);
+
     List<CommonSectorsPerResponsabilityLevelDto> getMostCommonSectorHierarchicalPosition(String career, Integer amount, String startYear, String endYear);
+
     UsersWithoutWorkResponseDTO getUsersWithoutWork(String startYear, String endYear, String career);
+
+    Integer getDaysToGraduate(String career);
 }
+

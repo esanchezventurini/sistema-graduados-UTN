@@ -5,6 +5,7 @@ import org.sistema.graduados.graduados_backend.dto.statistics.CommonsAbilitiesRe
 import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.*;
 import org.sistema.graduados.graduados_backend.model.Abilities.Responsibility;
+import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.model.Users.WorkHistory;
 import org.sistema.graduados.graduados_backend.model.statistics.UserCompany;
@@ -214,6 +215,23 @@ public class StatisticsServiceImpl implements StatisticsService {
         usersWithoutWorkResponseDTO.setPercentage(percentage);
         return usersWithoutWorkResponseDTO;
 
+    }
+
+    @Override
+    public Integer getDaysToGraduate(String career) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        return (int) users.stream().mapToDouble(this::getDaysToGraduatePerUser).average().orElse(0);
+    }
+
+    private Double getDaysToGraduatePerUser(User user) {
+        String university = appConfigService.getCurrentConfig().getUniversity();
+      Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
+              educationalHistory1 -> educationalHistory1.getSchool().equals(university)).findFirst();
+        return educationalHistory.map(history ->
+                (double) (history.getEndDate().toEpochDay() - history.getStartDate().toEpochDay())).orElse(0.0);
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,

@@ -103,4 +103,9 @@ public class StatisticsController {
                                                                     @RequestParam(required = false) String career) {
         return ResponseEntity.ok(statisticsService.getUsersWithoutWork(startYear, endYear, career));
     }
+
+    @GetMapping("/daysToGraduate")
+    ResponseEntity<Integer> getDaysToGraduate(@RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getDaysToGraduate(career));
+    }
 }
