@@ -96,4 +96,11 @@ public class StatisticsController {
                                                                                                          @RequestParam(required = false) String endYear) {
         return ResponseEntity.ok(statisticsService.getMostCommonSectorHierarchicalPosition(career, amount, startYear, endYear));
     }
+
+    @GetMapping("/usersWithoutWork")
+    ResponseEntity<UsersWithoutWorkResponseDTO> getUsersWithoutWork(@RequestParam String startYear,
+                                                                    @RequestParam String endYear,
+                                                                    @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getUsersWithoutWork(startYear, endYear, career));
+    }
 }

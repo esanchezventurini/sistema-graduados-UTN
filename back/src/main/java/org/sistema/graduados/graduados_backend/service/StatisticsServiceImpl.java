@@ -13,6 +13,8 @@ import org.sistema.graduados.graduados_backend.service.interfaces.AppConfigServi
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -86,37 +88,6 @@ public class StatisticsServiceImpl implements StatisticsService {
 
         return getCommonsAbilitiesResponseDto(amount, allAbilities);
     }
-
-    private List<CommonsAbilitiesResponseDto> getCommonsAbilitiesResponseDto(Integer amount, List<String> allAbilities) {
-        Map<String, Integer> abilityCountMap = new HashMap<>();
-        allAbilities.forEach(ability -> abilityCountMap.merge(ability, 1, Integer::sum));
-
-        return abilityCountMap.entrySet().stream()
-                .map(entry -> {
-                    CommonsAbilitiesResponseDto dto = new CommonsAbilitiesResponseDto();
-                    dto.setJobTitle(entry.getKey());
-                    dto.setCount(entry.getValue());
-                    return dto;
-                })
-                .sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount()))
-                .limit(amount)
-                .toList();
-    }
-
-    private List<User> getUsersFilteredByCarreer(String career) {
-        List<User> users = userRepository.findAllByAdmin(false);
-
-        if (career != null) {
-            users = filterByCareer(users, career);
-        }
-
-        return users;
-    }
-
-    private Integer getAmountOrDefault(Integer amount) {
-        return amount == null ? 10 : amount;
-    }
-
 
     @Override
     public Integer averageTimeInCompany(String startYear,String endYear,String career) {
@@ -202,25 +173,47 @@ public class StatisticsServiceImpl implements StatisticsService {
 
         works.stream().collect(Collectors.groupingBy(workHistory -> workHistory.getJobTitle().getResponsibilityLevel().toString()))
                 .forEach((responsibilityLevel, workHistories) -> {
-                    if(responsibilityLevel != Responsibility.Operativo.toString()) {
-                        var commonAreasPerResponsabilityLevelDto = new CommonSectorsPerResponsabilityLevelDto(responsibilityLevel);
+                    if(!Objects.equals(responsibilityLevel, Responsibility.Operativo.toString())) {
+                        var commonAreasPerResponsibilityLevelDto = new CommonSectorsPerResponsabilityLevelDto(responsibilityLevel);
 
-                        workHistories.stream().collect(Collectors.groupingBy(workHistory -> workHistory.getJobTitle().getSector().toString()))
+                        workHistories.stream().collect(Collectors.groupingBy(workHistory -> workHistory.getJobTitle().getSector()))
                                 .forEach((sector, workHistoriesBySector) -> {
                                     var commonSectorDto = new CommonSectorDto(sector, workHistoriesBySector.size());
-                                    commonAreasPerResponsabilityLevelDto.getMostCommonSector().add(commonSectorDto);
+                                    commonAreasPerResponsibilityLevelDto.getMostCommonSector().add(commonSectorDto);
                                 });
 
-                        commonAreasPerResponsabilityLevelDto.setMostCommonSector(commonAreasPerResponsabilityLevelDto.getMostCommonSector().stream()
+                        commonAreasPerResponsibilityLevelDto.setMostCommonSector(commonAreasPerResponsibilityLevelDto.getMostCommonSector().stream()
                                 .sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount()))
                                 .limit(finalAmount)
                                 .toList());
 
-                        commonAreasPerResponsabilityLevelDtos.add(commonAreasPerResponsabilityLevelDto);
+                        commonAreasPerResponsabilityLevelDtos.add(commonAreasPerResponsibilityLevelDto);
                     }
                 });
 
         return commonAreasPerResponsabilityLevelDtos;
+    }
+
+    @Override
+    public UsersWithoutWorkResponseDTO getUsersWithoutWork(String startYear, String endYear, String career){
+        List<User> users = userRepository.findAllByAdmin(false);
+        double totalUsers= users.size();
+        UsersWithoutWorkResponseDTO usersWithoutWorkResponseDTO = new UsersWithoutWorkResponseDTO();
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        users = users.stream().filter(user -> user.getWorkHistoriesFilteredByYear(startYear, endYear).isEmpty()).toList();
+        usersWithoutWorkResponseDTO.setUsersWithoutWork(users.size());
+        double percentage = (users.size()*100)/totalUsers;
+
+        BigDecimal bd = new BigDecimal(Double.toString(percentage));
+        bd = bd.setScale(2, RoundingMode.HALF_UP);
+
+        percentage = bd.doubleValue();
+
+        usersWithoutWorkResponseDTO.setPercentage(percentage);
+        return usersWithoutWorkResponseDTO;
+
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
@@ -357,5 +350,35 @@ public class StatisticsServiceImpl implements StatisticsService {
             commonRolesResponseDto2.setAmount(1);
             commonRolesResponseDto.add(commonRolesResponseDto2);
         }
+    }
+
+    private List<CommonsAbilitiesResponseDto> getCommonsAbilitiesResponseDto(Integer amount, List<String> allAbilities) {
+        Map<String, Integer> abilityCountMap = new HashMap<>();
+        allAbilities.forEach(ability -> abilityCountMap.merge(ability, 1, Integer::sum));
+
+        return abilityCountMap.entrySet().stream()
+                .map(entry -> {
+                    CommonsAbilitiesResponseDto dto = new CommonsAbilitiesResponseDto();
+                    dto.setJobTitle(entry.getKey());
+                    dto.setCount(entry.getValue());
+                    return dto;
+                })
+                .sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount()))
+                .limit(amount)
+                .toList();
+    }
+
+    private List<User> getUsersFilteredByCarreer(String career) {
+        List<User> users = userRepository.findAllByAdmin(false);
+
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+
+        return users;
+    }
+
+    private Integer getAmountOrDefault(Integer amount) {
+        return amount == null ? 10 : amount;
     }
 }

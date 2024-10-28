@@ -15,4 +15,5 @@ public interface StatisticsService {
     List<CommonRolesResponseDto> getTheMostCommonRoles(String startYear, String endYear, String career, Integer amount);
     List<CommonCompaniesResponseDto> getCommonCompanies(String startYear, String endYear, String career, Integer amount);
     List<CommonSectorsPerResponsabilityLevelDto> getMostCommonSectorHierarchicalPosition(String career, Integer amount, String startYear, String endYear);
+    UsersWithoutWorkResponseDTO getUsersWithoutWork(String startYear, String endYear, String career);
 }
