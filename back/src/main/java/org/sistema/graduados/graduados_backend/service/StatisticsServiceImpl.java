@@ -228,12 +228,41 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public Integer getDaysToGraduate(String career) {
+    public DaysToGraduateDTO getDaysToGraduate(String career,Integer years) {
         List<User> users = userRepository.findAllByAdmin(false);
         if (career != null) {
             users = filterByCareer(users, career);
         }
-        return (int) users.stream().mapToDouble(this::getDaysToGraduatePerUser).average().orElse(0);
+        DaysToGraduateDTO daysToGraduateDTO = new DaysToGraduateDTO();
+        daysToGraduateDTO.setTotalAverage(
+                (int) users.stream().mapToDouble(this::getDaysToGraduatePerUser)
+                        .average().orElse(0.0));
+        this.setDaysToGraduatePerYear(users, daysToGraduateDTO, years);
+        return daysToGraduateDTO;
+    }
+
+    private void setDaysToGraduatePerYear(List<User> users, DaysToGraduateDTO daysToGraduateDTO, Integer years) {
+        List<DaysToGraduatePerYearDTO> daysToGraduatePerYearDTOS = new ArrayList<>();
+        int currentYear = LocalDate.now().getYear();
+        for (int i = 0; i < years; i++) {
+            int year = currentYear - i;
+            List<User> usersPerYear = users.stream().filter(user -> user.getEducationalHistories().stream().anyMatch(
+                    educationalHistory -> educationalHistory.getEndDate().getYear() == year)).toList();
+            double average = usersPerYear.stream().mapToDouble(this::getDaysToGraduatePerUser).average().orElse(0.0);
+            DaysToGraduatePerYearDTO daysToGraduatePerYearDTO = new DaysToGraduatePerYearDTO();
+            daysToGraduatePerYearDTO.setYear(year);
+            daysToGraduatePerYearDTO.setAverageDays((int) average);
+            daysToGraduatePerYearDTOS.add(daysToGraduatePerYearDTO);
+        }
+        daysToGraduateDTO.setDaysToGraduatePerYears(daysToGraduatePerYearDTOS);
+    }
+
+    private Double getDaysToGraduatePerUser(User user) {
+        String university = appConfigService.getCurrentConfig().getUniversity();
+        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
+                educationalHistory1 -> educationalHistory1.getSchool().equals(university)).findFirst();
+        return educationalHistory.map(history ->
+                (double) (history.getEndDate().toEpochDay() - history.getStartDate().toEpochDay())).orElse(0.0);
     }
 
     @Override
@@ -430,11 +459,5 @@ public class StatisticsServiceImpl implements StatisticsService {
         return amount == null ? 10 : amount;
     }
 
-    private Double getDaysToGraduatePerUser(User user) {
-        String university = appConfigService.getCurrentConfig().getUniversity();
-        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
-                educationalHistory1 -> educationalHistory1.getSchool().equals(university)).findFirst();
-        return educationalHistory.map(history ->
-                (double) (history.getEndDate().toEpochDay() - history.getStartDate().toEpochDay())).orElse(0.0);
-    }
+
 }
