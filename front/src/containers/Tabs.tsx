@@ -69,7 +69,7 @@ const CustomTabs = ({
                         ))
                     ) : (
                         <div
-                            className={`${fullWidth ? `w-full grid ${gridCols}` : 'flex'} ${gapStyle}`}
+                            className={`${fullWidth ? `w-full grid ${gridCols}` : 'flex w-full'} ${gapStyle}`}
                         >
                             {tabs.map((tab) => (
                                 <CustomButton
@@ -83,7 +83,7 @@ const CustomTabs = ({
                                     }}
                                     secondary={tab.value !== value}
                                     disableElevation
-                                    className="h-fit overflow-hidden whitespace-normal break-words md:whitespace-nowrap text-sm"
+                                    className="w-full h-fit overflow-hidden whitespace-normal break-words md:whitespace-nowrap text-sm"
                                 >
                                     {tab.label}
                                 </CustomButton>

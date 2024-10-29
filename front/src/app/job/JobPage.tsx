@@ -12,6 +12,7 @@ import CustomTabs, { CustomTab } from '../../containers/Tabs'
 import CustomPaper from '../../containers/Paper'
 import NoResults from '../../containers/NoResults'
 import { CircularProgress } from '@mui/material'
+import UtilitiesService from '../../services/UtilitiesService'
 
 const buttons: Tab[] = [
     {
@@ -28,6 +29,14 @@ const JobPage = () => {
     const [isNewPostOpen, setIsNewPostOpen] = useState<boolean>(false)
     const [mutate, setMutate] = useState<boolean>(false)
     const [selectedTab, setSelectedTab] = useState<string>('Ofertas laborales activas')
+    const [email, setEmail] = useState<string>('')
+
+    useEffect(() => {
+        new UtilitiesService().getAppConfig().then((response) => {
+            if (response.status !== 200) return
+            setEmail(response.data.email)
+        })
+    })
 
     useEffect(() => {
         const jobService = new JobService()
@@ -48,6 +57,13 @@ const JobPage = () => {
     const jobPostsList = (jobPosts: JobPostDTO[], emptyMessage: ReactNode) => {
         return (
             <div className="flex flex-col w-full gap-2 md:gap-4 mt-2 md:mt-4">
+                {!isAdmin() && (
+                    <span className="text-xs md:text-base">
+                        {`Si tenés alguna oferta laboral que quieras que aparezca acá, podés enviar un correo
+                        electrónico a `}
+                        <a href={`mailto:${email}`}>{email}</a>
+                    </span>
+                )}
                 {jobPosts.length > 0 ? (
                     <div className="flex flex-col gap-2 md:gap-4">
                         {jobPosts.map((x) => (
@@ -164,7 +180,7 @@ const JobPage = () => {
                         )
                     ) : (
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="my-5 md:m-5 text-primary flex w-full justify-center"
                             size={64}
                         />
                     )}

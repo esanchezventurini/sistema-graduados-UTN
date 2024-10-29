@@ -45,6 +45,7 @@ import {
 import StatisticsChartsExample from './statistics/StatisticsChartsExample'
 import { PageContext } from '../context/PageContext'
 import { useContext } from 'react'
+import PendingPostsPage from './communities/PendingPostsPage'
 import StatisticsProvider from '../context/StatisticsContext'
 import StatisticsTendenciesPage from './statistics/tendencies/StatisticsTendenciesPage'
 import StatisticsSuccessAreasPage from './statistics/successAreas/StatisticsSuccessAreasPage'
@@ -134,6 +135,10 @@ function App() {
         {
             path: AppRoutes.community,
             element: <CommunityPage />,
+        },
+        {
+            path: AppRoutes.pendingPosts,
+            element: <PendingPostsPage />,
         },
         {
             path: AppRoutes.graduates,

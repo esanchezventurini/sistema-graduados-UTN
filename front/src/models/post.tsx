@@ -61,6 +61,13 @@ export enum Currency {
     MXN = 'MXN',
 }
 
+export enum Frequency {
+    HOURLY = 'HOURLY',
+    WEEKLY = 'WEEKLY',
+    MONTHLY = 'MONTHLY',
+    YEARLY = 'YEARLY',
+}
+
 export enum JobPeriod {
     INTERNSHIP = 'INTERNSHIP',
     PART_TIME = 'PART_TIME',
@@ -73,8 +80,9 @@ export enum Modality {
     HYBRID = 'HIBRIDO',
 }
 
-interface Salary {
+export interface Salary {
     currency: Currency
+    frequency: Frequency
     amount: number
     period: JobPeriod
 }
@@ -104,6 +112,7 @@ export class SimpleJobPostDTO {
     location: string
     modality: Modality
     currency: Currency
+    frequency: Frequency
     amount: string
     jobPeriod: JobPeriod
     finishDate: string
@@ -120,6 +129,7 @@ export class SimpleJobPostDTO {
         this.location = info.location
         this.modality = info.modality
         this.currency = info.salary.currency
+        this.frequency = info.salary.frequency
         this.amount = info.salary.amount.toString()
         this.jobPeriod = info.salary.period
         this.finishDate = info.finishDate
@@ -150,6 +160,7 @@ export class RequestJobPostDTO {
         this.modality = info.modality
         this.salary = {
             currency: info.currency,
+            frequency: info.frequency,
             amount: withoutCommasOrDots(info.amount as string),
             period: info.jobPeriod,
         }
@@ -183,6 +194,7 @@ export class RequestEditJobPostDTO {
         this.modality = info.modality
         this.salary = {
             currency: info.currency,
+            frequency: info.frequency,
             amount: withoutCommasOrDots(info.amount as string),
             period: info.jobPeriod,
         }

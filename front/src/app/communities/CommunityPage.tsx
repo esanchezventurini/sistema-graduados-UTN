@@ -16,6 +16,9 @@ import NoResults from '../../containers/NoResults'
 import { CircularProgress } from '@mui/material'
 import GoBackButton from '../../components/GoBackButton'
 import { PageContext } from '../../context/PageContext'
+import PendingActionsIcon from '@mui/icons-material/PendingActions'
+import { UserDTO } from '../../models/users'
+import UserService from '../../services/UserService'
 
 const CommunityPage = () => {
     const { state } = useLocation()
@@ -29,11 +32,16 @@ const CommunityPage = () => {
         community && community.administrators.some((user) => isCurrentUser(user))
     const navigate = useNavigate()
     const { smallScreen } = useContext(PageContext)
+    const [user, setUser] = useState<UserDTO>()
+    const location = useLocation()
 
     useEffect(() => {
         if (!communityId) return
         new CommunitiesService().getCommunityById(communityId).then((response) => {
             if (response.status === 200) setCommunity(response.data)
+        })
+        new UserService().getCurrentUser().then((response) => {
+            if (response.status === 200) setUser(response.data)
         })
     }, [communityId, mutate])
 
@@ -43,6 +51,10 @@ const CommunityPage = () => {
             if (response.status === 200) setPosts(response.data)
         })
     }, [community, mutate])
+
+    const isCommunityAdmin = () => {
+        return community?.administrators.some((x) => x.id === user?.id)
+    }
 
     return (
         <>
@@ -71,15 +83,38 @@ const CommunityPage = () => {
                             />
                             {mutate !== undefined && userIsMember() && (
                                 <>
-                                    <div className="flex gap-3 md:gap-6 mt-1 md:mt-2 justify-between items-center">
+                                    <div className="flex flex-col md:flex-row gap-3 md:gap-6 mt-1 md:mt-2 justify-between items-start md:items-center">
                                         <span className="text-xl md:text-2xl">Publicaciones</span>
-                                        <CustomButton
-                                            text="Crear Publicación"
-                                            className="h-[36px]"
-                                            onClick={() => setIsNewPostOpen(true)}
-                                            startIcon={<AddCircleOutlineIcon />}
-                                            secondary
-                                        />
+                                        <div className="flex gap-2 md:gap-3">
+                                            {isCommunityAdmin() && (
+                                                <CustomButton
+                                                    text="Publicaciones Pendientes"
+                                                    className="h-[36px] text-xs md:text-base"
+                                                    onClick={() => {
+                                                        navigate(
+                                                            AppRoutes.pendingPosts.replace(
+                                                                ':communityId',
+                                                                community.id,
+                                                            ),
+                                                            {
+                                                                state: {
+                                                                    goBackPath: location?.pathname,
+                                                                },
+                                                            },
+                                                        )
+                                                    }}
+                                                    startIcon={<PendingActionsIcon />}
+                                                    secondary
+                                                />
+                                            )}
+                                            <CustomButton
+                                                text="Crear Publicación"
+                                                className="h-[36px] text-xs md:text-base"
+                                                onClick={() => setIsNewPostOpen(true)}
+                                                startIcon={<AddCircleOutlineIcon />}
+                                                secondary
+                                            />
+                                        </div>
                                     </div>
                                     {posts ? (
                                         <div className="text-black flex flex-col gap-4">
@@ -121,6 +156,7 @@ const CommunityPage = () => {
                                                 setMutate((prev) => !prev)
                                             }}
                                             communityId={community.id}
+                                            communityAdmin={isCommunityAdmin()}
                                         />
                                     </CustomModal>
                                 </>

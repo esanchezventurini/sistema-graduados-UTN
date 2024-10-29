@@ -8,6 +8,7 @@ export interface FetchResponse {
 
 export interface AppConfig {
     university: string
+    email: string
     careers: string[]
     logo: string
 }
