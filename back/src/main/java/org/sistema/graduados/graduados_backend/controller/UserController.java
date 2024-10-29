@@ -115,6 +115,12 @@ public class UserController {
         CredentialResponseDTO credentialResponseDTO = userService.getCredential(userId, university);
         log.info("Credential obtained successfully");
         return ResponseEntity.ok(credentialResponseDTO);
+    }
 
+    @PostMapping("/exampleGraduates")
+    void createExampleGraduates() {
+        log.info("Request to create example graduates");
+        userService.createExampleGraduates();
+        log.info("Example graduates created successfully");
     }
 }

@@ -10,10 +10,11 @@ import java.util.List;
 public interface CommunityService {
     CommunityResponseDTO createCommunity(CommunityDTO community);
     List<CommunityResponseDTO> getAllCommunities();
-    List<CommunityResponseDTO> getPublicCommunities();
+    List<CommunityResponseDTO> getCommunitiesByPrivacy(boolean isPrivate);
     Community getCommunityById(String communityId);
     CommunityResponseDTO getCommunityDTOById(String communityId);
     void validateUserIsCommunityMember(Community community, User user);
+    void validateUserIsCommunityAdmin(Community community, User user);
     CommunityResponseDTO editCommunity(String communityId, CommunityDTO communityDTO);
     CommunityResponseDTO addMember(String communityId, String userId);
     CommunityResponseDTO removeMember(String communityId, String userId);

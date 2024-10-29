@@ -22,6 +22,13 @@ export const AppRoutes = {
     graduates: '/graduates',
     jobs: '/jobs',
     validateCredential: '/validate/credential',
+    statistics: {
+        main: '/statistics',
+        tendencies: '/statistics/tendencies',
+        successAreas: '/statistics/successAreas',
+        improvementAreas: '/statistics/improvementAreas',
+        academic: '/statistics/academic',
+    },
 }
 
 export const ApiRoutes = {
@@ -112,5 +119,16 @@ export const ApiRoutes = {
         getAbilities: '/api/abilities',
         getJobTitles: '/api/jobTitles',
         getCompanies: '/api/abilities/companies',
+    },
+    statistics: {
+        hierarchicalPositions: '/hierarchicalPositions',
+        daysToReachHierarchicalPosition: '/daysToReachHierarchicalPosition',
+        workPlace: '/workPlace',
+        commonRoles: '/commonRoles',
+        commonAreas: '/commonAreas',
+        commonCompanies: '/commonCompanies',
+        commonAbilities: '/commonAbilities',
+        commonWorkAbilities: '/commonWorkAbilities',
+        averageTimeInCompany: '/averageTimeInCompany',
     },
 }

@@ -39,12 +39,7 @@ const CustomDropdown = ({
     return (
         <FormControl>
             <ThemeProvider theme={theme}>
-                <InputLabel
-                    className="bg-white"
-                    id="demo-simple-select-label"
-                >
-                    {label}
-                </InputLabel>
+                <InputLabel id="demo-simple-select-label">{label}</InputLabel>
                 <Select
                     MenuProps={{
                         autoFocus: false,

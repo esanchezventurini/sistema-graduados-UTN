@@ -132,7 +132,7 @@ const SearchAbilitiesModal = ({
                 abilities === null && (
                     <div className="flex w-full justify-center">
                         <CircularProgress
-                            className="text-primary md:ml-2 md:ml-4 mb-2 md:mb-3 mt-3 md:mt-6"
+                            className="text-primary md:ml-2 mb-2 md:mb-3 mt-3 md:mt-6"
                             size={36}
                         />
                     </div>

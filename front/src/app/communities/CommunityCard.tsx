@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import CustomPaper from '../../containers/Paper'
 import { CommunityDTO } from '../../models/community'
 import { AppRoutes } from '../../helpers/routes'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import CustomModal from '../../containers/Modal'
 import CommunityForm from './CommunityForm'
 import MembersModal from './MembersModal'
@@ -13,6 +13,7 @@ import { isCurrentUser } from '../../helpers/utils'
 import CommunitiesService from '../../services/CommunitiesService'
 import RequestsModal from './RequestsModal'
 import GroupRemoveIcon from '@mui/icons-material/GroupRemove'
+import { PageContext } from '../../context/PageContext'
 
 interface Props {
     community: CommunityDTO
@@ -38,6 +39,7 @@ const CommunityCard = ({
     const [isRequestsModalOpen, setIsRequestsModalOpen] = useState<boolean>(false)
     const [requestSent, setRequestSent] = useState<boolean>(false)
     const { pathname } = useLocation()
+    const { smallScreen } = useContext(PageContext)
 
     const requestPending = () =>
         !userIsMember && (community.pendingMembers.some((x) => isCurrentUser(x)) || requestSent)
@@ -78,8 +80,8 @@ const CommunityCard = ({
                     secondary
                     className={
                         requestPending()
-                            ? 'w-fit md:w-[172px] !bg-disabled text-[8px] md:text-base px-2 md:px-4'
-                            : 'w-fit md:w-[166px] text-[8px] md:text-base px-2 md:px-4'
+                            ? 'w-fit md:w-[180px] !bg-disabled text-[8px] md:text-base px-2 md:px-4'
+                            : 'w-fit md:w-[180px] text-[8px] md:text-base px-2 md:px-4'
                     }
                     onClick={requestJoin}
                 >
