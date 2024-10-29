@@ -188,7 +188,6 @@ const CommunitiesPage = () => {
                         setValue={setSelectedTab}
                         gap={4}
                         type="buttons"
-                        fullWidth
                     />
                     <CustomModal
                         isOpen={isCommunityFormOpen}
