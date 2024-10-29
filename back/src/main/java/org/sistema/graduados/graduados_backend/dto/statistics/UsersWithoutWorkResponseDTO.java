@@ -8,6 +8,5 @@ import lombok.Setter;
 public class UsersWithoutWorkResponseDTO {
     private Integer usersWithoutWork;
     private Double percentage;
-
-
+    private Integer averageDaysUnemployed;
 }

@@ -98,10 +98,8 @@ public class StatisticsController {
     }
 
     @GetMapping("/usersWithoutWork")
-    ResponseEntity<UsersWithoutWorkResponseDTO> getUsersWithoutWork(@RequestParam String startYear,
-                                                                    @RequestParam String endYear,
-                                                                    @RequestParam(required = false) String career) {
-        return ResponseEntity.ok(statisticsService.getUsersWithoutWork(startYear, endYear, career));
+    ResponseEntity<UsersWithoutWorkResponseDTO> getUsersWithoutWork(@RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getUsersWithoutWork(career));
     }
 
     @GetMapping("/daysToGraduate")

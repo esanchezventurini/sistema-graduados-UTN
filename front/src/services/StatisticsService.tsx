@@ -149,6 +149,24 @@ class StatisticsService {
             },
         )
     }
+
+    getDaysToGraduate = async (carreer?: string, startDate?: string, endDate?: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.daysToGraduate}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getUsersWithoutWork = async (carreer?: string, startDate?: string, endDate?: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.usersWithoutWork}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
 }
 
 export default StatisticsService

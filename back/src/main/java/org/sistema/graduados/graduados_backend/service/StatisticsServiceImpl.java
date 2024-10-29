@@ -196,25 +196,27 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public UsersWithoutWorkResponseDTO getUsersWithoutWork(String startYear, String endYear, String career){
+    public UsersWithoutWorkResponseDTO getUsersWithoutWork(String career){
         List<User> users = userRepository.findAllByAdmin(false);
-        double totalUsers= users.size();
-        UsersWithoutWorkResponseDTO usersWithoutWorkResponseDTO = new UsersWithoutWorkResponseDTO();
         if (career != null) {
             users = filterByCareer(users, career);
         }
-        users = users.stream().filter(user -> user.getWorkHistoriesFilteredByYear(startYear, endYear).isEmpty()).toList();
-        usersWithoutWorkResponseDTO.setUsersWithoutWork(users.size());
-        double percentage = (users.size()*100)/totalUsers;
+        double totalUsers= users.size();
+        UsersWithoutWorkResponseDTO usersWithoutWorkResponseDTO = new UsersWithoutWorkResponseDTO();
+        users = users.stream().filter(user -> user.getWorkHistories().stream().noneMatch(WorkHistory::getCurrentJob)).toList();
 
+        usersWithoutWorkResponseDTO.setUsersWithoutWork(users.size());
+
+        var averageTimeUnemployed = users.stream().mapToDouble(this::getDaysUnemployedPerUser).average().orElse(0);
+        usersWithoutWorkResponseDTO.setAverageDaysUnemployed((int) averageTimeUnemployed);
+
+        double percentage = (users.size()*100)/totalUsers;
         BigDecimal bd = new BigDecimal(Double.toString(percentage));
         bd = bd.setScale(2, RoundingMode.HALF_UP);
-
         percentage = bd.doubleValue();
-
         usersWithoutWorkResponseDTO.setPercentage(percentage);
-        return usersWithoutWorkResponseDTO;
 
+        return usersWithoutWorkResponseDTO;
     }
 
     @Override
@@ -232,6 +234,13 @@ public class StatisticsServiceImpl implements StatisticsService {
               educationalHistory1 -> educationalHistory1.getSchool().equals(university)).findFirst();
         return educationalHistory.map(history ->
                 (double) (history.getEndDate().toEpochDay() - history.getStartDate().toEpochDay())).orElse(0.0);
+    }
+
+    private Double getDaysUnemployedPerUser(User user) {
+        if (user.getWorkHistories().size() == 1) return (double) LocalDate.now().toEpochDay() - user.getWorkHistories().getFirst().getEndDate().toEpochDay();
+
+        var unemployedDays = user.getWorkHistories().stream().map(work -> (int) (LocalDate.now().toEpochDay() - work.getEndDate().toEpochDay()));
+        return (double)(unemployedDays.min((q1, q2) -> (int) (q1 - q2)).orElse(0));
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,

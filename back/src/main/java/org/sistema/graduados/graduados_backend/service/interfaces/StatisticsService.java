@@ -25,7 +25,7 @@ public interface StatisticsService {
 
     List<CommonSectorsPerResponsabilityLevelDto> getMostCommonSectorHierarchicalPosition(String career, Integer amount, String startYear, String endYear);
 
-    UsersWithoutWorkResponseDTO getUsersWithoutWork(String startYear, String endYear, String career);
+    UsersWithoutWorkResponseDTO getUsersWithoutWork(String career);
 
     Integer getDaysToGraduate(String career);
 }
