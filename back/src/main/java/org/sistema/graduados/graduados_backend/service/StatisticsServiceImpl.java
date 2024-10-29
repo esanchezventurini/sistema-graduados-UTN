@@ -1,9 +1,10 @@
 package org.sistema.graduados.graduados_backend.service;
 
-import lombok.AllArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.statistics.CommonsAbilitiesResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.HierarchicalPositionsResponseDto;
 import org.sistema.graduados.graduados_backend.dto.statistics.*;
+import org.sistema.graduados.graduados_backend.dto.user.EducationalHistoryDTO;
 import org.sistema.graduados.graduados_backend.model.Abilities.Responsibility;
 import org.sistema.graduados.graduados_backend.model.Users.EducationalHistory;
 import org.sistema.graduados.graduados_backend.model.Users.User;
@@ -12,6 +13,7 @@ import org.sistema.graduados.graduados_backend.model.statistics.UserCompany;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.AppConfigService;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -20,13 +22,21 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@AllArgsConstructor
 @Service
 public class StatisticsServiceImpl implements StatisticsService {
 
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    private AppConfigService appConfigService;
+    private final AppConfigService appConfigService;
+
+    private final ModelMapper mapper;
+
+    @Autowired
+    public StatisticsServiceImpl(AppConfigService appConfigService, UserRepository userRepository) {
+        this.appConfigService = appConfigService;
+        this.userRepository = userRepository;
+        this.mapper = new ModelMapper();
+    }
 
 
     @Override
@@ -226,13 +236,33 @@ public class StatisticsServiceImpl implements StatisticsService {
         return (int) users.stream().mapToDouble(this::getDaysToGraduatePerUser).average().orElse(0);
     }
 
-    private Double getDaysToGraduatePerUser(User user) {
-        String university = appConfigService.getCurrentConfig().getUniversity();
-      Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
-              educationalHistory1 -> educationalHistory1.getSchool().equals(university)).findFirst();
-        return educationalHistory.map(history ->
-                (double) (history.getEndDate().toEpochDay() - history.getStartDate().toEpochDay())).orElse(0.0);
+    @Override
+    public List<GraduatesWithPostGraduateDegreesResponseDTO> getGraduatesWithPostGraduateDegrees(String career) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        List<GraduatesWithPostGraduateDegreesResponseDTO> graduatesWithPostGraduateDegreesResponseDTOS = new ArrayList<>();
+        users.forEach(user -> this.setGraduatesWithPostGraduateDegrees(user, graduatesWithPostGraduateDegreesResponseDTOS));
+
+        return graduatesWithPostGraduateDegreesResponseDTOS;
     }
+
+    private void setGraduatesWithPostGraduateDegrees(User user,List<GraduatesWithPostGraduateDegreesResponseDTO> graduatesWithPostGraduateDegreesResponseDTOS) {
+        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(educationalHistory1 -> educationalHistory1.getDegree().equals("Posgrado")).findFirst();
+        if (educationalHistory.isEmpty()) {
+            return;
+        }
+        GraduatesWithPostGraduateDegreesResponseDTO graduatesWithPostGraduateDegreesResponseDTO = new GraduatesWithPostGraduateDegreesResponseDTO();
+        graduatesWithPostGraduateDegreesResponseDTO.setEducationalHistory(mapper.map(educationalHistory.get(), EducationalHistoryDTO.class));
+        graduatesWithPostGraduateDegreesResponseDTO.setWorkingAbroadUser(
+                new WorkingAbroadUser(user.getFirstName(), user.getLastName(),
+                        user.getWorkHistories().getLast().getEmployerCountry().toString(),
+                        user.getPhone(), user.getEmail(),
+                        user.getWorkHistories().getLast().getEmployerName()));
+        graduatesWithPostGraduateDegreesResponseDTOS.add(graduatesWithPostGraduateDegreesResponseDTO);
+    }
+
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
                                           String startYear, String endYear) {
@@ -398,5 +428,13 @@ public class StatisticsServiceImpl implements StatisticsService {
 
     private Integer getAmountOrDefault(Integer amount) {
         return amount == null ? 10 : amount;
+    }
+
+    private Double getDaysToGraduatePerUser(User user) {
+        String university = appConfigService.getCurrentConfig().getUniversity();
+        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
+                educationalHistory1 -> educationalHistory1.getSchool().equals(university)).findFirst();
+        return educationalHistory.map(history ->
+                (double) (history.getEndDate().toEpochDay() - history.getStartDate().toEpochDay())).orElse(0.0);
     }
 }
