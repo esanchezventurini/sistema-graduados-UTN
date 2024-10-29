@@ -59,7 +59,7 @@ const JobPage = () => {
             <div className="flex flex-col w-full gap-2 md:gap-4 mt-2 md:mt-4">
                 {!isAdmin() && (
                     <span className="text-xs md:text-base">
-                        {`Si tenés alguna oferta laboral que quieras que aparezca acá, envía un correo
+                        {`Si tenés alguna oferta laboral que quieras que aparezca acá, podés enviar un correo
                         electrónico a `}
                         <a href={`mailto:${email}`}>{email}</a>
                     </span>
