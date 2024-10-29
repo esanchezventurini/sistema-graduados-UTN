@@ -21,12 +21,15 @@ public class AppConfig {
 
     private String logo;
 
+    private String email;
+
     private Boolean isCurrent;
 
-    public AppConfig(String university, List<String> careers, String logo) {
+    public AppConfig(String university, List<String> careers, String logo, String email) {
         this.university = university;
         this.careers = careers;
         this.logo = logo;
+        this.email = email;
         this.isCurrent = true;
     }
 }
