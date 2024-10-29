@@ -68,9 +68,14 @@ public class JobPostsController {
     void addCandidateToJobPost(@PathVariable String id,
                                @RequestParam(value = "salaryAmount", required = false) double salaryAmount,
                                @RequestParam(value = "salaryCurrency") String salaryCurrency,
+                               @RequestParam(value = "salaryPeriod") String salaryPeriod,
+                               @RequestParam(value = "salaryFrequency") String salaryFrequency,
                                @RequestParam("cv") MultipartFile resume,
                                @RequestParam(value = "profile", required = false) MultipartFile systemCreatedResume) {
-        var pretendedSalary = salaryAmount > 0 ? new Salary(Currency.valueOf(salaryCurrency), salaryAmount, JobPeriod.FULL_TIME) : null;
+        var pretendedSalary = salaryAmount > 0 ? new Salary(Currency.valueOf(salaryCurrency),
+                salaryAmount,
+                JobPeriod.valueOf(salaryPeriod),
+                SalaryFrequency.valueOf(salaryFrequency)) : null;
         var jobApplication = new JobApplication(pretendedSalary, resume, systemCreatedResume);
 
         jobPostService.applyToJob(id, jobApplication);

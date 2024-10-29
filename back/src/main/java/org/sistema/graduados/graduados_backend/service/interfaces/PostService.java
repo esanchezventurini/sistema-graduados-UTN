@@ -17,6 +17,8 @@ public interface PostService {
     void deletePostOrEvent(String postId);
     void approvePost(String postId);
     void rejectPost(String postId, String rejectionReason);
+    void approveCommunityPost(String communityId, String postId);
+    void rejectCommunityPost(String communityId, String postId, String rejectionReason);
     PostResponseDTO createPost(CreatePostDTO post, String communityId);
     void likePost(String postId);
     void undoLikePost(String postId);

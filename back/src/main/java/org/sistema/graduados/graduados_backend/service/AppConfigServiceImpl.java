@@ -31,7 +31,7 @@ public class AppConfigServiceImpl implements AppConfigService {
             appConfigRepository.save(currentConfig);
         }
 
-        var newConfig = new AppConfig(newConfigDTO.getUniversity(), newConfigDTO.getCareers(), newConfigDTO.getLogo());
+        var newConfig = new AppConfig(newConfigDTO.getUniversity(), newConfigDTO.getCareers(), newConfigDTO.getLogo(), newConfigDTO.getEmail());
         appConfigRepository.save(newConfig);
 
         var oldUniversity = currentConfig != null ? currentConfig.getUniversity() : "";

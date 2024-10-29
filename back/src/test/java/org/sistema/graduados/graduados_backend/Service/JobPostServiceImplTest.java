@@ -144,7 +144,7 @@ public class JobPostServiceImplTest {
         user.setFirstName("Test");
         user.setLastName("User");
 
-        JobApplication jobApplication = new JobApplication(new Salary(Currency.ARS, 1000, JobPeriod.FULL_TIME),
+        JobApplication jobApplication = new JobApplication(new Salary(Currency.ARS, 1000, JobPeriod.FULL_TIME, SalaryFrequency.HOURLY),
                 new MockMultipartFile("file", new byte[0]),
                 new MockMultipartFile("file", new byte[0]));
 
@@ -156,7 +156,7 @@ public class JobPostServiceImplTest {
                 new MockMultipartFile("file", new byte[0]),
                 "Job Title",
                 "Test User",
-                new Salary(Currency.ARS, 1000, JobPeriod.FULL_TIME));
+                new Salary(Currency.ARS, 1000, JobPeriod.FULL_TIME, SalaryFrequency.HOURLY));
 
         when(mailFactory.createJobPostApplicationEmail(jobPost, jobApplication, user)).thenReturn(jobPostApplicationEmail);
         Mockito.doNothing().when(emailService).sendJobPostAppliedEmail(jobPostApplicationEmail);

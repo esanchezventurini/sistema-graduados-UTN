@@ -129,16 +129,24 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public List<WorkPlaceResponseDto> getWorkPlace(String startYear, String endYear, String career) {
+    public WorkPlaceResponseDto getWorkPlace(String startYear, String endYear, String career) {
         List<User> users = userRepository.findAllByAdmin(false);
-        List<WorkPlaceResponseDto> workPlaceResponseDto = new ArrayList<>();
-        workPlaceResponseDto.add(new WorkPlaceResponseDto("Argentina",0));
-        workPlaceResponseDto.add(new WorkPlaceResponseDto("Exterior",0));
+        List<WorkPlaceCount> workPlaceCount = new ArrayList<>();
+
         if (career != null) {
             users = filterByCareer(users, career);
         }
-        users.forEach(user -> setWorkPlace(user, workPlaceResponseDto,startYear,endYear));
-        return workPlaceResponseDto;
+
+        ArrayList<WorkingAbroadUser> workingAbroadUsers = new ArrayList<>();
+
+        users.forEach(user -> setWorkPlace(user, startYear, endYear, workingAbroadUsers));
+
+        var workingAbroadUsersCount = workingAbroadUsers.size();
+
+        workPlaceCount.add(new WorkPlaceCount("Exterior", workingAbroadUsersCount));
+        workPlaceCount.add(new WorkPlaceCount("Argentina", users.size() - workingAbroadUsersCount));
+
+        return new WorkPlaceResponseDto(workPlaceCount, workingAbroadUsers);
     }
 
     @Override
@@ -176,6 +184,43 @@ public class StatisticsServiceImpl implements StatisticsService {
         }
 
         return commonCompaniesResponseDto.stream().sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount())).limit(amount).toList();
+    }
+
+    @Override
+    public List<CommonSectorsPerResponsabilityLevelDto> getMostCommonSectorHierarchicalPosition(String career, Integer amount, String startYear, String endYear) {
+        List<User> users = userRepository.findAllByAdmin(false);
+
+        List<CommonSectorsPerResponsabilityLevelDto> commonAreasPerResponsabilityLevelDtos = new ArrayList<>();
+
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+
+        Integer finalAmount = getAmountOrDefault(amount);
+
+        var works = users.stream().map(x -> x.getWorkHistoriesFilteredByYear(startYear, endYear)).flatMap(List::stream).toList();
+
+        works.stream().collect(Collectors.groupingBy(workHistory -> workHistory.getJobTitle().getResponsibilityLevel().toString()))
+                .forEach((responsibilityLevel, workHistories) -> {
+                    if(responsibilityLevel != Responsibility.Operativo.toString()) {
+                        var commonAreasPerResponsabilityLevelDto = new CommonSectorsPerResponsabilityLevelDto(responsibilityLevel);
+
+                        workHistories.stream().collect(Collectors.groupingBy(workHistory -> workHistory.getJobTitle().getSector().toString()))
+                                .forEach((sector, workHistoriesBySector) -> {
+                                    var commonSectorDto = new CommonSectorDto(sector, workHistoriesBySector.size());
+                                    commonAreasPerResponsabilityLevelDto.getMostCommonSector().add(commonSectorDto);
+                                });
+
+                        commonAreasPerResponsabilityLevelDto.setMostCommonSector(commonAreasPerResponsabilityLevelDto.getMostCommonSector().stream()
+                                .sorted((o1, o2) -> o2.getCount().compareTo(o1.getCount()))
+                                .limit(finalAmount)
+                                .toList());
+
+                        commonAreasPerResponsabilityLevelDtos.add(commonAreasPerResponsabilityLevelDto);
+                    }
+                });
+
+        return commonAreasPerResponsabilityLevelDtos;
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
@@ -273,18 +318,21 @@ public class StatisticsServiceImpl implements StatisticsService {
                 workHistory.getEndDate().toEpochDay() - workHistory.getStartDate().toEpochDay()).average().orElse(0.0);
     }
 
-    private void setWorkPlace(User user, List<WorkPlaceResponseDto> workPlaceResponseDto,
-                              String startYear, String endYear) {
+    private void setWorkPlace(User user, String startYear, String endYear, ArrayList<WorkingAbroadUser> workingAbroadUsers) {
         var workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
 
         if(workHistories.isEmpty()){
             return;
         }
         WorkHistory workHistory = workHistories.getLast();
-        if (workHistory.getEmployerCountry().toString().equals("Argentina")) {
-            workPlaceResponseDto.getFirst().setAmount(workPlaceResponseDto.getFirst().getAmount() + 1);
-        } else {
-            workPlaceResponseDto.getLast().setAmount(workPlaceResponseDto.getLast().getAmount() + 1);
+
+        if (!workHistory.getEmployerCountry().toString().equals("Argentina")) {
+            workingAbroadUsers.add(new WorkingAbroadUser(user.getFirstName(),
+                    user.getLastName(),
+                    workHistory.getEmployerCountry().toString(),
+                    user.getPhone(),
+                    user.getEmail(),
+                    workHistory.getEmployerName()));
         }
     }
 
