@@ -27,6 +27,8 @@ public interface StatisticsService {
 
     UsersWithoutWorkResponseDTO getUsersWithoutWork(String career);
 
-    Integer getDaysToGraduate(String career);
+    DaysToGraduateDTO getDaysToGraduate(String career,Integer years);
+
+    List<GraduatesWithPostGraduateDegreesResponseDTO> getGraduatesWithPostGraduateDegrees(String career);
 }
 
