@@ -115,4 +115,10 @@ public class StatisticsController {
             @RequestParam(required = false) String career) {
         return ResponseEntity.ok(statisticsService.getGraduatesWithPostGraduateDegrees(career));
     }
+
+    @GetMapping("/averageToGetFirstJob")
+    ResponseEntity<AverageToGetFirstJobResponseDTO> getAverageToGetFirstJob(@RequestParam(required = false) String career,
+                                                                            @RequestParam Integer years) {
+        return ResponseEntity.ok(statisticsService.getAverageToGetFirstJob(career, years));
+    }
 }
