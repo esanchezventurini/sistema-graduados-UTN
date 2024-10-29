@@ -46,10 +46,6 @@ const TendenciesNumericInfo = () => {
         })
     }, [carreer, startDate, endDate])
 
-    const downloadReport = () => {
-        console.log(abroadusers)
-    }
-
     return (
         <CustomPaper className="h-full flex flex-col gap-1 text-primary">
             <div className="flex justify-center gap-2 font-semibold text-2xl">
@@ -67,7 +63,6 @@ const TendenciesNumericInfo = () => {
                         <CustomIconButton
                             icon={<DownloadIcon />}
                             className="-mt-[2px]"
-                            onClick={() => downloadReport()}
                         />
                     </PDFDownloadLink>
                 )}

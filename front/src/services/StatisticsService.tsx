@@ -188,6 +188,19 @@ class StatisticsService {
             },
         )
     }
+
+    getGraduatesWithPostGraduateDegrees = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.graduatesWithPostGraduateDegrees}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
 }
 
 export default StatisticsService

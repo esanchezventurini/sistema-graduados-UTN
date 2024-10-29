@@ -429,7 +429,7 @@ public class UserServiceImpl implements UserService {
 
             List<EducationalHistoryDTO> educational = Arrays.asList(
                 new EducationalHistoryDTO(null, "Universitario", "Universidad Tecnológica Nacional", graduationStartDate, graduationEndDate, Country.Argentina, i < 30 ? "Ingeniería en Sistemas de Información" : i < 40 ? "Ingeniería Civil" : "Ingeniería Industrial", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3)))),
-                generator.nextBoolean() ? new EducationalHistoryDTO(ObjectId.get(),  "Posgrado", "MIT", graduationEndDate.plusYears(1), graduationEndDate.plusMonths(18), generator.nextInt(1, 11) > 8 ? Country.EstadosUnidos : Country.Argentina, "Posgrado MIT", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3))))
+                generator.nextInt(1, 11) > 8 ? new EducationalHistoryDTO(ObjectId.get(),  "Posgrado", "MIT", graduationEndDate.plusYears(1), graduationEndDate.plusMonths(18), generator.nextInt(1, 11) > 8 ? Country.EstadosUnidos : Country.Argentina, generator.nextInt(1, 4) < 2 ? "Inteligencia artificial" : generator.nextBoolean() ? "Big data" : "Blockchain", new HashSet<>(Arrays.asList(randomHelper.getRandomStringsFromArray(i < 30 ? abilitiesIT : i < 40 ? abilitiesCivil : abilitiesIndustrial, 3))))
                                         : new EducationalHistoryDTO(ObjectId.get(),  "Secundario", "Escuela N°15", birthdate.plusYears(12), birthdate.plusYears(17), Country.Argentina, "Estudios secundarios obligatorios", new HashSet<>()));
 
             List<WorkHistoryDTO> works = new ArrayList<>();
