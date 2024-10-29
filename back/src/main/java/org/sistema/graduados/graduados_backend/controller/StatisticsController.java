@@ -104,8 +104,10 @@ public class StatisticsController {
 
     @GetMapping("/daysToGraduate")
     ResponseEntity<DaysToGraduateDTO> getDaysToGraduate(@RequestParam(required = false) String career,
+                                                        @RequestParam(required = false) String startYear,
+                                                        @RequestParam(required = false) String endYear,
                                                         @RequestParam Integer years) {
-        return ResponseEntity.ok(statisticsService.getDaysToGraduate(career,years));
+        return ResponseEntity.ok(statisticsService.getDaysToGraduate(career, startYear, endYear, years));
     }
 
     @GetMapping("/graduatesWithPostGraduateDegrees")
@@ -116,7 +118,9 @@ public class StatisticsController {
 
     @GetMapping("/averageToGetFirstJob")
     ResponseEntity<AverageToGetFirstJobResponseDTO> getAverageToGetFirstJob(@RequestParam(required = false) String career,
+                                                                            @RequestParam(required = false) String startYear,
+                                                                            @RequestParam(required = false) String endYear,
                                                                             @RequestParam Integer years) {
-        return ResponseEntity.ok(statisticsService.getAverageToGetFirstJob(career, years));
+        return ResponseEntity.ok(statisticsService.getAverageToGetFirstJob(career, startYear, endYear, years));
     }
 }

@@ -230,16 +230,20 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public DaysToGraduateDTO getDaysToGraduate(String career,Integer years) {
+    public DaysToGraduateDTO getDaysToGraduate(String career, String startYear, String endYear, Integer years) {
         List<User> users = userRepository.findAllByAdmin(false);
         if (career != null) {
             users = filterByCareer(users, career);
         }
+        users = users.stream().filter(user -> user.getEducationalHistories().stream().anyMatch(history ->
+                history.getSchool().equals(appConfigService.getCurrentConfig().getUniversity()) &&
+                (startYear == null || history.getEndDate().getYear() >= Integer.parseInt(startYear)) &&
+                (endYear == null || history.getEndDate().getYear() <= Integer.parseInt(endYear)))).toList();
         DaysToGraduateDTO daysToGraduateDTO = new DaysToGraduateDTO();
         daysToGraduateDTO.setTotalAverage(
-                (int) users.stream().mapToDouble(this::getDaysToGraduatePerUser)
+                (int) users.stream().mapToDouble(user -> getDaysToGraduatePerUser(user, startYear, endYear))
                         .average().orElse(0.0));
-        this.setDaysToGraduatePerYear(users, daysToGraduateDTO, years);
+        this.setDaysToGraduatePerYear(users, daysToGraduateDTO, years, startYear, endYear);
         return daysToGraduateDTO;
     }
 
@@ -264,25 +268,29 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public AverageToGetFirstJobResponseDTO getAverageToGetFirstJob(String career, Integer years) {
+    public AverageToGetFirstJobResponseDTO getAverageToGetFirstJob(String career, String startYear, String endYear, Integer years) {
         List<User> users = userRepository.findAllByAdmin(false);
         if (career != null) {
             users = filterByCareer(users, career);
         }
-        users = users.stream().filter(this::isFirstJob).toList();
         AverageToGetFirstJobResponseDTO averageToGetFirstJobResponseDTO = new AverageToGetFirstJobResponseDTO();
+
+        users = users.stream().filter(user -> isFirstJob(user, startYear, endYear)).toList();
+        this.setAverageToGetFirstJobPerYear(users, averageToGetFirstJobResponseDTO, years, startYear, endYear);
         averageToGetFirstJobResponseDTO.setTotalAverage(
                 (int) users.stream().mapToDouble(user->this.getDaysToGetFirstJob(user,null)).average().orElse(0.0));
-        this.setAverageToGetFirstJobPerYear(users, averageToGetFirstJobResponseDTO, years);
+
         return averageToGetFirstJobResponseDTO;
     }
 
-    private void setAverageToGetFirstJobPerYear(List<User> users, AverageToGetFirstJobResponseDTO averageToGetFirstJobResponseDTO, Integer years) {
+    private void setAverageToGetFirstJobPerYear(List<User> users, AverageToGetFirstJobResponseDTO averageToGetFirstJobResponseDTO, Integer years, String startYear, String endYear) {
         List<AverageToGetFirstJobPerYearDTO> averageToGetFirstJobPerYearDTOS = new ArrayList<>();
-        int currentYear = LocalDate.now().getYear();
-        for (int i = 0; i < years; i++) {
+        int currentYear = endYear == null ? LocalDate.now().getYear() : Integer.parseInt(endYear);
+        var startYearNumber = startYear == null ? 0 : Integer.parseInt(startYear);
+        for (int i = 0; i < years && currentYear - i >= startYearNumber; i++) {
             int year = currentYear - i;
-            double average = users.stream().mapToDouble(user->this.getDaysToGetFirstJob(user,year)).average().orElse(0.0);
+            var thisYearUsers = users.stream().filter(user -> user.getWorkHistories().stream().min(Comparator.comparing((WorkHistory::getStartDate))).orElseThrow().getStartDate().getYear() == year);
+            double average = thisYearUsers.mapToDouble(user->this.getDaysToGetFirstJob(user,year)).average().orElse(0.0);
             AverageToGetFirstJobPerYearDTO averageToGetFirstJobPerYearDTO = new AverageToGetFirstJobPerYearDTO();
             averageToGetFirstJobPerYearDTO.setYear(year);
             averageToGetFirstJobPerYearDTO.setAverageDays((int) average);
@@ -306,12 +314,14 @@ public class StatisticsServiceImpl implements StatisticsService {
         return workHistory.map(history -> (double) (history.getStartDate().toEpochDay() - educationalHistory.get().getStartDate().toEpochDay())).orElse(0.0);
     }
 
-    private Boolean isFirstJob(User user){
+    private Boolean isFirstJob(User user, String startYear, String endYear){
+        var workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
         Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
                 educationalHistory1 -> educationalHistory1.getSchool().equals(appConfigService.getCurrentConfig().getUniversity())).findFirst();
-        return educationalHistory.filter(history -> user.getWorkHistories().stream().noneMatch(
-                workHistory1 -> workHistory1.getStartDate().isBefore(history.getStartDate()) &&
-                        workHistory1.getEndDate().isAfter(history.getStartDate()))).isPresent();
+        return educationalHistory.filter(history ->
+                workHistories.stream().noneMatch(workHistory1 -> workHistory1.getStartDate().isBefore(history.getStartDate())) &&
+                workHistories.stream().anyMatch(workHistory2 -> workHistory2.getStartDate().isAfter(history.getStartDate())))
+                .isPresent();
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
@@ -480,14 +490,16 @@ public class StatisticsServiceImpl implements StatisticsService {
         return amount == null ? 10 : amount;
     }
 
-    private void setDaysToGraduatePerYear(List<User> users, DaysToGraduateDTO daysToGraduateDTO, Integer years) {
+    private void setDaysToGraduatePerYear(List<User> users, DaysToGraduateDTO daysToGraduateDTO, Integer years, String startYear, String endYear) {
+        String university = appConfigService.getCurrentConfig().getUniversity();
         List<DaysToGraduatePerYearDTO> daysToGraduatePerYearDTOS = new ArrayList<>();
-        int currentYear = LocalDate.now().getYear();
-        for (int i = 0; i < years; i++) {
+        int currentYear = endYear == null ? LocalDate.now().getYear() : Integer.parseInt(endYear);
+        var startYearNumber = startYear == null ? 0 : Integer.parseInt(startYear);
+        for (int i = 0; i < years && currentYear - i >= startYearNumber; i++) {
             int year = currentYear - i;
             List<User> usersPerYear = users.stream().filter(user -> user.getEducationalHistories().stream().anyMatch(
-                    educationalHistory -> educationalHistory.getEndDate().getYear() == year)).toList();
-            double average = usersPerYear.stream().mapToDouble(this::getDaysToGraduatePerUser).average().orElse(0.0);
+                    educationalHistory -> educationalHistory.getSchool().equals(university) && educationalHistory.getEndDate().getYear() == year)).toList();
+            double average = usersPerYear.stream().mapToDouble(user -> getDaysToGraduatePerUser(user, startYear, endYear)).average().orElse(0.0);
             DaysToGraduatePerYearDTO daysToGraduatePerYearDTO = new DaysToGraduatePerYearDTO();
             daysToGraduatePerYearDTO.setYear(year);
             daysToGraduatePerYearDTO.setAverageDays((int) average);
@@ -496,9 +508,14 @@ public class StatisticsServiceImpl implements StatisticsService {
         daysToGraduateDTO.setDaysToGraduatePerYears(daysToGraduatePerYearDTOS);
     }
 
-    private Double getDaysToGraduatePerUser(User user) {
+    private Double getDaysToGraduatePerUser(User user, String startYear, String endYear) {
         String university = appConfigService.getCurrentConfig().getUniversity();
-        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
+
+        var histories = user.getEducationalHistories();
+        if (startYear != null) histories = histories.stream().filter(history -> history.getEndDate().getYear() >= Integer.parseInt(startYear)).toList();
+        if (endYear != null) histories = histories.stream().filter(history -> history.getEndDate().getYear() <= Integer.parseInt(endYear)).toList();
+
+        Optional<EducationalHistory> educationalHistory = histories.stream().filter(
                 educationalHistory1 -> educationalHistory1.getSchool().equals(university)).findFirst();
         return educationalHistory.map(history ->
                 (double) (history.getEndDate().toEpochDay() - history.getStartDate().toEpochDay())).orElse(0.0);

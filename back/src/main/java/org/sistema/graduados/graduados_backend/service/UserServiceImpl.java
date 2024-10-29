@@ -419,7 +419,7 @@ public class UserServiceImpl implements UserService {
         for(int i=0; i<50; i++) {
             var firstName = randomHelper.getRandomStringsFromArray(firstNames, 1)[0];
             var lastName = randomHelper.getRandomStringsFromArray(lastNames, 1)[0];
-            var birthdate = randomHelper.generateRandomLocalDateBetweenStringDates("1980-01-01", "1995-12-31");
+            var birthdate = randomHelper.generateRandomLocalDateBetweenStringDates("1990-01-01", "2000-12-31");
             var graduationStartDate = randomHelper.generateRandomLocalDateBetweenLocalDates(birthdate.plusYears(18), birthdate.plusYears(22));
             var graduationEndDate = randomHelper.generateRandomLocalDateBetweenLocalDates(graduationStartDate.plusYears(5), graduationStartDate.plusYears(10));
 

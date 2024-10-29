@@ -128,5 +128,6 @@ export const ApiRoutes = {
         averageTimeInCompany: '/averageTimeInCompany',
         usersWithoutWork: '/usersWithoutWork',
         daysToGraduate: '/daysToGraduate',
+        averageToGetFirstJob: '/averageToGetFirstJob',
     },
 }

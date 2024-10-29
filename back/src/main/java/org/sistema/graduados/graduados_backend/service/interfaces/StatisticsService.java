@@ -27,10 +27,10 @@ public interface StatisticsService {
 
     UsersWithoutWorkResponseDTO getUsersWithoutWork(String career);
 
-    DaysToGraduateDTO getDaysToGraduate(String career,Integer years);
+    DaysToGraduateDTO getDaysToGraduate(String career, String startYear, String endYear, Integer years);
 
     List<GraduatesWithPostGraduateDegreesResponseDTO> getGraduatesWithPostGraduateDegrees(String career);
 
-    AverageToGetFirstJobResponseDTO getAverageToGetFirstJob(String career, Integer years);
+    AverageToGetFirstJobResponseDTO getAverageToGetFirstJob(String career, String startYear, String endYear, Integer years);
 }
 

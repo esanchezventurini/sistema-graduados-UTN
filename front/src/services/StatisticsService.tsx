@@ -150,18 +150,39 @@ class StatisticsService {
         )
     }
 
-    getDaysToGraduate = async (carreer?: string, startDate?: string, endDate?: string) => {
+    getUsersWithoutWork = async (carreer?: string, startDate?: string, endDate?: string) => {
         return fetchApi(
-            `${baseUrl}${ApiRoutes.statistics.daysToGraduate}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            `${baseUrl}${ApiRoutes.statistics.usersWithoutWork}?${getStatisticsFilters(carreer, startDate, endDate)}`,
             {
                 method: 'GET',
             },
         )
     }
 
-    getUsersWithoutWork = async (carreer?: string, startDate?: string, endDate?: string) => {
+    getDaysToGraduate = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        years?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ years: years ?? '' })
         return fetchApi(
-            `${baseUrl}${ApiRoutes.statistics.usersWithoutWork}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            `${baseUrl}${ApiRoutes.statistics.daysToGraduate}?${getStatisticsFilters(carreer, startDate, endDate)}${years && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getAverageToGetFirstJob = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        years?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ years: years ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.averageToGetFirstJob}?${getStatisticsFilters(carreer, startDate, endDate)}${years && '&' + amountParam}`,
             {
                 method: 'GET',
             },
