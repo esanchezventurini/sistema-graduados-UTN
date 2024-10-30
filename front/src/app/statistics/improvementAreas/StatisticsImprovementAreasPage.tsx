@@ -1,11 +1,15 @@
 import StatisticsHeader from '../StatisticsHeader'
+import CompareAbilities from './CompareAbilities'
+import CompareCompanies from './CompareCompanies'
+import CompareJobTitles from './CompareJobTitles'
 import UnemployedGraduates from './UnemployedGraduates'
 
 const StatisticsImprovementAreasPage = () => {
     /*
+    Cantidad y porcentaje de graduados sin empleo actual. LISTO
     Buscador de presencia de aptitudes. FALTA
     Buscador de presencia de empresas. FALTA
-    Cantidad y porcentaje de graduados sin empleo actual. LISTO
+    (OPCIONAL) Buscador de presencia de jobTitles. FALTA
     */
     return (
         <div className="w-full flex flex-col gap-6">
@@ -18,6 +22,9 @@ const StatisticsImprovementAreasPage = () => {
                     <UnemployedGraduates chart />
                 </div>
             </div>
+            <CompareAbilities />
+            <CompareCompanies />
+            <CompareJobTitles />
         </div>
     )
 }

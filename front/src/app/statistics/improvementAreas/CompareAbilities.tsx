@@ -1,0 +1,165 @@
+import { useContext, useEffect, useState } from 'react'
+import CustomPaper from '../../../containers/Paper'
+import { StatisticsContext } from '../../../context/StatisticsContext'
+import { Chip, CircularProgress } from '@mui/material'
+import CustomButton from '../../../components/Button'
+import CustomModal from '../../../containers/Modal'
+import SearchTagsStatisticsModal from './SearchTagsStatisticsModal'
+import StatisticsService from '../../../services/StatisticsService'
+import { Bar } from 'react-chartjs-2'
+import { statisticsColors } from '../StatisticsPage'
+import NoResults from '../../../containers/NoResults'
+
+interface DataType {
+    companyName: string
+    count: number
+    averageTimeInCompany: number
+}
+
+const CompareAbilities = () => {
+    const { startDate, endDate, carreer } = useContext(StatisticsContext)
+    const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false)
+    const [tags, setTags] = useState<string[]>([])
+    const [data, setData] = useState<DataType[]>()
+
+    useEffect(() => {
+        new StatisticsService()
+            .getCommonCompanies(carreer, startDate, endDate, '10')
+            .then((response) => {
+                if (response.status !== 200) return
+                setData(response.data)
+            })
+    }, [carreer, startDate, endDate, tags])
+
+    const getChartData = () => {
+        return {
+            labels: data?.map((x) => x.companyName),
+            datasets: [
+                {
+                    label: 'Cantidad de graduados',
+                    data: data?.map((x) => x.count ?? 0),
+                    backgroundColor: statisticsColors.background,
+                    borderColor: statisticsColors.border,
+                    borderWidth: 1,
+                },
+            ],
+        }
+    }
+
+    const options = {
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { stepSize: 5 },
+            },
+            x: {
+                ticks: {
+                    callback: function (index: any) {
+                        const label = data?.at(index)?.companyName ?? ''
+                        return label.length > 15 ? label.slice(0, 12) + '...' : label
+                    },
+                },
+            },
+        },
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label(context: any) {
+                        const label: string = context.dataset.label
+                        const value = context.raw
+                        return `${label}: ${value}`
+                    },
+                },
+            },
+        },
+    }
+
+    return (
+        <CustomPaper className={`flex flex-col gap-2 text-primary`}>
+            <span className="text-lg font-semibold">Comparador de aptitudes</span>
+            <div className="flex flex-col gap-5">
+                <div className="flex gap-3 items-center h-[50px]">
+                    <div className="w-[120px]">
+                        <CustomButton
+                            className="w-fit"
+                            onClick={() => setIsSearchOpen(true)}
+                        >
+                            Seleccionar
+                        </CustomButton>
+                    </div>
+                    {tags.length > 0 ? (
+                        <div className="flex gap-1 items-center my-2 flex-nowrap overflow-auto">
+                            {tags.map((tag) => (
+                                <div key={`selected${tag}`}>
+                                    <Chip
+                                        label={tag}
+                                        className="bg-optional text-secondary font-[500]"
+                                        onDelete={() =>
+                                            setTags((prev) => prev.filter((x) => x !== tag))
+                                        }
+                                        sx={{
+                                            '& .MuiChip-deleteIcon': {
+                                                color: '#434a73',
+                                            },
+                                            '&:hover .MuiChip-deleteIcon': {
+                                                color: '#434a73',
+                                            },
+                                        }}
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <span className="text-xs md:text-base">
+                            Seleccioná las aptitudes que quieras buscar y comparar.
+                        </span>
+                    )}
+                </div>
+                {tags.length > 0 ? (
+                    data ? (
+                        <div className="flex justify-center items-center h-[250px]">
+                            <Bar
+                                data={getChartData()}
+                                options={options}
+                            />
+                        </div>
+                    ) : (
+                        <div className="w-full h-full flex justify-center items-center">
+                            <CircularProgress
+                                className="m-5 text-primary"
+                                size={64}
+                            />
+                        </div>
+                    )
+                ) : (
+                    <div className="w-full flex">
+                        <NoResults
+                            title="No hay aptitudes para mostrar."
+                            subtitle="Buscá y seleccioná las aptitudes que quieras comparar."
+                        />
+                    </div>
+                )}
+            </div>
+            <CustomModal
+                isOpen={isSearchOpen}
+                handleClose={() => setIsSearchOpen(false)}
+            >
+                <SearchTagsStatisticsModal
+                    text="Seleccionar aptitudes"
+                    handleClose={() => setIsSearchOpen(false)}
+                    type="abilities"
+                    selectedTags={tags ?? []}
+                    setSelectedTag={(tag: string) =>
+                        setTags((prev) =>
+                            prev.includes(tag) ? prev.filter((x) => x !== tag) : [...prev, tag],
+                        )
+                    }
+                />
+            </CustomModal>
+        </CustomPaper>
+    )
+}
+
+export default CompareAbilities
