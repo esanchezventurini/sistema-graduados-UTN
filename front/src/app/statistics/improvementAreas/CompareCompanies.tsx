@@ -12,8 +12,8 @@ import NoResults from '../../../containers/NoResults'
 
 interface DataType {
     companyName: string
-    count: number
-    averageTimeInCompany: number
+    amount: number
+    percentage: number
 }
 
 const CompareCompanies = () => {
@@ -23,12 +23,14 @@ const CompareCompanies = () => {
     const [data, setData] = useState<DataType[]>()
 
     useEffect(() => {
-        new StatisticsService()
-            .getCommonCompanies(carreer, startDate, endDate, '10')
-            .then((response) => {
-                if (response.status !== 200) return
-                setData(response.data)
-            })
+        if (tags.length > 0) {
+            new StatisticsService()
+                .searchGraduatesInCompanies(tags, carreer, startDate, endDate)
+                .then((response) => {
+                    if (response.status !== 200) return
+                    setData(response.data)
+                })
+        }
     }, [carreer, startDate, endDate, tags])
 
     const getChartData = () => {
@@ -36,8 +38,8 @@ const CompareCompanies = () => {
             labels: data?.map((x) => x.companyName),
             datasets: [
                 {
-                    label: 'Cantidad de graduados',
-                    data: data?.map((x) => x.count ?? 0),
+                    label: 'Cantidad de empleos en la empresa',
+                    data: data?.map((x) => x.amount ?? 0),
                     backgroundColor: statisticsColors.background,
                     borderColor: statisticsColors.border,
                     borderWidth: 1,
@@ -52,14 +54,6 @@ const CompareCompanies = () => {
                 beginAtZero: true,
                 ticks: { stepSize: 5 },
             },
-            x: {
-                ticks: {
-                    callback: function (index: any) {
-                        const label = data?.at(index)?.companyName ?? ''
-                        return label.length > 15 ? label.slice(0, 12) + '...' : label
-                    },
-                },
-            },
         },
         maintainAspectRatio: false,
         plugins: {
@@ -69,7 +63,9 @@ const CompareCompanies = () => {
                     label(context: any) {
                         const label: string = context.dataset.label
                         const value = context.raw
-                        return `${label}: ${value}`
+                        const percentage =
+                            data?.find((x) => x.companyName === context.label)?.percentage ?? 0
+                        return `${label}: ${value} (${percentage}% del total)`
                     },
                 },
             },
@@ -90,7 +86,7 @@ const CompareCompanies = () => {
                         </CustomButton>
                     </div>
                     {tags.length > 0 ? (
-                        <div className="flex gap-1 items-center my-2 flex-nowrap overflow-auto">
+                        <div className="flex gap-2 items-center my-2 flex-nowrap overflow-auto">
                             {tags.map((tag) => (
                                 <div key={`selected${tag}`}>
                                     <Chip

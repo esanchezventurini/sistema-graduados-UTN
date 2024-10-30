@@ -90,7 +90,7 @@ const CompareJobTitles = () => {
                         </CustomButton>
                     </div>
                     {tags.length > 0 ? (
-                        <div className="flex gap-1 items-center my-2 flex-nowrap overflow-auto">
+                        <div className="flex gap-2 items-center my-2 flex-nowrap overflow-auto">
                             {tags.map((tag) => (
                                 <div key={`selected${tag}`}>
                                     <Chip

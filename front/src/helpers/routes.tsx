@@ -126,6 +126,8 @@ export const ApiRoutes = {
         commonWorkAbilities: '/commonWorkAbilities',
         commonAreasByHierarchy: '/mostCommonSectorsHierarchicalPosition',
         averageTimeInCompany: '/averageTimeInCompany',
+        graduatesInCompanies: '/graduatesInCompanies',
+        graduatesWithAptitudes: '/graduatesWithAptitudes',
         usersWithoutWork: '/usersWithoutWork',
         daysToGraduate: '/daysToGraduate',
         averageToGetFirstJob: '/averageToGetFirstJob',
