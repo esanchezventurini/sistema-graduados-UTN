@@ -36,7 +36,7 @@ const CompanyFinder = ({ value, setValue, checked, setChecked }: Props) => {
 
     const handleChecked = (name: string) => {
         setValue('')
-        if (name === 'freelance') {
+        if (name === 'freelancer') {
             setChecked((prev) => ({
                 entrepreneur: prev.entrepreneur ? false : prev.entrepreneur,
                 freelance: prev.freelance ? false : true,
@@ -127,10 +127,10 @@ const CompanyFinder = ({ value, setValue, checked, setChecked }: Props) => {
                         />
                     </div>
                     <div className="flex gap-1 items-center">
-                        <span className="text-[#777777] text-xs md:text-base">Freelance</span>
+                        <span className="text-[#777777] text-xs md:text-base">Freelancer</span>
                         <CustomCheckbox
                             className="p-0 text-[#777777]"
-                            name="freelance"
+                            name="freelancer"
                             checked={checked.freelance}
                             onChange={(e) => handleChecked(e.target.name)}
                         />
