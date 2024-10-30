@@ -124,6 +124,40 @@ public class StatisticsController {
         return ResponseEntity.ok(statisticsService.getAverageToGetFirstJob(career, startYear, endYear, years));
     }
 
+    @GetMapping("/topFirstJobCommonCompanies")
+    ResponseEntity<List<FirstJobCommonCompaniesResponseDTO>> getTopFirstJobCommonCompanies(@RequestParam(required = false) String career,
+                                                                                           @RequestParam(required = false) String startYear,
+                                                                                           @RequestParam(required = false) String endYear,
+                                                                                           @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getTopFirstJobCommonCompanies(career, startYear, endYear, amount));
+    }
+
+    @GetMapping("/topFirstJobCommonJobTitles")
+    ResponseEntity<List<FirstJobCommonJobTitleResponseDTO>> getTopFirstJobCommonJobTitles(@RequestParam(required = false) String career,
+                                                                                           @RequestParam(required = false) String startYear,
+                                                                                           @RequestParam(required = false) String endYear,
+                                                                                           @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getTopFirstJobCommonJobTitles(career, startYear, endYear, amount));
+    }
+
+    @GetMapping("/graduatesWithAptitudes")
+    ResponseEntity<List<GraduateWithAptitudeResponseDTO>> getGraduatesWithAptitudes(@RequestParam List<String> aptitudes,
+                                                                                   @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getGraduatesWithAptitudes(aptitudes, career));
+    }
+
+    @GetMapping("/graduatesInCompanies")
+    ResponseEntity<List<GraduateInCompanyResponseDTO>> getGraduatesInCompanies(@RequestParam List<String> companies,
+                                                                              @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getGraduatesInCompanies(companies, career));
+    }
+
+    @GetMapping("/graduatesInJobTitles")
+    ResponseEntity<List<GraduateInJobTitleResponseDTO>> getGraduatesInJobTitles(@RequestParam List<String> jobTitles,
+                                                                              @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getGraduatesInJobTitles(jobTitles, career));
+    }
+
     @GetMapping("/freelancerOrEntrepreneurGraduates")
     ResponseEntity<FreelancerOrEntrepreneurGraduatesDTO> getFreelancerOrEntrepreneurGraduates(@RequestParam(required = false) String career,
     @RequestParam(required = false) String startYear,
