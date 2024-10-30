@@ -335,6 +335,21 @@ public class StatisticsServiceImpl implements StatisticsService {
         return firstJobCommonJobTitles.stream().sorted((o1, o2) -> o2.getAmount().compareTo(o1.getAmount())).limit(amount).toList();
     }
 
+    @Override
+    public List<GraduateWithAptitudeResponseDTO> getGraduatesWithAptitudes(List<String> aptitudes,String career){
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        double totalUsers = users.size();
+        List<GraduateWithAptitudeResponseDTO> graduateWithAptitudeResponseDTOS = new ArrayList<>();
+        List<User> finalUsers = users;
+        aptitudes.forEach(aptitude->setGraduateWithAptitude(finalUsers,aptitude,totalUsers,graduateWithAptitudeResponseDTOS));
+        return graduateWithAptitudeResponseDTOS;
+    }
+
+
+
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
                                           String startYear, String endYear) {
 
@@ -611,6 +626,31 @@ public class StatisticsServiceImpl implements StatisticsService {
         }
         workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
         return workHistories.getFirst().getJobTitleName();
+    }
+
+    private void setGraduateWithAptitude(List<User> users,String aptitude,double totalUsers,
+                                         List<GraduateWithAptitudeResponseDTO> graduateWithAptitudeResponseDTOS){
+        GraduateWithAptitudeResponseDTO graduateWithAptitude = new GraduateWithAptitudeResponseDTO();
+        graduateWithAptitude.setAptitude(aptitude);
+        graduateWithAptitude.setAmount(this.getUsersWithAptitude(users,aptitude));
+        graduateWithAptitude.setPercentage(graduateWithAptitude.getAmount()*100/totalUsers);
+        // Redondear el valor a 2 decimales
+        BigDecimal bd = new BigDecimal(Double.toString( graduateWithAptitude.getPercentage()));
+        bd = bd.setScale(2, RoundingMode.HALF_UP);
+        graduateWithAptitude.setPercentage(bd.doubleValue());
+        graduateWithAptitudeResponseDTOS.add(graduateWithAptitude);
+    }
+    private Integer getUsersWithAptitude(List<User> users,String aptitude){
+        return users.stream().filter(user -> getUserWithAptitude(user,aptitude)).toList().size();
+    }
+    private Boolean getUserWithAptitude(User user,String aptitude){
+        Boolean aptitudeInEdu= user.getEducationalHistories().stream().anyMatch(educationalHistory ->
+                educationalHistory.getAbilities().stream().anyMatch(ability -> ability.getAbility().equals(aptitude)));
+        Boolean aptitudeInWork= user.getWorkHistories().stream().anyMatch(workHistory -> workHistory.getAbilities()
+                .stream().anyMatch(ability -> ability.getAbility().equals(aptitude)));
+        Boolean aptitudeInAll= user.getAllAbilities().stream().anyMatch(ability -> ability.equals(aptitude));
+
+        return aptitudeInEdu || aptitudeInWork || aptitudeInAll;
     }
 
 }

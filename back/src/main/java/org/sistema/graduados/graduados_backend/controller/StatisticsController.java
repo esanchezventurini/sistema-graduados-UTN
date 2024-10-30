@@ -139,4 +139,10 @@ public class StatisticsController {
                                                                                            @RequestParam(required = false) Integer amount) {
         return ResponseEntity.ok(statisticsService.getTopFirstJobCommonJobTitles(career, startYear, endYear, amount));
     }
+
+    @GetMapping("/graduatesWithAptitudes")
+    ResponseEntity<List<GraduateWithAptitudeResponseDTO>> getGraduatesWithAptitudes(@RequestParam List<String> aptitudes,
+                                                                                   @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getGraduatesWithAptitudes(aptitudes, career));
+    }
 }

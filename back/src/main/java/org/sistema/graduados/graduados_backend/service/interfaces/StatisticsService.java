@@ -36,5 +36,7 @@ public interface StatisticsService {
     List<FirstJobCommonCompaniesResponseDTO> getTopFirstJobCommonCompanies(String career,String startYear, String endYear, Integer amount);
 
     List<FirstJobCommonJobTitleResponseDTO> getTopFirstJobCommonJobTitles(String career,String startYear, String endYear, Integer amount);
+
+    List<GraduateWithAptitudeResponseDTO> getGraduatesWithAptitudes(List<String> aptitudes,String career);
 }
 
