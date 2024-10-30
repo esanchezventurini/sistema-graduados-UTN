@@ -119,6 +119,7 @@ export const ApiRoutes = {
         hierarchicalPositions: '/hierarchicalPositions',
         daysToReachHierarchicalPosition: '/daysToReachHierarchicalPosition',
         workPlace: '/workPlace',
+        freelancerOrEntrepreneurGraduates: '/freelancerOrEntrepreneurGraduates',
         commonRoles: '/commonRoles',
         commonAreas: '/commonAreas',
         commonCompanies: '/commonCompanies',

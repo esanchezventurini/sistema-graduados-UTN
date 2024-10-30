@@ -56,7 +56,7 @@ const rowStyle = StyleSheet.create({
     },
 })
 
-const TableRow = ({ data }: { data: WorkingAbroadUserType[] }) => {
+const TableRow = ({ data, showPhone }: { data: WorkingAbroadUserType[]; showPhone: boolean }) => {
     const rows = data.map((user) => (
         <View
             style={rowStyle.row}
@@ -65,7 +65,7 @@ const TableRow = ({ data }: { data: WorkingAbroadUserType[] }) => {
             <Text style={rowStyle.name}>{user.firstName + ' ' + user.lastName}</Text>
             <Text style={rowStyle.email}>{user.email}</Text>
             <Text style={rowStyle.country}>{user.country.split(/(?=[A-Z])/).join(' ')}</Text>
-            <Text style={rowStyle.company}>{user.currentEmployer}</Text>
+            <Text style={rowStyle.company}>{showPhone ? user.phone : user.currentEmployer}</Text>
         </View>
     ))
     return <Fragment>{rows}</Fragment>
@@ -103,12 +103,12 @@ const headerStyle = StyleSheet.create({
     },
 })
 
-const TableHeader = () => (
+const TableHeader = ({ showPhone }: { showPhone: boolean }) => (
     <View style={headerStyle.container}>
         <Text style={headerStyle.name}>Nombre</Text>
         <Text style={headerStyle.email}>Email</Text>
         <Text style={headerStyle.country}>País donde trabaja</Text>
-        <Text style={headerStyle.company}>Empresa</Text>
+        <Text style={headerStyle.company}>{showPhone ? 'Teléfono' : 'Empresa'}</Text>
     </View>
 )
 
@@ -122,18 +122,28 @@ const itemsStyle = StyleSheet.create({
     },
 })
 
-const PDFTable = ({ data }: { data: WorkingAbroadUserType[] }) => (
+const PDFTable = ({
+    data,
+    showPhone = false,
+}: {
+    data: WorkingAbroadUserType[]
+    showPhone?: boolean
+}) => (
     <View style={itemsStyle.tableContainer}>
-        <TableHeader />
-        <TableRow data={data} />
+        <TableHeader showPhone={showPhone} />
+        <TableRow
+            data={data}
+            showPhone={showPhone}
+        />
     </View>
 )
 
 interface Props {
     abroadUsers: WorkingAbroadUserType[]
     freelanceUsers: WorkingAbroadUserType[]
+    entrepeneurUsers: WorkingAbroadUserType[]
 }
-const TendenciesNumericInfoPDF = ({ abroadUsers, freelanceUsers }: Props) => {
+const TendenciesNumericInfoPDF = ({ abroadUsers, freelanceUsers, entrepeneurUsers }: Props) => {
     return (
         <Document>
             <Page size={'A4'}>
@@ -155,14 +165,36 @@ const TendenciesNumericInfoPDF = ({ abroadUsers, freelanceUsers }: Props) => {
                     style={tw('flex flex-col px-4 w-full text-sm')}
                 >
                     <Text style={tw('text-3xl pt-5 text-[#333752] underline text-center')}>
-                        Graduados emprendedores o freelancers
+                        Graduados emprendedores
+                    </Text>
+                    {splitArrayIntoChunks(entrepeneurUsers, 30).map((data, index) => (
+                        <View
+                            break={index > 0}
+                            style={index > 0 ? tw('pt-12') : {}}
+                        >
+                            <PDFTable
+                                data={data}
+                                showPhone
+                            />
+                        </View>
+                    ))}
+                </View>
+                <View
+                    break
+                    style={tw('flex flex-col px-4 w-full text-sm')}
+                >
+                    <Text style={tw('text-3xl pt-5 text-[#333752] underline text-center')}>
+                        Graduados freelancers
                     </Text>
                     {splitArrayIntoChunks(freelanceUsers, 30).map((data, index) => (
                         <View
                             break={index > 0}
                             style={index > 0 ? tw('pt-12') : {}}
                         >
-                            <PDFTable data={data} />
+                            <PDFTable
+                                data={data}
+                                showPhone
+                            />
                         </View>
                     ))}
                 </View>

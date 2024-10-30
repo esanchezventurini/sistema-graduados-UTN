@@ -26,12 +26,24 @@ export interface WorkingAbroadUserType {
     currentEmployer: string
 }
 
+interface FreelancerOrEntrepeneurCount {
+    type: 'Emprendedor' | 'Freelancer' | 'Otros'
+    amount: number
+}
+
+interface FreelancersOrEntrepeneursResponse {
+    freelancerOrEntrepreneurGraduates: FreelancerOrEntrepeneurCount[]
+    freelancerGraduates: WorkingAbroadUserType[]
+    entrepreneurGraduates: WorkingAbroadUserType[]
+}
+
 const TendenciesNumericInfo = () => {
     const { startDate, endDate, carreer } = useContext(StatisticsContext)
     const [averageTime, setAverageTime] = useState<number>()
-    const [freelance, setFreelance] = useState<number | undefined>(0)
     const [placeInfo, setPlaceInfo] = useState<WorkPlaceCountType[]>()
     const [abroadusers, setAbroadusers] = useState<WorkingAbroadUserType[]>()
+    const [freelancersOrEntrepeneurs, setFreelancersOrEntrepeneurs] =
+        useState<FreelancersOrEntrepeneursResponse>()
 
     useEffect(() => {
         const service = new StatisticsService()
@@ -44,18 +56,32 @@ const TendenciesNumericInfo = () => {
             setPlaceInfo(response.data.workPlaceCount)
             setAbroadusers(response.data.workingAbroadUsers)
         })
+        service
+            .getFreelancerOrEntrepreneurGraduates(carreer, startDate, endDate)
+            .then((response) => {
+                if (response.status !== 200) return
+                setFreelancersOrEntrepeneurs(response.data)
+            })
     }, [carreer, startDate, endDate])
+
+    const getPercentage = (value: number) => {
+        const total = freelancersOrEntrepeneurs!.freelancerOrEntrepreneurGraduates
+            .map((x) => x.amount)
+            .reduce((partialSum, a) => partialSum + a, 0)
+        return ((100 * value) / total).toFixed(2)
+    }
 
     return (
         <CustomPaper className="h-full flex flex-col gap-1 text-primary">
             <div className="flex justify-center gap-2 font-semibold text-2xl">
                 Otros datos
-                {abroadusers && (
+                {abroadusers && freelancersOrEntrepeneurs && (
                     <PDFDownloadLink
                         document={
                             <TendenciesNumericInfoPDF
                                 abroadUsers={abroadusers}
-                                freelanceUsers={abroadusers}
+                                freelanceUsers={freelancersOrEntrepeneurs.freelancerGraduates}
+                                entrepeneurUsers={freelancersOrEntrepeneurs.entrepreneurGraduates}
                             />
                         }
                         fileName="Reporte_Graduados_Particulares.pdf"
@@ -67,7 +93,7 @@ const TendenciesNumericInfo = () => {
                     </PDFDownloadLink>
                 )}
             </div>
-            {averageTime && placeInfo && freelance !== undefined ? (
+            {averageTime && placeInfo && freelancersOrEntrepeneurs !== undefined ? (
                 <div className="flex flex-col justify-around h-full">
                     <div className="flex flex-col gap-1">
                         <span className="text-secondary text-lg flex items-center gap-1">
@@ -99,7 +125,29 @@ const TendenciesNumericInfo = () => {
                             Graduados emprendedores o freelance:
                         </span>
                         <span className="text-lg font-semibold">
-                            {freelance} graduados son emprendedores o freelance
+                            Graduados emprendedores:{' '}
+                            {
+                                freelancersOrEntrepeneurs.freelancerOrEntrepreneurGraduates.find(
+                                    (x) => x.type === 'Emprendedor',
+                                )!.amount
+                            }
+                            {` (${getPercentage(
+                                freelancersOrEntrepeneurs.freelancerOrEntrepreneurGraduates.find(
+                                    (x) => x.type === 'Emprendedor',
+                                )!.amount,
+                            )}% del total)`}
+                            <br />
+                            Graduados freelancers:{' '}
+                            {
+                                freelancersOrEntrepeneurs.freelancerOrEntrepreneurGraduates.find(
+                                    (x) => x.type === 'Freelancer',
+                                )!.amount
+                            }
+                            {` (${getPercentage(
+                                freelancersOrEntrepeneurs.freelancerOrEntrepreneurGraduates.find(
+                                    (x) => x.type === 'Freelancer',
+                                )!.amount,
+                            )}% del total)`}
                         </span>
                     </div>
                 </div>

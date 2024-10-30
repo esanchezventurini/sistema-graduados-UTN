@@ -81,6 +81,19 @@ class StatisticsService {
         )
     }
 
+    getFreelancerOrEntrepreneurGraduates = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.freelancerOrEntrepreneurGraduates}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
     getCommonAbilities = async (
         carreer?: string,
         startDate?: string,

@@ -33,7 +33,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
         id ? professionalInfo[index] : DEFAULT_PROFESSIONAL_INFO,
     )
     const [checked, setChecked] = useState<{ freelance: boolean; entrepreneur: boolean }>({
-        freelance: id ? info.companyName === 'Freelance' : false,
+        freelance: id ? info.companyName === 'Freelancer' : false,
         entrepreneur: id ? info.companyName === 'Emprendedor' : false,
     })
 
@@ -56,7 +56,7 @@ const WorkForm = ({ handleClose, id, dateRef }: Props) => {
         if (checked.entrepreneur) {
             newInfo = { ...info, companyName: 'Emprendedor' }
         } else if (checked.freelance) {
-            newInfo = { ...info, companyName: 'Freelance' }
+            newInfo = { ...info, companyName: 'Freelancer' }
         }
         setInfo(newInfo)
 

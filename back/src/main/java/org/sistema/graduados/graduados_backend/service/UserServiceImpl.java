@@ -455,6 +455,11 @@ public class UserServiceImpl implements UserService {
                 var lastJob = works.getLast();
                 lastJob.setCurrentJob(true);
                 lastJob.setEndDate(null);
+
+                if (generator.nextInt(1, 11) > 9) {
+                    lastJob.setEmployerName(generator.nextBoolean() ? "Freelancer" : "Emprendedor");
+                }
+
                 works.removeLast();
                 works.add(lastJob);
             }
