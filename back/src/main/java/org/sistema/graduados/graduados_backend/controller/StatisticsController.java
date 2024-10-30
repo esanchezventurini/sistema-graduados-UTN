@@ -123,4 +123,12 @@ public class StatisticsController {
                                                                             @RequestParam Integer years) {
         return ResponseEntity.ok(statisticsService.getAverageToGetFirstJob(career, startYear, endYear, years));
     }
+
+    @GetMapping("/topFirstJobCommonCompanies")
+    ResponseEntity<List<FirstJobCommonCompaniesResponseDTO>> getTopFirstJobCommonCompanies(@RequestParam(required = false) String career,
+                                                                                           @RequestParam(required = false) String startYear,
+                                                                                           @RequestParam(required = false) String endYear,
+                                                                                           @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getTopFirstJobCommonCompanies(career, startYear, endYear, amount));
+    }
 }

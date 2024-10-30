@@ -247,14 +247,6 @@ public class StatisticsServiceImpl implements StatisticsService {
         return daysToGraduateDTO;
     }
 
-
-    private Double getDaysUnemployedPerUser(User user) {
-        if (user.getWorkHistories().size() == 1) return (double) LocalDate.now().toEpochDay() - user.getWorkHistories().getFirst().getEndDate().toEpochDay();
-
-        var unemployedDays = user.getWorkHistories().stream().map(work -> (int) (LocalDate.now().toEpochDay() - work.getEndDate().toEpochDay()));
-        return (double)(unemployedDays.min((q1, q2) -> (int) (q1 - q2)).orElse(0));
-    }
-
     @Override
     public List<GraduatesWithPostGraduateDegreesResponseDTO> getGraduatesWithPostGraduateDegrees(String career) {
         List<User> users = userRepository.findAllByAdmin(false);
@@ -283,45 +275,43 @@ public class StatisticsServiceImpl implements StatisticsService {
         return averageToGetFirstJobResponseDTO;
     }
 
-    private void setAverageToGetFirstJobPerYear(List<User> users, AverageToGetFirstJobResponseDTO averageToGetFirstJobResponseDTO, Integer years, String startYear, String endYear) {
-        List<AverageToGetFirstJobPerYearDTO> averageToGetFirstJobPerYearDTOS = new ArrayList<>();
-        int currentYear = endYear == null ? LocalDate.now().getYear() : Integer.parseInt(endYear);
-        var startYearNumber = startYear == null ? 0 : Integer.parseInt(startYear);
-        for (int i = 0; i < years && currentYear - i >= startYearNumber; i++) {
-            int year = currentYear - i;
-            var thisYearUsers = users.stream().filter(user -> user.getWorkHistories().stream().min(Comparator.comparing((WorkHistory::getStartDate))).orElseThrow().getStartDate().getYear() == year);
-            double average = thisYearUsers.mapToDouble(user->this.getDaysToGetFirstJob(user,year)).average().orElse(0.0);
-            AverageToGetFirstJobPerYearDTO averageToGetFirstJobPerYearDTO = new AverageToGetFirstJobPerYearDTO();
-            averageToGetFirstJobPerYearDTO.setYear(year);
-            averageToGetFirstJobPerYearDTO.setAverageDays((int) average);
-            averageToGetFirstJobPerYearDTOS.add(averageToGetFirstJobPerYearDTO);
+    @Override
+    public List<FirstJobCommonCompaniesResponseDTO> getTopFirstJobCommonCompanies(String career,String startYear, String endYear, Integer amount){
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
         }
-        averageToGetFirstJobResponseDTO.setAverageToGetFirstJobPerYears(averageToGetFirstJobPerYearDTOS);
+        double totalUsers = users.size();
+        List<FirstJobCommonCompaniesResponseDTO> firstJobCommonCompaniesResponseDTOS = new ArrayList<>();
+        List<String> companies = new ArrayList<>();
+        users.forEach(user -> companies.add(this.setFirstJobCompany(user, startYear, endYear)));
+
+        HashMap<String,Integer> companiesCount = new HashMap<>();
+        companies.forEach(company -> companiesCount.merge(company, 1, Integer::sum));
+        companiesCount.forEach((company,amountC)-> {
+            FirstJobCommonCompaniesResponseDTO firstJobCommonCompaniesResponseDTO = new FirstJobCommonCompaniesResponseDTO();
+            firstJobCommonCompaniesResponseDTO.setCompanyName(company);
+            firstJobCommonCompaniesResponseDTO.setAmount(amountC);
+            firstJobCommonCompaniesResponseDTO.setPercentage( amountC*100/totalUsers);
+            // Redondear el valor a 2 decimales
+            BigDecimal bd = new BigDecimal(Double.toString( firstJobCommonCompaniesResponseDTO.getPercentage()));
+            bd = bd.setScale(2, RoundingMode.HALF_UP);
+            firstJobCommonCompaniesResponseDTO.setPercentage(bd.doubleValue());
+            firstJobCommonCompaniesResponseDTOS.add(firstJobCommonCompaniesResponseDTO);
+        });
+        if(amount == null){
+            amount = 10;
+        }
+        return firstJobCommonCompaniesResponseDTOS.stream().sorted((o1, o2) -> o2.getAmount().compareTo(o1.getAmount())).limit(amount).toList();
     }
 
-    private Double getDaysToGetFirstJob(User user,Integer year){
-        List<WorkHistory> workHistories = user.getWorkHistories();
+    private String setFirstJobCompany(User user,String startYear,String endYear) {
+        List<WorkHistory> workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
+        if(workHistories.isEmpty()){
+            return null;
+        }
         workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
-        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
-                educationalHistory1 -> educationalHistory1.getSchool().equals(appConfigService.getCurrentConfig().getUniversity())).findFirst();
-        if(educationalHistory.isEmpty()){
-            return 0.0;
-        }
-        Optional<WorkHistory> workHistory =workHistories.stream().filter(workHistory1 -> workHistory1.getStartDate().isAfter(educationalHistory.get().getStartDate())).findFirst();
-        if(year!=null && workHistory.isPresent() && workHistory.get().getStartDate().getYear() != year){
-            return 0.0;
-        }
-        return workHistory.map(history -> (double) (history.getStartDate().toEpochDay() - educationalHistory.get().getStartDate().toEpochDay())).orElse(0.0);
-    }
-
-    private Boolean isFirstJob(User user, String startYear, String endYear){
-        var workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
-        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
-                educationalHistory1 -> educationalHistory1.getSchool().equals(appConfigService.getCurrentConfig().getUniversity())).findFirst();
-        return educationalHistory.filter(history ->
-                workHistories.stream().noneMatch(workHistory1 -> workHistory1.getStartDate().isBefore(history.getStartDate())) &&
-                workHistories.stream().anyMatch(workHistory2 -> workHistory2.getStartDate().isAfter(history.getStartDate())))
-                .isPresent();
+        return workHistories.getFirst().getEmployerName();
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
@@ -536,6 +526,53 @@ public class StatisticsServiceImpl implements StatisticsService {
         graduatesWithPostGraduateDegreesResponseDTOS.add(graduatesWithPostGraduateDegreesResponseDTO);
     }
 
+    private void setAverageToGetFirstJobPerYear(List<User> users, AverageToGetFirstJobResponseDTO averageToGetFirstJobResponseDTO, Integer years, String startYear, String endYear) {
+        List<AverageToGetFirstJobPerYearDTO> averageToGetFirstJobPerYearDTOS = new ArrayList<>();
+        int currentYear = endYear == null ? LocalDate.now().getYear() : Integer.parseInt(endYear);
+        var startYearNumber = startYear == null ? 0 : Integer.parseInt(startYear);
+        for (int i = 0; i < years && currentYear - i >= startYearNumber; i++) {
+            int year = currentYear - i;
+            var thisYearUsers = users.stream().filter(user -> user.getWorkHistories().stream().min(Comparator.comparing((WorkHistory::getStartDate))).orElseThrow().getStartDate().getYear() == year);
+            double average = thisYearUsers.mapToDouble(user->this.getDaysToGetFirstJob(user,year)).average().orElse(0.0);
+            AverageToGetFirstJobPerYearDTO averageToGetFirstJobPerYearDTO = new AverageToGetFirstJobPerYearDTO();
+            averageToGetFirstJobPerYearDTO.setYear(year);
+            averageToGetFirstJobPerYearDTO.setAverageDays((int) average);
+            averageToGetFirstJobPerYearDTOS.add(averageToGetFirstJobPerYearDTO);
+        }
+        averageToGetFirstJobResponseDTO.setAverageToGetFirstJobPerYears(averageToGetFirstJobPerYearDTOS);
+    }
 
+    private Double getDaysToGetFirstJob(User user,Integer year){
+        List<WorkHistory> workHistories = user.getWorkHistories();
+        workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
+        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
+                educationalHistory1 -> educationalHistory1.getSchool().equals(appConfigService.getCurrentConfig().getUniversity())).findFirst();
+        if(educationalHistory.isEmpty()){
+            return 0.0;
+        }
+        Optional<WorkHistory> workHistory =workHistories.stream().filter(workHistory1 -> workHistory1.getStartDate().isAfter(educationalHistory.get().getStartDate())).findFirst();
+        if(year!=null && workHistory.isPresent() && workHistory.get().getStartDate().getYear() != year){
+            return 0.0;
+        }
+        return workHistory.map(history -> (double) (history.getStartDate().toEpochDay() - educationalHistory.get().getStartDate().toEpochDay())).orElse(0.0);
+    }
+
+    private Boolean isFirstJob(User user, String startYear, String endYear){
+        var workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
+        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(
+                educationalHistory1 -> educationalHistory1.getSchool().equals(appConfigService.getCurrentConfig().getUniversity())).findFirst();
+        return educationalHistory.filter(history ->
+                        workHistories.stream().noneMatch(workHistory1 -> workHistory1.getStartDate().isBefore(history.getStartDate())) &&
+                                workHistories.stream().anyMatch(workHistory2 -> workHistory2.getStartDate().isAfter(history.getStartDate())))
+                .isPresent();
+    }
+
+
+    private Double getDaysUnemployedPerUser(User user) {
+        if (user.getWorkHistories().size() == 1) return (double) LocalDate.now().toEpochDay() - user.getWorkHistories().getFirst().getEndDate().toEpochDay();
+
+        var unemployedDays = user.getWorkHistories().stream().map(work -> (int) (LocalDate.now().toEpochDay() - work.getEndDate().toEpochDay()));
+        return (double)(unemployedDays.min((q1, q2) -> (int) (q1 - q2)).orElse(0));
+    }
 
 }
