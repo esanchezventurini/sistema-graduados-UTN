@@ -348,6 +348,31 @@ public class StatisticsServiceImpl implements StatisticsService {
         return graduateWithAptitudeResponseDTOS;
     }
 
+    @Override
+    public List<GraduateInCompanyResponseDTO> getGraduatesInCompanies(List<String> companies,String career){
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        double totalUsers = users.size();
+        List<GraduateInCompanyResponseDTO> graduateInCompanyResponseDTOS = new ArrayList<>();
+        List<User> finalUsers = users;
+        companies.forEach(company->setGraduatesInCompany(finalUsers,company,totalUsers,graduateInCompanyResponseDTOS));
+        return graduateInCompanyResponseDTOS;
+    }
+
+    private void setGraduatesInCompany(List<User> users, String company, double totalUsers, List<GraduateInCompanyResponseDTO> graduateInCompanyResponseDTOS) {
+        List<User> usersInCompany = users.stream().filter(user -> user.getWorkHistories().stream().anyMatch(workHistory -> workHistory.getEmployerName().equals(company))).toList();
+       GraduateInCompanyResponseDTO graduateInCompany = new GraduateInCompanyResponseDTO();
+        double percentage = (usersInCompany.size()*100)/totalUsers;
+        BigDecimal bd = new BigDecimal(Double.toString(percentage));
+        bd = bd.setScale(2, RoundingMode.HALF_UP);
+        percentage = bd.doubleValue();
+        graduateInCompany.setCompanyName(company);
+        graduateInCompany.setPercentage(percentage);
+        graduateInCompany.setAmount(usersInCompany.size());
+        graduateInCompanyResponseDTOS.add(graduateInCompany);
+    }
 
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,

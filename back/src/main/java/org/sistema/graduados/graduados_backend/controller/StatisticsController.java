@@ -145,4 +145,10 @@ public class StatisticsController {
                                                                                    @RequestParam(required = false) String career) {
         return ResponseEntity.ok(statisticsService.getGraduatesWithAptitudes(aptitudes, career));
     }
+
+    @GetMapping("/graduatesInCompanies")
+    ResponseEntity<List<GraduateInCompanyResponseDTO>> getGraduatesInCompanies(@RequestParam List<String> companies,
+                                                                              @RequestParam(required = false) String career) {
+        return ResponseEntity.ok(statisticsService.getGraduatesInCompanies(companies, career));
+    }
 }
