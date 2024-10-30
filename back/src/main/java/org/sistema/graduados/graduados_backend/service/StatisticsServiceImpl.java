@@ -13,6 +13,7 @@ import org.sistema.graduados.graduados_backend.model.statistics.UserCompany;
 import org.sistema.graduados.graduados_backend.repository.interfaces.UserRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.AppConfigService;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
+import org.sistema.graduados.graduados_backend.service.interfaces.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -29,12 +30,17 @@ public class StatisticsServiceImpl implements StatisticsService {
 
     private final AppConfigService appConfigService;
 
+    private final UserMapper userMapper;
+
     private final ModelMapper mapper;
 
     @Autowired
-    public StatisticsServiceImpl(AppConfigService appConfigService, UserRepository userRepository) {
+    public StatisticsServiceImpl(AppConfigService appConfigService,
+                                 UserRepository userRepository,
+                                 UserMapper userMapper) {
         this.appConfigService = appConfigService;
         this.userRepository = userRepository;
+        this.userMapper = userMapper;
         this.mapper = new ModelMapper();
     }
 
@@ -281,6 +287,31 @@ public class StatisticsServiceImpl implements StatisticsService {
                 (int) users.stream().mapToDouble(user->this.getDaysToGetFirstJob(user,null)).average().orElse(0.0));
 
         return averageToGetFirstJobResponseDTO;
+    }
+
+    @Override
+    public FreelancerOrEntrepreneurGraduatesDTO getFreelancerOrEntrepreneurGraduates(String career, String startYear, String endYear) {
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+
+        var graduatesGenericStatistics = new ArrayList<GraduatesGenericStatistic>();
+
+        var entrepreneurs = users.stream().filter(x -> x.isEntrepreneur()).toList();
+        var entrepreneursSize = entrepreneurs.size();
+        graduatesGenericStatistics.add(new GraduatesGenericStatistic("Emprendedor", entrepreneursSize));
+
+        var freelancers = users.stream().filter(x -> x.isFreelancer()).toList();
+        var freelancersSize = freelancers.size();
+        graduatesGenericStatistics.add(new GraduatesGenericStatistic("Freelancer", freelancersSize));
+
+        graduatesGenericStatistics.add(new GraduatesGenericStatistic("Otros", (users.size() - freelancersSize) - entrepreneursSize));
+
+        var mappedEntrepeneurs = userMapper.mapToWorkingAbroadUserList(entrepreneurs);
+        var mappedFreelancers = userMapper.mapToWorkingAbroadUserList(freelancers);
+
+        return new FreelancerOrEntrepreneurGraduatesDTO(graduatesGenericStatistics, mappedEntrepeneurs, mappedFreelancers);
     }
 
     private void setAverageToGetFirstJobPerYear(List<User> users, AverageToGetFirstJobResponseDTO averageToGetFirstJobResponseDTO, Integer years, String startYear, String endYear) {

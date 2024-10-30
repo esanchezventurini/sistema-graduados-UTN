@@ -123,4 +123,11 @@ public class StatisticsController {
                                                                             @RequestParam Integer years) {
         return ResponseEntity.ok(statisticsService.getAverageToGetFirstJob(career, startYear, endYear, years));
     }
+
+    @GetMapping("/freelancerOrEntrepreneurGraduates")
+    ResponseEntity<FreelancerOrEntrepreneurGraduatesDTO> getFreelancerOrEntrepreneurGraduates(@RequestParam(required = false) String career,
+    @RequestParam(required = false) String startYear,
+    @RequestParam(required = false) String endYear) {
+        return ResponseEntity.ok(statisticsService.getFreelancerOrEntrepreneurGraduates(career, startYear, endYear));
+    }
 }

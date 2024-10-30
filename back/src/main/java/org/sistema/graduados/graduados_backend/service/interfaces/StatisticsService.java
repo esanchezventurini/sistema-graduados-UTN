@@ -32,5 +32,7 @@ public interface StatisticsService {
     List<GraduatesWithPostGraduateDegreesResponseDTO> getGraduatesWithPostGraduateDegrees(String career);
 
     AverageToGetFirstJobResponseDTO getAverageToGetFirstJob(String career, String startYear, String endYear, Integer years);
+
+    FreelancerOrEntrepreneurGraduatesDTO getFreelancerOrEntrepreneurGraduates(String career, String startYear, String endYear);
 }
 
