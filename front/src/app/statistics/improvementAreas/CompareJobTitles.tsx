@@ -11,9 +11,9 @@ import { statisticsColors } from '../StatisticsPage'
 import NoResults from '../../../containers/NoResults'
 
 interface DataType {
-    companyName: string
-    count: number
-    averageTimeInCompany: number
+    jobTitle: string
+    amount: number
+    percentage: number
 }
 
 const CompareJobTitles = () => {
@@ -23,21 +23,23 @@ const CompareJobTitles = () => {
     const [data, setData] = useState<DataType[]>()
 
     useEffect(() => {
-        new StatisticsService()
-            .getCommonCompanies(carreer, startDate, endDate, '10')
-            .then((response) => {
-                if (response.status !== 200) return
-                setData(response.data)
-            })
+        if (tags.length > 0) {
+            new StatisticsService()
+                .searchGraduatesInJobTitles(tags, carreer, startDate, endDate)
+                .then((response) => {
+                    if (response.status !== 200) return
+                    setData(response.data)
+                })
+        }
     }, [carreer, startDate, endDate, tags])
 
     const getChartData = () => {
         return {
-            labels: data?.map((x) => x.companyName),
+            labels: data?.map((x) => x.jobTitle),
             datasets: [
                 {
-                    label: 'Cantidad de graduados',
-                    data: data?.map((x) => x.count ?? 0),
+                    label: 'Cantidad de graduados en el puesto laboral',
+                    data: data?.map((x) => x.amount ?? 0),
                     backgroundColor: statisticsColors.background,
                     borderColor: statisticsColors.border,
                     borderWidth: 1,
@@ -52,14 +54,6 @@ const CompareJobTitles = () => {
                 beginAtZero: true,
                 ticks: { stepSize: 5 },
             },
-            x: {
-                ticks: {
-                    callback: function (index: any) {
-                        const label = data?.at(index)?.companyName ?? ''
-                        return label.length > 15 ? label.slice(0, 12) + '...' : label
-                    },
-                },
-            },
         },
         maintainAspectRatio: false,
         plugins: {
@@ -69,7 +63,9 @@ const CompareJobTitles = () => {
                     label(context: any) {
                         const label: string = context.dataset.label
                         const value = context.raw
-                        return `${label}: ${value}`
+                        const percentage =
+                            data?.find((x) => x.jobTitle === context.label)?.percentage ?? 0
+                        return `${label}: ${value} (${percentage}% del total)`
                     },
                 },
             },

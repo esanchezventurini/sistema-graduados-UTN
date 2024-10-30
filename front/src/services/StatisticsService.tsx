@@ -212,6 +212,25 @@ class StatisticsService {
         )
     }
 
+    searchGraduatesInJobTitles = async (
+        jobTitles: string[],
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        let params = ''
+        jobTitles.forEach((jobTitle) => {
+            const param = new URLSearchParams({ jobTitles: jobTitle }).toString()
+            params += `&${param}`
+        })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.graduatesInJobTitles}?${getStatisticsFilters(carreer, startDate, endDate)}${params}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
     getAverageToGetFirstJob = async (
         carreer?: string,
         startDate?: string,
