@@ -305,13 +305,34 @@ public class StatisticsServiceImpl implements StatisticsService {
         return firstJobCommonCompaniesResponseDTOS.stream().sorted((o1, o2) -> o2.getAmount().compareTo(o1.getAmount())).limit(amount).toList();
     }
 
-    private String setFirstJobCompany(User user,String startYear,String endYear) {
-        List<WorkHistory> workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
-        if(workHistories.isEmpty()){
-            return null;
+    @Override
+    public List<FirstJobCommonJobTitleResponseDTO> getTopFirstJobCommonJobTitles(String career,String startYear, String endYear, Integer amount){
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
         }
-        workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
-        return workHistories.getFirst().getEmployerName();
+        double totalUsers = users.size();
+        List<FirstJobCommonJobTitleResponseDTO> firstJobCommonJobTitles = new ArrayList<>();
+        List<String> jobTitles = new ArrayList<>();
+        users.forEach(user -> jobTitles.add(this.setFirstJobTitle(user, startYear, endYear)));
+
+        HashMap<String,Integer> jobTitlesCount = new HashMap<>();
+        jobTitles.forEach(company -> jobTitlesCount.merge(company, 1, Integer::sum));
+        jobTitlesCount.forEach((jobTitle,amountC)-> {
+            FirstJobCommonJobTitleResponseDTO firstJobCommonJobTitle = new FirstJobCommonJobTitleResponseDTO();
+            firstJobCommonJobTitle.setJobTitle(jobTitle);
+            firstJobCommonJobTitle.setAmount(amountC);
+            firstJobCommonJobTitle.setPercentage( amountC*100/totalUsers);
+            // Redondear el valor a 2 decimales
+            BigDecimal bd = new BigDecimal(Double.toString( firstJobCommonJobTitle.getPercentage()));
+            bd = bd.setScale(2, RoundingMode.HALF_UP);
+            firstJobCommonJobTitle.setPercentage(bd.doubleValue());
+            firstJobCommonJobTitles.add(firstJobCommonJobTitle);
+        });
+        if(amount == null){
+            amount = 10;
+        }
+        return firstJobCommonJobTitles.stream().sorted((o1, o2) -> o2.getAmount().compareTo(o1.getAmount())).limit(amount).toList();
     }
 
     private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
@@ -567,12 +588,29 @@ public class StatisticsServiceImpl implements StatisticsService {
                 .isPresent();
     }
 
-
     private Double getDaysUnemployedPerUser(User user) {
         if (user.getWorkHistories().size() == 1) return (double) LocalDate.now().toEpochDay() - user.getWorkHistories().getFirst().getEndDate().toEpochDay();
 
         var unemployedDays = user.getWorkHistories().stream().map(work -> (int) (LocalDate.now().toEpochDay() - work.getEndDate().toEpochDay()));
         return (double)(unemployedDays.min((q1, q2) -> (int) (q1 - q2)).orElse(0));
+    }
+
+    private String setFirstJobCompany(User user,String startYear,String endYear) {
+        List<WorkHistory> workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
+        if(workHistories.isEmpty()){
+            return null;
+        }
+        workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
+        return workHistories.getFirst().getEmployerName();
+    }
+
+    private String setFirstJobTitle(User user,String startYear,String endYear) {
+        List<WorkHistory> workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
+        if(workHistories.isEmpty()){
+            return null;
+        }
+        workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
+        return workHistories.getFirst().getJobTitleName();
     }
 
 }

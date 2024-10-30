@@ -34,5 +34,7 @@ public interface StatisticsService {
     AverageToGetFirstJobResponseDTO getAverageToGetFirstJob(String career, String startYear, String endYear, Integer years);
 
     List<FirstJobCommonCompaniesResponseDTO> getTopFirstJobCommonCompanies(String career,String startYear, String endYear, Integer amount);
+
+    List<FirstJobCommonJobTitleResponseDTO> getTopFirstJobCommonJobTitles(String career,String startYear, String endYear, Integer amount);
 }
 
