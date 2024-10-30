@@ -260,7 +260,8 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public AverageToGetFirstJobResponseDTO getAverageToGetFirstJob(String career, String startYear, String endYear, Integer years) {
+    public AverageToGetFirstJobResponseDTO getAverageToGetFirstJob(String career, String startYear, String endYear,
+                                                                   Integer years) {
         List<User> users = userRepository.findAllByAdmin(false);
         if (career != null) {
             users = filterByCareer(users, career);
@@ -270,13 +271,15 @@ public class StatisticsServiceImpl implements StatisticsService {
         users = users.stream().filter(user -> isFirstJob(user, startYear, endYear)).toList();
         this.setAverageToGetFirstJobPerYear(users, averageToGetFirstJobResponseDTO, years, startYear, endYear);
         averageToGetFirstJobResponseDTO.setTotalAverage(
-                (int) users.stream().mapToDouble(user->this.getDaysToGetFirstJob(user,null)).average().orElse(0.0));
+                (int) users.stream().mapToDouble(user->this.getDaysToGetFirstJob(user,null)).average()
+                        .orElse(0.0));
 
         return averageToGetFirstJobResponseDTO;
     }
 
     @Override
-    public List<FirstJobCommonCompaniesResponseDTO> getTopFirstJobCommonCompanies(String career,String startYear, String endYear, Integer amount){
+    public List<FirstJobCommonCompaniesResponseDTO> getTopFirstJobCommonCompanies(String career,String startYear,
+                                                                                  String endYear, Integer amount){
         List<User> users = userRepository.findAllByAdmin(false);
         if (career != null) {
             users = filterByCareer(users, career);
@@ -306,7 +309,8 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
-    public List<FirstJobCommonJobTitleResponseDTO> getTopFirstJobCommonJobTitles(String career,String startYear, String endYear, Integer amount){
+    public List<FirstJobCommonJobTitleResponseDTO> getTopFirstJobCommonJobTitles(String career,String startYear,
+                                                                                 String endYear, Integer amount){
         List<User> users = userRepository.findAllByAdmin(false);
         if (career != null) {
             users = filterByCareer(users, career);
@@ -361,21 +365,36 @@ public class StatisticsServiceImpl implements StatisticsService {
         return graduateInCompanyResponseDTOS;
     }
 
-    private void setGraduatesInCompany(List<User> users, String company, double totalUsers, List<GraduateInCompanyResponseDTO> graduateInCompanyResponseDTOS) {
-        List<User> usersInCompany = users.stream().filter(user -> user.getWorkHistories().stream().anyMatch(workHistory -> workHistory.getEmployerName().equals(company))).toList();
-       GraduateInCompanyResponseDTO graduateInCompany = new GraduateInCompanyResponseDTO();
-        double percentage = (usersInCompany.size()*100)/totalUsers;
-        BigDecimal bd = new BigDecimal(Double.toString(percentage));
-        bd = bd.setScale(2, RoundingMode.HALF_UP);
-        percentage = bd.doubleValue();
-        graduateInCompany.setCompanyName(company);
-        graduateInCompany.setPercentage(percentage);
-        graduateInCompany.setAmount(usersInCompany.size());
-        graduateInCompanyResponseDTOS.add(graduateInCompany);
+    @Override
+    public List<GraduateInJobTitleResponseDTO> getGraduatesInJobTitles(List<String> jobTitles,String career){
+        List<User> users = userRepository.findAllByAdmin(false);
+        if (career != null) {
+            users = filterByCareer(users, career);
+        }
+        double totalUsers = users.size();
+        List<GraduateInJobTitleResponseDTO> graduateInJobTitles = new ArrayList<>();
+        List<User> finalUsers = users;
+        jobTitles.forEach(jobTitle->setGraduatesInJobTitle(finalUsers,jobTitle,totalUsers,graduateInJobTitles));
+        return graduateInJobTitles;
     }
 
+    private void setGraduatesInJobTitle(List<User> users, String jobTitle, double totalUsers,
+                                        List<GraduateInJobTitleResponseDTO> graduateInJobTitles) {
+        List<User> usersWithJobTitle = users.stream().filter(user -> user.getWorkHistories().stream().anyMatch(
+                workHistory -> workHistory.getJobTitle().getPosition().equals(jobTitle))).toList();
+        GraduateInJobTitleResponseDTO graduateInJobTitleResponseDTO = new GraduateInJobTitleResponseDTO();
+        graduateInJobTitleResponseDTO.setJobTitle(jobTitle);
+        graduateInJobTitleResponseDTO.setAmount(usersWithJobTitle.size());
+        graduateInJobTitleResponseDTO.setPercentage(usersWithJobTitle.size()*100/totalUsers);
+        // Redondear el valor a 2 decimales
+        BigDecimal bd = new BigDecimal(Double.toString(graduateInJobTitleResponseDTO.getPercentage()));
+        bd = bd.setScale(2, RoundingMode.HALF_UP);
+        graduateInJobTitleResponseDTO.setPercentage(bd.doubleValue());
+        graduateInJobTitles.add(graduateInJobTitleResponseDTO);
+    }
 
-    private void setHierarchicalPositions(User user, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
+    private void setHierarchicalPositions(User user,
+                                          List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto,
                                           String startYear, String endYear) {
 
         List<WorkHistory> workHistories = user.getWorkHistoriesFilteredByYear(startYear, endYear);
@@ -393,7 +412,8 @@ public class StatisticsServiceImpl implements StatisticsService {
                         && educationalHistory.getSchool().equals(university)) ).toList();
     }
 
-    private void setHierarchicalPositionsPerWorkHistory(WorkHistory workHistory, List<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto) {
+    private void setHierarchicalPositionsPerWorkHistory(WorkHistory workHistory, List<HierarchicalPositionsResponseDto>
+            hierarchicalPositionsResponseDto) {
         Optional<HierarchicalPositionsResponseDto> hierarchicalPositionsResponseDto1 =
                 hierarchicalPositionsResponseDto.stream().filter(hierarchicalPositionsResponseDto2 ->
                         hierarchicalPositionsResponseDto2.getResponsibility().
@@ -541,7 +561,8 @@ public class StatisticsServiceImpl implements StatisticsService {
         return amount == null ? 10 : amount;
     }
 
-    private void setDaysToGraduatePerYear(List<User> users, DaysToGraduateDTO daysToGraduateDTO, Integer years, String startYear, String endYear) {
+    private void setDaysToGraduatePerYear(List<User> users, DaysToGraduateDTO daysToGraduateDTO, Integer years,
+                                          String startYear, String endYear) {
         String university = appConfigService.getCurrentConfig().getUniversity();
         List<DaysToGraduatePerYearDTO> daysToGraduatePerYearDTOS = new ArrayList<>();
         int currentYear = endYear == null ? LocalDate.now().getYear() : Integer.parseInt(endYear);
@@ -572,13 +593,17 @@ public class StatisticsServiceImpl implements StatisticsService {
                 (double) (history.getEndDate().toEpochDay() - history.getStartDate().toEpochDay())).orElse(0.0);
     }
 
-    private void setGraduatesWithPostGraduateDegrees(User user,List<GraduatesWithPostGraduateDegreesResponseDTO> graduatesWithPostGraduateDegreesResponseDTOS) {
-        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream().filter(educationalHistory1 -> educationalHistory1.getDegree().equals("Posgrado")).findFirst();
+    private void setGraduatesWithPostGraduateDegrees(User user, List<GraduatesWithPostGraduateDegreesResponseDTO>
+            graduatesWithPostGraduateDegreesResponseDTOS) {
+        Optional<EducationalHistory> educationalHistory = user.getEducationalHistories().stream()
+                .filter(educationalHistory1 -> educationalHistory1.getDegree().equals("Posgrado")).findFirst();
         if (educationalHistory.isEmpty()) {
             return;
         }
-        GraduatesWithPostGraduateDegreesResponseDTO graduatesWithPostGraduateDegreesResponseDTO = new GraduatesWithPostGraduateDegreesResponseDTO();
-        graduatesWithPostGraduateDegreesResponseDTO.setEducationalHistory(mapper.map(educationalHistory.get(), EducationalHistoryDTO.class));
+        GraduatesWithPostGraduateDegreesResponseDTO graduatesWithPostGraduateDegreesResponseDTO =
+                new GraduatesWithPostGraduateDegreesResponseDTO();
+        graduatesWithPostGraduateDegreesResponseDTO.setEducationalHistory(
+                mapper.map(educationalHistory.get(), EducationalHistoryDTO.class));
         graduatesWithPostGraduateDegreesResponseDTO.setWorkingAbroadUser(
                 new WorkingAbroadUser(user.getFirstName(), user.getLastName(),
                         user.getWorkHistories().getLast().getEmployerCountry().toString(),
@@ -587,14 +612,18 @@ public class StatisticsServiceImpl implements StatisticsService {
         graduatesWithPostGraduateDegreesResponseDTOS.add(graduatesWithPostGraduateDegreesResponseDTO);
     }
 
-    private void setAverageToGetFirstJobPerYear(List<User> users, AverageToGetFirstJobResponseDTO averageToGetFirstJobResponseDTO, Integer years, String startYear, String endYear) {
+    private void setAverageToGetFirstJobPerYear(List<User> users,
+                                                AverageToGetFirstJobResponseDTO averageToGetFirstJobResponseDTO,
+                                                Integer years, String startYear, String endYear) {
         List<AverageToGetFirstJobPerYearDTO> averageToGetFirstJobPerYearDTOS = new ArrayList<>();
         int currentYear = endYear == null ? LocalDate.now().getYear() : Integer.parseInt(endYear);
         var startYearNumber = startYear == null ? 0 : Integer.parseInt(startYear);
         for (int i = 0; i < years && currentYear - i >= startYearNumber; i++) {
             int year = currentYear - i;
-            var thisYearUsers = users.stream().filter(user -> user.getWorkHistories().stream().min(Comparator.comparing((WorkHistory::getStartDate))).orElseThrow().getStartDate().getYear() == year);
-            double average = thisYearUsers.mapToDouble(user->this.getDaysToGetFirstJob(user,year)).average().orElse(0.0);
+            var thisYearUsers = users.stream().filter(user -> user.getWorkHistories().stream().min(
+                    Comparator.comparing((WorkHistory::getStartDate))).orElseThrow().getStartDate().getYear() == year);
+            double average = thisYearUsers.mapToDouble(user->this.getDaysToGetFirstJob(user,year)).average()
+                    .orElse(0.0);
             AverageToGetFirstJobPerYearDTO averageToGetFirstJobPerYearDTO = new AverageToGetFirstJobPerYearDTO();
             averageToGetFirstJobPerYearDTO.setYear(year);
             averageToGetFirstJobPerYearDTO.setAverageDays((int) average);
@@ -676,6 +705,21 @@ public class StatisticsServiceImpl implements StatisticsService {
         Boolean aptitudeInAll= user.getAllAbilities().stream().anyMatch(ability -> ability.equals(aptitude));
 
         return aptitudeInEdu || aptitudeInWork || aptitudeInAll;
+    }
+
+
+    private void setGraduatesInCompany(List<User> users, String company, double totalUsers,
+                                       List<GraduateInCompanyResponseDTO> graduateInCompanyResponseDTOS) {
+        List<User> usersInCompany = users.stream().filter(user -> user.getWorkHistories().stream().anyMatch(workHistory -> workHistory.getEmployerName().equals(company))).toList();
+        GraduateInCompanyResponseDTO graduateInCompany = new GraduateInCompanyResponseDTO();
+        double percentage = (usersInCompany.size()*100)/totalUsers;
+        BigDecimal bd = new BigDecimal(Double.toString(percentage));
+        bd = bd.setScale(2, RoundingMode.HALF_UP);
+        percentage = bd.doubleValue();
+        graduateInCompany.setCompanyName(company);
+        graduateInCompany.setPercentage(percentage);
+        graduateInCompany.setAmount(usersInCompany.size());
+        graduateInCompanyResponseDTOS.add(graduateInCompany);
     }
 
 }

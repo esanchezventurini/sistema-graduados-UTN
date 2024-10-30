@@ -40,5 +40,7 @@ public interface StatisticsService {
     List<GraduateWithAptitudeResponseDTO> getGraduatesWithAptitudes(List<String> aptitudes,String career);
 
     List<GraduateInCompanyResponseDTO> getGraduatesInCompanies(List<String> companies,String career);
+
+    List<GraduateInJobTitleResponseDTO> getGraduatesInJobTitles(List<String> jobTitles,String career);
 }
 
