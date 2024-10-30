@@ -1,5 +1,6 @@
 import StatisticsHeader from '../StatisticsHeader'
 import AcademicTimeChart from './AcademicTimeChart'
+import MostCommonFirstJobs from './MostCommonFirstJobs'
 import PostgraduateStudies from './PostgraduateStudies'
 
 const StatisticsAcademicPage = () => {
@@ -14,6 +15,7 @@ const StatisticsAcademicPage = () => {
             <StatisticsHeader category="Formación académica" />
             <AcademicTimeChart />
             <PostgraduateStudies />
+            <MostCommonFirstJobs />
         </div>
     )
 }

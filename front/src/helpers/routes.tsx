@@ -130,5 +130,7 @@ export const ApiRoutes = {
         daysToGraduate: '/daysToGraduate',
         averageToGetFirstJob: '/averageToGetFirstJob',
         graduatesWithPostGraduateDegrees: '/graduatesWithPostGraduateDegrees',
+        topFirstJobCommonCompanies: '/topFirstJobCommonCompanies',
+        topFirstJobCommonJobTitles: '/topFirstJobCommonJobTitles',
     },
 }
