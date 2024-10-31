@@ -64,7 +64,11 @@ const CompareJobTitles = () => {
                         const label: string = context.dataset.label
                         const value = context.raw
                         const percentage =
-                            data?.find((x) => x.jobTitle === context.label)?.percentage ?? 0
+                            Number(
+                                data
+                                    ?.find((x) => x.jobTitle === context.label)
+                                    ?.percentage.toFixed(2),
+                            ) ?? 0
                         return `${label}: ${value} (${percentage}% del total)`
                     },
                 },

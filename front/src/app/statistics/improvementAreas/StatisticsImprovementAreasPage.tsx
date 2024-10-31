@@ -7,7 +7,7 @@ import UnemployedGraduates from './UnemployedGraduates'
 const StatisticsImprovementAreasPage = () => {
     return (
         <div className="w-full flex flex-col gap-6">
-            <StatisticsHeader category="Areas de mejora" />
+            <StatisticsHeader category="Áreas de mejora" />
             <div className="grid grid-cols-5 gap-8">
                 <div className="col-span-2">
                     <UnemployedGraduates />
