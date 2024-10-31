@@ -66,9 +66,9 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
     })
 
     return (
-        <CustomPaper className={`flex flex-col gap-2 h-[200px] text-primary`}>
-            {!chart && <span className="text-lg font-semibold">Graduados desempleados</span>}
-            <div className="flex-1 flex justify-center items-center">
+        <CustomPaper className={`flex flex-col gap-2 h-full text-primary`}>
+            {!chart && <span className="text-2xl font-semibold">Graduados desempleados</span>}
+            <div className="flex-1 flex">
                 {data ? (
                     chart ? (
                         <div className="flex gap-10">
@@ -86,17 +86,16 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
                             </div>
                         </div>
                     ) : (
-                        <div className="flex flex-col gap-5 text-lg">
-                            <div className="flex gap-2">
-                                <div className="flex gap-2">
-                                    <span className="font-semibold">
-                                        Cantidad de graduados desempleados:
-                                    </span>
-                                    <span>{data.usersWithoutWork} graduados,</span>
-                                </div>
-                                <span>{data.percentage}% del total</span>
+                        <div className="flex flex-col gap-2 text-lg">
+                            <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
+                                <span className="font-semibold">
+                                    Cantidad de graduados desempleados:
+                                </span>
+                                <span>
+                                    {`${data.usersWithoutWork} graduados (${data.percentage}% del total)`}
+                                </span>
                             </div>
-                            <div className="flex gap-2">
+                            <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
                                 <span className="font-semibold">
                                     Tiempo promedio estando desempleados:
                                 </span>

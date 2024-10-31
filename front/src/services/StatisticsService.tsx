@@ -271,6 +271,36 @@ class StatisticsService {
             },
         )
     }
+
+    getMostCommonFirstJobsByCompany = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.topFirstJobCommonCompanies}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getMostCommonFirstJobsByJob = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.topFirstJobCommonJobTitles}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
 }
 
 export default StatisticsService

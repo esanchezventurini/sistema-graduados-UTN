@@ -92,7 +92,7 @@ const CommonCompanies = ({ type }: { type: 'count' | 'time' }) => {
                         : 'Permanencia en las empresas frecuentes'}
                 </span>
                 <CustomDropdown
-                    className="w-[150px] h-[40px]"
+                    className="w-[100px] h-[40px]"
                     label="Cantidad"
                     value={roleNumbers}
                     onChange={(e) => setRoleNumbers(e.target.value as string)}
