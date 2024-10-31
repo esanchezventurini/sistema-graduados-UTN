@@ -75,8 +75,8 @@ const CompareAbilities = () => {
     return (
         <CustomPaper className={`flex flex-col gap-2 text-primary`}>
             <span className="text-lg font-semibold">Comparador de aptitudes</span>
-            <div className="flex flex-col gap-5">
-                <div className="flex gap-3 items-center h-[50px]">
+            <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2 h-fit">
                     <div className="w-[120px]">
                         <CustomButton
                             className="w-fit"
@@ -86,7 +86,7 @@ const CompareAbilities = () => {
                         </CustomButton>
                     </div>
                     {tags.length > 0 ? (
-                        <div className="flex gap-2 items-center my-2 flex-nowrap overflow-auto">
+                        <div className="flex gap-2 items-center my-2 flex-wrap">
                             {tags.map((tag) => (
                                 <div key={`selected${tag}`}>
                                     <Chip
@@ -124,7 +124,7 @@ const CompareAbilities = () => {
                     ) : (
                         <div className="w-full h-full flex justify-center items-center">
                             <CircularProgress
-                                className="m-5 text-primary"
+                                className="m-2 md:m-5 text-primary"
                                 size={64}
                             />
                         </div>

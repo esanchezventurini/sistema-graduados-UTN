@@ -16,6 +16,29 @@ interface DataType {
     mostCommonSector: AreaCountType[]
 }
 
+const DEFAULT_DATA: AreaCountType[] = [
+    {
+        count: 0,
+        sector: '',
+    },
+    {
+        count: 0,
+        sector: '',
+    },
+    {
+        count: 0,
+        sector: '',
+    },
+    {
+        count: 0,
+        sector: '',
+    },
+    {
+        count: 0,
+        sector: '',
+    },
+]
+
 const CommonAreasByHierarchy = () => {
     const { startDate, endDate, carreer } = useContext(StatisticsContext)
     const [data, setData] = useState<DataType[]>()
@@ -35,10 +58,14 @@ const CommonAreasByHierarchy = () => {
     }, [carreer, startDate, endDate])
 
     const getChartData = (index: number) => {
-        const sectorData = data!.at(index)!.mostCommonSector
+        const sectorData =
+            data!.at(index) === undefined ? DEFAULT_DATA : data!.at(index)!.mostCommonSector
+
         for (let i = 0; i < 5; i++) {
-            if (sectorData.length < 5) sectorData.push({ sector: '', count: 0 })
+            if (sectorData.length < 5 || sectorData[index] === undefined)
+                sectorData.push({ sector: '', count: 0 })
         }
+
         return {
             labels: sectorData.map((x) => x.sector),
             datasets: [
@@ -70,14 +97,17 @@ const CommonAreasByHierarchy = () => {
             x: {
                 ticks: {
                     callback: function (tickIndex: any) {
-                        const label = data!.at(index)!.mostCommonSector.at(tickIndex)!.sector ?? ''
+                        const label =
+                            data!.at(index) === undefined
+                                ? ''
+                                : data!.at(index)!.mostCommonSector.at(tickIndex)!.sector ?? ''
                         return label.length > 15 ? label.slice(0, 12) + '...' : label
                     },
                 },
             },
             customGroups: {
                 axis: 'x' as 'x',
-                labels: [data!.at(index)!.responsibilityLevel],
+                labels: [data!.at(index) === undefined ? '' : data!.at(index)!.responsibilityLevel],
                 reverse: true,
                 grid: {
                     drawOnChartArea: false,
@@ -101,8 +131,8 @@ const CommonAreasByHierarchy = () => {
     })
 
     return (
-        <CustomPaper className={`flex flex-col gap-2 h-[400px] text-primary`}>
-            <div className="flex items-start justify-between">
+        <CustomPaper className={`flex flex-col gap-2 h-full md:h-[400px] text-primary`}>
+            <div className="flex w-full items-start gap-2 md:gap-0 justify-between">
                 <span className="text-lg font-semibold">
                     Áreas con mayor cantidad de graduados en puestos jerárquicos, diferenciado por
                     nivel
@@ -110,7 +140,7 @@ const CommonAreasByHierarchy = () => {
             </div>
             <div className="flex-1 flex justify-center items-center">
                 {data ? (
-                    <div className="grid grid-cols-3 gap-10 w-full h-full">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10 w-full h-full">
                         <div>
                             <Bar
                                 data={getChartData(0)}
@@ -133,7 +163,7 @@ const CommonAreasByHierarchy = () => {
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={64}
                         />
                     </div>

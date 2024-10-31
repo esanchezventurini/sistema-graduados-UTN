@@ -111,9 +111,11 @@ const AcademicTimeChart = () => {
     }
 
     return (
-        <CustomPaper className={`flex flex-col h-[450px] text-primary`}>
-            <div className="flex items-start justify-between">
-                <span className="text-lg font-semibold">Análisis de tiempos académicos</span>
+        <CustomPaper className={`flex flex-col gap-2 h-full md:h-[450px] text-primary`}>
+            <div className="flex w-full items-start gap-2 md:gap-0 justify-between">
+                <span className="w-[calc(100vw-175px)] md:w-fit text-lg font-semibold">
+                    Análisis de tiempos académicos
+                </span>
                 <CustomDropdown
                     className="w-[100px] h-[40px]"
                     label="Cantidad"
@@ -125,7 +127,7 @@ const AcademicTimeChart = () => {
             <div className="flex justify-center items-center h-full">
                 {firstJobTimeData && daysToGraduateData ? (
                     <div className="flex flex-col gap-4 w-full h-full">
-                        <div className="flex flex-col gap-1">
+                        <div className="flex flex-col gap-2 border-2 border-solid border-primary rounded-lg p-1">
                             <span>
                                 Tiempo promedio en terminar la carrera:{' '}
                                 <b>
@@ -147,7 +149,7 @@ const AcademicTimeChart = () => {
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={64}
                         />
                     </div>

@@ -10,16 +10,16 @@ const StatisticsSuccessAreasPage = () => {
         <div className="w-full flex flex-col gap-6">
             <StatisticsHeader category="Areas de éxito" />
             <CommonAreas type="bar" />
-            <div className="grid grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
                 <div className="col-span-1">
                     <CommonAreas type="pie" />
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 md:col-span-2">
                     <CommonAbilities />
                 </div>
             </div>
-            <div className="grid grid-cols-3 gap-8">
-                <div className="col-span-2">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+                <div className="col-span-1 md:col-span-2">
                     <WorkAbilities />
                 </div>
                 <div className="col-span-1">

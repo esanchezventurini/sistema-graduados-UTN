@@ -135,7 +135,7 @@ const TendenciesNumericInfo = () => {
 
     return (
         <CustomPaper className="h-full flex flex-col gap-1 text-primary">
-            <div className="flex justify-center gap-2 font-semibold text-2xl">
+            <div className="flex justify-center items-center gap-2 font-semibold text-xl md:text-2xl">
                 Otros datos
                 {abroadusers && freelancersOrEntrepeneurs && (
                     <PDFDownloadLink
@@ -156,23 +156,23 @@ const TendenciesNumericInfo = () => {
                 )}
             </div>
             {averageTime && placeInfo && freelancersOrEntrepeneurs !== undefined ? (
-                <div className="grid grid-cols-3 h-full w-full">
-                    <div className="col-span-2 flex flex-col justify-around h-full gap-2">
+                <div className="grid grid-cols-1 md:grid-cols-3 h-full w-full">
+                    <div className="col-span-1 md:col-span-2 flex flex-col justify-around h-full gap-2">
                         <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
-                            <span className="text-secondary text-lg flex items-center gap-1">
+                            <span className="text-secondary text-sm md:text-lg flex items-center gap-1">
                                 <AccessTimeIcon />
                                 Tiempo medio de permanencia en un empleo:
                             </span>
-                            <span className="text-lg font-semibold">
+                            <span className="text-sm md:text-lg font-semibold">
                                 {formatDaysToYearsAndMonths(averageTime)}
                             </span>
                         </div>
                         <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
-                            <span className="text-secondary text-lg flex items-center gap-1">
+                            <span className="text-secondary text-sm md:text-lg flex items-center gap-1">
                                 <PlaceOutlinedIcon />
                                 Lugar de trabajo (Argentina o el exterior):
                             </span>
-                            <span className="text-lg font-semibold">
+                            <span className="text-sm md:text-lg font-semibold">
                                 Empleos en Argentina:{' '}
                                 {placeInfo.find((info) => info.employerCountry === 'Argentina')
                                     ?.amount ?? 0}
@@ -209,11 +209,11 @@ const TendenciesNumericInfo = () => {
                             </span>
                         </div>
                         <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
-                            <span className="text-secondary text-lg flex items-center gap-1">
+                            <span className="text-secondary text-sm md:text-lg flex items-center gap-1">
                                 <LightbulbOutlinedIcon className="text-secondary" />
                                 Graduados emprendedores o freelance:
                             </span>
-                            <span className="text-lg font-semibold">
+                            <span className="text-sm md:text-lg font-semibold">
                                 Graduados emprendedores:{' '}
                                 {
                                     freelancersOrEntrepeneurs.freelancerOrEntrepreneurGraduates.find(
@@ -240,14 +240,14 @@ const TendenciesNumericInfo = () => {
                             </span>
                         </div>
                     </div>
-                    <div className="flex flex-col justify-evenly">
-                        <div>
+                    <div className="flex flex-row md:flex-col md:items-center md:justify-evenly h-[150px] md:h-full">
+                        <div className="w-1/2 md:w-3/5 h-full md:h-3/5">
                             <Pie
                                 data={getChartData('place')}
                                 options={getOptions('place')}
                             />
                         </div>
-                        <div>
+                        <div className="w-1/2 md:w-3/5 h-full md:h-3/5">
                             <Pie
                                 data={getChartData('employer')}
                                 options={getOptions('employer')}
@@ -258,7 +258,7 @@ const TendenciesNumericInfo = () => {
             ) : (
                 <div className="w-full h-full flex justify-center items-center">
                     <CircularProgress
-                        className="m-5 text-primary"
+                        className="m-2 md:m-5 text-primary"
                         size={64}
                     />
                 </div>

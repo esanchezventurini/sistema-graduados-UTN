@@ -43,7 +43,7 @@ const StatisticsPage = () => {
     }) => {
         return (
             <CustomButton
-                className="rounded-[24px] text-4xl font-bold"
+                className="rounded-[24px] h-[130px] md:h-full text-base md:text-4xl font-bold"
                 disableElevation
                 secondary
                 onClick={() => navigate(path)}
@@ -59,28 +59,28 @@ const StatisticsPage = () => {
     return (
         <>
             {isAdmin() ? (
-                <div className="w-full h-[calc(100vh-256px)] ">
+                <div className="w-full md:h-[calc(100vh-256px)] ">
                     <StatisticsHeader />
-                    <div className="grid grid-cols-2 gap-10 h-full mt-5">
+                    <div className="grid grid-cols-2 gap-5 md:gap-10 h-full mt-5">
                         <CategoryButton
                             text="Tendencias"
                             path={AppRoutes.statistics.tendencies}
-                            icon={<TrendingUpIcon className="text-[120px]" />}
+                            icon={<TrendingUpIcon className="text-[70px] md:text-[120px]" />}
                         />
                         <CategoryButton
                             text="Áreas de éxito"
                             path={AppRoutes.statistics.successAreas}
-                            icon={<StarsIcon className="text-[120px]" />}
+                            icon={<StarsIcon className="text-[70px] md:text-[120px]" />}
                         />
                         <CategoryButton
                             text="Áreas de mejora"
                             path={AppRoutes.statistics.improvementAreas}
-                            icon={<OnlinePredictionIcon className="text-[120px]" />}
+                            icon={<OnlinePredictionIcon className="text-[70px] md:text-[120px]" />}
                         />
                         <CategoryButton
                             text="Formación académica"
                             path={AppRoutes.statistics.academic}
-                            icon={<SchoolIcon className="text-[120px]" />}
+                            icon={<SchoolIcon className="text-[70px] md:text-[120px]" />}
                         />
                     </div>
                 </div>

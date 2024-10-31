@@ -71,7 +71,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
             <div className="flex-1 flex">
                 {data ? (
                     chart ? (
-                        <div className="flex gap-10">
+                        <div className="flex flex-col md:flex-row gap-5 md:gap-10 ">
                             <div>
                                 <Pie
                                     data={getChartData()}
@@ -86,7 +86,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
                             </div>
                         </div>
                     ) : (
-                        <div className="flex flex-col gap-2 text-lg">
+                        <div className="flex flex-col gap-2 text-sm md:text-lg">
                             <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
                                 <span className="font-semibold">
                                     Cantidad de graduados desempleados:
@@ -108,7 +108,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={64}
                         />
                     </div>
