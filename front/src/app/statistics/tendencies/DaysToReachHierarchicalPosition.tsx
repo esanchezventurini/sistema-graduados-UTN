@@ -73,9 +73,8 @@ const DaysToReachHierarchicalPosition = () => {
             tooltip: {
                 callbacks: {
                     label(context: any) {
-                        const label: string = context.dataset.label
                         const value = formatDaysToYearsAndMonths(context.raw)
-                        return `${label}: ${value} (${context.raw} días)`
+                        return `${value} (${context.raw} días)`
                     },
                 },
             },
@@ -83,23 +82,25 @@ const DaysToReachHierarchicalPosition = () => {
     }
 
     return (
-        <CustomPaper className="flex flex-col gap-2 h-[400px] pb-12 text-primary">
+        <CustomPaper className="flex flex-col gap-2 h-full pb-12 text-primary">
             <span className="text-lg font-semibold">
                 Tiempo medio para llegar a puestos jerárquicos (en días)
             </span>
-            {leadershipData && directiveData && managementData ? (
-                <Line
-                    data={getChartData()}
-                    options={options}
-                />
-            ) : (
-                <div className="w-full h-full flex justify-center items-center">
-                    <CircularProgress
-                        className="m-5 text-primary"
-                        size={64}
+            <div className="flex-1 w-full h-full">
+                {leadershipData && directiveData && managementData ? (
+                    <Line
+                        data={getChartData()}
+                        options={options}
                     />
-                </div>
-            )}
+                ) : (
+                    <div className="w-full h-full flex justify-center items-center">
+                        <CircularProgress
+                            className="m-5 text-primary"
+                            size={64}
+                        />
+                    </div>
+                )}
+            </div>
         </CustomPaper>
     )
 }

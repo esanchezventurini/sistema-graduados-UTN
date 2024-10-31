@@ -13,9 +13,9 @@ interface DataType {
 }
 
 const CommonAreas = ({ type }: { type: 'bar' | 'pie' }) => {
-    const { startDate, endDate, carreer, roleNumbers, setRoleNumbers } =
-        useContext(StatisticsContext)
+    const { startDate, endDate, carreer } = useContext(StatisticsContext)
     const [data, setData] = useState<DataType[]>()
+    const [roleNumbers, setRoleNumbers] = useState<string>('10')
 
     useEffect(() => {
         new StatisticsService()
@@ -91,7 +91,7 @@ const CommonAreas = ({ type }: { type: 'bar' | 'pie' }) => {
                         : 'Distribución por área o rubro'}
                 </span>
                 <CustomDropdown
-                    className="w-[150px] h-[40px]"
+                    className="w-[100px] h-[40px]"
                     label="Cantidad"
                     value={roleNumbers}
                     onChange={(e) => setRoleNumbers(e.target.value as string)}

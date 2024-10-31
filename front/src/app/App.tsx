@@ -42,13 +42,14 @@ import {
     Filler,
     RadialLinearScale,
 } from 'chart.js'
-import StatisticsChartsExample from './statistics/StatisticsChartsExample'
 import { PageContext } from '../context/PageContext'
 import { useContext } from 'react'
 import PendingPostsPage from './communities/PendingPostsPage'
 import StatisticsProvider from '../context/StatisticsContext'
 import StatisticsTendenciesPage from './statistics/tendencies/StatisticsTendenciesPage'
 import StatisticsSuccessAreasPage from './statistics/successAreas/StatisticsSuccessAreasPage'
+import StatisticsAcademicPage from './statistics/academic/StatisticsAcademicPage'
+import StatisticsImprovementAreasPage from './statistics/improvementAreas/StatisticsImprovementAreasPage'
 
 function App() {
     const navbarHeight = 'pb-[64px]'
@@ -174,11 +175,11 @@ function App() {
         },
         {
             path: AppRoutes.statistics.improvementAreas,
-            element: <StatisticsChartsExample />,
+            element: <StatisticsImprovementAreasPage />,
         },
         {
             path: AppRoutes.statistics.academic,
-            element: <StatisticsChartsExample />,
+            element: <StatisticsAcademicPage />,
         },
     ]
 

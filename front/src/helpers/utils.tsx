@@ -93,7 +93,7 @@ export const validateEmail = (email: string) =>
 
 export function validateFormInfo<T extends Object>(info: T) {
     const fieldsNonEmpty = Object.entries(info).every(([key, value]) => {
-        if (key === 'id' || key === 'endingDate') return true
+        if (key === 'id' || key === 'endingDate' || key === 'companyName') return true
         return value !== ''
     })
 
@@ -332,4 +332,13 @@ export const lowerCaseWords = (str: string) => {
 
 export const formatDateToOnlyMonthAndYear = (dateDDMMYYYY: string) => {
     return `${months[Number(dateDDMMYYYY.slice(3, 5)) as keyof typeof months]} ${dateDDMMYYYY.slice(6, 10)}`
+}
+
+export const splitArrayIntoChunks = (array: any[], size: number) => {
+    const result: any[] = []
+    for (let i = 0; i < array.length; i += size) {
+        const chunk = array.slice(i, i + size)
+        result.push(chunk)
+    }
+    return result
 }

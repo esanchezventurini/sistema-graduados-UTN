@@ -279,6 +279,20 @@ public class User implements UserDetails {
         return this.jobsApplied.stream().anyMatch(jobApplied -> jobApplied.getId().equals(jobPost.getId()));
     }
 
+    public boolean isFreelancer() {
+        var currentJob = getCurrentJob();
+        return currentJob != null && currentJob.getEmployerName().equals("Freelancer");
+    }
+
+    public boolean isEntrepreneur() {
+        var currentJob = getCurrentJob();
+        return currentJob != null && currentJob.getEmployerName().equals("Emprendedor");
+    }
+
+    public WorkHistory getCurrentJob() {
+        return workHistories.stream().filter(WorkHistory::getCurrentJob).findFirst().orElse(null);
+    }
+
     private List<WorkHistory> filterByStartedDate(List<WorkHistory> workHistories, LocalDate startDate) {
         workHistories.forEach(workHistory -> {
             if(workHistory.getCurrentJob()){

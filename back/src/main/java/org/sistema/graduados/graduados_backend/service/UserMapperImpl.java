@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.statistics.WorkingAbroadUser;
 import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.sistema.graduados.graduados_backend.service.interfaces.AbilitiesMapper;
@@ -33,5 +34,21 @@ public class UserMapperImpl implements UserMapper {
     @Override
     public List<UserResponseDTO> mapToUserResponseDTOList(List<User> users) {
         return List.of();
+    }
+
+    @Override
+    public List<WorkingAbroadUser> mapToWorkingAbroadUserList(List<User> users) {
+        return users.stream().map(this::mapToWorkingAbroadUser).toList();
+    }
+
+    private WorkingAbroadUser mapToWorkingAbroadUser(User user) {
+        var currentJob = user.getCurrentJob();
+
+        return new WorkingAbroadUser(user.getFirstName(),
+                user.getLastName(),
+                currentJob.getEmployerCountry().name(),
+                user.getPhone(),
+                user.getEmail(),
+                currentJob.getEmployerName());
     }
 }
