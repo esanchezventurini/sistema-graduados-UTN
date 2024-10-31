@@ -81,6 +81,19 @@ class StatisticsService {
         )
     }
 
+    getFreelancerOrEntrepreneurGraduates = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.freelancerOrEntrepreneurGraduates}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
     getCommonAbilities = async (
         carreer?: string,
         startDate?: string,
@@ -129,6 +142,160 @@ class StatisticsService {
         const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
         return fetchApi(
             `${baseUrl}${ApiRoutes.statistics.commonCompanies}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getCommonAreasByHierarchy = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.commonAreasByHierarchy}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getUsersWithoutWork = async (carreer?: string, startDate?: string, endDate?: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.usersWithoutWork}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getDaysToGraduate = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        years?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ years: years ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.daysToGraduate}?${getStatisticsFilters(carreer, startDate, endDate)}${years && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    searchGraduatesWithAptitudes = async (
+        abilities: string[],
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        let params = ''
+        abilities.forEach((ability) => {
+            const param = new URLSearchParams({ aptitudes: ability }).toString()
+            params += `&${param}`
+        })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.graduatesWithAptitudes}?${getStatisticsFilters(carreer, startDate, endDate)}${params}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    searchGraduatesInCompanies = async (
+        companies: string[],
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        let params = ''
+        companies.forEach((company) => {
+            const param = new URLSearchParams({ companies: company }).toString()
+            params += `&${param}`
+        })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.graduatesInCompanies}?${getStatisticsFilters(carreer, startDate, endDate)}${params}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    searchGraduatesInJobTitles = async (
+        jobTitles: string[],
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        let params = ''
+        jobTitles.forEach((jobTitle) => {
+            const param = new URLSearchParams({ jobTitles: jobTitle }).toString()
+            params += `&${param}`
+        })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.graduatesInJobTitles}?${getStatisticsFilters(carreer, startDate, endDate)}${params}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getAverageToGetFirstJob = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        years?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ years: years ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.averageToGetFirstJob}?${getStatisticsFilters(carreer, startDate, endDate)}${years && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getGraduatesWithPostGraduateDegrees = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+    ) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.graduatesWithPostGraduateDegrees}?${getStatisticsFilters(carreer, startDate, endDate)}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getMostCommonFirstJobsByCompany = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.topFirstJobCommonCompanies}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
+            {
+                method: 'GET',
+            },
+        )
+    }
+
+    getMostCommonFirstJobsByJob = async (
+        carreer?: string,
+        startDate?: string,
+        endDate?: string,
+        roleNumbers?: string,
+    ) => {
+        const amountParam = new URLSearchParams({ amount: roleNumbers ?? '' })
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.statistics.topFirstJobCommonJobTitles}?${getStatisticsFilters(carreer, startDate, endDate)}${roleNumbers && '&' + amountParam}`,
             {
                 method: 'GET',
             },

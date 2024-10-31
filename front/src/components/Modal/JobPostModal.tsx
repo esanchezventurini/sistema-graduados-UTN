@@ -1,5 +1,12 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react'
-import { Currency, JobPostDTO, SimpleJobPostDTO, JobPeriod, Modality } from '../../models/post'
+import {
+    Currency,
+    JobPostDTO,
+    SimpleJobPostDTO,
+    JobPeriod,
+    Modality,
+    Frequency,
+} from '../../models/post'
 import CustomInput from '../TextInput'
 import { IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
@@ -10,8 +17,10 @@ import { enqueueSnackbar } from 'notistack'
 import CustomDatePicker from '../DatePicker'
 import {
     dateFormatter,
+    translateEnumFrequencyToString,
     translateEnumJobPeriodToString,
     translateEnumModalityToString,
+    translateStringToEnumFrequency,
     translateStringToEnumJobPeriod,
     translateStringToEnumModality,
     validateEmail,
@@ -41,6 +50,7 @@ const DEFAULT_POST: SimpleJobPostDTO = {
     location: '',
     modality: Modality.IN_PERSON,
     currency: Currency.ARS,
+    frequency: Frequency.HOURLY,
     amount: '',
     jobPeriod: JobPeriod.INTERNSHIP,
     finishDate: '',
@@ -61,13 +71,28 @@ const DEFAULT_ERRORS = {
     contact: '',
 }
 
-const currencyOptions = [Currency.ARS, Currency.BRL, Currency.EUR, Currency.MXN, Currency.USD]
-const workTypeOptions = [JobPeriod.INTERNSHIP, JobPeriod.PART_TIME, JobPeriod.FULL_TIME].map(
+export const currencyOptions = [
+    Currency.ARS,
+    Currency.BRL,
+    Currency.EUR,
+    Currency.MXN,
+    Currency.USD,
+]
+
+export const workTypeOptions = [JobPeriod.INTERNSHIP, JobPeriod.PART_TIME, JobPeriod.FULL_TIME].map(
     (job) => translateEnumJobPeriodToString(job),
 )
-const modalityOptions = [Modality.IN_PERSON, Modality.REMOTE, Modality.HYBRID].map((modality) =>
-    translateEnumModalityToString(modality),
+
+export const modalityOptions = [Modality.IN_PERSON, Modality.REMOTE, Modality.HYBRID].map(
+    (modality) => translateEnumModalityToString(modality),
 )
+
+export const frequencyOptions = [
+    Frequency.HOURLY,
+    Frequency.WEEKLY,
+    Frequency.MONTHLY,
+    Frequency.YEARLY,
+].map((frequency) => translateEnumFrequencyToString(frequency))
 
 const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
     const [post, setPost] = useState<SimpleJobPostDTO>(DEFAULT_POST)
@@ -287,17 +312,6 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                         data={currencyOptions}
                     />
-                    <CustomInput
-                        className="w-full border col-span-1 md:col-span-2"
-                        label="Salario aproximado (opcional)"
-                        name="amount"
-                        onChange={(e) => {
-                            handleOnChange(e.target.name, e.target.value)
-                        }}
-                        value={post.amount}
-                        errorText={errors.amount}
-                        error={errors.amount !== ''}
-                    />
                     <CustomDropdown
                         className="col-span-1"
                         label="Jornada Laboral"
@@ -311,8 +325,34 @@ const JobPostModal = ({ info, handleClose, setMutate = () => {} }: Props) => {
                         }}
                         data={workTypeOptions}
                     />
+                    <CustomDropdown
+                        className="col-span-1"
+                        label="Frecuencia de pago"
+                        name="frequency"
+                        value={translateEnumFrequencyToString(post.frequency) ?? ''}
+                        onChange={(e) => {
+                            handleOnChange(
+                                e.target.name,
+                                translateStringToEnumFrequency(e.target.value as string),
+                            )
+                        }}
+                        data={frequencyOptions}
+                    />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                     <CustomInput
-                        className="w-full border col-span-1 md:col-span-2"
+                        className="w-full border col-span-1"
+                        label="Salario aproximado (opcional)"
+                        name="amount"
+                        onChange={(e) => {
+                            handleOnChange(e.target.name, e.target.value)
+                        }}
+                        value={post.amount}
+                        errorText={errors.amount}
+                        error={errors.amount !== ''}
+                    />
+                    <CustomInput
+                        className="w-full border col-span-1"
                         label="Email de contacto"
                         name="contact"
                         onChange={(e) => handleOnChange(e.target.name, e.target.value)}

@@ -12,6 +12,7 @@ import CustomCheckbox from '../Checkbox'
 import dayjs from 'dayjs'
 import CustomDateTimePicker from '../DateTimePicker'
 import CommunitiesService from '../../services/CommunitiesService'
+import { isAdmin } from '../../helpers/utils'
 
 interface Props {
     info?: PostDTO
@@ -20,6 +21,7 @@ interface Props {
     admin?: boolean
     communityId?: string
     isBenefit?: boolean
+    communityAdmin?: boolean
 }
 
 const DEFAULT_POST: SimplePostDTO = {
@@ -47,6 +49,7 @@ const PostModal = ({
     admin = false,
     communityId,
     isBenefit = false,
+    communityAdmin = false,
 }: Props) => {
     const [post, setPost] = useState<SimplePostDTO>(info ? new SimplePostDTO(info) : DEFAULT_POST)
     const fileInputRef = useRef<HTMLInputElement>(null)
@@ -114,14 +117,17 @@ const PostModal = ({
                     : admin
                       ? 'Novedad editada'
                       : 'Publicación editada'
-            } else if (isBenefit || admin || !!communityId) {
+            } else if (isBenefit || admin) {
                 message = isBenefit
                     ? 'Beneficio creado'
                     : admin
                       ? 'Novedad creada'
                       : 'Publicación creada'
-            } else
-                message = 'Publicación creada. Esperá a que un administrador la apruebe para verla'
+            } else {
+                message = communityAdmin
+                    ? 'Publicación creada'
+                    : 'Publicación creada. Esperá a que un administrador la apruebe para verla'
+            }
 
             enqueueSnackbar(message, {
                 variant: 'success',

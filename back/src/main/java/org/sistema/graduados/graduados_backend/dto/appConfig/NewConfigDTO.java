@@ -18,4 +18,5 @@ public class NewConfigDTO {
 
     private String logo;
 
+    private String email;
 }

@@ -27,7 +27,7 @@ const ConfigurationForm = ({ handleClose }: Props) => {
     useEffect(() => {
         new UtilitiesService().getAppConfig().then((response) => {
             if (response.status !== 200 || !response.data)
-                setConfig({ university: '', careers: [''], logo: '' })
+                setConfig({ university: '', careers: [''], logo: '', email: '' })
             else setConfig(response.data)
         })
     }, [])
@@ -114,6 +114,14 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                             setConfig((prev) => ({ ...prev!, university: e.target.value }))
                         }
                     />
+                    <CustomInput
+                        type="text"
+                        label="Email para ofertas laborales"
+                        placeholder="Ingresá un email para enviar ofertas laborales"
+                        name="email"
+                        value={config.email}
+                        onChange={(e) => setConfig((prev) => ({ ...prev!, email: e.target.value }))}
+                    />
                     <div className="flex flex-col gap-2 md:gap-4">
                         <span className="text-sm md:text-base">Carreras:</span>
                         <div className="flex flex-col gap-2 md:gap-3">
@@ -152,7 +160,6 @@ const ConfigurationForm = ({ handleClose }: Props) => {
                     </div>
                     <div className="flex flex-col gap-2 md:gap-4">
                         <span className="text-sm md:text-base">Logo:</span>
-
                         <CustomInput
                             key={inputKey}
                             id="image"

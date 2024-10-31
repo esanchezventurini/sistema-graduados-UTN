@@ -60,7 +60,7 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
                 : undefined,
         maintainAspectRatio: false,
         plugins: {
-            legend: { display: type === 'pie' },
+            legend: { display: type === 'pie', labels: { boxWidth: 13 } },
             tooltip: {
                 callbacks: {
                     label(context: any) {
@@ -86,7 +86,7 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
             <span className="text-lg font-semibold">
                 {type === 'bar'
                     ? 'Cantidad de graduados por nivel jerárquico'
-                    : 'Distribución de los graduados según jerarquía'}
+                    : 'Distribución de niveles jerárquicos'}
             </span>
             <div className="flex-1 flex justify-center items-center">
                 {data ? (

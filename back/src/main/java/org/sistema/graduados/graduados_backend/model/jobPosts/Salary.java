@@ -12,12 +12,15 @@ public class Salary {
 
     private JobPeriod period;
 
+    private SalaryFrequency frequency;
+
     public Salary() {
     }
 
-    public Salary(Currency currency, double amount, JobPeriod period) {
+    public Salary(Currency currency, double amount, JobPeriod period, SalaryFrequency frequency) {
         this.currency = currency;
         this.amount = amount;
         this.period = period;
+        this.frequency = frequency;
     }
 }

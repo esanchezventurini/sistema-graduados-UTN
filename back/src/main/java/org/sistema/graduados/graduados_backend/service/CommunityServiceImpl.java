@@ -52,8 +52,8 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
-    public List<CommunityResponseDTO> getPublicCommunities() {
-        List<Community> communities=communityRepository.findByIsPrivateFalse();
+    public List<CommunityResponseDTO> getCommunitiesByPrivacy(boolean isPrivate) {
+        List<Community> communities = communityRepository.findByIsPrivate(isPrivate);
         if( !communities.isEmpty()){
             return communities.stream().map(community -> mapper.map(community, CommunityResponseDTO.class)).toList();
         }
@@ -141,7 +141,10 @@ public class CommunityServiceImpl implements CommunityService {
             throw new UserAlreadyCommunityMemberException("The user is already a member of the community");
         }
 
-        community.addPendingMember(currentUser);
+        if(community.getIsPrivate())
+            community.addPendingMember(currentUser);
+        else
+            community.addMember(currentUser);
 
         communityRepository.save(community);
     }
@@ -230,7 +233,8 @@ public class CommunityServiceImpl implements CommunityService {
         }
     }
 
-    private void validateUserIsCommunityAdmin(Community community, User user) {
+    @Override
+    public void validateUserIsCommunityAdmin(Community community, User user) {
         if(!community.isAdmin(user.getId())) {
             throw new NotACommunityAdminException("The user is not an admin of the community");
         }

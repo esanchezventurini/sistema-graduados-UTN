@@ -49,8 +49,16 @@ public class CommunityController {
     @GetMapping("/public")
     ResponseEntity<List<CommunityResponseDTO>> getPublicCommunities() {
         log.info("Request to get public communities");
-        var communities = communityService.getPublicCommunities();
+        var communities = communityService.getCommunitiesByPrivacy(false);
         log.info("Public communities obtained successfully");
+        return ResponseEntity.ok(communities);
+    }
+
+    @GetMapping("/private")
+    ResponseEntity<List<CommunityResponseDTO>> getPrivateCommunities() {
+        log.info("Request to get private communities");
+        var communities = communityService.getCommunitiesByPrivacy(true);
+        log.info("Private communities obtained successfully");
         return ResponseEntity.ok(communities);
     }
 
@@ -60,6 +68,28 @@ public class CommunityController {
         var posts = postService.getPostsByCommunityAndStatus(communityId, PostStatus.PUBLISHED);
         log.info("Posts obtained successfully for community {}",communityId);
         return ResponseEntity.ok(posts);
+    }
+
+    @GetMapping("/{communityId}/posts/pending")
+    ResponseEntity<List<PostResponseDTO>> getPendingPostsByCommunity(@PathVariable String communityId) {
+        log.info("Request to get pending posts by community {}",communityId);
+        var posts = postService.getPostsByCommunityAndStatus(communityId, PostStatus.PENDING);
+        log.info("Posts obtained pending successfully for community {}",communityId);
+        return ResponseEntity.ok(posts);
+    }
+
+    @PatchMapping("/{communityId}/posts/{postId}/approve")
+    void approveCommunityPost(@PathVariable String communityId, @PathVariable String postId) {
+        log.info("Request to approve community post with id {}", postId);
+        postService.approveCommunityPost(communityId, postId);
+        log.info("Community post with id {} approved successfully", postId);
+    }
+
+    @PatchMapping("/{communityId}/posts/{postId}/reject")
+    void rejectCommunityPost(@PathVariable String communityId, @PathVariable String postId) {
+        log.info("Request to reject community post with id {}", postId);
+        postService.rejectCommunityPost(communityId, postId, "Rejected by community admin");
+        log.info("Community post with id {} rejected successfully", postId);
     }
 
     @PostMapping("/{communityId}/posts")

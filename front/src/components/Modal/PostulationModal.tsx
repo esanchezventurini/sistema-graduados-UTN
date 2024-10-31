@@ -5,9 +5,15 @@ import CustomInput from '../TextInput'
 import CustomButton from '../Button'
 import JobService from '../../services/JobService'
 import { useSnackbar } from 'notistack'
-import { validateNumber } from '../../helpers/utils'
+import {
+    translateEnumFrequencyToString,
+    translateEnumJobPeriodToString,
+    translateStringToEnumFrequency,
+    translateStringToEnumJobPeriod,
+    validateNumber,
+} from '../../helpers/utils'
 import CustomDropdown from '../Dropdown'
-import { Currency } from '../../models/post'
+import { Currency, Frequency, JobPeriod, Salary } from '../../models/post'
 
 interface Props {
     postId: string
@@ -17,9 +23,32 @@ interface Props {
 
 const DEFAULT_FILE_NAME = 'Ningún archivo seleccionado (únicamente PDF)'
 
+export const currencyOptions = [
+    Currency.ARS,
+    Currency.BRL,
+    Currency.EUR,
+    Currency.MXN,
+    Currency.USD,
+]
+
+export const frequencyOptions = [
+    Frequency.HOURLY,
+    Frequency.WEEKLY,
+    Frequency.MONTHLY,
+    Frequency.YEARLY,
+].map((frequency) => translateEnumFrequencyToString(frequency))
+
+export const workTypeOptions = [JobPeriod.INTERNSHIP, JobPeriod.PART_TIME, JobPeriod.FULL_TIME].map(
+    (job) => translateEnumJobPeriodToString(job),
+)
+
 const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
-    const [salary, setSalary] = useState<string>()
-    const [currency, setCurrency] = useState<Currency>(Currency.ARS)
+    const [salary, setSalary] = useState<Salary>({
+        amount: 0,
+        currency: Currency.ARS,
+        period: JobPeriod.INTERNSHIP,
+        frequency: Frequency.HOURLY,
+    })
     const [fileName, setFileName] = useState({
         profile: DEFAULT_FILE_NAME,
         cv: DEFAULT_FILE_NAME,
@@ -49,7 +78,10 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
         const newErrors = {
             cv: fileName.cv === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
             profile: fileName.profile === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
-            salary: !!salary && !validateNumber(salary) ? 'El monto no es válido' : '',
+            salary:
+                !!salary && !validateNumber(salary.amount.toString())
+                    ? 'El monto no es válido'
+                    : '',
         }
 
         setErrors(newErrors)
@@ -64,8 +96,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
         const response = await new JobService().postulateJob(
             postId,
             files as { cv: File; profile: File },
-            salary as string,
-            currency as string,
+            salary,
         )
 
         setPending(false)
@@ -132,7 +163,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                         </label>
                         <span
                             id="file-name"
-                            className={`${fileName.cv === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-sm ml-3`}
+                            className={`${fileName.cv === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-xs md:text-sm ml-3`}
                         >
                             {fileName.cv}
                         </span>
@@ -177,28 +208,54 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                         }
                     </span>
                 </div>
-                <div className="grid grid-cols-3 mt-3">
+                <div className="grid grid-cols-1 md:grid-cols-3 mt-2 md:mt-3 gap-2 md:gap-3">
                     <CustomDropdown
-                        className="col-span-1 w-[200px]"
+                        className="col-span-1 w-full"
                         label="Tipo de Moneda"
                         name="currency"
-                        value={currency ?? ''}
-                        onChange={(e) => setCurrency(e.target.value as Currency)}
-                        data={[
-                            Currency.ARS,
-                            Currency.BRL,
-                            Currency.EUR,
-                            Currency.MXN,
-                            Currency.USD,
-                        ]}
+                        value={salary?.currency ?? ''}
+                        onChange={(e) =>
+                            setSalary((prev) => ({ ...prev, currency: e.target.value as Currency }))
+                        }
+                        data={currencyOptions}
+                    />
+                    <CustomDropdown
+                        className="col-span-1 w-full"
+                        label="Jornada Laboral"
+                        name="jobPeriod"
+                        value={translateEnumJobPeriodToString(salary.period) ?? ''}
+                        onChange={(e) => {
+                            setSalary((prev) => ({
+                                ...prev,
+                                period: translateStringToEnumJobPeriod(e.target.value as string),
+                            }))
+                        }}
+                        data={workTypeOptions}
+                    />
+                    <CustomDropdown
+                        className="col-span-1 w-full"
+                        label="Frecuencia de pago"
+                        name="frequency"
+                        value={translateEnumFrequencyToString(salary.frequency) ?? ''}
+                        onChange={(e) => {
+                            setSalary((prev) => ({
+                                ...prev,
+                                frequency: translateStringToEnumFrequency(
+                                    e.target.value as string,
+                                ) as Frequency,
+                            }))
+                        }}
+                        data={frequencyOptions}
                     />
                     <CustomInput
                         label="Salario pretendido (opcional)"
                         placeholder="Ingresá un monto pretendido"
                         name="salary"
-                        className="w-full col-span-2"
-                        onChange={(e) => setSalary(e.target.value)}
-                        value={salary}
+                        className="w-full col-span-1 md:col-span-3"
+                        onChange={(e) =>
+                            setSalary((prev) => ({ ...prev, amount: parseInt(e.target.value) }))
+                        }
+                        value={salary.amount === 0 ? '' : salary.amount}
                         errorText={errors.salary}
                     />
                 </div>

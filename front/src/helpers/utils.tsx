@@ -4,7 +4,7 @@ import { SnackbarKey, useSnackbar } from 'notistack'
 import { AuthToken } from '../models/auth'
 import { UserDTO, UserEducationalHistoryDTO, UserWorkHistoryDTO } from '../models/users'
 import { TEducationalInfo, TProfessionalInfo } from '../hooks/useFormRegister'
-import { JobPeriod, Modality } from '../models/post'
+import { Frequency, JobPeriod, Modality } from '../models/post'
 import { months } from './enums'
 
 export const getEnumKeyByValue = (object: object, value: string | number) =>
@@ -93,7 +93,7 @@ export const validateEmail = (email: string) =>
 
 export function validateFormInfo<T extends Object>(info: T) {
     const fieldsNonEmpty = Object.entries(info).every(([key, value]) => {
-        if (key === 'id' || key === 'endingDate') return true
+        if (key === 'id' || key === 'endingDate' || key === 'companyName') return true
         return value !== ''
     })
 
@@ -241,6 +241,21 @@ export const translateStringToEnumModality = (input: string): string => {
     }
 }
 
+export const translateStringToEnumFrequency = (input: string): string => {
+    switch (input) {
+        case 'Por hora':
+            return Frequency.HOURLY
+        case 'Semanal':
+            return Frequency.WEEKLY
+        case 'Mensual':
+            return Frequency.MONTHLY
+        case 'Anual':
+            return Frequency.YEARLY
+        default:
+            return ''
+    }
+}
+
 export const translateEnumModalityToString = (modality: Modality): string => {
     switch (modality) {
         case Modality.IN_PERSON:
@@ -249,6 +264,21 @@ export const translateEnumModalityToString = (modality: Modality): string => {
             return 'Remoto'
         case Modality.HYBRID:
             return 'Híbrido'
+        default:
+            return ''
+    }
+}
+
+export const translateEnumFrequencyToString = (frequency: Frequency): string => {
+    switch (frequency) {
+        case Frequency.HOURLY:
+            return 'Por hora'
+        case Frequency.WEEKLY:
+            return 'Semanal'
+        case Frequency.MONTHLY:
+            return 'Mensual'
+        case Frequency.YEARLY:
+            return 'Anual'
         default:
             return ''
     }
@@ -302,4 +332,13 @@ export const lowerCaseWords = (str: string) => {
 
 export const formatDateToOnlyMonthAndYear = (dateDDMMYYYY: string) => {
     return `${months[Number(dateDDMMYYYY.slice(3, 5)) as keyof typeof months]} ${dateDDMMYYYY.slice(6, 10)}`
+}
+
+export const splitArrayIntoChunks = (array: any[], size: number) => {
+    const result: any[] = []
+    for (let i = 0; i < array.length; i += size) {
+        const chunk = array.slice(i, i + size)
+        result.push(chunk)
+    }
+    return result
 }

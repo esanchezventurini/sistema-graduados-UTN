@@ -18,6 +18,12 @@ class CommunitiesService {
         })
     }
 
+    getPrivateCommunities = async () => {
+        return fetchApi(`${baseUrl}${ApiRoutes.communities.getPrivate}`, {
+            method: 'GET',
+        })
+    }
+
     getCommunityById = async (id: string) => {
         return fetchApi(`${baseUrl}${ApiRoutes.communities.getById.replace(':id', id)}`, {
             method: 'GET',
@@ -105,6 +111,12 @@ class CommunitiesService {
         })
     }
 
+    getPendingPosts = async (id: string) => {
+        return fetchApi(`${baseUrl}${ApiRoutes.communities.getPendingPosts.replace(':id', id)}`, {
+            method: 'GET',
+        })
+    }
+
     createCommunityPost = async (id: string, post: SimplePostDTO) => {
         return fetchApi(`${baseUrl}${ApiRoutes.communities.createPost.replace(':id', id)}`, {
             method: 'POST',
@@ -127,6 +139,24 @@ class CommunitiesService {
             `${baseUrl}${ApiRoutes.communities.removeAdmin.replace(':userId', userId).replace(':communityId', communityId)}`,
             {
                 method: 'DELETE',
+            },
+        )
+    }
+
+    approvePost = async (communityId: string, postId: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.communities.approvePost.replace(':communityId', communityId).replace(':postId', postId)}`,
+            {
+                method: 'PATCH',
+            },
+        )
+    }
+
+    rejectPost = async (communityId: string, postId: string) => {
+        return fetchApi(
+            `${baseUrl}${ApiRoutes.communities.rejectPost.replace(':communityId', communityId).replace(':postId', postId)}`,
+            {
+                method: 'PATCH',
             },
         )
     }
