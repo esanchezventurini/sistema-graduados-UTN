@@ -104,7 +104,7 @@ const MostCommonFirstJobs = () => {
             <div className="flex items-start justify-between">
                 <span className="text-lg font-semibold">Primeros empleos más comunes</span>
                 <CustomDropdown
-                    className="w-[150px] h-[40px]"
+                    className="w-[100px] h-[40px]"
                     label="Cantidad"
                     value={roleNumbers}
                     onChange={(e) => setRoleNumbers(e.target.value as string)}

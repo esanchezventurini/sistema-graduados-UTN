@@ -115,7 +115,7 @@ const AcademicTimeChart = () => {
             <div className="flex items-start justify-between">
                 <span className="text-lg font-semibold">Análisis de tiempos académicos</span>
                 <CustomDropdown
-                    className="w-[150px] h-[40px]"
+                    className="w-[100px] h-[40px]"
                     label="Cantidad"
                     value={years}
                     onChange={(e) => setYears(e.target.value as string)}

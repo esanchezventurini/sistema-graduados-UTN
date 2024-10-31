@@ -78,12 +78,12 @@ const TendenciesNumericInfo = () => {
             labels:
                 type === 'place'
                     ? placeInfo?.map((x) => x.employerCountry)
-                    : freelancersOrEntrepeneurs?.freelancerOrEntrepreneurGraduates
-                          .map((x) => x.type)
-                          .slice(0, 2),
+                    : freelancersOrEntrepeneurs?.freelancerOrEntrepreneurGraduates.map(
+                          (x) => x.type,
+                      ),
             datasets: [
                 {
-                    label: 'Cantidad de graduados',
+                    label: 'Cantidad',
                     data:
                         type === 'place'
                             ? placeInfo?.map((x) => x.amount)
@@ -126,7 +126,7 @@ const TendenciesNumericInfo = () => {
                                       ).toFixed(2),
                                   )
                                 : getPercentage(value)
-                        return `${label}: ${percentage}% (${value})`
+                        return `${label}: ${value} (${percentage}%)`
                     },
                 },
             },
@@ -157,8 +157,8 @@ const TendenciesNumericInfo = () => {
             </div>
             {averageTime && placeInfo && freelancersOrEntrepeneurs !== undefined ? (
                 <div className="grid grid-cols-3 h-full w-full">
-                    <div className="col-span-2 flex flex-col justify-around h-full">
-                        <div className="flex flex-col gap-1">
+                    <div className="col-span-2 flex flex-col justify-around h-full gap-2">
+                        <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
                             <span className="text-secondary text-lg flex items-center gap-1">
                                 <AccessTimeIcon />
                                 Tiempo medio de permanencia en un empleo:
@@ -167,7 +167,7 @@ const TendenciesNumericInfo = () => {
                                 {formatDaysToYearsAndMonths(averageTime)}
                             </span>
                         </div>
-                        <div className="flex flex-col gap-1">
+                        <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
                             <span className="text-secondary text-lg flex items-center gap-1">
                                 <PlaceOutlinedIcon />
                                 Lugar de trabajo (Argentina o el exterior):
@@ -208,7 +208,7 @@ const TendenciesNumericInfo = () => {
                                 )}% del total)`}
                             </span>
                         </div>
-                        <div className="flex flex-col gap-1">
+                        <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
                             <span className="text-secondary text-lg flex items-center gap-1">
                                 <LightbulbOutlinedIcon className="text-secondary" />
                                 Graduados emprendedores o freelance:
@@ -240,7 +240,7 @@ const TendenciesNumericInfo = () => {
                             </span>
                         </div>
                     </div>
-                    <div className="flex flex-col justify-between">
+                    <div className="flex flex-col justify-evenly">
                         <div>
                             <Pie
                                 data={getChartData('place')}
