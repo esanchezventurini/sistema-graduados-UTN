@@ -108,8 +108,8 @@ const StatisticsPage = () => {
                         </div>
                     </div>
                 ) : (
-                    <div className="w-full h-[calc(100vh-200px)] flex justify-center items-center">
-                        <CustomPaper className="w-[40vw] flex flex-col gap-2 text-primary">
+                    <div className="w-full md:h-[calc(100vh-200px)] flex justify-center items-center mt-32 md:mt-0">
+                        <CustomPaper className="w-[70vw] md:w-[40vw] flex flex-col gap-2 text-primary">
                             <span className="font-bold text-lg md:text-2xl">
                                 La sección de estadísticas se encuentra deshabilitada.
                             </span>
