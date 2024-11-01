@@ -83,9 +83,9 @@ const CommonRoles = ({ type }: { type: 'bar' | 'pie' }) => {
     }
 
     return (
-        <CustomPaper className={`flex flex-col gap-2 h-[400px] text-primary`}>
-            <div className="flex items-start justify-between">
-                <span className="text-lg font-semibold">
+        <CustomPaper className={`flex flex-col gap-2 h-full md:h-[400px] text-primary`}>
+            <div className="flex w-full items-start gap-2 md:gap-0 justify-between">
+                <span className="w-[calc(100vw-175px)] md:w-fit text-lg font-semibold">
                     {type === 'bar'
                         ? 'Cargos y roles con mayor cantidad de graduados'
                         : 'Distribución por cargo o rol'}
@@ -114,7 +114,7 @@ const CommonRoles = ({ type }: { type: 'bar' | 'pie' }) => {
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={64}
                         />
                     </div>

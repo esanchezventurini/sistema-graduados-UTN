@@ -20,14 +20,16 @@ const StatisticsHeader = ({ category }: { category?: string }) => {
                     <GoBackButton navigate={() => navigate(AppRoutes.statistics.main)} />
                 )}
                 <div className="flex gap-2 items-end flex-nowrap">
-                    <span className="text-3xl font-semibold text-primary">Estadísticas</span>
-                    <span className="text-2xl font-semibold text-primary whitespace-nowrap">
+                    <span className="text-xl md:text-3xl font-semibold text-primary">
+                        Estadísticas
+                    </span>
+                    <span className="text-base md:text-2xl font-semibold text-primary whitespace-nowrap">
                         {category ? '/ ' + category : ''}
                     </span>
                 </div>
             </div>
-            <div className="flex gap-5 items-center">
-                <div className="min-w-[400px] flex flex-col mt-1">
+            <div className="flex flex-col md:flex-row gap-2 md:gap-5 items-start md:items-center">
+                <div className="min-w-full md:min-w-[400px] flex flex-col mt-1">
                     <CustomDropdown
                         label="Carrera"
                         name="carrer"

@@ -23,7 +23,6 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
         new StatisticsService()
             .getUsersWithoutWork(carreer, startDate, endDate)
             .then((response) => {
-                console.log(response)
                 if (response.status !== 200) return
                 setData(response.data)
             })
@@ -75,7 +74,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
                 {data !== undefined ? (
                     !!data ? (
                         chart ? (
-                            <div className="flex justify-around w-full">
+                            <div className="flex flex-col md:flex-row justify-around w-full">
                                 <div>
                                     <Pie
                                         data={getChartData()}
@@ -90,7 +89,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex flex-col gap-3 text-lg w-full">
+                            <div className="flex flex-col gap-2 md:gap-3 text-sm md:text-lg w-full">
                                 <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
                                     <span className="items-center flex gap-2">
                                         <WorkOffOutlinedIcon /> Cantidad de graduados desempleados:
@@ -115,7 +114,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={64}
                         />
                     </div>

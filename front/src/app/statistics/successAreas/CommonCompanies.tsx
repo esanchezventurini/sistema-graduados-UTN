@@ -84,9 +84,9 @@ const CommonCompanies = ({ type }: { type: 'count' | 'time' }) => {
     }
 
     return (
-        <CustomPaper className={`flex flex-col gap-2 h-[400px] text-primary`}>
-            <div className="flex items-start justify-between">
-                <span className="text-lg font-semibold max-w-[60%]">
+        <CustomPaper className={`flex flex-col gap-2 h-full md:h-[400px] text-primary`}>
+            <div className="flex w-full items-start gap-2 md:gap-0 justify-between">
+                <span className="w-[calc(100vw-175px)] md:w-fit text-lg font-semibold max-w-[60%]">
                     {type === 'count'
                         ? 'Empresas con mayor cantidad de graduados'
                         : 'Permanencia en las empresas frecuentes'}
@@ -110,12 +110,13 @@ const CommonCompanies = ({ type }: { type: 'count' | 'time' }) => {
                         <PolarArea
                             data={getChartData()}
                             options={options}
+                            className="min-h-[300px]"
                         />
                     )
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={64}
                         />
                     </div>
