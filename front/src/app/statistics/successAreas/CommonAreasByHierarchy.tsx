@@ -26,16 +26,20 @@ const CommonAreasByHierarchy = () => {
             .then((response) => {
                 if (response.status !== 200) return
                 const result = response.data as DataType[]
-                setData([
-                    result.find((x) => x.responsibilityLevel === 'Liderazgo')!,
-                    result.find((x) => x.responsibilityLevel === 'Gerencial')!,
-                    result.find((x) => x.responsibilityLevel === 'Directivo')!,
-                ])
+                setData(
+                    result.length > 0
+                        ? [
+                              result.find((x) => x.responsibilityLevel === 'Liderazgo')!,
+                              result.find((x) => x.responsibilityLevel === 'Gerencial')!,
+                              result.find((x) => x.responsibilityLevel === 'Directivo')!,
+                          ]
+                        : [],
+                )
             })
     }, [carreer, startDate, endDate])
 
     const getChartData = (index: number) => {
-        const sectorData = data!.at(index)!.mostCommonSector
+        const sectorData = data!.at(index)?.mostCommonSector ?? []
         for (let i = 0; i < 5; i++) {
             if (sectorData.length < 5) sectorData.push({ sector: '', count: 0 })
         }
@@ -70,14 +74,14 @@ const CommonAreasByHierarchy = () => {
             x: {
                 ticks: {
                     callback: function (tickIndex: any) {
-                        const label = data!.at(index)!.mostCommonSector.at(tickIndex)!.sector ?? ''
+                        const label = data!.at(index)?.mostCommonSector.at(tickIndex)?.sector ?? ''
                         return label.length > 15 ? label.slice(0, 12) + '...' : label
                     },
                 },
             },
             customGroups: {
                 axis: 'x' as 'x',
-                labels: [data!.at(index)!.responsibilityLevel],
+                labels: [data!.at(index)?.responsibilityLevel ?? ''],
                 reverse: true,
                 grid: {
                     drawOnChartArea: false,

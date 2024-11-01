@@ -71,7 +71,7 @@ const CommonRoles = ({ type }: { type: 'bar' | 'pie' }) => {
                             (
                                 (100 * value) /
                                 data!.map((x) => x.amount).reduce((a, b) => a + b, 0)
-                            ).toFixed(1),
+                            ).toFixed(2),
                         )
                         return type === 'bar'
                             ? `${label}: ${value} (${percentage}%)`

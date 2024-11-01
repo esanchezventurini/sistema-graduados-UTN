@@ -64,7 +64,11 @@ const CompareJobTitles = () => {
                         const label: string = context.dataset.label
                         const value = context.raw
                         const percentage =
-                            data?.find((x) => x.jobTitle === context.label)?.percentage ?? 0
+                            Number(
+                                data
+                                    ?.find((x) => x.jobTitle === context.label)
+                                    ?.percentage.toFixed(2),
+                            ) ?? 0
                         return `${label}: ${value} (${percentage}% del total)`
                     },
                 },
@@ -114,13 +118,22 @@ const CompareJobTitles = () => {
                     )}
                 </div>
                 {tags.length > 0 ? (
-                    data ? (
-                        <div className="flex justify-center items-center h-[250px]">
-                            <Bar
-                                data={getChartData()}
-                                options={options}
-                            />
-                        </div>
+                    data !== undefined ? (
+                        data.length > 0 ? (
+                            <div className="flex justify-center items-center h-[250px]">
+                                <Bar
+                                    data={getChartData()}
+                                    options={options}
+                                />
+                            </div>
+                        ) : (
+                            <div className="w-full flex">
+                                <NoResults
+                                    title="No hay puestos laborales para mostrar."
+                                    subtitle="Intentá modificando los filtros o los puestos laborales elegidos."
+                                />
+                            </div>
+                        )
                     ) : (
                         <div className="w-full h-full flex justify-center items-center">
                             <CircularProgress

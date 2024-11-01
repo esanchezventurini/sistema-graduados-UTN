@@ -6,6 +6,8 @@ import { CircularProgress } from '@mui/material'
 import { Bar, Pie } from 'react-chartjs-2'
 import { statisticsColors } from '../StatisticsPage'
 import { formatDaysToYearsAndMonths } from '../../../helpers/utils'
+import AccessTimeIcon from '@mui/icons-material/AccessTime'
+import WorkOffOutlinedIcon from '@mui/icons-material/WorkOffOutlined'
 
 interface DataType {
     usersWithoutWork: number
@@ -21,6 +23,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
         new StatisticsService()
             .getUsersWithoutWork(carreer, startDate, endDate)
             .then((response) => {
+                console.log(response)
                 if (response.status !== 200) return
                 setData(response.data)
             })
@@ -57,8 +60,8 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
                                 ? data?.percentage
                                 : 100 - (data?.percentage ?? 0)
                         return type === 'pie'
-                            ? `${label}: ${percentage}% (${value})`
-                            : `${label}: ${value} (${percentage}%)`
+                            ? `${label}: ${Number(percentage?.toFixed(2))}% (${value})`
+                            : `${label}: ${value} (${Number(percentage?.toFixed(2))}%)`
                     },
                 },
             },
@@ -69,41 +72,45 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
         <CustomPaper className={`flex flex-col gap-2 h-full text-primary`}>
             {!chart && <span className="text-2xl font-semibold">Graduados desempleados</span>}
             <div className="flex-1 flex">
-                {data ? (
-                    chart ? (
-                        <div className="flex gap-10">
-                            <div>
-                                <Pie
-                                    data={getChartData()}
-                                    options={getOptions('pie')}
-                                />
+                {data !== undefined ? (
+                    !!data ? (
+                        chart ? (
+                            <div className="flex justify-around w-full">
+                                <div>
+                                    <Pie
+                                        data={getChartData()}
+                                        options={getOptions('pie')}
+                                    />
+                                </div>
+                                <div>
+                                    <Bar
+                                        data={getChartData()}
+                                        options={getOptions('bar')}
+                                    />
+                                </div>
                             </div>
-                            <div>
-                                <Bar
-                                    data={getChartData()}
-                                    options={getOptions('bar')}
-                                />
+                        ) : (
+                            <div className="flex flex-col gap-3 text-lg w-full">
+                                <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
+                                    <span className="items-center flex gap-2">
+                                        <WorkOffOutlinedIcon /> Cantidad de graduados desempleados:
+                                    </span>
+                                    <span className="font-semibold">
+                                        {`${data.usersWithoutWork} graduados (${Number(data.percentage.toFixed(2))}% del total)`}
+                                    </span>
+                                </div>
+                                <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
+                                    <span className="items-center flex gap-2">
+                                        <AccessTimeIcon /> Tiempo promedio estando desempleados:
+                                    </span>
+                                    <span className="font-semibold">
+                                        {formatDaysToYearsAndMonths(data.averageDaysUnemployed)}
+                                    </span>
+                                </div>
                             </div>
-                        </div>
+                        )
                     ) : (
-                        <div className="flex flex-col gap-2 text-lg">
-                            <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
-                                <span className="font-semibold">
-                                    Cantidad de graduados desempleados:
-                                </span>
-                                <span>
-                                    {`${data.usersWithoutWork} graduados (${data.percentage}% del total)`}
-                                </span>
-                            </div>
-                            <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
-                                <span className="font-semibold">
-                                    Tiempo promedio estando desempleados:
-                                </span>
-                                <span>
-                                    {formatDaysToYearsAndMonths(data.averageDaysUnemployed)}
-                                </span>
-                            </div>
-                        </div>
+                        <div>{chart ? '' : 'No hay datos'}</div>
                     )
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
