@@ -118,13 +118,22 @@ const CompareAbilities = () => {
                     )}
                 </div>
                 {tags.length > 0 ? (
-                    data ? (
-                        <div className="flex justify-center items-center h-[250px]">
-                            <Bar
-                                data={getChartData()}
-                                options={options}
-                            />
-                        </div>
+                    data !== undefined ? (
+                        data.length > 0 ? (
+                            <div className="flex justify-center items-center h-[250px]">
+                                <Bar
+                                    data={getChartData()}
+                                    options={options}
+                                />
+                            </div>
+                        ) : (
+                            <div className="w-full flex">
+                                <NoResults
+                                    title="No hay aptitudes para mostrar."
+                                    subtitle="Intentá modificando los filtros o las aptitudes elegidas."
+                                />
+                            </div>
+                        )
                     ) : (
                         <div className="w-full h-full flex justify-center items-center">
                             <CircularProgress
