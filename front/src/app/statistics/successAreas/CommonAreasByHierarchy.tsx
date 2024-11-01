@@ -49,11 +49,15 @@ const CommonAreasByHierarchy = () => {
             .then((response) => {
                 if (response.status !== 200) return
                 const result = response.data as DataType[]
-                setData([
-                    result.find((x) => x.responsibilityLevel === 'Liderazgo')!,
-                    result.find((x) => x.responsibilityLevel === 'Gerencial')!,
-                    result.find((x) => x.responsibilityLevel === 'Directivo')!,
-                ])
+                setData(
+                    result.length > 0
+                        ? [
+                              result.find((x) => x.responsibilityLevel === 'Liderazgo')!,
+                              result.find((x) => x.responsibilityLevel === 'Gerencial')!,
+                              result.find((x) => x.responsibilityLevel === 'Directivo')!,
+                          ]
+                        : [],
+                )
             })
     }, [carreer, startDate, endDate])
 

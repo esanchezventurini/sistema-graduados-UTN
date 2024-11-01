@@ -50,19 +50,28 @@ const TendenciesNumericInfo = () => {
     useEffect(() => {
         const service = new StatisticsService()
         service.getAverageTimeInCompany(carreer, startDate, endDate).then((response) => {
-            if (response.status !== 200) return
-            setAverageTime(response.data)
+            if (response.status !== 200) setAverageTime(0)
+            else setAverageTime(response.data)
         })
         service.getWorkPlacePercentage(carreer, startDate, endDate).then((response) => {
-            if (response.status !== 200) return
-            setPlaceInfo(response.data.workPlaceCount)
-            setAbroadusers(response.data.workingAbroadUsers)
+            if (response.status !== 200) {
+                setPlaceInfo([])
+                setAbroadusers([])
+            } else {
+                setPlaceInfo(response.data.workPlaceCount)
+                setAbroadusers(response.data.workingAbroadUsers)
+            }
         })
         service
             .getFreelancerOrEntrepreneurGraduates(carreer, startDate, endDate)
             .then((response) => {
-                if (response.status !== 200) return
-                setFreelancersOrEntrepeneurs(response.data)
+                if (response.status !== 200)
+                    setFreelancersOrEntrepeneurs({
+                        freelancerOrEntrepreneurGraduates: [],
+                        freelancerGraduates: [],
+                        entrepreneurGraduates: [],
+                    })
+                else setFreelancersOrEntrepeneurs(response.data)
             })
     }, [carreer, startDate, endDate])
 
@@ -70,7 +79,20 @@ const TendenciesNumericInfo = () => {
         const total = freelancersOrEntrepeneurs!.freelancerOrEntrepreneurGraduates
             .map((x) => x.amount)
             .reduce((partialSum, a) => partialSum + a, 0)
-        return Number(((100 * value) / total).toFixed(2))
+        return total !== 0 ? Number(((100 * value) / total).toFixed(2)) : 0
+    }
+
+    const getPlacePercentage = (place: string) => {
+        const total = Number(placeInfo?.map((x) => x.amount).reduce((a, b) => a + b, 0))
+        return total !== 0
+            ? Number(
+                  (
+                      ((placeInfo?.find((info) => info.employerCountry === place)?.amount ?? 0) *
+                          100) /
+                      total
+                  ).toFixed(2),
+              )
+            : 0
     }
 
     const getChartData = (type: 'place' | 'employer') => {
@@ -155,7 +177,7 @@ const TendenciesNumericInfo = () => {
                     </PDFDownloadLink>
                 )}
             </div>
-            {averageTime && placeInfo && freelancersOrEntrepeneurs !== undefined ? (
+            {averageTime !== undefined && placeInfo && freelancersOrEntrepeneurs !== undefined ? (
                 <div className="grid grid-cols-1 md:grid-cols-3 h-full w-full">
                     <div className="col-span-1 md:col-span-2 flex flex-col justify-around h-full gap-2">
                         <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
@@ -164,7 +186,9 @@ const TendenciesNumericInfo = () => {
                                 Tiempo medio de permanencia en un empleo:
                             </span>
                             <span className="text-sm md:text-lg font-semibold">
-                                {formatDaysToYearsAndMonths(averageTime)}
+                                {averageTime
+                                    ? formatDaysToYearsAndMonths(averageTime)
+                                    : 'No hay datos'}
                             </span>
                         </div>
                         <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
@@ -176,36 +200,12 @@ const TendenciesNumericInfo = () => {
                                 Empleos en Argentina:{' '}
                                 {placeInfo.find((info) => info.employerCountry === 'Argentina')
                                     ?.amount ?? 0}
-                                {` (${Number(
-                                    (
-                                        (placeInfo.find(
-                                            (info) => info.employerCountry === 'Argentina',
-                                        )!.amount *
-                                            100) /
-                                        Number(
-                                            placeInfo
-                                                .map((x) => x.amount)
-                                                .reduce((a, b) => a + b, 0),
-                                        )
-                                    ).toFixed(2),
-                                )}% del total)`}
+                                {` (${getPlacePercentage('Argentina')}% del total)`}
                                 <br />
                                 Empleos en el exterior:{' '}
                                 {placeInfo.find((info) => info.employerCountry === 'Exterior')
                                     ?.amount ?? 0}
-                                {` (${Number(
-                                    (
-                                        (placeInfo.find(
-                                            (info) => info.employerCountry === 'Exterior',
-                                        )!.amount *
-                                            100) /
-                                        Number(
-                                            placeInfo
-                                                .map((x) => x.amount)
-                                                .reduce((a, b) => a + b, 0),
-                                        )
-                                    ).toFixed(2),
-                                )}% del total)`}
+                                {` (${getPlacePercentage('Exterior')}% del total)`}
                             </span>
                         </div>
                         <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">

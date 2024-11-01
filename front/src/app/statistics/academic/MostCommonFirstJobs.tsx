@@ -86,13 +86,7 @@ const MostCommonFirstJobs = () => {
                     label(context: any) {
                         const label: string = context.dataset.label
                         const value = context.raw
-                        const percentage = Number(
-                            (
-                                (100 * value) /
-                                data!.map((x) => x.amount).reduce((a, b) => a + b, 0)
-                            ).toFixed(1),
-                        )
-                        return `${label}: ${value} (${percentage}%)`
+                        return `${label}: ${value}`
                     },
                 },
             },

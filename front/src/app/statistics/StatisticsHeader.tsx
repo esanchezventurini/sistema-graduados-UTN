@@ -29,21 +29,19 @@ const StatisticsHeader = ({ category }: { category?: string }) => {
                 </div>
             </div>
             <div className="flex flex-col md:flex-row gap-2 md:gap-5 items-start md:items-center">
-                {!!allCarreers && allCarreers.length > 1 && (
-                    <div className="min-w-full md:min-w-[400px] flex flex-col mt-1">
-                        <CustomDropdown
-                            label="Carrera"
-                            name="carrer"
-                            value={carreer ?? ''}
-                            onChange={(e) =>
-                                setCarreer(
-                                    e.target.value === 'Limpiar' ? '' : (e.target.value as string),
-                                )
-                            }
-                            data={['Limpiar', ...allCarreers]}
-                        />
-                    </div>
-                )}
+                <div className="min-w-full md:min-w-[400px] flex flex-col mt-1">
+                    <CustomDropdown
+                        label="Carrera"
+                        name="carrer"
+                        value={carreer ?? ''}
+                        onChange={(e) =>
+                            setCarreer(
+                                e.target.value === 'Limpiar' ? '' : (e.target.value as string),
+                            )
+                        }
+                        data={['Limpiar', ...allCarreers]}
+                    />
+                </div>
                 <div className="w-[220px] flex flex-col">
                     <CustomDatePicker
                         name="startDate"

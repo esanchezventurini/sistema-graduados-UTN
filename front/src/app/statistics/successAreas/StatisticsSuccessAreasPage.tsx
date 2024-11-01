@@ -8,7 +8,7 @@ import WorkAbilities from './WorkAbilities'
 const StatisticsSuccessAreasPage = () => {
     return (
         <div className="w-full flex flex-col gap-6">
-            <StatisticsHeader category="Areas de éxito" />
+            <StatisticsHeader category="Áreas de éxito" />
             <CommonAreas type="bar" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
                 <div className="col-span-1">
