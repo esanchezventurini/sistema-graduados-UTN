@@ -14,6 +14,8 @@ import org.sistema.graduados.graduados_backend.repository.interfaces.UserReposit
 import org.sistema.graduados.graduados_backend.service.interfaces.AppConfigService;
 import org.sistema.graduados.graduados_backend.service.interfaces.StatisticsService;
 import org.sistema.graduados.graduados_backend.service.interfaces.UserMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -26,6 +28,7 @@ import java.util.stream.Collectors;
 @Service
 public class StatisticsServiceImpl implements StatisticsService {
 
+    private static final Logger log = LoggerFactory.getLogger(StatisticsServiceImpl.class);
     private final UserRepository userRepository;
 
     private final AppConfigService appConfigService;
@@ -318,8 +321,12 @@ public class StatisticsServiceImpl implements StatisticsService {
         double totalUsers = users.size();
         List<FirstJobCommonCompaniesResponseDTO> firstJobCommonCompaniesResponseDTOS = new ArrayList<>();
         List<String> companies = new ArrayList<>();
-        users.forEach(user -> companies.add(this.setFirstJobCompany(user, startYear, endYear)));
-
+        users.forEach(user -> {
+            String company = this.setFirstJobCompany(user, startYear, endYear);
+            if (company != null) {
+                companies.add(company);
+            }
+        });
         HashMap<String,Integer> companiesCount = new HashMap<>();
         companies.forEach(company -> companiesCount.merge(company, 1, Integer::sum));
         companiesCount.forEach((company,amountC)-> {
@@ -349,8 +356,12 @@ public class StatisticsServiceImpl implements StatisticsService {
         double totalUsers = users.size();
         List<FirstJobCommonJobTitleResponseDTO> firstJobCommonJobTitles = new ArrayList<>();
         List<String> jobTitles = new ArrayList<>();
-        users.forEach(user -> jobTitles.add(this.setFirstJobTitle(user, startYear, endYear)));
-
+        users.forEach(user -> {
+            String jobTitle = this.setFirstJobTitle(user, startYear, endYear);
+            if (jobTitle != null) {
+                jobTitles.add(jobTitle);
+            }
+        });
         HashMap<String,Integer> jobTitlesCount = new HashMap<>();
         jobTitles.forEach(company -> jobTitlesCount.merge(company, 1, Integer::sum));
         jobTitlesCount.forEach((jobTitle,amountC)-> {
@@ -700,7 +711,6 @@ public class StatisticsServiceImpl implements StatisticsService {
         if(workHistories.isEmpty()){
             return null;
         }
-        workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
         return workHistories.getFirst().getEmployerName();
     }
 
@@ -709,7 +719,7 @@ public class StatisticsServiceImpl implements StatisticsService {
         if(workHistories.isEmpty()){
             return null;
         }
-        workHistories.sort(Comparator.comparing(WorkHistory::getStartDate));
+
         return workHistories.getFirst().getJobTitleName();
     }
 
