@@ -7,6 +7,11 @@ import { isAdmin } from '../../helpers/utils'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import StatisticsHeader from './StatisticsHeader'
+import { useEffect, useState } from 'react'
+import { AppConfig } from '../../models/shared'
+import UtilitiesService from '../../services/UtilitiesService'
+import CustomPaper from '../../containers/Paper'
+import { CircularProgress } from '@mui/material'
 
 export const statisticsColors = {
     background: [
@@ -31,6 +36,14 @@ export const statisticsColors = {
 
 const StatisticsPage = () => {
     const navigate = useNavigate()
+    const [config, setConfig] = useState<AppConfig | null>()
+
+    useEffect(() => {
+        new UtilitiesService().getAppConfig().then((response) => {
+            if (response.status !== 200) setConfig(null)
+            else setConfig(response.data)
+        })
+    }, [])
 
     const CategoryButton = ({
         text,
@@ -59,31 +72,56 @@ const StatisticsPage = () => {
     return (
         <>
             {isAdmin() ? (
-                <div className="w-full h-[calc(100vh-256px)] ">
-                    <StatisticsHeader />
-                    <div className="grid grid-cols-2 gap-10 h-full mt-5">
-                        <CategoryButton
-                            text="Tendencias"
-                            path={AppRoutes.statistics.tendencies}
-                            icon={<TrendingUpIcon className="text-[120px]" />}
-                        />
-                        <CategoryButton
-                            text="Áreas de éxito"
-                            path={AppRoutes.statistics.successAreas}
-                            icon={<StarsIcon className="text-[120px]" />}
-                        />
-                        <CategoryButton
-                            text="Áreas de mejora"
-                            path={AppRoutes.statistics.improvementAreas}
-                            icon={<OnlinePredictionIcon className="text-[120px]" />}
-                        />
-                        <CategoryButton
-                            text="Formación académica"
-                            path={AppRoutes.statistics.academic}
-                            icon={<SchoolIcon className="text-[120px]" />}
+                config === undefined ? (
+                    <div className="w-full h-[calc(100vh-200px)] flex justify-center items-center">
+                        <CircularProgress
+                            className="m-5 text-primary"
+                            size={120}
                         />
                     </div>
-                </div>
+                ) : config !== null && !!config?.university && config?.careers.length > 0 ? (
+                    <div className="w-full h-[calc(100vh-256px)] ">
+                        <StatisticsHeader />
+                        <div className="grid grid-cols-2 gap-10 h-full mt-5">
+                            <CategoryButton
+                                text="Tendencias"
+                                path={AppRoutes.statistics.tendencies}
+                                icon={<TrendingUpIcon className="text-[120px]" />}
+                            />
+                            <CategoryButton
+                                text="Áreas de éxito"
+                                path={AppRoutes.statistics.successAreas}
+                                icon={<StarsIcon className="text-[120px]" />}
+                            />
+                            <CategoryButton
+                                text="Áreas de mejora"
+                                path={AppRoutes.statistics.improvementAreas}
+                                icon={<OnlinePredictionIcon className="text-[120px]" />}
+                            />
+                            <CategoryButton
+                                text="Formación académica"
+                                path={AppRoutes.statistics.academic}
+                                icon={<SchoolIcon className="text-[120px]" />}
+                            />
+                        </div>
+                    </div>
+                ) : (
+                    <div className="w-full h-[calc(100vh-200px)] flex justify-center items-center">
+                        <CustomPaper className="w-[40vw] flex flex-col gap-2 text-primary">
+                            <span className="font-bold text-lg md:text-2xl">
+                                La sección de estadísticas se encuentra deshabilitada.
+                            </span>
+                            <span className="text-base md:text-xl">
+                                Probablemente se deba a que todavía no se configuró la información
+                                sobre la institución.
+                            </span>
+                            <span className="text-sm md:text-lg">
+                                Para hacerlo, ingresá a la sección de "Administradores" y buscá el
+                                botón correspondiente.
+                            </span>
+                        </CustomPaper>
+                    </div>
+                )
             ) : (
                 <Navigate to={AppRoutes.home} />
             )}
