@@ -82,7 +82,7 @@ const DaysToReachHierarchicalPosition = () => {
     }
 
     return (
-        <CustomPaper className="flex flex-col gap-2 h-full pb-12 text-primary">
+        <CustomPaper className="flex flex-col gap-2 h-full text-primary">
             <span className="text-lg font-semibold">
                 Tiempo medio para llegar a puestos jerárquicos (en días)
             </span>
@@ -95,7 +95,7 @@ const DaysToReachHierarchicalPosition = () => {
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={64}
                         />
                     </div>

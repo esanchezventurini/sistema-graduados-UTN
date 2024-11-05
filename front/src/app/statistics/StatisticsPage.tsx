@@ -56,7 +56,7 @@ const StatisticsPage = () => {
     }) => {
         return (
             <CustomButton
-                className="rounded-[24px] text-4xl font-bold"
+                className="rounded-[24px] h-[130px] md:h-full text-base md:text-4xl font-bold"
                 disableElevation
                 secondary
                 onClick={() => navigate(path)}
@@ -75,39 +75,41 @@ const StatisticsPage = () => {
                 config === undefined ? (
                     <div className="w-full h-[calc(100vh-200px)] flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={120}
                         />
                     </div>
                 ) : config !== null && !!config?.university && config?.careers.length > 0 ? (
-                    <div className="w-full h-[calc(100vh-256px)] ">
+                    <div className="w-full md:h-[calc(100vh-256px)] ">
                         <StatisticsHeader />
-                        <div className="grid grid-cols-2 gap-10 h-full mt-5">
+                        <div className="grid grid-cols-2 gap-5 md:gap-10 h-full mt-5">
                             <CategoryButton
                                 text="Tendencias"
                                 path={AppRoutes.statistics.tendencies}
-                                icon={<TrendingUpIcon className="text-[120px]" />}
+                                icon={<TrendingUpIcon className="text-[70px] md:text-[120px]" />}
                             />
                             <CategoryButton
                                 text="Áreas de éxito"
                                 path={AppRoutes.statistics.successAreas}
-                                icon={<StarsIcon className="text-[120px]" />}
+                                icon={<StarsIcon className="text-[70px] md:text-[120px]" />}
                             />
                             <CategoryButton
                                 text="Áreas de mejora"
                                 path={AppRoutes.statistics.improvementAreas}
-                                icon={<OnlinePredictionIcon className="text-[120px]" />}
+                                icon={
+                                    <OnlinePredictionIcon className="text-[70px] md:text-[120px]" />
+                                }
                             />
                             <CategoryButton
                                 text="Formación académica"
                                 path={AppRoutes.statistics.academic}
-                                icon={<SchoolIcon className="text-[120px]" />}
+                                icon={<SchoolIcon className="text-[70px] md:text-[120px]" />}
                             />
                         </div>
                     </div>
                 ) : (
-                    <div className="w-full h-[calc(100vh-200px)] flex justify-center items-center">
-                        <CustomPaper className="w-[40vw] flex flex-col gap-2 text-primary">
+                    <div className="w-full md:h-[calc(100vh-200px)] flex justify-center items-center mt-32 md:mt-0">
+                        <CustomPaper className="w-[70vw] md:w-[40vw] flex flex-col gap-2 text-primary">
                             <span className="font-bold text-lg md:text-2xl">
                                 La sección de estadísticas se encuentra deshabilitada.
                             </span>

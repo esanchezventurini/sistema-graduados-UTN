@@ -11,6 +11,7 @@ import { ColumnDef, createColumnHelper } from '@tanstack/react-table'
 import PostgraduateStudiesPDF from './PostgraduateStudiesPDF'
 import { months } from '../../../helpers/enums'
 import dayjs from 'dayjs'
+import { PageContext } from '../../../context/PageContext'
 
 interface EducationalHistoryType {
     degree: string
@@ -38,6 +39,7 @@ export interface PostgraduateDataType {
 const PostgraduateStudies = () => {
     const { startDate, endDate, carreer } = useContext(StatisticsContext)
     const [data, setData] = useState<PostgraduateDataType[]>()
+    const { smallScreen } = useContext(PageContext)
 
     useEffect(() => {
         new StatisticsService()
@@ -67,12 +69,6 @@ const PostgraduateStudies = () => {
             ),
         }),
         columnHelper.accessor('workingAbroadUser', {
-            header: 'Email',
-            cell: ({ row }) => (
-                <div className="text-sm text-secondary">{row.original.workingAbroadUser.email}</div>
-            ),
-        }),
-        columnHelper.accessor('workingAbroadUser', {
             header: 'Campo de estudio',
             cell: ({ row }) => (
                 <div className="text-sm text-secondary">
@@ -80,37 +76,50 @@ const PostgraduateStudies = () => {
                 </div>
             ),
         }),
-        columnHelper.accessor('workingAbroadUser', {
-            header: 'Institución',
-            cell: ({ row }) => (
-                <div className="text-sm text-secondary">
-                    {row.original.educationalHistory.school}
-                </div>
-            ),
-        }),
-        columnHelper.accessor('workingAbroadUser', {
-            header: 'País',
-            cell: ({ row }) => (
-                <div className="text-sm text-secondary">
-                    {row.original.educationalHistory.country.split(/(?=[A-Z])/).join(' ')}
-                </div>
-            ),
-        }),
-        columnHelper.accessor('workingAbroadUser', {
-            header: 'Fecha',
-            cell: ({ row }) => (
-                <div className="text-sm text-secondary">
-                    {
-                        months[
-                            (new Date(row.original.educationalHistory.endDate).getMonth() +
-                                1) as keyof typeof months
-                        ]
-                    }{' '}
-                    {new Date(row.original.educationalHistory.endDate).getFullYear()}
-                </div>
-            ),
-        }),
     ]
+
+    if (!smallScreen) {
+        columns.push(
+            columnHelper.accessor('workingAbroadUser', {
+                header: 'Email',
+                cell: ({ row }) => (
+                    <div className="text-sm text-secondary">
+                        {row.original.workingAbroadUser.email}
+                    </div>
+                ),
+            }),
+            columnHelper.accessor('workingAbroadUser', {
+                header: 'Institución',
+                cell: ({ row }) => (
+                    <div className="text-sm text-secondary">
+                        {row.original.educationalHistory.school}
+                    </div>
+                ),
+            }),
+            columnHelper.accessor('workingAbroadUser', {
+                header: 'País',
+                cell: ({ row }) => (
+                    <div className="text-sm text-secondary">
+                        {row.original.educationalHistory.country.split(/(?=[A-Z])/).join(' ')}
+                    </div>
+                ),
+            }),
+            columnHelper.accessor('workingAbroadUser', {
+                header: 'Fecha',
+                cell: ({ row }) => (
+                    <div className="text-sm text-secondary">
+                        {
+                            months[
+                                (new Date(row.original.educationalHistory.endDate).getMonth() +
+                                    1) as keyof typeof months
+                            ]
+                        }{' '}
+                        {new Date(row.original.educationalHistory.endDate).getFullYear()}
+                    </div>
+                ),
+            }),
+        )
+    }
 
     return (
         <CustomPaper className="h-full flex flex-col gap-1 text-primary">
@@ -140,7 +149,7 @@ const PostgraduateStudies = () => {
             ) : (
                 <div className="w-full h-full flex justify-center items-center">
                     <CircularProgress
-                        className="m-5 text-primary"
+                        className="m-2 md:m-5 text-primary"
                         size={64}
                     />
                 </div>

@@ -82,7 +82,7 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
     }
 
     return (
-        <CustomPaper className={`flex flex-col gap-2 h-[400px] text-primary`}>
+        <CustomPaper className={`flex flex-col gap-2 h-full md:h-[400px] text-primary`}>
             <span className="text-lg font-semibold">
                 {type === 'bar'
                     ? 'Cantidad de graduados por nivel jerárquico'
@@ -104,7 +104,7 @@ const HierarchicalPositions = ({ type }: { type: 'bar' | 'pie' }) => {
                 ) : (
                     <div className="w-full h-full flex justify-center items-center">
                         <CircularProgress
-                            className="m-5 text-primary"
+                            className="m-2 md:m-5 text-primary"
                             size={64}
                         />
                     </div>
