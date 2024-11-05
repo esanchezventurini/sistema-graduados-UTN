@@ -34,18 +34,18 @@ const NewsPage = () => {
     return (
         <div className="flex flex-col gap-4 w-full">
             {isAdmin() && (
-                <>
+                <div className="flex w-full">
                     {tabs.map((tab) => (
                         <CustomButton
                             key={tab.label}
                             text={tab.label}
                             onClick={() => setIsNewPostOpen(true)}
-                            className={`w-full h-[36px] bg-secondary text-white`}
+                            className={`flex w-full h-[36px] bg-secondary text-white`}
                             startIcon={tab.icon}
                             secondary
                         />
                     ))}
-                </>
+                </div>
             )}
             {posts ? (
                 posts.length > 0 ? (
@@ -69,10 +69,12 @@ const NewsPage = () => {
                     </CustomPaper>
                 )
             ) : (
-                <CircularProgress
-                    className="m-5 text-primary flex w-full justify-center"
-                    size={64}
-                />
+                <div className="flex w-full justify-center">
+                    <CircularProgress
+                        className="m-2 md:m-5 text-primary"
+                        size={64}
+                    />
+                </div>
             )}
             <CustomModal
                 isOpen={isNewPostOpen}

@@ -30,7 +30,7 @@ const CustomButton = ({
             {loading ? (
                 <CircularProgress
                     className="text-primary"
-                    size={25}
+                    size={24}
                 />
             ) : (
                 <>

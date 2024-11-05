@@ -140,7 +140,7 @@ const CommunityPage = () => {
                                     ) : (
                                         <div className="flex w-full justify-center">
                                             <CircularProgress
-                                                className="m-5 text-primary"
+                                                className="m-2 md:m-5 text-primary"
                                                 size={64}
                                             />
                                         </div>
@@ -169,10 +169,12 @@ const CommunityPage = () => {
                     )}
                 </div>
             ) : (
-                <CircularProgress
-                    className="m-5 text-primary flex w-full justify-center"
-                    size={64}
-                />
+                <div className="flex w-full justify-center">
+                    <CircularProgress
+                        className="m-2 md:m-5 text-primary"
+                        size={64}
+                    />
+                </div>
             )}
         </>
     )
