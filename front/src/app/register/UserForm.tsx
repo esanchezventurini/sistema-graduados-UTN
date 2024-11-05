@@ -164,7 +164,7 @@ const UserForm = ({ linkedInUser }: Props) => {
                                 if (!linkedInUser) setIsAvatarUploadOpen(true)
                             }}
                         >
-                            {personalInfo.image !== '' ? (
+                            {!!personalInfo.image ? (
                                 <img
                                     width="100%"
                                     height="100%"
