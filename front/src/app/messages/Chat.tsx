@@ -161,10 +161,12 @@ const Chat = ({ thisUserId, recipient, updatePage }: ChatProps) => {
                                 </div>
                             ))
                         ) : (
-                            <CircularProgress
-                                className="m-2 md:m-5 text-primary"
-                                size={64}
-                            />
+                            <div className="flex w-full justify-center">
+                                <CircularProgress
+                                    className="m-2 md:m-5 text-primary"
+                                    size={64}
+                                />
+                            </div>
                         )}
                     </div>
                 </div>
