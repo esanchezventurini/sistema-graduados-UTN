@@ -231,10 +231,12 @@ const PostsPage = () => {
                     />
                 )
             ) : (
-                <CircularProgress
-                    className="my-2 md:my-5 text-primary w-full flex justify-center"
-                    size={64}
-                />
+                <div className="flex w-full justify-center">
+                    <CircularProgress
+                        className="m-2 md:m-5 text-primary"
+                        size={64}
+                    />
+                </div>
             ),
         },
         {
@@ -253,10 +255,12 @@ const PostsPage = () => {
                     />
                 )
             ) : (
-                <CircularProgress
-                    className="my-2 md:my-5 text-primary w-full flex justify-center"
-                    size={64}
-                />
+                <div className="flex w-full justify-center">
+                    <CircularProgress
+                        className="m-2 md:m-5 text-primary"
+                        size={64}
+                    />
+                </div>
             ),
         },
         {
@@ -275,10 +279,12 @@ const PostsPage = () => {
                     />
                 )
             ) : (
-                <CircularProgress
-                    className="my-2 md:my-5 text-primary w-full flex justify-center"
-                    size={64}
-                />
+                <div className="flex w-full justify-center">
+                    <CircularProgress
+                        className="m-2 md:m-5 text-primary"
+                        size={64}
+                    />
+                </div>
             ),
         },
     ]

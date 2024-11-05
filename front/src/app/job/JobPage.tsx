@@ -56,7 +56,7 @@ const JobPage = () => {
 
     const jobPostsList = (jobPosts: JobPostDTO[], emptyMessage: ReactNode) => {
         return (
-            <div className="flex flex-col w-full gap-2 md:gap-4 mt-2 md:mt-4">
+            <div className="flex flex-col w-full gap-2 md:gap-4">
                 {!isAdmin() && (
                     <span className="text-xs md:text-base">
                         {`Si tenés alguna oferta laboral que quieras que aparezca acá, podés enviar un correo
@@ -97,10 +97,12 @@ const JobPage = () => {
                     </CustomPaper>,
                 )
             ) : (
-                <CircularProgress
-                    className="m-5 text-primary"
-                    size={64}
-                />
+                <div className="flex w-full justify-center">
+                    <CircularProgress
+                        className="m-2 md:m-5 text-primary"
+                        size={64}
+                    />
+                </div>
             ),
             onChange: () => {
                 setMutate((prevMutate) => !prevMutate)
@@ -120,10 +122,12 @@ const JobPage = () => {
                     </CustomPaper>,
                 )
             ) : (
-                <CircularProgress
-                    className="m-5 text-primary"
-                    size={64}
-                />
+                <div className="flex w-full justify-center">
+                    <CircularProgress
+                        className="m-2 md:m-5 text-primary"
+                        size={64}
+                    />
+                </div>
             ),
             onChange: () => {
                 setMutate((prevMutate) => !prevMutate)
@@ -143,10 +147,12 @@ const JobPage = () => {
                     </CustomPaper>,
                 )
             ) : (
-                <CircularProgress
-                    className="m-5 text-primary"
-                    size={64}
-                />
+                <div className="flex w-full justify-center">
+                    <CircularProgress
+                        className="m-2 md:m-5 text-primary"
+                        size={64}
+                    />
+                </div>
             ),
             onChange: () => {
                 setMutate((prevMutate) => !prevMutate)
@@ -157,7 +163,7 @@ const JobPage = () => {
     return (
         <div className="flex flex-col gap-2 md:gap-4 w-full">
             {isAdmin() ? (
-                <div className="flex flex-col md:gap-8">
+                <div className="flex flex-col md:gap-4">
                     {buttons.map((tab) => (
                         <CustomButton
                             key={tab.label}
@@ -179,10 +185,12 @@ const JobPage = () => {
                             </CustomPaper>,
                         )
                     ) : (
-                        <CircularProgress
-                            className="my-5 md:m-5 text-primary flex w-full justify-center"
-                            size={64}
-                        />
+                        <div className="flex w-full justify-center">
+                            <CircularProgress
+                                className="m-2 md:m-5 text-primary"
+                                size={64}
+                            />
+                        </div>
                     )}
                 </div>
             ) : (

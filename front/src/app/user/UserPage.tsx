@@ -167,10 +167,12 @@ const UserPage = () => {
                                 )}
                             </div>
                         ) : (
-                            <CircularProgress
-                                className="m-5 text-primary flex w-full justify-center"
-                                size={64}
-                            />
+                            <div className="flex w-full justify-center">
+                                <CircularProgress
+                                    className="m-2 md:m-5 text-primary"
+                                    size={64}
+                                />
+                            </div>
                         )}
                         <div className="flex gap-3 md:gap-6 md:mt-2 items-center">
                             <span className="text-xl md:text-3xl font-semibold">Publicaciones</span>
