@@ -24,6 +24,7 @@ const CustomPhoneInput = ({ country = 'ar', value, onChange, disabled }: Props) 
                 height: '56.7px',
             }}
             disabled={disabled}
+            enableLongNumbers
         />
     )
 }
