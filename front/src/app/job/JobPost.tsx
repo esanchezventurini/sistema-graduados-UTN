@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction, useState } from 'react'
 import { JobPostDTO } from '../../models/post'
-import { Chip, IconButton } from '@mui/material'
+import { Chip, IconButton, Tooltip } from '@mui/material'
 import AvatarEditor from 'react-avatar-editor'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
@@ -134,18 +134,32 @@ const JobPost = ({ info, setMutate }: Props) => {
                     {isAdmin() ? (
                         <MenuDropdown options={options} />
                     ) : !info.userApplied ? (
-                        <IconButton onClick={() => setIsPostulatePostOpen(true)}>
-                            <HowToRegIcon />
-                        </IconButton>
-                    ) : (
-                        <IconButton
-                            onClick={() => {
-                                setModalText(TextAction.DELETE_POSTULATE)
-                                setIsTextModalOpen(true)
-                            }}
+                        <Tooltip
+                            title="Postularse"
+                            placement="left"
                         >
-                            <PersonRemoveIcon />
-                        </IconButton>
+                            <div>
+                                <IconButton onClick={() => setIsPostulatePostOpen(true)}>
+                                    <HowToRegIcon />
+                                </IconButton>
+                            </div>
+                        </Tooltip>
+                    ) : (
+                        <Tooltip
+                            title="Quitar postulación"
+                            placement="left"
+                        >
+                            <div>
+                                <IconButton
+                                    onClick={() => {
+                                        setModalText(TextAction.DELETE_POSTULATE)
+                                        setIsTextModalOpen(true)
+                                    }}
+                                >
+                                    <PersonRemoveIcon />
+                                </IconButton>
+                            </div>
+                        </Tooltip>
                     )}
                 </div>
                 <span className={`block break-words max-w-full text-xl md:text-2xl`}>
