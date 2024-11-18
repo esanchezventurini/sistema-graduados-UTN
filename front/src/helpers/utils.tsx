@@ -342,3 +342,9 @@ export const splitArrayIntoChunks = (array: any[], size: number) => {
     }
     return result
 }
+
+export const removeDuplicatesFromArray = (array: any[]) => {
+    return array.filter(function (item, pos, self) {
+        return self.indexOf(item) === pos
+    })
+}

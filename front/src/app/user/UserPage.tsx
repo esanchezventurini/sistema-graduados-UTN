@@ -24,6 +24,7 @@ import { AppConfig } from '../../models/shared'
 import CommunitiesService from '../../services/CommunitiesService'
 import { CommunityDTO } from '../../models/community'
 import CommunityCard from '../communities/CommunityCard'
+import CommunityForm from '../communities/CommunityForm'
 
 const UserPage = () => {
     const { userId } = useParams<{ userId: string }>()
@@ -35,6 +36,7 @@ const UserPage = () => {
     const [config, setConfig] = useState<AppConfig>()
     const [communities, setCommunities] = useState<CommunityDTO[]>()
     const [mutateCommunity, setMutateCommunity] = useState<boolean>(false)
+    const [isCommunityFormOpen, setIsCommunityFormOpen] = useState<boolean>(false)
 
     useEffect(() => {
         const userService = new UserService()
@@ -134,6 +136,15 @@ const UserPage = () => {
                         </CustomPaper>
                         <div className="flex gap-3 md:gap-6 md:mt-2">
                             <span className="text-xl md:text-3xl font-semibold">Comunidades</span>
+                            {isCurrentUser(user) && (
+                                <CustomButton
+                                    text={`Crear Comunidad`}
+                                    className="h-[36px]"
+                                    onClick={() => setIsCommunityFormOpen(true)}
+                                    startIcon={<AddCircleOutlineIcon />}
+                                    secondary
+                                />
+                            )}
                         </div>
                         {communities ? (
                             <div
@@ -232,6 +243,16 @@ const UserPage = () => {
                     handleClose={() => setIsNewPostOpen(false)}
                 >
                     <PostModal handleClose={() => setIsNewPostOpen(false)} />
+                </CustomModal>
+                <CustomModal
+                    isOpen={isCommunityFormOpen}
+                    handleClose={() => setIsCommunityFormOpen(false)}
+                >
+                    <CommunityForm
+                        handleClose={() => setIsCommunityFormOpen(false)}
+                        mutate={mutate}
+                        setMutate={setMutateCommunity}
+                    />
                 </CustomModal>
             </div>
         </RegisterProvider>

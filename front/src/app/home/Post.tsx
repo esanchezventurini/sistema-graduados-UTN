@@ -169,6 +169,12 @@ const Post = ({
         }
     }
 
+    const getReversedComments = () => {
+        const result = [...info.comments]
+        result.reverse()
+        return result
+    }
+
     return (
         <>
             <div className="flex flex-col gap-2 md:gap-4">
@@ -412,7 +418,7 @@ const Post = ({
                 handleClose={() => setIsCommentPostOpen(false)}
             >
                 <CommentModal
-                    comments={info.comments}
+                    comments={getReversedComments()}
                     postId={info.id}
                     handleClose={() => setIsCommentPostOpen(false)}
                     setMutate={setMutate}

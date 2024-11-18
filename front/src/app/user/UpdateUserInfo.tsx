@@ -14,7 +14,7 @@ import UserService from '../../services/UserService'
 import AvatarUploader, { AvatarPlaceholder } from '../register/avatarUploader/AvatarUploader'
 import FormList from '../register/FormList'
 import { UserDTO } from '../../models/users'
-import { dateFormatter, validateEmail } from '../../helpers/utils'
+import { dateFormatter, removeDuplicatesFromArray, validateEmail } from '../../helpers/utils'
 import { RegisterContext } from '../../context/RegisterContext'
 import AuthService from '../../services/AuthService'
 import { VerifyExistenceResponse } from '../../models/auth'
@@ -132,7 +132,8 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
         Object.entries(personalInfo).some((x) => x[0] !== 'image' && x[1] === '') ||
         professionalInfo.length === 0 ||
         educationalInfo.length === 0 ||
-        registerInfo.email === ''
+        registerInfo.email === '' ||
+        [...personalInfo.abilities, ...getIndirectAbilities()].length === 0
 
     const handleOnChange = (name: string, value: string) => {
         const newInfo = { ...personalInfo, [name]: value }
@@ -205,6 +206,12 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
             })
             handleClose()
         }
+    }
+
+    const getIndirectAbilities = () => {
+        const professional = professionalInfo.map((x) => x.abilities).flat()
+        const educational = educationalInfo.map((x) => x.abilities).flat()
+        return [...professional, ...educational]
     }
 
     return (
@@ -317,13 +324,33 @@ const UpdateUserInfo = ({ handleClose, user, config }: Props) => {
                         onClick={() => setIsAbilitiesModalOpen(true)}
                     />
                 </div>
-                {personalInfo.abilities.length > 0 ? (
+                {personalInfo.abilities.length > 0 || getIndirectAbilities().length > 0 ? (
                     <div className="flex gap-1 items-center mt-2 flex-wrap">
                         {personalInfo.abilities.map((ability) => (
                             <div key={`selected${ability}`}>
                                 <Chip
                                     label={ability}
                                     className="bg-primary text-white"
+                                    sx={{
+                                        '& .MuiChip-deleteIcon': {
+                                            color: 'white',
+                                        },
+                                        '&:hover .MuiChip-deleteIcon': {
+                                            color: 'white',
+                                        },
+                                    }}
+                                />
+                            </div>
+                        ))}
+                        {removeDuplicatesFromArray(
+                            getIndirectAbilities().filter(
+                                (x) => !personalInfo.abilities.includes(x as string),
+                            ),
+                        ).map((ability) => (
+                            <div key={`selected${ability}`}>
+                                <Chip
+                                    label={ability}
+                                    className="bg-disabled text-primary font-[500]"
                                     sx={{
                                         '& .MuiChip-deleteIcon': {
                                             color: 'white',
