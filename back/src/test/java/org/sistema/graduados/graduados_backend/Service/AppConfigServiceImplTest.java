@@ -45,7 +45,7 @@ public class AppConfigServiceImplTest {
 
     @Test
     public void testCreateNewConfig_AdminUser() {
-        NewConfigDTO newConfigDTO = new NewConfigDTO("University", List.of("Careers"), "Logo");
+        NewConfigDTO newConfigDTO = new NewConfigDTO("University", List.of("Careers"), "Logo","email@gmail.com");
         AppConfig currentConfig = new AppConfig();
         currentConfig.setIsCurrent(true);
         AppConfigRepository appConfigRepository = mock(AppConfigRepository.class);
@@ -74,7 +74,7 @@ public class AppConfigServiceImplTest {
         AppConfigServiceImpl appConfigService = new AppConfigServiceImpl(appConfigRepository, userService);
 
 
-        NewConfigDTO newConfigDTO = new NewConfigDTO("University", List.of("Careers"), "Logo");
+        NewConfigDTO newConfigDTO = new NewConfigDTO("University", List.of("Careers"), "Logo","email@gmail.com");
 
         when(userService.currentUserIsAdmin()).thenReturn(false);
 
