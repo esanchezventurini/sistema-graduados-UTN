@@ -5,6 +5,7 @@ import jakarta.mail.internet.MimeMessage;
 import org.sistema.graduados.graduados_backend.dto.posts.EditPostDTO;
 import org.sistema.graduados.graduados_backend.model.Events.Event;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobPostApplicationEmail;
+import org.sistema.graduados.graduados_backend.model.jobPosts.Salary;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
@@ -107,21 +108,7 @@ public class EmailServiceImpl implements EmailService {
 
             var pretendedSalary = jobPostApplicationEmail.getPretendedSalary();
 
-            if(pretendedSalary != null){
-                var df = new DecimalFormat("#.00");
-                var pretendedSalaryText = " El salario pretendido por el postulante es de "
-                        + df.format(pretendedSalary.getAmount())
-                        + " "
-                        + pretendedSalary.getCurrency()
-                        + " "
-                        + pretendedSalary.getFrequency().getTranslation()
-                        + ".";
-                valuesToReplace.add(Map.of("pretendedSalary", pretendedSalaryText));
-            }
-            else {
-                valuesToReplace.add(Map.of("pretendedSalary", ""));
-
-            }
+            valuesToReplace.add(Map.of("pretendedSalary", getPretendedSalaryText(pretendedSalary)));
 
             MimeMessage message = mailSender.createMimeMessage();
 
@@ -129,22 +116,29 @@ public class EmailServiceImpl implements EmailService {
 
             var systemCreatedResume = jobPostApplicationEmail.getSystemCreatedResume();
 
-            var attachmentSource = getInputStreamSource(systemCreatedResume);
-
-            helper.addAttachment(fullName + " - CV autogenerado.pdf", attachmentSource, "application/pdf");
-
             var resume = jobPostApplicationEmail.getResume();
 
-            if (resume != null) {
-                attachmentSource = getInputStreamSource(resume);
+            String resumeMessage;
 
-                valuesToReplace.add(Map.of("resumeMessage", " junto con el CV provisto por el postulante"));
+            if(resume != null && systemCreatedResume != null) {
+                resumeMessage = "Se adjunta un curriculum vitae generado de forma automática por el sistema junto con el CV provisto por el postulante";
 
-                helper.addAttachment(fullName + " - CV.pdf", attachmentSource, "application/pdf");
+                addAttachment(systemCreatedResume, fullName + " - CV autogenerado.pdf", helper);
+
+                addAttachment(resume, fullName + " - CV.pdf", helper);
             }
-            else{
-                valuesToReplace.add(Map.of("resumeMessage", "."));
+            else {
+                resumeMessage = "Se adjunta el curriculum vitae del postulante";
+
+                if (resume != null) {
+                    addAttachment(resume, fullName + " - CV.pdf", helper);
+                }
+                else{
+                    addAttachment(systemCreatedResume, fullName + " - CV.pdf", helper);
+                }
             }
+
+            valuesToReplace.add(Map.of("resumeMessage", resumeMessage));
 
             var htmlContent = createHtmlContent("templates/JobApplication.html", valuesToReplace);
 
@@ -305,5 +299,28 @@ public class EmailServiceImpl implements EmailService {
     private InputStreamSource getInputStreamSource(MultipartFile file) throws IOException {
         InputStream resumeInputStream = file.getInputStream();
         return new ByteArrayResource(resumeInputStream.readAllBytes());
+    }
+
+    private void addAttachment(MultipartFile file, String fileName, MimeMessageHelper helper) throws IOException, MessagingException {
+        var attachmentSource = getInputStreamSource(file);
+
+        helper.addAttachment(fileName, attachmentSource, "application/pdf");
+    }
+
+    private String getPretendedSalaryText(Salary pretendedSalary) {
+        if(pretendedSalary != null){
+            var df = new DecimalFormat("#.00");
+
+            return " El salario pretendido por el postulante es de "
+                    + df.format(pretendedSalary.getAmount())
+                    + " "
+                    + pretendedSalary.getCurrency()
+                    + " "
+                    + pretendedSalary.getFrequency().getTranslation()
+                    + ".";
+        }
+        else {
+            return "";
+        }
     }
 }
