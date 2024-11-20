@@ -77,8 +77,14 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
 
     const validateInfo = () => {
         const newErrors = {
-            cv: fileName.cv === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
-            profile: fileName.profile === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
+            cv:
+                fileName.cv === DEFAULT_FILE_NAME && fileName.profile === DEFAULT_FILE_NAME
+                    ? 'Completá este campo'
+                    : '',
+            profile:
+                fileName.cv === DEFAULT_FILE_NAME && fileName.profile === DEFAULT_FILE_NAME
+                    ? 'Completá este campo'
+                    : '',
             salary:
                 !!salary && !validateNumber(salary.amount.toString())
                     ? 'El monto no es válido'
