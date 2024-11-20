@@ -8,11 +8,24 @@ import { statisticsColors } from '../StatisticsPage'
 import { formatDaysToYearsAndMonths } from '../../../helpers/utils'
 import AccessTimeIcon from '@mui/icons-material/AccessTime'
 import WorkOffOutlinedIcon from '@mui/icons-material/WorkOffOutlined'
+import DownloadIcon from '@mui/icons-material/Download'
+import CustomIconButton from '../../../components/IconButton'
+import UnemployedGraduatesPDF from './UnemployedGraduatesPDF'
+import { PDFDownloadLink } from '@react-pdf/renderer'
+
+export interface UnemployedGraduate {
+    firstName: string
+    lastName: string
+    phone: string
+    email: string
+    abilities: string[]
+}
 
 interface DataType {
     usersWithoutWork: number
     percentage: number
     averageDaysUnemployed: number
+    usersWithoutWorkList: UnemployedGraduate[]
 }
 
 const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
@@ -24,6 +37,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
             .getUsersWithoutWork(carreer, startDate, endDate)
             .then((response) => {
                 if (response.status !== 200) return
+                console.log(response)
                 setData(response.data)
             })
     }, [carreer, startDate, endDate])
@@ -69,7 +83,22 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
 
     return (
         <CustomPaper className={`flex flex-col gap-2 h-full text-primary`}>
-            {!chart && <span className="text-2xl font-semibold">Graduados desempleados</span>}
+            {!chart && (
+                <div className="flex gap-2 items-center -mt-2">
+                    <span className="text-2xl font-semibold">Graduados desempleados</span>
+                    {data && (
+                        <PDFDownloadLink
+                            document={<UnemployedGraduatesPDF data={data.usersWithoutWorkList} />}
+                            fileName="Reporte_Graduados_Desempleados.pdf"
+                        >
+                            <CustomIconButton
+                                icon={<DownloadIcon />}
+                                className="mt-1"
+                            />
+                        </PDFDownloadLink>
+                    )}
+                </div>
+            )}
             <div className="flex-1 flex">
                 {data !== undefined ? (
                     !!data ? (
@@ -89,7 +118,7 @@ const UnemployedGraduates = ({ chart = false }: { chart?: boolean }) => {
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex flex-col gap-2 md:gap-3 text-sm md:text-lg w-full">
+                            <div className="flex flex-col gap-2 md:gap-4 text-sm md:text-lg w-full">
                                 <div className="flex flex-col gap-1 border-2 border-solid border-primary rounded-lg p-1">
                                     <span className="items-center flex gap-2">
                                         <WorkOffOutlinedIcon /> Cantidad de graduados desempleados:
