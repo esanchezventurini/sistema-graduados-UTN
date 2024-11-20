@@ -54,3 +54,10 @@ export interface UserCredential {
     token: string
     university: string
 }
+
+export interface BasicUserDTO {
+    id: string
+    firstName: string
+    lastName: string
+    picture: string
+}

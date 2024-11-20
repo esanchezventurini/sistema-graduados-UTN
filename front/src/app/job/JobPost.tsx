@@ -22,6 +22,8 @@ import PostulationModal from '../../components/Modal/PostulationModal'
 import CancelIcon from '@mui/icons-material/Cancel'
 import { FetchResponse } from '../../models/shared'
 import PersonRemoveIcon from '@mui/icons-material/PersonRemove'
+import PeopleAltIcon from '@mui/icons-material/PeopleAlt'
+import UserListModal from '../../components/Modal/UserListModal'
 
 interface Props {
     info: JobPostDTO
@@ -41,6 +43,7 @@ const JobPost = ({ info, setMutate }: Props) => {
     const [isPostulatePostOpen, setIsPostulatePostOpen] = useState<boolean>(false)
     const [modalText, setModalText] = useState<TextAction>(TextAction.DEFAULT)
     const [pending, setPending] = useState<boolean>(false)
+    const [isApplicantsJobPostOpen, setIsApplicantsJobPostOpen] = useState<boolean>(false)
 
     const options: MenuOption[] = [
         {
@@ -132,7 +135,23 @@ const JobPost = ({ info, setMutate }: Props) => {
                         </div>
                     </div>
                     {isAdmin() ? (
-                        <MenuDropdown options={options} />
+                        <div className="flex justify-end">
+                            {info.applicants.length > 0 && (
+                                <Tooltip
+                                    title="Ver postulados"
+                                    placement="left"
+                                >
+                                    <div>
+                                        <IconButton
+                                            onClick={() => setIsApplicantsJobPostOpen(true)}
+                                        >
+                                            <PeopleAltIcon />
+                                        </IconButton>
+                                    </div>
+                                </Tooltip>
+                            )}
+                            <MenuDropdown options={options} />
+                        </div>
                     ) : !info.userApplied ? (
                         <Tooltip
                             title="Postularse"
@@ -236,6 +255,16 @@ const JobPost = ({ info, setMutate }: Props) => {
                     postId={info.id}
                     setMutate={setMutate}
                     handleClose={() => setIsPostulatePostOpen(false)}
+                />
+            </CustomModal>
+            <CustomModal
+                isOpen={isApplicantsJobPostOpen}
+                handleClose={() => setIsApplicantsJobPostOpen(false)}
+            >
+                <UserListModal
+                    attendees={info.applicants}
+                    onClose={() => setIsApplicantsJobPostOpen(false)}
+                    title="Postulados"
                 />
             </CustomModal>
         </>

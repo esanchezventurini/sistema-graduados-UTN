@@ -1,22 +1,23 @@
 import { IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
 import AvatarEditor from 'react-avatar-editor'
-import { UserDTO } from '../../models/users'
+import { BasicUserDTO, UserDTO } from '../../models/users'
 import { useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 
 interface Props {
-    attendees: UserDTO[]
+    attendees: UserDTO[] | BasicUserDTO[]
     onClose: () => void
+    title: string
 }
 
-const AtteendeesModal = ({ attendees, onClose }: Props) => {
+const UserListModal = ({ attendees, onClose, title }: Props) => {
     const navigate = useNavigate()
 
     return (
         <div className="flex flex-col w-[60vw] md:w-[25vw] gap-1 md:gap-2">
             <div className="flex items-center">
-                <label className="text-secondary font-semibold">Asistentes</label>
+                <label className="text-secondary font-semibold">{title}</label>
                 <IconButton
                     onClick={onClose}
                     className="ml-auto p-0 text-primary"
@@ -27,7 +28,7 @@ const AtteendeesModal = ({ attendees, onClose }: Props) => {
             <div className="flex flex-col gap-1 max-h-48 md:max-h-64 overflow-y-auto">
                 {attendees.map((user) => (
                     <div
-                        key={user.email}
+                        key={user.id}
                         className="flex flex-col mt-1 md:mt-2 gap-2 md:gap-4 bg-light rounded-[20px] p-2 shadow box-border -:w-full"
                     >
                         <div className="flex gap-2 md:gap-4 items-center">
@@ -57,4 +58,4 @@ const AtteendeesModal = ({ attendees, onClose }: Props) => {
     )
 }
 
-export default AtteendeesModal
+export default UserListModal

@@ -57,6 +57,7 @@ const DEFAULT_POST: SimpleJobPostDTO = {
     abilities: [],
     contact: '',
     active: true,
+    applicants: [],
 }
 
 const DEFAULT_ERRORS = {
