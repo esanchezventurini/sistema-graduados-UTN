@@ -81,6 +81,12 @@ public class StatisticsController {
         return ResponseEntity.ok(statisticsService.getCommonWorkAbilities(career, amount, startYear, endYear));
     }
 
+    @GetMapping("/commonAbilitiesUnemployedGraduates")
+    ResponseEntity<List<CommonsAbilitiesResponseDto>> getCommonAbilitiesUnemployedGraaduates(@RequestParam(required = false) String career,
+                                                                         @RequestParam(required = false) Integer amount) {
+        return ResponseEntity.ok(statisticsService.getCommonAbilitiesUnemployedGraduates(career, amount));
+    }
+
     @GetMapping("/commonCompanies")
     ResponseEntity<List<CommonCompaniesResponseDto>> getCommonCompanies(@RequestParam(required = false) String career,
                                                                         @RequestParam(required = false) Integer amount,

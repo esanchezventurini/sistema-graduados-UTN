@@ -15,6 +15,8 @@ public interface StatisticsService {
 
     List<CommonsAbilitiesResponseDto> getCommonWorkAbilities(String career, Integer amount, String startYear, String endYear);
 
+    List<CommonsAbilitiesResponseDto> getCommonAbilitiesUnemployedGraduates(String career, Integer amount);
+
     Integer averageTimeInCompany(String startYear, String endYear, String career);
 
     WorkPlaceResponseDto getWorkPlace(String startYear, String endYear, String career);
