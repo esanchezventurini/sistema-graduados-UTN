@@ -2,6 +2,7 @@ package org.sistema.graduados.graduados_backend.service;
 
 import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.login.UserResponseDTO;
+import org.sistema.graduados.graduados_backend.dto.statistics.UnemployedUser;
 import org.sistema.graduados.graduados_backend.dto.statistics.WorkingAbroadUser;
 import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Users.User;
@@ -32,13 +33,13 @@ public class UserMapperImpl implements UserMapper {
     }
 
     @Override
-    public List<UserResponseDTO> mapToUserResponseDTOList(List<User> users) {
-        return List.of();
+    public List<WorkingAbroadUser> mapToWorkingAbroadUserList(List<User> users) {
+        return users.stream().map(this::mapToWorkingAbroadUser).toList();
     }
 
     @Override
-    public List<WorkingAbroadUser> mapToWorkingAbroadUserList(List<User> users) {
-        return users.stream().map(this::mapToWorkingAbroadUser).toList();
+    public List<UnemployedUser> mapToUnemployedUserList(List<User> users) {
+        return users.stream().map(this::mapToUnemployedUser).toList();
     }
 
     private WorkingAbroadUser mapToWorkingAbroadUser(User user) {
@@ -50,5 +51,15 @@ public class UserMapperImpl implements UserMapper {
                 user.getPhone(),
                 user.getEmail(),
                 currentJob.getEmployerName());
+    }
+
+    private UnemployedUser mapToUnemployedUser(User user) {
+        var userAbilities = user.getAbilities().stream().map(x -> x.getAbility()).toList();
+
+        return new UnemployedUser(user.getFirstName(),
+                user.getLastName(),
+                user.getPhone(),
+                user.getEmail(),
+                userAbilities);
     }
 }

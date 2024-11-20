@@ -4,10 +4,14 @@ import jakarta.validation.constraints.Email;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.sistema.graduados.graduados_backend.dto.user.BasicUserDTO;
+import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 @Setter
@@ -52,4 +56,15 @@ public class JobPost {
     @Getter
     @Email
     private String contact;
+
+    @Getter
+    private List<BasicUserDTO> applicants = new ArrayList<>();
+
+    public void addApplicant(BasicUserDTO user) {
+        this.applicants.add(user);
+    }
+
+    public void removeApplicantById(String userId) {
+        this.applicants.removeIf(user -> user.getId().equals(userId));
+    }
 }

@@ -70,8 +70,12 @@ public class JobPostsController {
                                @RequestParam(value = "salaryCurrency") String salaryCurrency,
                                @RequestParam(value = "salaryPeriod") String salaryPeriod,
                                @RequestParam(value = "salaryFrequency") String salaryFrequency,
-                               @RequestParam("cv") MultipartFile resume,
+                               @RequestParam(value = "cv", required = false) MultipartFile resume,
                                @RequestParam(value = "profile", required = false) MultipartFile systemCreatedResume) {
+        if(resume == null && systemCreatedResume == null) {
+            throw new IllegalArgumentException("CV is required.");
+        }
+
         var pretendedSalary = salaryAmount > 0 ? new Salary(Currency.valueOf(salaryCurrency),
                 salaryAmount,
                 JobPeriod.valueOf(salaryPeriod),
