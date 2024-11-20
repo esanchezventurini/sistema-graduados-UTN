@@ -54,6 +54,7 @@ public class UserServiceImpl implements UserService {
     private final AbilitiesMapper abilitiesMapper;
     private final UserMapper userMapper;
     private final CompaniesService companiesService;
+    private final AbilitiesService abilitiesService;
 
     @Value("${front.app.uri}")
     private String frontAppUri;
@@ -66,10 +67,11 @@ public class UserServiceImpl implements UserService {
                            EmailService emailService, ValidatedCredentialRepository validatedCredentialRepository,
                            ValidateCredentialTokenServiceImpl validateCredentialTokenService,
                            AbilitiesMapper abilitiesMapper,
-                           UserMapper userMapper, CompaniesService companiesService) {
+                           UserMapper userMapper, CompaniesService companiesService, AbilitiesService abilitiesService) {
         this.userRepository = userRepository;
         this.loginResponseFactory = loginResponseFactory;
         this.companiesService = companiesService;
+        this.abilitiesService = abilitiesService;
         this.mapper = new ModelMapper();
         this.passwordEncoder = passwordEncoder;
         this.validatedIDRepository = validatedIDRepository;
@@ -134,6 +136,12 @@ public class UserServiceImpl implements UserService {
             throw new UserAlreadyExistsException("An account with this Document already exists");
         }
 
+        userCreateDTO.getAbilities().forEach(abilitiesService::addAbility);
+        userCreateDTO.getEducationalHistories().forEach(educationalHistory ->
+                educationalHistory.getAbilities().forEach(abilitiesService::addAbility));
+        userCreateDTO.getWorkHistories().forEach(workHistory ->
+                workHistory.getAbilities().forEach(abilitiesService::addAbility));
+
         user.setWorkHistories(abilitiesMapper.mapToWorkHistoryList(userCreateDTO.getWorkHistories()));
         user.setEducationalHistories(abilitiesMapper.mapToEducationalHistoryList(userCreateDTO.getEducationalHistories()));
         user.setAbilities(abilitiesMapper.mapAbilities(userCreateDTO.getAbilities()));
@@ -151,6 +159,7 @@ public class UserServiceImpl implements UserService {
                 throw new RuntimeException("Error adding company");
             }
         });
+
         var userCreated = userRepository.save(user);
         return userMapper.mapToUserResponseDTO(userCreated);
     }
@@ -200,6 +209,8 @@ public class UserServiceImpl implements UserService {
                 throw new RuntimeException("Error adding company");
             }
         });
+
+        user.getAbilities().forEach(ability -> abilitiesService.addAbility(ability.getAbility()));
 
         var updatedUser = userRepository.save(user);
         return userMapper.mapToUserResponseDTO(updatedUser);
