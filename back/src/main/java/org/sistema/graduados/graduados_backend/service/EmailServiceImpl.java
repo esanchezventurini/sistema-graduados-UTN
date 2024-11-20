@@ -143,7 +143,7 @@ public class EmailServiceImpl implements EmailService {
             var htmlContent = createHtmlContent("templates/JobApplication.html", valuesToReplace);
 
             helper.setTo(jobPostApplicationEmail.getTo());
-            helper.setSubject("Sistema de Graduados - Aplicación de trabajo");
+            helper.setSubject("Sistema de Graduados - Aplicación de empleo");
             helper.setText(htmlContent, true);
 
             mailSender.send(message);
