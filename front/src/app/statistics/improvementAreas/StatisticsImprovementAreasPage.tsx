@@ -2,6 +2,7 @@ import StatisticsHeader from '../StatisticsHeader'
 import CompareAbilities from './CompareAbilities'
 import CompareCompanies from './CompareCompanies'
 import CompareJobTitles from './CompareJobTitles'
+import UnemployedAbilities from './UnemployedAbilities'
 import UnemployedGraduates from './UnemployedGraduates'
 
 const StatisticsImprovementAreasPage = () => {
@@ -16,6 +17,7 @@ const StatisticsImprovementAreasPage = () => {
                     <UnemployedGraduates chart />
                 </div>
             </div>
+            <UnemployedAbilities />
             <CompareAbilities />
             <CompareCompanies />
             <CompareJobTitles />

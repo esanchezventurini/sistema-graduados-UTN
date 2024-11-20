@@ -186,6 +186,12 @@ public class UserServiceImpl implements UserService {
             user.setPendingApprove(!isDocumentValid);
         }
 
+        newInfo.getAbilities().forEach(abilitiesService::addAbility);
+        newInfo.getEducationalHistories().forEach(educationalHistory ->
+                educationalHistory.getAbilities().forEach(abilitiesService::addAbility));
+        newInfo.getWorkHistories().forEach(workHistory ->
+                workHistory.getAbilities().forEach(abilitiesService::addAbility));
+
         user.setFirstName(newInfo.getFirstName());
         user.setLastName(newInfo.getLastName());
         user.setValidatedMail((user.getEmail().equals(newEmail)));
