@@ -3,6 +3,7 @@ package org.sistema.graduados.graduados_backend.model.jobPosts;
 import jakarta.validation.constraints.Email;
 import lombok.Getter;
 import lombok.Setter;
+import org.sistema.graduados.graduados_backend.dto.user.BasicUserDTO;
 import org.sistema.graduados.graduados_backend.model.Users.User;
 import org.springframework.data.annotation.Id;
 
@@ -36,6 +37,8 @@ public class UserJobPost {
     private Set<String> abilities;
 
     private boolean active = true;
+
+    private List<BasicUserDTO> applicants;
 
     @Email
     private String contact;

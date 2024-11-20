@@ -309,7 +309,7 @@ public class EmailServiceImpl implements EmailService {
 
     private String getPretendedSalaryText(Salary pretendedSalary) {
         if(pretendedSalary != null){
-            var df = new DecimalFormat("#.00");
+            var df = new DecimalFormat("#,###.00");
 
             return " El salario pretendido por el postulante es de "
                     + df.format(pretendedSalary.getAmount())
