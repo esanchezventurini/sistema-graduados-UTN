@@ -21,6 +21,8 @@ public class AbilitiesServiceImpl implements AbilitiesService {
 
     private AbilityRepository abilityRepository;
 
+    private final RedisSearcherImpl redisSearcher;
+
     @Override
     public void readAndSaveAbilitiesFromExcel() throws IOException {
         InputStream excelFile = getClass().getResourceAsStream("/aptitudes.xlsx");
@@ -48,6 +50,23 @@ public class AbilitiesServiceImpl implements AbilitiesService {
     @Override
     public void deleteAllAbilities() {
         abilityRepository.deleteAll();
+    }
+
+    @Override
+    public Boolean abilityExist(String abilityName){
+        return abilityRepository.findByAbility(abilityName).isPresent();
+    }
+
+    @Override
+    public void addAbility(String ability) {
+        if(this.abilityExist(ability)){
+            return;
+        }
+        Ability newAbility = new Ability();
+        newAbility.setAbility(ability);
+        newAbility.setArea(Area.Otros);
+        abilityRepository.save(newAbility);
+        redisSearcher.updateSetToRedisAbilities();
     }
 
     private Area mapArea(String area) {

@@ -21,7 +21,8 @@ public enum Area {
     SoftSkills,
     TecnologiaDeLaInformacion,
     Idiomas,
-    NuevasPo
+    NuevasPo,
+    Otros
 
 
 

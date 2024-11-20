@@ -8,4 +8,5 @@ public interface RedisSearcher {
     List<String> searchJobTitles(String prefix, Boolean startsWith);
     List<String> searchCompanies(String prefix, Boolean startsWith);
     void updateSetToRedisCompanies();
+    void updateSetToRedisAbilities();
 }

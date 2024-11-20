@@ -5,4 +5,6 @@ import java.io.IOException;
 public interface AbilitiesService {
     void readAndSaveAbilitiesFromExcel() throws IOException;
     void deleteAllAbilities();
+    Boolean abilityExist(String abilityName);
+    void addAbility(String ability);
 }
