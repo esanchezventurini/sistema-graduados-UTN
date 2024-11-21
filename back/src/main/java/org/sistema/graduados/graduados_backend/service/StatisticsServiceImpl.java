@@ -235,6 +235,10 @@ public class StatisticsServiceImpl implements StatisticsService {
         percentage = bd.doubleValue();
         usersWithoutWorkResponseDTO.setPercentage(percentage);
 
+        var usersWithoutWorkList = userMapper.mapToUnemployedUserList(users);
+
+        usersWithoutWorkResponseDTO.setUsersWithoutWorkList(usersWithoutWorkList);
+
         return usersWithoutWorkResponseDTO;
     }
 
