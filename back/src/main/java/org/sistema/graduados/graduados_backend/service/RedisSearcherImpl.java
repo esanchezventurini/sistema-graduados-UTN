@@ -7,7 +7,9 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Companies.Companies;
+import org.sistema.graduados.graduados_backend.repository.interfaces.AbilityRepository;
 import org.sistema.graduados.graduados_backend.repository.interfaces.CompaniesRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.RedisSearcher;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,12 +39,14 @@ public class RedisSearcherImpl implements RedisSearcher {
 
     private final RedisTemplate<String, String> redisTemplate;
 
-    @Autowired
     private final CompaniesRepository companiesRepository;
 
-    public RedisSearcherImpl(RedisTemplate<String, String> redisTemplate, CompaniesRepository companiesRepository) {
+    private final AbilityRepository abilityRepository;
+
+    public RedisSearcherImpl(RedisTemplate<String, String> redisTemplate, CompaniesRepository companiesRepository, AbilityRepository abilityRepository) {
         this.redisTemplate = redisTemplate;
         this.companiesRepository = companiesRepository;
+        this.abilityRepository = abilityRepository;
         if (System.getenv("ABILITIES_LIMIT") == null) {
             this.limit = 10;
         } else {
@@ -78,14 +82,6 @@ public class RedisSearcherImpl implements RedisSearcher {
         updateSetToRedis(workbook, sheet, JOB_TITLES_SET_NAME);
     }
 
-    private void updateSetToRedisAbilities() throws IOException {
-        InputStream excelFile = getClass().getResourceAsStream("/aptitudes.xlsx");
-        assert excelFile != null;
-        Workbook workbook = new XSSFWorkbook(excelFile);
-        Sheet sheet = workbook.getSheetAt(2); // Read the second sheet
-
-        updateSetToRedis(workbook, sheet, ABILITIES_SET_NAME);
-    }
 
     private void updateSetToRedis(Workbook workbook, Sheet sheet, String setName) throws IOException {
         List<String> abilities = new ArrayList<>();
@@ -106,6 +102,17 @@ public class RedisSearcherImpl implements RedisSearcher {
     }
 
     @Override
+    public void updateSetToRedisAbilities() {
+        List<Ability> abilities = abilityRepository.findAll();
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(ABILITIES_SET_NAME))) {
+            redisTemplate.delete(ABILITIES_SET_NAME);
+        }
+        for (Ability ability : abilities) {
+            redisTemplate.opsForZSet().add(ABILITIES_SET_NAME, ability.getAbility(), 0);
+        }
+    }
+
+    @Override
     public void updateSetToRedisCompanies(){
         List<Companies> companies = companiesRepository.findAll();
         if (Boolean.TRUE.equals(redisTemplate.hasKey(COMPANIES_SET_NAME))) {
@@ -117,6 +124,7 @@ public class RedisSearcherImpl implements RedisSearcher {
 
     }
     public List<String> searchAbilities(String prefix, Boolean startsWith) {
+        updateSetToRedisAbilities();
         return search(prefix, ABILITIES_SET_NAME, startsWith);
     }
 

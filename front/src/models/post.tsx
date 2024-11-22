@@ -1,6 +1,6 @@
 import { formatDateStringToLocalDate, withoutCommasOrDots } from '../helpers/utils'
 import { CommunityDTO } from './community'
-import { UserDTO } from './users'
+import { BasicUserDTO, UserDTO } from './users'
 
 export interface CommentDTO {
     id: string
@@ -101,6 +101,7 @@ export interface JobPostDTO {
     contact: string
     active: boolean
     userApplied: boolean
+    applicants: BasicUserDTO[]
 }
 
 export class SimpleJobPostDTO {
@@ -119,6 +120,7 @@ export class SimpleJobPostDTO {
     abilities: string[]
     contact: string
     active: boolean
+    applicants: BasicUserDTO[]
 
     constructor(info: JobPostDTO) {
         this.id = info.id
@@ -136,6 +138,7 @@ export class SimpleJobPostDTO {
         this.abilities = info.abilities
         this.contact = info.contact
         this.active = info.active
+        this.applicants = info.applicants
     }
 }
 

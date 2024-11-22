@@ -76,6 +76,7 @@ const EducationForm = ({ handleClose, id, dateRef, config }: Props) => {
                     value={info.degree ?? ''}
                     onChange={(e) => handleOnChange(e.target.name, e.target.value as string)}
                     data={[
+                        'Certificación',
                         'Curso',
                         'Examen',
                         'Posgrado',

@@ -100,8 +100,8 @@ const TendenciesNumericInfo = () => {
             labels:
                 type === 'place'
                     ? placeInfo?.map((x) => x.employerCountry)
-                    : freelancersOrEntrepeneurs?.freelancerOrEntrepreneurGraduates.map(
-                          (x) => x.type,
+                    : freelancersOrEntrepeneurs?.freelancerOrEntrepreneurGraduates.map((x) =>
+                          x.type !== 'Otros' ? x.type : 'Relación de dependencia',
                       ),
             datasets: [
                 {
@@ -247,7 +247,7 @@ const TendenciesNumericInfo = () => {
                                 options={getOptions('place')}
                             />
                         </div>
-                        <div className="w-1/2 md:w-3/5 h-full md:h-3/5">
+                        <div className="w-1/2 md:w-4/5 h-full md:h-3/5">
                             <Pie
                                 data={getChartData('employer')}
                                 options={getOptions('employer')}

@@ -110,6 +110,21 @@ public class StatisticsServiceImpl implements StatisticsService {
     }
 
     @Override
+    public List<CommonsAbilitiesResponseDto> getCommonAbilitiesUnemployedGraduates(String career, Integer amount) {
+        var users = getUsersFilteredByCareer(career);
+
+        users = users.stream().filter(user -> user.getWorkHistories().stream().noneMatch(WorkHistory::getCurrentJob)).toList();
+
+        amount = getAmountOrDefault(amount);
+
+        users.forEach(User::calculateAllAbilities);
+
+        var allAbilities = users.stream().map(User::getAllAbilities).flatMap(Set::stream).toList();
+
+        return getCommonsAbilitiesResponseDto(amount, allAbilities);
+    }
+
+    @Override
     public Integer averageTimeInCompany(String startYear,String endYear,String career) {
         List<User> users = userRepository.findAllByAdmin(false);
         if (career != null) {
@@ -234,6 +249,10 @@ public class StatisticsServiceImpl implements StatisticsService {
         bd = bd.setScale(2, RoundingMode.HALF_UP);
         percentage = bd.doubleValue();
         usersWithoutWorkResponseDTO.setPercentage(percentage);
+
+        var usersWithoutWorkList = userMapper.mapToUnemployedUserList(users);
+
+        usersWithoutWorkResponseDTO.setUsersWithoutWorkList(usersWithoutWorkList);
 
         return usersWithoutWorkResponseDTO;
     }

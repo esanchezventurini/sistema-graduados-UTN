@@ -14,6 +14,7 @@ import {
 } from '../../helpers/utils'
 import CustomDropdown from '../Dropdown'
 import { Currency, Frequency, JobPeriod, Salary } from '../../models/post'
+import CustomIconButton from '../IconButton'
 
 interface Props {
     postId: string
@@ -76,8 +77,14 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
 
     const validateInfo = () => {
         const newErrors = {
-            cv: fileName.cv === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
-            profile: fileName.profile === DEFAULT_FILE_NAME ? 'Completá este campo' : '',
+            cv:
+                fileName.cv === DEFAULT_FILE_NAME && fileName.profile === DEFAULT_FILE_NAME
+                    ? 'Completá este campo'
+                    : '',
+            profile:
+                fileName.cv === DEFAULT_FILE_NAME && fileName.profile === DEFAULT_FILE_NAME
+                    ? 'Completá este campo'
+                    : '',
             salary:
                 !!salary && !validateNumber(salary.amount.toString())
                     ? 'El monto no es válido'
@@ -118,7 +125,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
         handleClose()
     }
 
-    const disableSubmit = () => files.cv === null || files.profile === null
+    const disableSubmit = () => files.cv === null && files.profile === null
 
     return (
         <div className="flex flex-col w-[60vw] md:w-[35vw] overflow-auto max-h-[50vh] md:max-h-[65vh] px-1 md:px-2 gap-2 md:gap-4 text-error">
@@ -151,6 +158,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                                 if (files && files.length > 0) {
                                     handleFileChange(e.target.name, e.target.value, files[0])
                                 }
+                                e.currentTarget.value = ''
                             }}
                             hidden
                             className="hidden"
@@ -166,6 +174,16 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                             className={`${fileName.cv === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-xs md:text-sm ml-3`}
                         >
                             {fileName.cv}
+                            {fileName.cv !== DEFAULT_FILE_NAME && (
+                                <CustomIconButton
+                                    icon={<ClearIcon />}
+                                    onClick={() => {
+                                        setFileName((prev) => ({ ...prev, cv: DEFAULT_FILE_NAME }))
+                                        setFiles((prev) => ({ ...prev, cv: null }))
+                                    }}
+                                    className="p-0 ml-1"
+                                />
+                            )}
                         </span>
                     </div>
                     {errors.profile !== '' && <span className="text-error">{errors.profile}</span>}
@@ -182,6 +200,7 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                                 if (files && files.length > 0) {
                                     handleFileChange(e.target.name, e.target.value, files[0])
                                 }
+                                e.currentTarget.value = ''
                             }}
                             hidden
                             className="hidden"
@@ -197,6 +216,19 @@ const PostulationModal = ({ postId, handleClose, setMutate }: Props) => {
                             className={`${fileName.profile === DEFAULT_FILE_NAME ? 'text-error' : 'text-linkedin'} text-xs md:text-sm ml-1 md:ml-3`}
                         >
                             {fileName.profile}
+                            {fileName.profile !== DEFAULT_FILE_NAME && (
+                                <CustomIconButton
+                                    icon={<ClearIcon />}
+                                    onClick={() => {
+                                        setFileName((prev) => ({
+                                            ...prev,
+                                            profile: DEFAULT_FILE_NAME,
+                                        }))
+                                        setFiles((prev) => ({ ...prev, profile: null }))
+                                    }}
+                                    className="p-0 ml-1"
+                                />
+                            )}
                         </span>
                     </div>
                     {errors.profile !== '' && (

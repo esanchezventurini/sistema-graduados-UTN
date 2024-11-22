@@ -2,7 +2,6 @@ import { Chip, CircularProgress, IconButton } from '@mui/material'
 import ClearIcon from '@mui/icons-material/Clear'
 import { useContext, useEffect, useState } from 'react'
 import CustomInput from '../TextInput'
-import NoResults from '../../containers/NoResults'
 import UtilitiesService from '../../services/UtilitiesService'
 import CustomCheckbox from '../Checkbox'
 import CustomSwitch from '../Switch'
@@ -126,7 +125,19 @@ const SearchAbilitiesModal = ({
                         ))}
                     </div>
                 ) : (
-                    <NoResults />
+                    <div className="flex flex-col gap-2">
+                        <div className="flex gap-2 items-center">
+                            <CustomCheckbox
+                                checked={selectedAbilities.includes(filter)}
+                                onChange={(e) => setSelectedAbility(filter)}
+                            />
+                            <span>{`Agregar "${filter}"`}</span>
+                        </div>
+                        <span className="text-secondary text-sm">
+                            <b>Aclaración:</b> Por favor, únicamente agregá una aptitud nueva si
+                            estás seguro de que no existe y si lo creés completamente necesario.
+                        </span>
+                    </div>
                 )
             ) : (
                 abilities === null && (

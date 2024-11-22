@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import CustomPaper from '../../containers/Paper'
 import { UserCredential, UserDTO } from '../../models/users'
 import UserService from '../../services/UserService'
-import { dateFormatter, isAdmin } from '../../helpers/utils'
+import { dateFormatter, formatDateToOnlyMonthAndYear, isAdmin } from '../../helpers/utils'
 import { Navigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import { AppConfig } from '../../models/shared'
@@ -100,63 +100,77 @@ const CredentialPage = () => {
                                     >
                                         <div className="bg-primary h-4 md:h-8 w-full" />
                                         <div className="flex flex-col p-4 md:p-8 h-full">
-                                            <div className="flex justify-between items-center">
-                                                <div className="flex gap-3 md:gap-6 items-center">
-                                                    <img
-                                                        src={
-                                                            !!image
-                                                                ? URL.createObjectURL(image)
-                                                                : '/adminPhoto.png'
-                                                        }
-                                                        alt="user"
-                                                        className="h-16 md:h-32 rounded-[100%] outline outline-1 outline-secondary"
-                                                    />
-                                                    <div className="flex flex-col justify-center gap-1 md:gap-2">
-                                                        <span className="text-xl md:text-3xl font-bold">{`${userCredential.firstName} ${userCredential.lastName}`}</span>
-                                                        <span className="text-base md:text-xl">{`${userCredential.documentType} ${userCredential.documentValue}`}</span>
+                                            <div className="flex justify-between">
+                                                <div className="flex flex-col gap-8 h-full">
+                                                    <div className="flex justify-between items-center">
+                                                        <div className="flex gap-3 md:gap-6 items-center">
+                                                            <img
+                                                                src={
+                                                                    !!image
+                                                                        ? URL.createObjectURL(image)
+                                                                        : '/adminPhoto.png'
+                                                                }
+                                                                alt="user"
+                                                                className="h-16 md:h-32 rounded-[100%] outline outline-1 outline-secondary"
+                                                            />
+                                                            <div className="flex flex-col justify-center gap-1 md:gap-2">
+                                                                <span className="text-xl md:text-3xl font-bold">{`${userCredential.firstName} ${userCredential.lastName}`}</span>
+                                                                <span className="text-base md:text-xl">{`${userCredential.documentType} ${userCredential.documentValue}`}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div className="flex justify-between items-center">
+                                                        <div className="flex flex-col gap-2 md:gap-3 text-base md:text-xl mt-2 md:mt-0">
+                                                            <span className="text-xs md:text-base">
+                                                                <b>Institución: </b>
+                                                                {userCredential.university}
+                                                            </span>
+                                                            <span className="text-xs md:text-base">
+                                                                <b>Carrera: </b>
+                                                                {userCredential.career}
+                                                            </span>
+                                                            <span className="text-xs md:text-base">
+                                                                <b>Fecha de graduación: </b>
+                                                                {formatDateToOnlyMonthAndYear(
+                                                                    dateFormatter(
+                                                                        new Date(
+                                                                            userCredential.dayOfGraduated,
+                                                                        ),
+                                                                    ),
+                                                                )}
+                                                            </span>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                                {!!config?.logo ? (
-                                                    <img
-                                                        src={config.logo}
-                                                        alt="logo"
-                                                        className="h-10 md:h-20"
-                                                    />
-                                                ) : (
-                                                    <div className="flex gap-2 md:gap-4 items-center">
-                                                        <img
-                                                            src="/logo.png"
-                                                            alt="logo"
-                                                            className="h-8 md:h-16"
-                                                        />
-                                                        <span className="text-3xl md:text-5xl font-bold">
-                                                            SiSeG
-                                                        </span>
-                                                    </div>
-                                                )}
-                                            </div>
-                                            <div className="flex justify-between items-center">
-                                                <div className="flex flex-col gap-2 md:gap-3 text-base md:text-xl mt-2 md:mt-0">
-                                                    <span className="text-xs md:text-base">
-                                                        <b>Institución: </b>
-                                                        {userCredential.university}
-                                                    </span>
-                                                    <span className="text-xs md:text-base">
-                                                        <b>Carrera: </b>
-                                                        {userCredential.career}
-                                                    </span>
-                                                    <span className="text-xs md:text-base">
-                                                        <b>Fecha de graduación: </b>
-                                                        {dateFormatter(
-                                                            new Date(userCredential.dayOfGraduated),
+                                                <div className="flex flex-col items-center gap-4 h-full">
+                                                    <div className="flex justify-between items-center pt-5">
+                                                        {!!config?.logo ? (
+                                                            <img
+                                                                src={config.logo}
+                                                                alt="logo"
+                                                                className="h-10 md:h-20"
+                                                            />
+                                                        ) : (
+                                                            <div className="flex gap-2 md:gap-4 items-center">
+                                                                <img
+                                                                    src="/logo.png"
+                                                                    alt="logo"
+                                                                    className="h-8 md:h-16"
+                                                                />
+                                                                <span className="text-3xl md:text-5xl font-bold">
+                                                                    SiSeG
+                                                                </span>
+                                                            </div>
                                                         )}
-                                                    </span>
+                                                    </div>
+                                                    <div className="flex justify-between items-center">
+                                                        <img
+                                                            src={`data:image/png;base64,${userCredential.qrCodeImage}`}
+                                                            alt="qr"
+                                                            className="h-24 md:h-44"
+                                                        />
+                                                    </div>
                                                 </div>
-                                                <img
-                                                    src={`data:image/png;base64,${userCredential.qrCodeImage}`}
-                                                    alt="qr"
-                                                    className="h-24 md:h-44"
-                                                />
                                             </div>
                                             <div className="flex flex-col gap-1 mt-2 md:mt-3">
                                                 <span className="text-[10px] md:text-sm">

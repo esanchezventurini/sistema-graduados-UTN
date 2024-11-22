@@ -20,7 +20,7 @@ import { Tooltip } from 'react-tooltip'
 import LikesModal from '../../components/Modal/LikesModal'
 import { FetchResponse } from '../../models/shared'
 import ClearIcon from '@mui/icons-material/Clear'
-import AtteendeesModal from '../../components/Modal/AttendeesModal'
+import UserListModal from '../../components/Modal/UserListModal'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { AppRoutes } from '../../helpers/routes'
 import SinglePostComments from '../posts/SinglePostComments'
@@ -167,6 +167,12 @@ const Post = ({
                 autoHideDuration: 6000,
             })
         }
+    }
+
+    const getReversedComments = () => {
+        const result = [...info.comments]
+        result.reverse()
+        return result
     }
 
     return (
@@ -412,7 +418,7 @@ const Post = ({
                 handleClose={() => setIsCommentPostOpen(false)}
             >
                 <CommentModal
-                    comments={info.comments}
+                    comments={getReversedComments()}
                     postId={info.id}
                     handleClose={() => setIsCommentPostOpen(false)}
                     setMutate={setMutate}
@@ -431,9 +437,10 @@ const Post = ({
                 isOpen={isAttendeesPostOpen}
                 handleClose={() => setIsAttendeesPostOpen(false)}
             >
-                <AtteendeesModal
+                <UserListModal
                     attendees={info.attendees}
                     onClose={() => setIsAttendeesPostOpen(false)}
+                    title="Asistentes"
                 />
             </CustomModal>
             {info.likes.length > 0 && (

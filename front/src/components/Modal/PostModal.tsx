@@ -12,7 +12,6 @@ import CustomCheckbox from '../Checkbox'
 import dayjs from 'dayjs'
 import CustomDateTimePicker from '../DateTimePicker'
 import CommunitiesService from '../../services/CommunitiesService'
-import { isAdmin } from '../../helpers/utils'
 
 interface Props {
     info?: PostDTO

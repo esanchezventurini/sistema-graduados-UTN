@@ -31,7 +31,7 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
     const [error, setError] = useState<string>('')
 
     const saveHandler = async () => {
-        if (editorRef.current) {
+        if (editorRef.current && !!image) {
             setLoading(true)
             const originalImage = editorRef.current.getImage()
 
@@ -39,6 +39,11 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
                 originalImage.toDataURL('image/png').replace('image/png', 'image/octet-stream'),
             )
 
+            setLoading(false)
+            handleClose()
+        } else {
+            setLoading(true)
+            setAvatarImage('')
             setLoading(false)
             handleClose()
         }
@@ -140,7 +145,7 @@ function AvatarUploader({ handleClose, setAvatarImage }: FormProps) {
                     />
                     <CustomButton
                         className="bg-secondary text-white w-full"
-                        disabled={!image || loading}
+                        disabled={loading}
                         startIcon={loading ? <CircularProgress size={16} /> : null}
                         text="Guardar"
                         onClick={saveHandler}

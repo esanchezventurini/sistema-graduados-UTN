@@ -7,6 +7,7 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.modelmapper.ModelMapper;
 import org.sistema.graduados.graduados_backend.dto.jobPosts.JobPostDTO;
+import org.sistema.graduados.graduados_backend.dto.user.BasicUserDTO;
 import org.sistema.graduados.graduados_backend.model.Abilities.JobTitle;
 import org.sistema.graduados.graduados_backend.model.Abilities.Responsibility;
 import org.sistema.graduados.graduados_backend.model.jobPosts.JobApplication;
@@ -108,7 +109,7 @@ public class JobPostServiceImpl implements JobPostService {
 
         var jobPosts = jobPostRepository.findAll();
 
-        var userJobPosts = mapToUserJobPosts(jobPosts);
+        var userJobPosts = mapToUserJobPosts(jobPosts, currentUser.getAdmin());
 
         currentUser.calculateAllAbilities();
 
@@ -121,7 +122,7 @@ public class JobPostServiceImpl implements JobPostService {
     public List<UserJobPost> getMyJobPosts() {
         var currentUser = userService.getCurrentUser();
 
-        var userJobPosts = mapToUserJobPosts(currentUser.getJobsApplied());
+        var userJobPosts = mapToUserJobPosts(currentUser.getJobsApplied(), false);
 
         userJobPosts.forEach(userJobPost -> userJobPost.calculateMatchedAbilities(currentUser.getAllAbilities()));
 
@@ -136,7 +137,7 @@ public class JobPostServiceImpl implements JobPostService {
 
         var jobPosts = jobPostRepository.findAll();
 
-        var userJobPosts = mapToUserJobPosts(jobPosts);
+        var userJobPosts = mapToUserJobPosts(jobPosts, false);
 
         currentUser.calculateAllAbilities();
 
@@ -176,11 +177,18 @@ public class JobPostServiceImpl implements JobPostService {
         if(!user.containsJobApplied(jobPost)) {
             user.addJobsApplied(jobPost);
 
+            var basicUserDTO = mapper.map(user, BasicUserDTO.class);
+            basicUserDTO.setId(user.getId().toString());
+
+            jobPost.addApplicant(basicUserDTO);
+
             var jobPostApplicationEmail = mailFactory.createJobPostApplicationEmail(jobPost, jobApplication, user);
 
             emailService.sendJobPostAppliedEmail(jobPostApplicationEmail);
 
             userService.updateUser(user);
+
+            jobPostRepository.save(jobPost);
         }
     }
 
@@ -188,13 +196,17 @@ public class JobPostServiceImpl implements JobPostService {
     public void cancelApplication(String jobPostId) {
         var user = userService.getCurrentUser();
 
-        var jobPost = getJobPost(jobPostId);
+        var jobPost = findJobPostById(jobPostId);
 
         user.removeJobApplied(jobPostId);
 
         emailService.sendJobPostApplicationCanceledEmail(jobPost.getContact(), user.getFullName(), jobPost.getTitle());
 
         userService.updateUser(user);
+
+        jobPost.removeApplicantById(user.getId().toString());
+
+        jobPostRepository.save(jobPost);
     }
 
     @Override
@@ -227,10 +239,22 @@ public class JobPostServiceImpl implements JobPostService {
         jobPostRepository.deleteById(id);
     }
 
-    private List<UserJobPost> mapToUserJobPosts(List<JobPost> jobPosts) {
+    private List<UserJobPost> mapToUserJobPosts(List<JobPost> jobPosts, boolean isAdmin) {
         return jobPosts.stream()
-                .map(jobPost -> mapper.map(jobPost, UserJobPost.class))
+                .map(jobPost -> mapToUserJobPost(jobPost, isAdmin))
                 .collect(Collectors.toList());
+    }
+
+    private UserJobPost mapToUserJobPost(JobPost jobPost, boolean isAdmin) {
+        var userJobPost =  mapper.map(jobPost, UserJobPost.class);
+
+        if(isAdmin)
+            userJobPost.setApplicants(jobPost.getApplicants()
+                    .stream()
+                    .map(user -> mapper.map(user, BasicUserDTO.class))
+                    .toList());
+
+        return userJobPost;
     }
 
     private JobPost findJobPostById(String id) {
