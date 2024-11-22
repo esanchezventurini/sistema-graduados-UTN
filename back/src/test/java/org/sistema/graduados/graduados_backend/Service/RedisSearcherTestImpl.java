@@ -31,4 +31,8 @@ public class RedisSearcherTestImpl implements RedisSearcher {
         // Do nothing
     }
 
+    @Override
+    public void updateSetToRedisAbilities() {
+        // Do nothing
+    }
 }
