@@ -27,6 +27,7 @@ import org.sistema.graduados.graduados_backend.service.AbilitiesMapperImpl;
 import org.sistema.graduados.graduados_backend.service.UserMapperImpl;
 import org.sistema.graduados.graduados_backend.service.UserServiceImpl;
 import org.sistema.graduados.graduados_backend.service.ValidateCredentialTokenServiceImpl;
+import org.sistema.graduados.graduados_backend.service.interfaces.AbilitiesService;
 import org.sistema.graduados.graduados_backend.service.interfaces.EmailService;
 import org.sistema.graduados.graduados_backend.service.interfaces.LoginResponseFactory;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -36,6 +37,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 
@@ -76,11 +78,14 @@ public class UserServiceImplTest {
     @InjectMocks
     private UserServiceImpl userService;
 
+    @InjectMocks
+    private AbilitiesServiceTestImpl abilitiesServiceTest;
+
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
         userService = new UserServiceImpl(userRepository, passwordEncoder, loginResponseFactory, validatedIDRepository, emailService, validatedCredentialRepository,
-                validateCredentialTokenService, abilitiesMapper, userMapper,null, null);
+                validateCredentialTokenService, abilitiesMapper, userMapper,null, abilitiesServiceTest);
     }
 
     @Test
@@ -145,6 +150,9 @@ public class UserServiceImplTest {
         registerUserDTO.setEmail("test@example.com");
         registerUserDTO.setDocumentType("DNI");
         registerUserDTO.setDocumentValue("12345678");
+        registerUserDTO.setAbilities(new HashSet<>());
+        registerUserDTO.setEducationalHistories(List.of());
+        registerUserDTO.setWorkHistories(List.of());
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
         when(userRepository.findByDocumentTypeAndDocumentValue(any(), anyString())).thenReturn(Optional.empty());
         when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
@@ -187,6 +195,9 @@ public class UserServiceImplTest {
         updateUserDTO.setEmail("test@example.com");
         updateUserDTO.setDocumentType("DNI");
         updateUserDTO.setDocumentValue("12345678");
+        updateUserDTO.setAbilities(new HashSet<>());
+        updateUserDTO.setEducationalHistories(List.of());
+        updateUserDTO.setWorkHistories(List.of());
         User currentUser = new User();
         currentUser.setEmail("current@example.com");
         currentUser.setDocumentType(DocumentType.DNI);

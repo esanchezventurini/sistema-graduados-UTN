@@ -5,6 +5,7 @@ import org.sistema.graduados.graduados_backend.model.Abilities.Ability;
 import org.sistema.graduados.graduados_backend.model.Abilities.Area;
 import org.sistema.graduados.graduados_backend.repository.interfaces.AbilityRepository;
 import org.sistema.graduados.graduados_backend.service.interfaces.AbilitiesService;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import org.apache.poi.ss.usermodel.*;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@Profile("!test")
 @AllArgsConstructor
 public class AbilitiesServiceImpl implements AbilitiesService {
 

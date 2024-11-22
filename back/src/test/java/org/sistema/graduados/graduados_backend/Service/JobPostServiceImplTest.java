@@ -1,5 +1,6 @@
 package org.sistema.graduados.graduados_backend.Service;
 
+import org.bson.types.ObjectId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -84,6 +85,8 @@ public class JobPostServiceImplTest {
         user.setAbilities(Set.of((new Ability("ability"))));
         user.setEducationalHistories(new ArrayList<>());
         user.setWorkHistories(new ArrayList<>());
+        user.setId(new ObjectId());
+        user.setAdmin(true);
         when(userService.getCurrentUser()).thenReturn(user);
         JobPost jobPost = new JobPost();
         jobPost.setAbilities(Set.of("ability"));
@@ -143,6 +146,7 @@ public class JobPostServiceImplTest {
         user.setEmail("test@example.com");
         user.setFirstName("Test");
         user.setLastName("User");
+        user.setId(new ObjectId());
 
         JobApplication jobApplication = new JobApplication(new Salary(Currency.ARS, 1000, JobPeriod.FULL_TIME, SalaryFrequency.HOURLY),
                 new MockMultipartFile("file", new byte[0]),
@@ -171,6 +175,7 @@ public class JobPostServiceImplTest {
     public void testCancelApplication() {
         User user= new User();
         user.setAbilities(Set.of((new Ability("ability"))));
+        user.setId(new ObjectId());
         user.setEmail("test@example.com");
         user.setFirstName("Test");
         user.setLastName("User");
